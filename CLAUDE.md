@@ -194,6 +194,15 @@ is committed to this repository.** It goes to `Professional/arvorealta/`.
 The review templates, `annex/_vkr-beholdere` and the tools stay here; they
 name no person.
 
+**Outreach and sales work lives there too, so a session doing it attaches
+that repository first.** Start at
+`Professional/arvorealta/_research/go-to-market/outreach-system.md`, which
+holds the email format and the owner's preferences, and at
+`_research/approach-log.md` for what went to whom. The trigger watch, which
+finds law firms and manufacturers at the moment a new identity is due, is
+`Professional/arvorealta/_tools/triggers/`. The preferences are his choices
+written down, not rules: start from them, and change them on his word.
+
 ## Published but unlisted
 
 The underscore is the lock and `noindex` is the label, and they answer two
