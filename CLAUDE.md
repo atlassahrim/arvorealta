@@ -3347,6 +3347,12 @@ label does not shorten — the chrome does, in two tiers at 560 and 360. Checked
 at 320, 340, 360, 390, 430, 560 and 600 with no horizontal page scroll at any
 of them.
 
+**No page scroll did not mean it fitted.** The bar is fixed, so it never adds
+page scroll, and on 2 December its action measured 37, 21 and 6px past the
+screen edge at 320, 360 and 375. Measure the action's right edge against the
+gutter, not `scrollWidth`. Fixed with the mark in the bar; see *The mark in
+the bar, 2 December*.
+
 **The bar is `lab/max-brand`'s.** Wordmark in Geist Mono at 10.5px with `.3em` of
 tracking, the three languages immediately beside it, and the action pushed to
 the far right by the languages' own `margin-right:auto`.
@@ -3487,6 +3493,42 @@ under the card.
   scroll freely below 980px; the fold runs about 0.1 screen longer there
   than before.
 - **The Norwegian and Finnish are a session's**, with the standing caveat.
+
+### The mark in the bar, 2 December
+
+**At the owner's word, the offer page's bar carries the primary mark**, the
+way the brand book's index does: the gold fan, 44px wide, 10px before the
+spaced name. It is `assets/img/arvo-mark-1-132.webp`, a 4 KB copy cut from
+the 1200px file, because the bar is above the fold on every visit and the
+600px file is 39 KB. `/brand/` and `/video/` do not carry it yet, so the
+three bars no longer match.
+
+- **At 600px and under the mark stands alone.** The name stays in the link
+  for screen readers. Mark, name, languages and action measured 409px
+  against 320 of room at 360, and at 561 the action still ran 7px into
+  the gutter.
+- **The action's label does not shorten**, so its tracking does: `.08em`
+  at 400px and under, `.04em` and no dot under 360. The language chips go
+  back to 5px of padding under 360, because at 4px they were 19.8px wide
+  and failed the 24px target spacing.
+- Measured at sixteen widths from 320 to 1920, in all three languages: the
+  action keeps its full gutter everywhere. Finnish is the longest label and
+  leaves 11px spare at 320 and 360.
+
+**Two things this crosses, kept here so the owner can decide with them:**
+
+- **The brand book's own size rule.** It says the render stops reading
+  below about 96px, and that the flat symbol is the version for anything
+  smaller. At 44px, and 32 to 38 on a phone, the pleats are gone and it
+  reads as a gold fan shape. The book's own index breaks the same rule at
+  44px. The symbol, coloured with `currentColor`, would follow the bar's
+  bone and ink like the name does; that is the swap if the render ever
+  looks wrong.
+- **The signature appears twice.** The close still carries the mark at
+  size, and this file argues for `/brand/` that a signature shown twice is
+  not a signature. The bar's copy is small and the close's is large, so
+  they read as a header logo and a signature rather than as two
+  signatures. That is a judgement, not a measurement.
 
 ## The tender set, promoted on 19 November (it was the annex lab)
 
@@ -4117,7 +4159,8 @@ annex/_review-template-nb/
 assets/
   img/                  photography, as webp + jpg at the widths the source
                         actually holds — the name carries a version:
-                        after-1-<width>.<ext>
+                        after-1-<width>.<ext>; and the primary mark,
+                        arvo-mark-1-{132,600,1200}.webp, 132 for the bar
   land/                 the brand page's 51 landscape frames, 17 marks on
                         three grounds — <slug>-<ground>-<ver>-<width>.webp
   video/                the hero clip; the owner's own footage,

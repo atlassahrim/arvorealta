@@ -626,6 +626,40 @@ body{background:var(--b-ink)}
 .bar .act{padding:11px 20px;font-size:10.5px}
 @media (max-width:560px){.bar .act{padding:9px 12px;font-size:9.5px;letter-spacing:.14em}}
 
+/* the mark in the bar, as the brand book's index carries it: the gold fan
+   beside the spaced name, 44px wide with 10px between, at the owner's word
+   on 2 December. It is the render, not a colour that follows the chrome, so
+   it stays gold over both grounds. A 132px copy, 4 KB, rather than the
+   600px file the close loads lazily, because this one is above the fold on
+   every visit.
+   At 600px and under the mark stands alone and the name stays for screen
+   readers: measured at 360, mark, name, languages and action came to 409px
+   against 320 of room, and at 561 the action still ran 7px into the
+   gutter. The action's label does not shorten (one label for one intent),
+   so its tracking does, and below 360 its dot goes. That also ends a clip
+   that was live before the mark: at 320, 360 and 375 the action ran 37, 21
+   and 6px past the screen edge. The language chips go back to 5px of
+   padding below 360, because at 4px they were 19.8px wide and failed the
+   24px target spacing. */
+.bar .wm{gap:10px}
+.bar .wm img{width:44px;height:auto;flex:none}
+@media (max-width:600px){
+  .bar .wm span{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;
+    clip:rect(0 0 0 0);white-space:nowrap}
+}
+@media (max-width:560px){.bar .wm img{width:38px}}
+@media (max-width:400px){
+  .bar .wm img{width:36px}
+  .bar .act{letter-spacing:.08em}
+}
+@media (max-width:359px){
+  .bar .wm img{width:32px}
+  .bar .act{padding:9px 10px;letter-spacing:.04em}
+  .bar .act::after{display:none}
+  .langs{margin-left:2px}
+  .langs button{padding:9px 5px;letter-spacing:.06em}
+}
+
 /* I · the hero, with the gate at its foot */
 .hero{color:var(--b-bone)}
 .hero .gate{background:none;padding:0;margin-top:clamp(10px,3vh,40px)}
@@ -934,7 +968,7 @@ body{background:var(--b-ink)}
 <a class="skip" href="#open" data-t="skip">Skip to the offer</a>
 
 <header class="bar" id="bar">
-  <a class="wm" href="/">Arvorealta</a>
+  <a class="wm" href="/"><img src="/assets/img/arvo-mark-1-132.webp" alt="" width="132" height="49"><span>Arvorealta</span></a>
   <div class="langs" id="langs" role="group" aria-label="Language"></div>
   <button class="act act-grad" data-cta data-t="cta">Get your page scored</button>
 </header>
@@ -1076,7 +1110,7 @@ body{background:var(--b-ink)}
     </video>
   </div>
   <div class="wrap">
-    <!-- the brand close's signature, once, at size -->
+    <!-- the brand close's signature, at size. The bar carries it small, since 2 December -->
     <div class="sig rv">
       <img src="/assets/img/arvo-mark-1-1200.webp" width="1200" height="443" loading="lazy"
            sizes="(min-width:1100px) 340px, 44vw"
