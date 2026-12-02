@@ -230,6 +230,7 @@ alone.** Checked against every published page's own tag:
 | `home/` | `noindex, follow` | a stub redirecting `/home/` to `/` |
 | `proposta-motorhome/` | `noindex` | a Portuguese offer page, its own prices |
 | `templates/` | `noindex` | belt and braces: it is also swept by `pages.yml` |
+| `lab/home/` | `noindex, nofollow` | the homepage sandbox of 2 December, built by `_tools/lab/build_home.py` |
 
 `reference/` is the near-copy, so without the label it would be a second
 `index.html` bidding against the first for the same terms.
@@ -3529,6 +3530,84 @@ three bars no longer match.
   not a signature. The bar's copy is small and the close's is large, so
   they read as a header logo and a signature rather than as two
   signatures. That is a judgement, not a measurement.
+
+### `lab/home/` — the homepage with the nine fixes, a sandbox (2 December)
+
+**The owner asked for every item of the 2 December assessment built into a
+lab.** It is a sandbox, so nothing here binds it and nothing in it is
+evidence that `/` should change until he promotes it. The assessment was
+also meant to draw on a reference page, explee.com, and **that page could
+not be read from this container**: Cloudflare and two 403s refused it, and
+reading it through the Wayback Machine was refused by the session's
+permission system as a way round the block. The reference items wait for
+screenshots or pasted text from the owner.
+
+**It is written by `_tools/lab/build_home.py`, never edited by hand.** The
+script copies `index.html` and applies every change as a literal
+replacement that must match exactly once, then appends `_tools/lab/home.css`
+last. So a change to the live page that moves one of those strings fails
+the build loudly instead of shipping a lab that differs somewhere nobody
+looked. **Rerun it after any change to `index.html`**; that is what keeps
+the lab from falling behind. It also checks the comment and brace counts.
+
+What the lab changes, against the nine items:
+
+- **The bar carries the mark**, because `index.html` on this branch does.
+- **The head** is a sandbox's: `Lab: home`, `noindex, nofollow`, no
+  canonical and no Open Graph or Twitter tags. The second `<meta
+  description>` is gone, and so are the preloads for EB Garamond italic
+  (42 KB) and latin-ext (114 KB), which the page never draws.
+- **The hero names what is sold.** Eyebrow `Tender documents and brand
+  identity`; the standfirst opens with the brand book's own line,
+  `Arvorealta designs the documents and marks a company is judged by.`
+  The headline is unchanged. The gate's first item reads `Manufacturers in
+  public tenders, and law firms with a new name.` The second action is
+  `See the work` and goes to the new fold.
+- **A new fold II, `#work`, on ink with paper plates**: the redacted
+  sample's first sheet linking to `/annex/sample/`, the Turvatikas before
+  and after linking to `/brand/`, the anonymised review finding (three
+  manufacturers offered a ceiling where the tender asked for a floor), and
+  a row of nine client names already public on `/brand/`. No count, so
+  nothing goes stale.
+- **The tender fold leads on method**: `How we read a tender` /
+  `Every tender hides its points.` / `In this one, 30 sit on four answers.`
+  The closed state's own strings are untouched.
+- **A new fold V, `#how`, on paper**: three steps, then who reads the page
+  and what happens to the file, with the action beside them.
+- **The ladder argues its lead again** with a faint panel behind the middle
+  column, drawn by `::after` so the shared rows do not move. The lede adds
+  `You pay once you have approved the final files.`, the promise the owner
+  already makes in every reply, and runs the full width from 980px up so it
+  stays one line.
+- **The identity tier's note reads `Can be the first step.`** That
+  changes the offer, not a price: the live note says to take it once the
+  document standard has proved itself. **It is the owner's decision.**
+- **The close's mark sits on the text's left edge**, not the screen's
+  middle, and the close body loses `At zero cost.`, which repeated `For
+  nothing.`
+
+**A dotted amber underline (`.draft`) marks a promise only the owner can
+make**: who reads the page, that the file is deleted within 30 days, and
+the identity note. The same deletion line is added to the dialog's file
+hint. **Check each before promoting**; a promise shipped by accident is
+worse than invented proof, because a client will hold you to it.
+
+**New and changed copy is English in all three languages** until the owner
+approves it. `setLang` reads a flat `LAB` object first, and the rendered
+strings are set in every language. Translating once, after approval, is
+cheaper than translating twice.
+
+**Not in the lab:** Swedish, because the copy should settle in English
+before a fourth language is written; the social cards, which are rendered
+images; and the outreach's five-working-day turnaround, which contradicts
+the ladder's 14 days and is a decision, not a layout.
+
+Measured: all seven folds at exactly one screen at 1920 × 1080, 1440 × 900,
+1280 × 720, 1180 × 720 and 1024 × 768 in three languages; no sideways
+scroll down to 320; the new grids clear the rail; the rail lands on
+`#work`, `#how` and `#price` with the snap back on `y mandatory` and the
+chrome on the right colour; 18 of 18 reveals; the dialog opens with focus
+in the email field. **The hero video and the paper loop cannot play here.**
 
 ## The tender set, promoted on 19 November (it was the annex lab)
 
