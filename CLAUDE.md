@@ -3586,6 +3586,24 @@ What the lab changes, against the nine items:
   middle, and the close body loses `At zero cost.`, which repeated `For
   nothing.`
 
+**Fold II was redrawn as the owner's diagram the same day, and it is a
+draft on the branch only, held until he answers five questions.** His
+sketch: purpose, brand and documents on one straight line of clarity; a
+loop between each pair where time is lost (the purpose mistaken for money,
+sales or prestige; the documents mistaken for the work, as rework, lost
+intel and a lost pipeline), each an exposure to error; and to the left the
+line resolves into time back and beauty, which returns to the purpose. His
+rule for the fold: **the proof is seeing the big picture, the assets are a
+shallow layer of proof, and document output is no proof, because anyone
+can produce it.** So the sample annex and the review finding left the fold,
+and the client names stayed as the shallow layer. The diagram is two inline
+SVGs written by `_tools/lab/build_home.py`, one wide and one tall below
+900px, because the wide one at phone width sets its labels at four pixels.
+**Do not publish it until he has answered**: which loop the money line
+belongs to, what the curls on the return arrow mean, what "documents are
+never the information" means, "lost intel" or another word, and whether
+the whole page should follow the diagram's order.
+
 **A dotted amber underline (`.draft`) marks a promise only the owner can
 make**: who reads the page, that the file is deleted within 30 days, and
 the identity note. The same deletion line is added to the dialog's file
