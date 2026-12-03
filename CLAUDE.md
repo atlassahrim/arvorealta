@@ -3586,23 +3586,57 @@ What the lab changes, against the nine items:
   middle, and the close body loses `At zero cost.`, which repeated `For
   nothing.`
 
-**Fold II was redrawn as the owner's diagram the same day, and it is a
-draft on the branch only, held until he answers five questions.** His
-sketch: purpose, brand and documents on one straight line of clarity; a
-loop between each pair where time is lost (the purpose mistaken for money,
-sales or prestige; the documents mistaken for the work, as rework, lost
-intel and a lost pipeline), each an exposure to error; and to the left the
-line resolves into time back and beauty, which returns to the purpose. His
-rule for the fold: **the proof is seeing the big picture, the assets are a
-shallow layer of proof, and document output is no proof, because anyone
-can produce it.** So the sample annex and the review finding left the fold,
-and the client names stayed as the shallow layer. The diagram is two inline
-SVGs written by `_tools/lab/build_home.py`, one wide and one tall below
-900px, because the wide one at phone width sets its labels at four pixels.
-**Do not publish it until he has answered**: which loop the money line
-belongs to, what the curls on the return arrow mean, what "documents are
-never the information" means, "lost intel" or another word, and whether
-the whole page should follow the diagram's order.
+**Fold II is the owner's framework, drawn as two roads (3 December), and
+it is on the branch only.** His sketch put purpose, brand and documents on
+one line of clarity, with a loop between each pair where time is lost and,
+to the left, the line resolving into time back and beauty, which returns
+to the purpose. His rule for the fold: **the proof is seeing the big
+picture, the assets are a shallow layer of proof, and document output is
+no proof, because anyone can produce it.** So the sample annex and the
+review finding left the fold and the client names stayed as the shallow
+layer. His answers, which the drawing and the copy now follow:
+
+- **The money loop is a brand built to sell**, sales put above purpose.
+- **The curls on the return arrow**: beauty is tied to the purpose, and few
+  see it because of a mentality of lack. So the way back is a faint dashed
+  amber line, labelled `Beauty feeds the purpose`, that brightens only
+  while the dot travels it.
+- **Documents deliver more than the information**: hierarchy, sequence,
+  taste and alignment to the purpose. The rule reads `Documents are never
+  just the information.`
+- **`Loose intel` is meant**: information not tied to a straight line of
+  decisions. It is not `lost intel`, which this file and the first
+  drawing said for a day.
+
+**The first drawing copied his sketch and was redrawn at his word, to be
+simpler.** The design skills' rule for a comparison is to draw the
+difference, so it is now **the same three layers and two roads**: loops
+on the left (`Built to sell`, `Loose intel`, ending in `Time lost` and
+`Exposure to error`) and the straight line on the right, which runs on to
+`Time back` and `Beauty` and back up to Purpose. The loops sit on the left
+because a reader meets the problem first and the answer second. His sketch
+had the resolution flowing leftward, which reads backwards.
+
+**Two dots run both roads at the same speed, 230 units of the drawing per
+second.** The loop road is late because it is longer, each lobe run
+twice, so the motion is the argument and not decoration. The clarity dot
+turns amber at Beauty, the return line brightens as it passes, and
+Purpose lights amber when it arrives. **Nothing is hidden at rest**: the
+drawing is complete without the dots, so the rule that reveals never gate
+pictures holds. It runs when the drawing is half in view, by an
+`IntersectionObserver` (safe here, because nothing waits on it), replays
+each time the fold comes back, and never runs under reduced motion.
+Measured in Chromium: the clarity dot reaches Beauty at about 2.3 s and
+Purpose at about 4.5 s; the loop dot ends at about 6.7 s.
+
+Two inline SVGs, one wide (1060 × 372) and one tall below 900px
+(360 × 496), both written by `_tools/lab/build_home.py`. The wide one is
+capped at 40svh so the fold stays one screen on a short laptop, and its
+left edge sits on the headline's. Verified: seven folds at one screen at
+1920 × 1080, 1440 × 900, 1366 × 768, 1280 × 720, 1180 × 720 and
+1024 × 768 in three languages, the rail clear, no page errors.
+**`Loops`, `Clarity`, `Beauty feeds the purpose` and the paragraph under
+the drawing are a session's wording** and wait for his approval.
 
 **A dotted amber underline (`.draft`) marks a promise only the owner can
 make**: who reads the page, that the file is deleted within 30 days, and

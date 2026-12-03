@@ -29,20 +29,37 @@
 /* longhand: a margin shorthand here would cancel the rail's margin above */
 .lw-dia{margin-bottom:clamp(14px,3svh,34px)}
 .dia{display:block;width:100%;height:auto;overflow:visible}
-.dia-w{max-height:clamp(200px,38svh,400px)}
+.dia-w{max-height:clamp(200px,40svh,400px)}
 .dia-p{display:none;max-width:520px}
 @media (max-width:899px){.dia-w{display:none}.dia-p{display:block}}
-.dia .dl{stroke:rgba(239,236,231,.62);stroke-width:1.5;fill:none}
-.dia .dlp{stroke:rgba(239,236,231,.34);stroke-width:1.5;fill:none}
-.dia .da{stroke:#BD9059;stroke-width:1.6;fill:none}
-.dia .dbr{stroke:rgba(239,236,231,.4);stroke-width:1.2;fill:none}
+.dia .dl{stroke:rgba(239,236,231,.78);stroke-width:1.6;fill:none}
+.dia .dlp{stroke:rgba(239,236,231,.36);stroke-width:1.4;fill:none}
+.dia .dr{stroke:none;fill:none}
+.dia .da{stroke:#BD9059;stroke-width:1.5;fill:none;stroke-dasharray:3 7;stroke-opacity:.42;stroke-linecap:round}
+.dia .ah{fill:#BD9059}
 .dia .dd{fill:#EFECE7}
-.dia .ddp{fill:rgba(239,236,231,.4)}
+.dia .d-beauty{fill:#BD9059;transition:filter .6s var(--ease)}
 .dia .dn{font-family:"EB Garamond",Georgia,serif;fill:#EFECE7;letter-spacing:-.01em}
 .dia .dm{font-family:"Geist Mono",monospace;font-weight:600;letter-spacing:.18em;text-transform:uppercase;fill:#EFECE7}
 .dia .dq{fill:rgba(239,236,231,.5)}
-.dia .dw{fill:rgba(239,236,231,.7)}
-.dia .de{font-family:"EB Garamond",Georgia,serif;font-style:italic;fill:rgba(239,236,231,.8)}
+.dia .dw{fill:rgba(239,236,231,.72)}
+.dia .ds{font-family:"Geist",system-ui,sans-serif;fill:rgba(239,236,231,.52)}
+.dia .de{font-family:"EB Garamond",Georgia,serif;font-style:italic;fill:rgba(239,236,231,.62)}
+.dia .da-t{fill:rgba(189,144,89,.82)}
+.dia .d-bt{fill:#BD9059}
+.dia .d-lost,.dia .d-back{transition:fill .6s var(--ease)}
+.dia .pt{opacity:0;transition:opacity .45s var(--ease)}
+.dia.run .pt{opacity:1}
+.dia .pt .halo{fill:rgba(239,236,231,.16)}
+.dia .pt .core{fill:#EFECE7;transition:fill .5s var(--ease)}
+.dia.beauty .pt-line .core{fill:#BD9059}
+.dia.beauty .pt-line .halo{fill:rgba(189,144,89,.24)}
+.dia.beauty .d-beauty{filter:drop-shadow(0 0 6px rgba(189,144,89,.9))}
+.dia.beauty .d-back{fill:#EFECE7}
+.dia.lost .d-lost{fill:rgba(239,236,231,.92)}
+.dia.arrived .d-purpose{animation:lw-arrive 1.4s var(--ease)}
+@keyframes lw-arrive{0%{fill:#EFECE7}35%{fill:#BD9059}100%{fill:#EFECE7}}
+@media (prefers-reduced-motion:reduce){.dia .pt{display:none}}
 .lw-say{display:grid;gap:clamp(12px,2vw,40px);align-items:start}
 .lw-never{font-family:"EB Garamond",Georgia,serif;font-size:var(--t-sub);line-height:1.18;letter-spacing:-.016em}
 .lw-never span{display:block}

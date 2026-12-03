@@ -62,100 +62,113 @@ sub('<a class="act act-line" href="#open" data-t="hero.second">See the open tend
     '<a class="act act-line" href="#work" data-t="hero.second">See the big picture</a>')
 
 # ── fold II, new: the work, right under the hero ───────────────────────
-# ── the owner's diagram of 2 December, drawn as two inline SVGs ─────────
-#    Purpose, brand and documents on one straight line of clarity; a loop
-#    between each pair where time is lost; to the left the line resolves
-#    into time back and beauty, which returns to the purpose. One wide
-#    drawing and one tall one, because the wide one shrunk to a phone
-#    would set its labels at four pixels.
-def _loop(x0, y1, y2, w=200, h=28):
+# ── the owner's framework, drawn as two roads (3 December) ────────────
+#    The same three layers, purpose, brand and documents, and two ways down
+#    them. On the left the road loops: a brand built to sell, information
+#    off the line. On the right it runs straight, gives the time back,
+#    makes room for beauty, and beauty returns to the purpose along a faint
+#    line few see. The comparison is the drawing. Two dots run both roads at
+#    the same speed, so the loop road is late because it is longer, which is
+#    the mechanism and not a decoration. One wide drawing and one tall one,
+#    because the wide one at phone width sets its labels at four pixels.
+def _n(v):
+    return f"{v:.1f}".rstrip("0").rstrip(".")
+def _fig8(x0, y1, y2, w, h):
+    """a figure-of-eight between (x0,y1) and (x0,y2), bulging by w; returns
+    the way in, the lobe (which starts and ends at the crossing) and the way out"""
     m = (y1 + y2) / 2; cx = x0 + w * .35
-    return (f"M{x0},{y1} C{x0+w*.18},{y1} {x0+w*.25},{m-h*.85} {cx},{m} "
-            f"C{x0+w*.45},{m+h*.85} {x0+w*.6},{m+h} {x0+w*.75},{m+h} "
-            f"C{x0+w*.92},{m+h} {x0+w},{m+h*.5} {x0+w},{m} "
-            f"C{x0+w},{m-h*.5} {x0+w*.92},{m-h} {x0+w*.75},{m-h} "
-            f"C{x0+w*.6},{m-h} {x0+w*.45},{m-h*.85} {cx},{m} "
-            f"C{x0+w*.25},{m+h*.85} {x0+w*.18},{y2} {x0},{y2}")
-def _brace(x, y, h, q=9):
-    return (f"M{x},{y-h} q{q},0 {q},{q} v{h-2*q} q0,{q} {q},{q} "
-            f"q-{q},0 -{q},{q} v{h-2*q} q0,{q} -{q},{q}")
-def _chev(x, y, d, s=5):
-    """a small arrowhead on the straight line, pointing d = -1 left, 1 right, 2 down"""
-    if d == 2: return f'<path d="M{x-s},{y-s/2} L{x},{y+s/2} L{x+s},{y-s/2}" class="dl"/>'
-    return f'<path d="M{x-d*s/2},{y-s} L{x+d*s/2},{y} L{x-d*s/2},{y+s}" class="dl"/>'
+    P = lambda a, b: f"{_n(a)},{_n(b)}"
+    way_in = f"C{P(x0+w*.18, y1)} {P(x0+w*.25, m-h*.85)} {P(cx, m)}"
+    lobe = (f"C{P(x0+w*.45, m+h*.85)} {P(x0+w*.6, m+h)} {P(x0+w*.75, m+h)} "
+            f"C{P(x0+w*.92, m+h)} {P(x0+w, m+h*.5)} {P(x0+w, m)} "
+            f"C{P(x0+w, m-h*.5)} {P(x0+w*.92, m-h)} {P(x0+w*.75, m-h)} "
+            f"C{P(x0+w*.6, m-h)} {P(x0+w*.45, m-h*.85)} {P(cx, m)}")
+    way_out = f"C{P(x0+w*.25, m+h*.85)} {P(x0+w*.18, y2)} {P(x0, y2)}"
+    return way_in, lobe, way_out
 _NODES = [("lab.dP", "Purpose"), ("lab.dB", "Brand"), ("lab.dD", "Documents")]
-_LOOPS = [(["Money", "Sales", "Prestige"], "a"), (["Rework", "Lost intel", "Lost pipeline"], "b")]
+_LOOPS = [("lab.dL1", "Built to sell", "lab.dL1s", "Money, sales, prestige"),
+          ("lab.dL2", "Loose intel", "lab.dL2s", "Rework, a loose pipeline")]
+def _roads(Y, XL, gap, w, h, end):
+    """the loop road as drawn (each lobe once) and as run (each lobe twice)"""
+    drawn = run = f"M{XL},{Y[0]}"
+    for i in (0, 1):
+        a, lobe, z = _fig8(XL, Y[i] + gap, Y[i+1] - gap, w, h)
+        drawn += f" V{Y[i]+gap} {a} {lobe} {z} V{Y[i+1]}"
+        run += f" V{Y[i]+gap} {a} {lobe} {lobe} {z} V{Y[i+1]}"
+    return drawn + f" V{end}", run + f" V{end}"
+def _dot(cx, cy, r, cls="dd"):
+    return f'<circle cx="{_n(cx)}" cy="{_n(cy)}" r="{r}" class="{cls}"/>'
+def _pt(cls, halo, core):
+    return (f'<g class="pt {cls}"><circle r="{halo}" class="halo"/>'
+            f'<circle r="{core}" class="core"/></g>')
 def diagram_wide():
-    W, H, X = 1200, 352, 440
-    ys = [58, 183, 308]
+    W, H, XL, XR, XC = 1060, 372, 330, 670, 500
+    Y = [64, 184, 304]
+    XT, XB = 815, 960
     o = [f'<svg class="dia dia-w" viewBox="0 0 {W} {H}" preserveAspectRatio="xMinYMid meet" aria-hidden="true">',
-         '<defs><marker id="ahw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" orient="auto">'
-         '<path d="M0,0 L10,5 L0,10 z" fill="#BD9059"/></marker></defs>',
-         f'<path d="M{X},{ys[0]} V{ys[2]}" class="dl"/>']
-    o += [f'<circle cx="{X}" cy="{y}" r="4.5" class="dd"/>' for y in ys]
-    o += [f'<text class="dn" x="{X+26}" y="{y}" dominant-baseline="central" font-size="44" data-t="{k}">{t}</text>'
-          for y, (k, t) in zip(ys, _NODES)]
-    for a, c in ((ys[0], ys[1]), (ys[1], ys[2])):
-        mid = (a + c) / 2
-        o.append(f'<text class="dm dq" x="{X-15}" y="{mid}" font-size="11" text-anchor="middle" '
-                 f'transform="rotate(-90 {X-15} {mid})" data-t="lab.dClarity">Clarity</text>')
-    pts = [(X-140, "lab.dRes", "Resolution"), (X-280, "lab.dTime", "Time back"), (X-400, "lab.dBeauty", "Beauty")]
-    o.append(f'<path d="M{X},{ys[1]} H{pts[-1][0]}" class="dl"/>')
-    prev = X
-    for x, k, t in pts:
-        o.append(_chev((prev + x) / 2, ys[1], -1))
-        o.append(f'<circle cx="{x}" cy="{ys[1]}" r="4.5" class="dd"/>')
-        o.append(f'<text class="dm" x="{x}" y="{ys[1]+30}" font-size="15" text-anchor="middle" data-t="{k}">{t}</text>')
-        prev = x
-    bx = pts[-1][0]
-    o.append(f'<path d="M{bx},{ys[1]-12} C{bx},{ys[0]-34} {X-210},{ys[0]-52} {X-16},{ys[0]-4}" class="da" marker-end="url(#ahw)"/>')
-    x0 = 712
-    for (words, g), (a, c) in zip(_LOOPS, ((ys[0], ys[1]), (ys[1], ys[2]))):
-        y1, y2 = a + 12, c - 12; m = (a + c) / 2
-        o.append(f'<path d="{_loop(x0, y1, y2)}" class="dlp"/>')
-        o += [f'<circle cx="{x0}" cy="{y}" r="3" class="ddp"/>' for y in (y1, y2)]
-        o.append(f'<text class="dm dq" x="{x0+150}" y="{m}" dominant-baseline="central" font-size="11" '
-                 f'text-anchor="middle" data-t="lab.dLost">Time lost</text>')
-        o += [f'<text class="dm dw" x="{x0+232}" y="{m+(i-1)*28}" dominant-baseline="central" font-size="14" '
-              f'data-t="lab.d{g}{i}">{w}</text>' for i, w in enumerate(words)]
-        o.append(f'<path d="{_brace(x0+392, m, 42)}" class="dbr"/>')
-        o.append(f'<text class="de" x="{x0+420}" y="{m-13}" dominant-baseline="central" font-size="24" data-t="lab.dErr1">Exposure</text>')
-        o.append(f'<text class="de" x="{x0+420}" y="{m+14}" dominant-baseline="central" font-size="24" data-t="lab.dErr2">to error</text>')
-    o.append('</svg>')
+         '<defs><marker id="ahw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto">'
+         '<path d="M0,0 L10,5 L0,10 z" class="ah"/></marker></defs>',
+         f'<text class="dm dq" x="{XL}" y="22" font-size="11" text-anchor="middle" data-t="lab.dLoops">Loops</text>',
+         f'<text class="dm dq" x="{XR}" y="22" font-size="11" text-anchor="middle" data-t="lab.dClarity">Clarity</text>']
+    drawn, run = _roads(Y, XL, 13, -150, 25, 330)
+    o.append(f'<path d="{drawn}" class="dlp"/>')
+    o.append(f'<path d="{run}" class="dr" data-run="loop"/>')
+    for i, (k, t, ks, ts) in enumerate(_LOOPS):
+        m = (Y[i] + Y[i+1]) / 2
+        o.append(f'<text class="dm dw" x="{XL-172}" y="{_n(m-9)}" font-size="13" text-anchor="end" data-t="{k}">{t}</text>')
+        o.append(f'<text class="ds" x="{XL-172}" y="{_n(m+13)}" font-size="14" text-anchor="end" data-t="{ks}">{ts}</text>')
+    o.append(f'<text class="de d-lost" x="{XL}" y="352" font-size="22" text-anchor="middle" data-t="lab.dLost">Time lost</text>')
+    o.append(f'<text class="dm dq" x="{XL}" y="370" font-size="10" text-anchor="middle" data-t="lab.dErr">Exposure to error</text>')
+    o.append(f'<path d="M{XR},{Y[0]} V{Y[2]} H{XB}" class="dl"/>')
+    o.append(f'<path d="M{XR},{Y[0]} V{Y[2]} H{XB}" class="dr" data-run="line"/>')
+    back = f"M{XB},{Y[2]} C1072,{Y[2]} 1072,{Y[0]} {XR+14},{Y[0]}"
+    o.append(f'<path d="{back}" class="da d-arc" marker-end="url(#ahw)"/>')
+    o.append(f'<path d="{back}" class="dr" data-run="back"/>')
+    o.append(f'<text class="de da-t" x="872" y="{_n((Y[0]+Y[2])/2+6)}" font-size="20" text-anchor="middle" data-t="lab.dFeeds">Beauty feeds the purpose</text>')
+    for y in Y:
+        o += [_dot(XL, y, 4.5), _dot(XR, y, 4.5)]
+    o += [_dot(XT, Y[2], 4.5), _dot(XB, Y[2], 5.5, "dd d-beauty")]
+    o.append(f'<text class="dm d-back" x="{XT}" y="{Y[2]+30}" font-size="13" text-anchor="middle" data-t="lab.dBack">Time back</text>')
+    o.append(f'<text class="dm d-bt" x="{XB}" y="{Y[2]+30}" font-size="13" text-anchor="middle" data-t="lab.dBeauty">Beauty</text>')
+    for j, (y, (k, t)) in enumerate(zip(Y, _NODES)):
+        cls = "dn d-purpose" if j == 0 else "dn"
+        o.append(f'<text class="{cls}" x="{XC}" y="{y}" dominant-baseline="central" font-size="40" text-anchor="middle" data-t="{k}">{t}</text>')
+    o += [_pt("pt-loop", 11, 4.5), _pt("pt-line", 11, 4.5), '</svg>']
     return "".join(o)
 def diagram_phone():
-    W, H, X = 360, 640, 52
-    ys, yr = [52, 232, 412], 532
+    W, H, XL, XR, XC = 360, 496, 84, 276, 180
+    Y = [76, 206, 336]
+    YT, YB = 404, 470
     o = [f'<svg class="dia dia-p" viewBox="0 0 {W} {H}" aria-hidden="true">',
-         '<defs><marker id="ahp" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto">'
-         '<path d="M0,0 L10,5 L0,10 z" fill="#BD9059"/></marker></defs>',
-         f'<path d="M{X},{ys[0]} V{yr} H{W-50}" class="dl"/>']
-    o += [f'<circle cx="{X}" cy="{y}" r="4" class="dd"/>' for y in ys]
-    o += [f'<text class="dn" x="{X+18}" y="{y}" dominant-baseline="central" font-size="32" data-t="{k}">{t}</text>'
-          for y, (k, t) in zip(ys, _NODES)]
-    mid = (ys[0] + ys[2]) / 2
-    o.append(f'<text class="dm dq" x="{X-13}" y="{mid}" font-size="9.5" text-anchor="middle" '
-             f'transform="rotate(-90 {X-13} {mid})" data-t="lab.dClarity">Clarity</text>')
-    o.append(_chev(X, (ys[2] + yr) / 2, 2, 4.5))
-    pts = [(X+86, "lab.dRes", "Resolution"), (X+176, "lab.dTime", "Time back"), (W-50, "lab.dBeauty", "Beauty")]
-    prev = X
-    for x, k, t in pts:
-        o.append(_chev((prev + x) / 2, yr, 1, 4.5))
-        o.append(f'<circle cx="{x}" cy="{yr}" r="4" class="dd"/>')
-        o.append(f'<text class="dm" x="{x}" y="{yr+24}" font-size="10.5" text-anchor="middle" data-t="{k}">{t}</text>')
-        prev = x
-    bx = pts[-1][0]
-    o.append(f'<path d="M{bx},{yr+40} C{bx},{yr+80} 14,{yr+80} 14,{yr-60} V{ys[0]+40} C14,{ys[0]} 20,{ys[0]} {X-12},{ys[0]}" class="da" marker-end="url(#ahp)"/>')
-    for (words, g), (a, c) in zip(_LOOPS, ((ys[0], ys[1]), (ys[1], ys[2]))):
-        y1, y2 = a + 30, c - 30; m = (a + c) / 2; x0 = X + 30
-        o.append(f'<path d="{_loop(x0, y1, y2, w=150, h=26)}" class="dlp"/>')
-        o += [f'<circle cx="{x0}" cy="{y}" r="2.5" class="ddp"/>' for y in (y1, y2)]
-        o.append(f'<text class="dm dq" x="{x0+112}" y="{m}" dominant-baseline="central" font-size="8.5" '
-                 f'text-anchor="middle" data-t="lab.dLost">Time lost</text>')
-        o += [f'<text class="dm dw" x="{X+196}" y="{m-34+i*20}" dominant-baseline="central" font-size="10" '
-              f'data-t="lab.d{g}{i}">{w}</text>' for i, w in enumerate(words)]
-        o.append(f'<text class="de" x="{X+196}" y="{m+36}" dominant-baseline="central" font-size="15" data-t="lab.dErr">Exposure to error</text>')
-    o.append('</svg>')
+         '<defs><marker id="ahp" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">'
+         '<path d="M0,0 L10,5 L0,10 z" class="ah"/></marker></defs>',
+         f'<text class="dm dq" x="{XL}" y="30" font-size="9.5" text-anchor="middle" data-t="lab.dLoops">Loops</text>',
+         f'<text class="dm dq" x="{XR}" y="30" font-size="9.5" text-anchor="middle" data-t="lab.dClarity">Clarity</text>']
+    drawn, run = _roads(Y, XL, 12, -56, 21, 392)
+    o.append(f'<path d="{drawn}" class="dlp"/>')
+    o.append(f'<path d="{run}" class="dr" data-run="loop"/>')
+    for i, (k, t, _, _) in enumerate(_LOOPS):
+        m = (Y[i] + Y[i+1]) / 2
+        o.append(f'<text class="dm dw" x="13" y="{_n(m)}" font-size="8.5" text-anchor="middle" '
+                 f'transform="rotate(-90 13 {_n(m)})" data-t="{k}">{t}</text>')
+    o.append(f'<text class="de d-lost" x="{XL}" y="418" font-size="17" text-anchor="middle" data-t="lab.dLost">Time lost</text>')
+    o.append(f'<text class="dm dq" x="{XL}" y="436" font-size="8" text-anchor="middle" data-t="lab.dErr">Exposure to error</text>')
+    o.append(f'<path d="M{XR},{Y[0]} V{YB}" class="dl"/>')
+    o.append(f'<path d="M{XR},{Y[0]} V{YB}" class="dr" data-run="line"/>')
+    back = f"M{XR},{YB} C346,{YB} 346,{Y[0]} {XR+12},{Y[0]}"
+    o.append(f'<path d="{back}" class="da d-arc" marker-end="url(#ahp)"/>')
+    o.append(f'<path d="{back}" class="dr" data-run="back"/>')
+    o.append(f'<text class="de da-t" x="318" y="{_n((Y[0]+YB)/2)}" font-size="13" text-anchor="middle" '
+             f'transform="rotate(-90 318 {_n((Y[0]+YB)/2)})" data-t="lab.dFeeds">Beauty feeds the purpose</text>')
+    for y in Y:
+        o += [_dot(XL, y, 3.5), _dot(XR, y, 3.5)]
+    o += [_dot(XR, YT, 3.5), _dot(XR, YB, 4.5, "dd d-beauty")]
+    o.append(f'<text class="dm d-back" x="{XR-14}" y="{YT}" dominant-baseline="central" font-size="10" text-anchor="end" data-t="lab.dBack">Time back</text>')
+    o.append(f'<text class="dm d-bt" x="{XR-14}" y="{YB}" dominant-baseline="central" font-size="10" text-anchor="end" data-t="lab.dBeauty">Beauty</text>')
+    for j, (y, (k, t)) in enumerate(zip(Y, _NODES)):
+        cls = "dn d-purpose" if j == 0 else "dn"
+        o.append(f'<text class="{cls}" x="{XC}" y="{y}" dominant-baseline="central" font-size="25" text-anchor="middle" data-t="{k}">{t}</text>')
+    o += [_pt("pt-loop", 8, 3.5), _pt("pt-line", 8, 3.5), '</svg>']
     return "".join(o)
 
 WORK = '''
@@ -168,8 +181,8 @@ WORK = '''
     <p class="sr" data-t="lab.diaAlt">Purpose, brand and documents, joined by one straight line of clarity.</p>
     <div class="lw-dia">''' + diagram_wide() + diagram_phone() + '''</div>
     <div class="lw-say">
-      <p class="lw-never"><span data-t="lab.n1">Purpose is never money.</span> <span data-t="lab.n2">A brand is never its assets.</span> <span data-t="lab.n3">Documents are never the information.</span></p>
-      <p class="lw-body" data-t="lab.feed">Each one matters only because it serves the purpose.</p>
+      <p class="lw-never"><span data-t="lab.n1">Purpose is never money.</span> <span data-t="lab.n2">A brand is never its assets.</span> <span data-t="lab.n3">Documents are never just the information.</span></p>
+      <p class="lw-body" data-t="lab.feed">A brand built to sell puts money above the purpose.</p>
     </div>
     <p class="lw-row"><span class="lw-lbl" data-t="lab.rowL">Marks drawn for</span>
       <a href="/brand/">Turvatikas</a><a href="/brand/">Figueiredo &amp; Velloso</a><a href="/brand/">Machado Gobbo</a><a href="/brand/">Boaventura Noleto Souza Souto</a><a href="/brand/">Wright Minussi</a><a href="/brand/">Venner Advice</a><a href="/brand/">Ilha dos Remédios</a><a href="/brand/">Offrire</a><a href="/brand/">Autotrac</a></p>
@@ -218,14 +231,15 @@ const LAB = {
   "hero.second": "See the big picture",
   "lab.workEyebrow": "The big picture",
   "lab.workH2": "Clarity gives you your time back.",
-  "lab.diaAlt": "Purpose, brand and documents, joined by one straight line of clarity. Between each pair is a loop where time is lost: mistaking the purpose for money, sales or prestige, and the documents for rework, lost intel and a lost pipeline. Each loop is an exposure to error. To the left the straight line resolves: the time comes back, and with it beauty, which returns to the purpose.",
-  "lab.dP": "Purpose", "lab.dB": "Brand", "lab.dD": "Documents", "lab.dClarity": "Clarity",
-  "lab.dRes": "Resolution", "lab.dTime": "Time back", "lab.dBeauty": "Beauty", "lab.dLost": "Time lost",
-  "lab.da0": "Money", "lab.da1": "Sales", "lab.da2": "Prestige",
-  "lab.db0": "Rework", "lab.db1": "Lost intel", "lab.db2": "Lost pipeline",
-  "lab.dErr1": "Exposure", "lab.dErr2": "to error", "lab.dErr": "Exposure to error",
-  "lab.n1": "Purpose is never money.", "lab.n2": "A brand is never its assets.", "lab.n3": "Documents are never the information.",
-  "lab.feed": "Each one matters only because it serves the purpose. If your purpose is to feed people, they have to find you and recognise you, and you have to give them a useful way to get the food. When all of that is fast, there is time to do it beautifully, and doing it beautifully is a sign of health.",
+  "lab.diaAlt": "Purpose, brand and documents, and two roads down them. On the first the road loops: a brand built to sell, and information that is not tied to one line of decisions. It ends in time lost and an exposure to error. On the second the road runs straight. It gives the time back, the time makes room for beauty, and beauty returns to the purpose.",
+  "lab.dP": "Purpose", "lab.dB": "Brand", "lab.dD": "Documents",
+  "lab.dLoops": "Loops", "lab.dClarity": "Clarity",
+  "lab.dL1": "Built to sell", "lab.dL1s": "Money, sales, prestige",
+  "lab.dL2": "Loose intel", "lab.dL2s": "Rework, a loose pipeline",
+  "lab.dLost": "Time lost", "lab.dErr": "Exposure to error",
+  "lab.dBack": "Time back", "lab.dBeauty": "Beauty", "lab.dFeeds": "Beauty feeds the purpose",
+  "lab.n1": "Purpose is never money.", "lab.n2": "A brand is never its assets.", "lab.n3": "Documents are never just the information.",
+  "lab.feed": "A brand built to sell puts money above the purpose. Documents carry more than information: hierarchy, sequence, taste and alignment. The time a straight line gives back makes room for beauty, and a mentality of lack hides how beauty serves the purpose.",
   "lab.rowL": "Marks drawn for",
   "lab.howEyebrow": "How it works",
   "lab.howH2": "One page in.<br>A scored page back.",
@@ -262,6 +276,7 @@ sub('        <p class="note">${esc(x.note)}</p>',
     '        <p class="note${x.draft ? " draft" : ""}">${esc(x.note)}</p>')
 
 # ── styles, appended last so they win at equal specificity ─────────────
+sub('\n})();\n</script>\n</body>', '\n/* ══ LAB · the big picture, in motion ══════════════════════════════════\n   Two dots leave Purpose at the same speed. The one on the loop road takes\n   the longer way round and ends in time lost. The one on the straight\n   road arrives, gives the time back, turns amber at Beauty and returns to\n   Purpose along the faint line few see. It runs when the drawing is half in\n   view and again each time the fold comes back, and never under reduced\n   motion: nothing is hidden at rest, so the drawing is complete without it. */\n(function bigPicture(){\n  if (reduce || !("IntersectionObserver" in window)) return;\n  const SPEED = 230;                       // units of drawing per second, both roads\n  document.querySelectorAll(".dia").forEach(svg => {\n    const q = s => svg.querySelector(s);\n    const runL = q(\'[data-run="loop"]\'), runA = q(\'[data-run="line"]\'), runB = q(\'[data-run="back"]\');\n    const pL = q(".pt-loop"), pA = q(".pt-line"), arc = q(".d-arc");\n    if (!runL || !runA || !runB || !pL || !pA) return;\n    let LL = 0, LA = 0, LB = 0, raf = 0, state = "idle";\n    const put = (g, path, len) => { const p = path.getPointAtLength(len);\n      g.setAttribute("transform", `translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})`); };\n    function reset(){\n      cancelAnimationFrame(raf); state = "idle";\n      svg.classList.remove("run", "beauty", "arrived", "lost");\n      pL.style.opacity = pA.style.opacity = ""; arc.style.strokeOpacity = "";\n    }\n    function run(){\n      reset(); state = "running";\n      LL = runL.getTotalLength(); LA = runA.getTotalLength(); LB = runB.getTotalLength();\n      const end = Math.max(LL, LA + LB);\n      put(pL, runL, 0); put(pA, runA, 0);\n      svg.classList.add("run");\n      const t0 = performance.now();\n      (function frame(now){\n        const d = (now - t0) / 1000 * SPEED;\n        if (d < LL) put(pL, runL, d);\n        else if (!svg.classList.contains("lost")) { put(pL, runL, LL); svg.classList.add("lost"); pL.style.opacity = "0"; }\n        if (d < LA) put(pA, runA, d);\n        else {\n          svg.classList.add("beauty");\n          const k = Math.min(1, (d - LA) / LB);\n          put(pA, runB, k * LB);\n          arc.style.strokeOpacity = (.32 + .58 * Math.sin(Math.PI * k)).toFixed(3);\n          if (k >= 1 && !svg.classList.contains("arrived")) {\n            svg.classList.add("arrived"); pA.style.opacity = "0"; arc.style.strokeOpacity = "";\n          }\n        }\n        if (d < end + SPEED * .4) raf = requestAnimationFrame(frame); else state = "done";\n      })(t0);\n    }\n    new IntersectionObserver(es => es.forEach(e => {\n      if (e.intersectionRatio >= .5 && state === "idle") run();\n      else if (!e.isIntersecting && state !== "idle") reset();\n    }), { threshold: [0, .5] }).observe(svg);\n  });\n})();\n})();\n</script>\n</body>')
 CSS = (pathlib.Path(__file__).parent / "home.css").read_text(encoding="utf-8")
 sub("\n</style>\n</head>", "\n" + CSS + "\n</style>\n</head>")
 

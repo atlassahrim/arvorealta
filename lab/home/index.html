@@ -931,20 +931,37 @@ body{background:var(--b-ink)}
 /* longhand: a margin shorthand here would cancel the rail's margin above */
 .lw-dia{margin-bottom:clamp(14px,3svh,34px)}
 .dia{display:block;width:100%;height:auto;overflow:visible}
-.dia-w{max-height:clamp(200px,38svh,400px)}
+.dia-w{max-height:clamp(200px,40svh,400px)}
 .dia-p{display:none;max-width:520px}
 @media (max-width:899px){.dia-w{display:none}.dia-p{display:block}}
-.dia .dl{stroke:rgba(239,236,231,.62);stroke-width:1.5;fill:none}
-.dia .dlp{stroke:rgba(239,236,231,.34);stroke-width:1.5;fill:none}
-.dia .da{stroke:#BD9059;stroke-width:1.6;fill:none}
-.dia .dbr{stroke:rgba(239,236,231,.4);stroke-width:1.2;fill:none}
+.dia .dl{stroke:rgba(239,236,231,.78);stroke-width:1.6;fill:none}
+.dia .dlp{stroke:rgba(239,236,231,.36);stroke-width:1.4;fill:none}
+.dia .dr{stroke:none;fill:none}
+.dia .da{stroke:#BD9059;stroke-width:1.5;fill:none;stroke-dasharray:3 7;stroke-opacity:.42;stroke-linecap:round}
+.dia .ah{fill:#BD9059}
 .dia .dd{fill:#EFECE7}
-.dia .ddp{fill:rgba(239,236,231,.4)}
+.dia .d-beauty{fill:#BD9059;transition:filter .6s var(--ease)}
 .dia .dn{font-family:"EB Garamond",Georgia,serif;fill:#EFECE7;letter-spacing:-.01em}
 .dia .dm{font-family:"Geist Mono",monospace;font-weight:600;letter-spacing:.18em;text-transform:uppercase;fill:#EFECE7}
 .dia .dq{fill:rgba(239,236,231,.5)}
-.dia .dw{fill:rgba(239,236,231,.7)}
-.dia .de{font-family:"EB Garamond",Georgia,serif;font-style:italic;fill:rgba(239,236,231,.8)}
+.dia .dw{fill:rgba(239,236,231,.72)}
+.dia .ds{font-family:"Geist",system-ui,sans-serif;fill:rgba(239,236,231,.52)}
+.dia .de{font-family:"EB Garamond",Georgia,serif;font-style:italic;fill:rgba(239,236,231,.62)}
+.dia .da-t{fill:rgba(189,144,89,.82)}
+.dia .d-bt{fill:#BD9059}
+.dia .d-lost,.dia .d-back{transition:fill .6s var(--ease)}
+.dia .pt{opacity:0;transition:opacity .45s var(--ease)}
+.dia.run .pt{opacity:1}
+.dia .pt .halo{fill:rgba(239,236,231,.16)}
+.dia .pt .core{fill:#EFECE7;transition:fill .5s var(--ease)}
+.dia.beauty .pt-line .core{fill:#BD9059}
+.dia.beauty .pt-line .halo{fill:rgba(189,144,89,.24)}
+.dia.beauty .d-beauty{filter:drop-shadow(0 0 6px rgba(189,144,89,.9))}
+.dia.beauty .d-back{fill:#EFECE7}
+.dia.lost .d-lost{fill:rgba(239,236,231,.92)}
+.dia.arrived .d-purpose{animation:lw-arrive 1.4s var(--ease)}
+@keyframes lw-arrive{0%{fill:#EFECE7}35%{fill:#BD9059}100%{fill:#EFECE7}}
+@media (prefers-reduced-motion:reduce){.dia .pt{display:none}}
 .lw-say{display:grid;gap:clamp(12px,2vw,40px);align-items:start}
 .lw-never{font-family:"EB Garamond",Georgia,serif;font-size:var(--t-sub);line-height:1.18;letter-spacing:-.016em}
 .lw-never span{display:block}
@@ -1125,10 +1142,10 @@ body{background:var(--b-ink)}
     <p class="eyebrow rv" data-t="lab.workEyebrow">The big picture</p>
     <h2 class="rv" id="workH2" data-t="lab.workH2">Clarity gives you your time back.</h2>
     <p class="sr" data-t="lab.diaAlt">Purpose, brand and documents, joined by one straight line of clarity.</p>
-    <div class="lw-dia"><svg class="dia dia-w" viewBox="0 0 1200 352" preserveAspectRatio="xMinYMid meet" aria-hidden="true"><defs><marker id="ahw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#BD9059"/></marker></defs><path d="M440,58 V308" class="dl"/><circle cx="440" cy="58" r="4.5" class="dd"/><circle cx="440" cy="183" r="4.5" class="dd"/><circle cx="440" cy="308" r="4.5" class="dd"/><text class="dn" x="466" y="58" dominant-baseline="central" font-size="44" data-t="lab.dP">Purpose</text><text class="dn" x="466" y="183" dominant-baseline="central" font-size="44" data-t="lab.dB">Brand</text><text class="dn" x="466" y="308" dominant-baseline="central" font-size="44" data-t="lab.dD">Documents</text><text class="dm dq" x="425" y="120.5" font-size="11" text-anchor="middle" transform="rotate(-90 425 120.5)" data-t="lab.dClarity">Clarity</text><text class="dm dq" x="425" y="245.5" font-size="11" text-anchor="middle" transform="rotate(-90 425 245.5)" data-t="lab.dClarity">Clarity</text><path d="M440,183 H40" class="dl"/><path d="M372.5,178 L367.5,183 L372.5,188" class="dl"/><circle cx="300" cy="183" r="4.5" class="dd"/><text class="dm" x="300" y="213" font-size="15" text-anchor="middle" data-t="lab.dRes">Resolution</text><path d="M232.5,178 L227.5,183 L232.5,188" class="dl"/><circle cx="160" cy="183" r="4.5" class="dd"/><text class="dm" x="160" y="213" font-size="15" text-anchor="middle" data-t="lab.dTime">Time back</text><path d="M102.5,178 L97.5,183 L102.5,188" class="dl"/><circle cx="40" cy="183" r="4.5" class="dd"/><text class="dm" x="40" y="213" font-size="15" text-anchor="middle" data-t="lab.dBeauty">Beauty</text><path d="M40,171 C40,24 230,6 424,54" class="da" marker-end="url(#ahw)"/><path d="M712,70 C748.0,70 762.0,96.7 782.0,120.5 C802.0,144.3 832.0,148.5 862.0,148.5 C896.0,148.5 912,134.5 912,120.5 C912,106.5 896.0,92.5 862.0,92.5 C832.0,92.5 802.0,96.7 782.0,120.5 C762.0,144.3 748.0,171 712,171" class="dlp"/><circle cx="712" cy="70" r="3" class="ddp"/><circle cx="712" cy="171" r="3" class="ddp"/><text class="dm dq" x="862" y="120.5" dominant-baseline="central" font-size="11" text-anchor="middle" data-t="lab.dLost">Time lost</text><text class="dm dw" x="944" y="92.5" dominant-baseline="central" font-size="14" data-t="lab.da0">Money</text><text class="dm dw" x="944" y="120.5" dominant-baseline="central" font-size="14" data-t="lab.da1">Sales</text><text class="dm dw" x="944" y="148.5" dominant-baseline="central" font-size="14" data-t="lab.da2">Prestige</text><path d="M1104,78.5 q9,0 9,9 v24 q0,9 9,9 q-9,0 -9,9 v24 q0,9 -9,9" class="dbr"/><text class="de" x="1132" y="107.5" dominant-baseline="central" font-size="24" data-t="lab.dErr1">Exposure</text><text class="de" x="1132" y="134.5" dominant-baseline="central" font-size="24" data-t="lab.dErr2">to error</text><path d="M712,195 C748.0,195 762.0,221.7 782.0,245.5 C802.0,269.3 832.0,273.5 862.0,273.5 C896.0,273.5 912,259.5 912,245.5 C912,231.5 896.0,217.5 862.0,217.5 C832.0,217.5 802.0,221.7 782.0,245.5 C762.0,269.3 748.0,296 712,296" class="dlp"/><circle cx="712" cy="195" r="3" class="ddp"/><circle cx="712" cy="296" r="3" class="ddp"/><text class="dm dq" x="862" y="245.5" dominant-baseline="central" font-size="11" text-anchor="middle" data-t="lab.dLost">Time lost</text><text class="dm dw" x="944" y="217.5" dominant-baseline="central" font-size="14" data-t="lab.db0">Rework</text><text class="dm dw" x="944" y="245.5" dominant-baseline="central" font-size="14" data-t="lab.db1">Lost intel</text><text class="dm dw" x="944" y="273.5" dominant-baseline="central" font-size="14" data-t="lab.db2">Lost pipeline</text><path d="M1104,203.5 q9,0 9,9 v24 q0,9 9,9 q-9,0 -9,9 v24 q0,9 -9,9" class="dbr"/><text class="de" x="1132" y="232.5" dominant-baseline="central" font-size="24" data-t="lab.dErr1">Exposure</text><text class="de" x="1132" y="259.5" dominant-baseline="central" font-size="24" data-t="lab.dErr2">to error</text></svg><svg class="dia dia-p" viewBox="0 0 360 640" aria-hidden="true"><defs><marker id="ahp" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#BD9059"/></marker></defs><path d="M52,52 V532 H310" class="dl"/><circle cx="52" cy="52" r="4" class="dd"/><circle cx="52" cy="232" r="4" class="dd"/><circle cx="52" cy="412" r="4" class="dd"/><text class="dn" x="70" y="52" dominant-baseline="central" font-size="32" data-t="lab.dP">Purpose</text><text class="dn" x="70" y="232" dominant-baseline="central" font-size="32" data-t="lab.dB">Brand</text><text class="dn" x="70" y="412" dominant-baseline="central" font-size="32" data-t="lab.dD">Documents</text><text class="dm dq" x="39" y="232.0" font-size="9.5" text-anchor="middle" transform="rotate(-90 39 232.0)" data-t="lab.dClarity">Clarity</text><path d="M47.5,469.75 L52,474.25 L56.5,469.75" class="dl"/><path d="M92.75,527.5 L97.25,532 L92.75,536.5" class="dl"/><circle cx="138" cy="532" r="4" class="dd"/><text class="dm" x="138" y="556" font-size="10.5" text-anchor="middle" data-t="lab.dRes">Resolution</text><path d="M180.75,527.5 L185.25,532 L180.75,536.5" class="dl"/><circle cx="228" cy="532" r="4" class="dd"/><text class="dm" x="228" y="556" font-size="10.5" text-anchor="middle" data-t="lab.dTime">Time back</text><path d="M266.75,527.5 L271.25,532 L266.75,536.5" class="dl"/><circle cx="310" cy="532" r="4" class="dd"/><text class="dm" x="310" y="556" font-size="10.5" text-anchor="middle" data-t="lab.dBeauty">Beauty</text><path d="M310,572 C310,612 14,612 14,472 V92 C14,52 20,52 40,52" class="da" marker-end="url(#ahp)"/><path d="M82,82 C109.0,82 119.5,119.9 134.5,142.0 C149.5,164.1 172.0,168.0 194.5,168.0 C220.0,168.0 232,155.0 232,142.0 C232,129.0 220.0,116.0 194.5,116.0 C172.0,116.0 149.5,119.9 134.5,142.0 C119.5,164.1 109.0,202 82,202" class="dlp"/><circle cx="82" cy="82" r="2.5" class="ddp"/><circle cx="82" cy="202" r="2.5" class="ddp"/><text class="dm dq" x="194" y="142.0" dominant-baseline="central" font-size="8.5" text-anchor="middle" data-t="lab.dLost">Time lost</text><text class="dm dw" x="248" y="108.0" dominant-baseline="central" font-size="10" data-t="lab.da0">Money</text><text class="dm dw" x="248" y="128.0" dominant-baseline="central" font-size="10" data-t="lab.da1">Sales</text><text class="dm dw" x="248" y="148.0" dominant-baseline="central" font-size="10" data-t="lab.da2">Prestige</text><text class="de" x="248" y="178.0" dominant-baseline="central" font-size="15" data-t="lab.dErr">Exposure to error</text><path d="M82,262 C109.0,262 119.5,299.9 134.5,322.0 C149.5,344.1 172.0,348.0 194.5,348.0 C220.0,348.0 232,335.0 232,322.0 C232,309.0 220.0,296.0 194.5,296.0 C172.0,296.0 149.5,299.9 134.5,322.0 C119.5,344.1 109.0,382 82,382" class="dlp"/><circle cx="82" cy="262" r="2.5" class="ddp"/><circle cx="82" cy="382" r="2.5" class="ddp"/><text class="dm dq" x="194" y="322.0" dominant-baseline="central" font-size="8.5" text-anchor="middle" data-t="lab.dLost">Time lost</text><text class="dm dw" x="248" y="288.0" dominant-baseline="central" font-size="10" data-t="lab.db0">Rework</text><text class="dm dw" x="248" y="308.0" dominant-baseline="central" font-size="10" data-t="lab.db1">Lost intel</text><text class="dm dw" x="248" y="328.0" dominant-baseline="central" font-size="10" data-t="lab.db2">Lost pipeline</text><text class="de" x="248" y="358.0" dominant-baseline="central" font-size="15" data-t="lab.dErr">Exposure to error</text></svg></div>
+    <div class="lw-dia"><svg class="dia dia-w" viewBox="0 0 1060 372" preserveAspectRatio="xMinYMid meet" aria-hidden="true"><defs><marker id="ahw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="ah"/></marker></defs><text class="dm dq" x="330" y="22" font-size="11" text-anchor="middle" data-t="lab.dLoops">Loops</text><text class="dm dq" x="670" y="22" font-size="11" text-anchor="middle" data-t="lab.dClarity">Clarity</text><path d="M330,64 V77 C303,77 292.5,102.8 277.5,124 C262.5,145.2 240,149 217.5,149 C192,149 180,136.5 180,124 C180,111.5 192,99 217.5,99 C240,99 262.5,102.8 277.5,124 C292.5,145.2 303,171 330,171 V184 V197 C303,197 292.5,222.8 277.5,244 C262.5,265.2 240,269 217.5,269 C192,269 180,256.5 180,244 C180,231.5 192,219 217.5,219 C240,219 262.5,222.8 277.5,244 C292.5,265.2 303,291 330,291 V304 V330" class="dlp"/><path d="M330,64 V77 C303,77 292.5,102.8 277.5,124 C262.5,145.2 240,149 217.5,149 C192,149 180,136.5 180,124 C180,111.5 192,99 217.5,99 C240,99 262.5,102.8 277.5,124 C262.5,145.2 240,149 217.5,149 C192,149 180,136.5 180,124 C180,111.5 192,99 217.5,99 C240,99 262.5,102.8 277.5,124 C292.5,145.2 303,171 330,171 V184 V197 C303,197 292.5,222.8 277.5,244 C262.5,265.2 240,269 217.5,269 C192,269 180,256.5 180,244 C180,231.5 192,219 217.5,219 C240,219 262.5,222.8 277.5,244 C262.5,265.2 240,269 217.5,269 C192,269 180,256.5 180,244 C180,231.5 192,219 217.5,219 C240,219 262.5,222.8 277.5,244 C292.5,265.2 303,291 330,291 V304 V330" class="dr" data-run="loop"/><text class="dm dw" x="158" y="115" font-size="13" text-anchor="end" data-t="lab.dL1">Built to sell</text><text class="ds" x="158" y="137" font-size="14" text-anchor="end" data-t="lab.dL1s">Money, sales, prestige</text><text class="dm dw" x="158" y="235" font-size="13" text-anchor="end" data-t="lab.dL2">Loose intel</text><text class="ds" x="158" y="257" font-size="14" text-anchor="end" data-t="lab.dL2s">Rework, a loose pipeline</text><text class="de d-lost" x="330" y="352" font-size="22" text-anchor="middle" data-t="lab.dLost">Time lost</text><text class="dm dq" x="330" y="370" font-size="10" text-anchor="middle" data-t="lab.dErr">Exposure to error</text><path d="M670,64 V304 H960" class="dl"/><path d="M670,64 V304 H960" class="dr" data-run="line"/><path d="M960,304 C1072,304 1072,64 684,64" class="da d-arc" marker-end="url(#ahw)"/><path d="M960,304 C1072,304 1072,64 684,64" class="dr" data-run="back"/><text class="de da-t" x="872" y="190" font-size="20" text-anchor="middle" data-t="lab.dFeeds">Beauty feeds the purpose</text><circle cx="330" cy="64" r="4.5" class="dd"/><circle cx="670" cy="64" r="4.5" class="dd"/><circle cx="330" cy="184" r="4.5" class="dd"/><circle cx="670" cy="184" r="4.5" class="dd"/><circle cx="330" cy="304" r="4.5" class="dd"/><circle cx="670" cy="304" r="4.5" class="dd"/><circle cx="815" cy="304" r="4.5" class="dd"/><circle cx="960" cy="304" r="5.5" class="dd d-beauty"/><text class="dm d-back" x="815" y="334" font-size="13" text-anchor="middle" data-t="lab.dBack">Time back</text><text class="dm d-bt" x="960" y="334" font-size="13" text-anchor="middle" data-t="lab.dBeauty">Beauty</text><text class="dn d-purpose" x="500" y="64" dominant-baseline="central" font-size="40" text-anchor="middle" data-t="lab.dP">Purpose</text><text class="dn" x="500" y="184" dominant-baseline="central" font-size="40" text-anchor="middle" data-t="lab.dB">Brand</text><text class="dn" x="500" y="304" dominant-baseline="central" font-size="40" text-anchor="middle" data-t="lab.dD">Documents</text><g class="pt pt-loop"><circle r="11" class="halo"/><circle r="4.5" class="core"/></g><g class="pt pt-line"><circle r="11" class="halo"/><circle r="4.5" class="core"/></g></svg><svg class="dia dia-p" viewBox="0 0 360 496" aria-hidden="true"><defs><marker id="ahp" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="ah"/></marker></defs><text class="dm dq" x="84" y="30" font-size="9.5" text-anchor="middle" data-t="lab.dLoops">Loops</text><text class="dm dq" x="276" y="30" font-size="9.5" text-anchor="middle" data-t="lab.dClarity">Clarity</text><path d="M84,76 V88 C73.9,88 70,123.2 64.4,141 C58.8,158.8 50.4,162 42,162 C32.5,162 28,151.5 28,141 C28,130.5 32.5,120 42,120 C50.4,120 58.8,123.2 64.4,141 C70,158.8 73.9,194 84,194 V206 V218 C73.9,218 70,253.2 64.4,271 C58.8,288.9 50.4,292 42,292 C32.5,292 28,281.5 28,271 C28,260.5 32.5,250 42,250 C50.4,250 58.8,253.2 64.4,271 C70,288.9 73.9,324 84,324 V336 V392" class="dlp"/><path d="M84,76 V88 C73.9,88 70,123.2 64.4,141 C58.8,158.8 50.4,162 42,162 C32.5,162 28,151.5 28,141 C28,130.5 32.5,120 42,120 C50.4,120 58.8,123.2 64.4,141 C58.8,158.8 50.4,162 42,162 C32.5,162 28,151.5 28,141 C28,130.5 32.5,120 42,120 C50.4,120 58.8,123.2 64.4,141 C70,158.8 73.9,194 84,194 V206 V218 C73.9,218 70,253.2 64.4,271 C58.8,288.9 50.4,292 42,292 C32.5,292 28,281.5 28,271 C28,260.5 32.5,250 42,250 C50.4,250 58.8,253.2 64.4,271 C58.8,288.9 50.4,292 42,292 C32.5,292 28,281.5 28,271 C28,260.5 32.5,250 42,250 C50.4,250 58.8,253.2 64.4,271 C70,288.9 73.9,324 84,324 V336 V392" class="dr" data-run="loop"/><text class="dm dw" x="13" y="141" font-size="8.5" text-anchor="middle" transform="rotate(-90 13 141)" data-t="lab.dL1">Built to sell</text><text class="dm dw" x="13" y="271" font-size="8.5" text-anchor="middle" transform="rotate(-90 13 271)" data-t="lab.dL2">Loose intel</text><text class="de d-lost" x="84" y="418" font-size="17" text-anchor="middle" data-t="lab.dLost">Time lost</text><text class="dm dq" x="84" y="436" font-size="8" text-anchor="middle" data-t="lab.dErr">Exposure to error</text><path d="M276,76 V470" class="dl"/><path d="M276,76 V470" class="dr" data-run="line"/><path d="M276,470 C346,470 346,76 288,76" class="da d-arc" marker-end="url(#ahp)"/><path d="M276,470 C346,470 346,76 288,76" class="dr" data-run="back"/><text class="de da-t" x="318" y="273" font-size="13" text-anchor="middle" transform="rotate(-90 318 273)" data-t="lab.dFeeds">Beauty feeds the purpose</text><circle cx="84" cy="76" r="3.5" class="dd"/><circle cx="276" cy="76" r="3.5" class="dd"/><circle cx="84" cy="206" r="3.5" class="dd"/><circle cx="276" cy="206" r="3.5" class="dd"/><circle cx="84" cy="336" r="3.5" class="dd"/><circle cx="276" cy="336" r="3.5" class="dd"/><circle cx="276" cy="404" r="3.5" class="dd"/><circle cx="276" cy="470" r="4.5" class="dd d-beauty"/><text class="dm d-back" x="262" y="404" dominant-baseline="central" font-size="10" text-anchor="end" data-t="lab.dBack">Time back</text><text class="dm d-bt" x="262" y="470" dominant-baseline="central" font-size="10" text-anchor="end" data-t="lab.dBeauty">Beauty</text><text class="dn d-purpose" x="180" y="76" dominant-baseline="central" font-size="25" text-anchor="middle" data-t="lab.dP">Purpose</text><text class="dn" x="180" y="206" dominant-baseline="central" font-size="25" text-anchor="middle" data-t="lab.dB">Brand</text><text class="dn" x="180" y="336" dominant-baseline="central" font-size="25" text-anchor="middle" data-t="lab.dD">Documents</text><g class="pt pt-loop"><circle r="8" class="halo"/><circle r="3.5" class="core"/></g><g class="pt pt-line"><circle r="8" class="halo"/><circle r="3.5" class="core"/></g></svg></div>
     <div class="lw-say">
-      <p class="lw-never"><span data-t="lab.n1">Purpose is never money.</span> <span data-t="lab.n2">A brand is never its assets.</span> <span data-t="lab.n3">Documents are never the information.</span></p>
-      <p class="lw-body" data-t="lab.feed">Each one matters only because it serves the purpose.</p>
+      <p class="lw-never"><span data-t="lab.n1">Purpose is never money.</span> <span data-t="lab.n2">A brand is never its assets.</span> <span data-t="lab.n3">Documents are never just the information.</span></p>
+      <p class="lw-body" data-t="lab.feed">A brand built to sell puts money above the purpose.</p>
     </div>
     <p class="lw-row"><span class="lw-lbl" data-t="lab.rowL">Marks drawn for</span>
       <a href="/brand/">Turvatikas</a><a href="/brand/">Figueiredo &amp; Velloso</a><a href="/brand/">Machado Gobbo</a><a href="/brand/">Boaventura Noleto Souza Souto</a><a href="/brand/">Wright Minussi</a><a href="/brand/">Venner Advice</a><a href="/brand/">Ilha dos Remédios</a><a href="/brand/">Offrire</a><a href="/brand/">Autotrac</a></p>
@@ -1684,14 +1701,15 @@ const LAB = {
   "hero.second": "See the big picture",
   "lab.workEyebrow": "The big picture",
   "lab.workH2": "Clarity gives you your time back.",
-  "lab.diaAlt": "Purpose, brand and documents, joined by one straight line of clarity. Between each pair is a loop where time is lost: mistaking the purpose for money, sales or prestige, and the documents for rework, lost intel and a lost pipeline. Each loop is an exposure to error. To the left the straight line resolves: the time comes back, and with it beauty, which returns to the purpose.",
-  "lab.dP": "Purpose", "lab.dB": "Brand", "lab.dD": "Documents", "lab.dClarity": "Clarity",
-  "lab.dRes": "Resolution", "lab.dTime": "Time back", "lab.dBeauty": "Beauty", "lab.dLost": "Time lost",
-  "lab.da0": "Money", "lab.da1": "Sales", "lab.da2": "Prestige",
-  "lab.db0": "Rework", "lab.db1": "Lost intel", "lab.db2": "Lost pipeline",
-  "lab.dErr1": "Exposure", "lab.dErr2": "to error", "lab.dErr": "Exposure to error",
-  "lab.n1": "Purpose is never money.", "lab.n2": "A brand is never its assets.", "lab.n3": "Documents are never the information.",
-  "lab.feed": "Each one matters only because it serves the purpose. If your purpose is to feed people, they have to find you and recognise you, and you have to give them a useful way to get the food. When all of that is fast, there is time to do it beautifully, and doing it beautifully is a sign of health.",
+  "lab.diaAlt": "Purpose, brand and documents, and two roads down them. On the first the road loops: a brand built to sell, and information that is not tied to one line of decisions. It ends in time lost and an exposure to error. On the second the road runs straight. It gives the time back, the time makes room for beauty, and beauty returns to the purpose.",
+  "lab.dP": "Purpose", "lab.dB": "Brand", "lab.dD": "Documents",
+  "lab.dLoops": "Loops", "lab.dClarity": "Clarity",
+  "lab.dL1": "Built to sell", "lab.dL1s": "Money, sales, prestige",
+  "lab.dL2": "Loose intel", "lab.dL2s": "Rework, a loose pipeline",
+  "lab.dLost": "Time lost", "lab.dErr": "Exposure to error",
+  "lab.dBack": "Time back", "lab.dBeauty": "Beauty", "lab.dFeeds": "Beauty feeds the purpose",
+  "lab.n1": "Purpose is never money.", "lab.n2": "A brand is never its assets.", "lab.n3": "Documents are never just the information.",
+  "lab.feed": "A brand built to sell puts money above the purpose. Documents carry more than information: hierarchy, sequence, taste and alignment. The time a straight line gives back makes room for beauty, and a mentality of lack hides how beauty serves the purpose.",
   "lab.rowL": "Marks drawn for",
   "lab.howEyebrow": "How it works",
   "lab.howH2": "One page in.<br>A scored page back.",
@@ -2205,6 +2223,59 @@ sendBtn.addEventListener("click", async () => {
     requestAnimationFrame(place); } });
   obs.observe(dlg, { attributes:true, attributeFilter:["open"] });
   addEventListener("resize", place);
+})();
+/* ══ LAB · the big picture, in motion ══════════════════════════════════
+   Two dots leave Purpose at the same speed. The one on the loop road takes
+   the longer way round and ends in time lost. The one on the straight
+   road arrives, gives the time back, turns amber at Beauty and returns to
+   Purpose along the faint line few see. It runs when the drawing is half in
+   view and again each time the fold comes back, and never under reduced
+   motion: nothing is hidden at rest, so the drawing is complete without it. */
+(function bigPicture(){
+  if (reduce || !("IntersectionObserver" in window)) return;
+  const SPEED = 230;                       // units of drawing per second, both roads
+  document.querySelectorAll(".dia").forEach(svg => {
+    const q = s => svg.querySelector(s);
+    const runL = q('[data-run="loop"]'), runA = q('[data-run="line"]'), runB = q('[data-run="back"]');
+    const pL = q(".pt-loop"), pA = q(".pt-line"), arc = q(".d-arc");
+    if (!runL || !runA || !runB || !pL || !pA) return;
+    let LL = 0, LA = 0, LB = 0, raf = 0, state = "idle";
+    const put = (g, path, len) => { const p = path.getPointAtLength(len);
+      g.setAttribute("transform", `translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})`); };
+    function reset(){
+      cancelAnimationFrame(raf); state = "idle";
+      svg.classList.remove("run", "beauty", "arrived", "lost");
+      pL.style.opacity = pA.style.opacity = ""; arc.style.strokeOpacity = "";
+    }
+    function run(){
+      reset(); state = "running";
+      LL = runL.getTotalLength(); LA = runA.getTotalLength(); LB = runB.getTotalLength();
+      const end = Math.max(LL, LA + LB);
+      put(pL, runL, 0); put(pA, runA, 0);
+      svg.classList.add("run");
+      const t0 = performance.now();
+      (function frame(now){
+        const d = (now - t0) / 1000 * SPEED;
+        if (d < LL) put(pL, runL, d);
+        else if (!svg.classList.contains("lost")) { put(pL, runL, LL); svg.classList.add("lost"); pL.style.opacity = "0"; }
+        if (d < LA) put(pA, runA, d);
+        else {
+          svg.classList.add("beauty");
+          const k = Math.min(1, (d - LA) / LB);
+          put(pA, runB, k * LB);
+          arc.style.strokeOpacity = (.32 + .58 * Math.sin(Math.PI * k)).toFixed(3);
+          if (k >= 1 && !svg.classList.contains("arrived")) {
+            svg.classList.add("arrived"); pA.style.opacity = "0"; arc.style.strokeOpacity = "";
+          }
+        }
+        if (d < end + SPEED * .4) raf = requestAnimationFrame(frame); else state = "done";
+      })(t0);
+    }
+    new IntersectionObserver(es => es.forEach(e => {
+      if (e.intersectionRatio >= .5 && state === "idle") run();
+      else if (!e.isIntersecting && state !== "idle") reset();
+    }), { threshold: [0, .5] }).observe(svg);
+  });
 })();
 })();
 </script>
