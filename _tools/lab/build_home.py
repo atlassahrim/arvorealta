@@ -140,19 +140,13 @@ def _ticks(c, skip, sk, step, lim, every=4, short=3.5, long=8):
         o.append(f"M{_n(px + nx * 3)},{_n(py + ny * 3)} L{_n(px + nx * (3 + ln))},{_n(py + ny * (3 + ln))}")
     return f'<path class="hx-tk" d="{" ".join(o)}"/>'
 def _planet(cx, cy, r, suf, n, ro, bo, ring=False):
-    """a planet on the line: one flat amber body in its glow, a ring round it
-       at ro, and a pair of chamfered brackets bo outside the body"""
-    g, h, c = r + bo, r + bo - 2, 4
-    br = []
-    for s in (-1, 1):
-        x0, x1 = cx + s * (g - c), cx + s * g
-        br.append(f"M{_n(x0)},{_n(cy - h)} L{_n(x1)},{_n(cy - h + c)} L{_n(x1)},{_n(cy + h - c)} L{_n(x0)},{_n(cy + h)}")
+    """a planet on the line, as in the reference: one flat amber body in its
+       glow, a ring round it at ro and a fainter ring at bo, nothing else"""
     o = [f'<g class="hx-pl" data-pl="{n}">',
          f'<circle class="hx-gl" cx="{_n(cx)}" cy="{_n(cy)}" r="{_n(r * 3.4)}" fill="url(#hxpg-{suf})"/>',
          f'<circle class="hx-bo" cx="{_n(cx)}" cy="{_n(cy)}" r="{r}"/>',
          f'<circle class="hx-rg" cx="{_n(cx)}" cy="{_n(cy)}" r="{_n(r + ro)}"/>',
-         f'<path class="hx-pb" d="{" ".join(br)}"/>',
-         f'<path class="hx-pc" d="M{_n(cx)},{_n(cy - h - 7)} V{_n(cy - h - 3)} M{_n(cx)},{_n(cy + h + 3)} V{_n(cy + h + 7)}"/>']
+         f'<circle class="hx-r2" cx="{_n(cx)}" cy="{_n(cy)}" r="{_n(r + bo)}"/>']
     if ring:
         o.append(f'<circle class="hx-ring" cx="{_n(cx)}" cy="{_n(cy)}" r="{_n(r + ro)}"/>')
     o.append('</g>')

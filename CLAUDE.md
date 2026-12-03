@@ -3586,8 +3586,10 @@ What the lab changes, against the nine items:
   middle, and the close body loses `At zero cost.`, which repeated `For
   nothing.`
 
-**Fold II is the owner's framework, drawn as two roads (3 December), and
-it is on the branch only.** His sketch put purpose, brand and documents on
+**Fold II is the owner's framework, drawn as two roads (3 December).** It
+was held on the branch through four passes and went live at
+`/lab/home/` on 3 December, at his word, so he could see it online;
+`/` is unchanged. His sketch put purpose, brand and documents on
 one line of clarity, with a loop between each pair where time is lost and,
 to the left, the line resolving into time back and beauty, which returns
 to the purpose. His rule for the fold: **the proof is seeing the big
@@ -3684,6 +3686,10 @@ are history where they say otherwise.
 - **The loops sit between the two orbits.** Each still leaves the
   clarity line as a weak line and dies before the beauty line, with its
   sentence on two lines in the gap.
+- **The planets lose their brackets**, at his word, to come closer to the
+  reference: each is the flat body in its glow, a ring at 6 units and a
+  fainter second ring at 12 (4.5 and 9 on a phone), both brightening as
+  the pulse passes.
 
 **The motion is a readout.** A pulse runs down the clarity orbit with a
 scan line beside it; each planet it passes flares and its leader carries
