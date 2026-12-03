@@ -43,23 +43,56 @@ out = out[:second] + out[second + len(desc):]
 cut(r'^<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/ebgaramond-italic-latin\.woff2" crossorigin>\n')
 cut(r'^<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/ebgaramond-latin-ext\.woff2" crossorigin>\n')
 
-# ── the rail: seven folds ──────────────────────────────────────────────
+def between(a, b, new):
+    """Replace everything from the one occurrence of a up to the next b."""
+    global out
+    if out.count(a) != 1:
+        sys.exit(f"expected one {a[:70]!r}, found {out.count(a)}")
+    i = out.index(a)
+    j = out.find(b, i)
+    if j < 0:
+        sys.exit(f"no {b[:70]!r} after {a[:40]!r}")
+    out = out[:i] + new + out[j:]
+
+# ── the page, to the owner's two sketches (3 December) ─────────────────
+#    Hero, how it works, the tenders on the radar, the tiers, and a close
+#    of questions. The weights fold and the how-it-works fold of 2 December
+#    are gone, because the sketches do not carry them.
+
+# ── the rail: five folds ───────────────────────────────────────────────
 sub('''  <a href="#top"   data-rail><span data-t="_r0">Bids</span><i></i></a>
   <a href="#open"  data-rail><span data-t="_r1">Tender</span><i></i></a>
   <a href="#weigh" data-rail><span data-t="_r3">Scored</span><i></i></a>
   <a href="#price" data-rail><span data-t="_r4">Cost</span><i></i></a>
   <a href="#start" data-rail><span data-t="_r5">Start</span><i></i></a>''',
-'''  <a href="#top"   data-rail><span data-t="_r0">Bids</span><i></i></a>
-  <a href="#work"  data-rail><span data-t="lab.rWork">Picture</span><i></i></a>
-  <a href="#open"  data-rail><span data-t="_r1">Tender</span><i></i></a>
-  <a href="#weigh" data-rail><span data-t="_r3">Scored</span><i></i></a>
-  <a href="#how"   data-rail><span data-t="lab.rHow">How</span><i></i></a>
-  <a href="#price" data-rail><span data-t="_r4">Cost</span><i></i></a>
-  <a href="#start" data-rail><span data-t="_r5">Start</span><i></i></a>''')
+'''  <a href="#top"   data-rail><span data-t="lab.r0">Identity</span><i></i></a>
+  <a href="#work"  data-rail><span data-t="lab.rWork">How</span><i></i></a>
+  <a href="#open"  data-rail><span data-t="lab.rOpen">Tenders</span><i></i></a>
+  <a href="#price" data-rail><span data-t="lab.rTiers">Tiers</span><i></i></a>
+  <a href="#start" data-rail><span data-t="lab.rStart">Questions</span><i></i></a>''')
 
-# ── the hero: the second action goes to the work ───────────────────────
-sub('<a class="act act-line" href="#open" data-t="hero.second">See the open tender</a>',
-    '<a class="act act-line" href="#work" data-t="hero.second">See the big picture</a>')
+# the bar's action is the hero's offer now, the free assessment
+sub('''<div class="langs" id="langs" role="group" aria-label="Language"></div>
+  <button class="act act-grad" data-cta data-t="cta">''',
+    '''<div class="langs" id="langs" role="group" aria-label="Language"></div>
+  <button class="act act-grad" data-cta="url" data-t="cta">''')
+
+# ── I · the hero: the owner's line, and a field for the address ────────
+#    It stays on the live page's left column rather than the sketch's
+#    centre: centred, the stack lands on the man's white shirt, which is
+#    the one bright object in the photograph.
+between('    <p class="eyebrow" data-t="hero.eyebrow">', '  </div>\n</section>\n\n<!-- ACT III ─', '''    <p class="eyebrow lx-eb" data-t="lab.heroEyebrow">Identity systems</p>
+    <h1><span class="ln"><span data-t="lab.h1">Health is looks.</span></span></h1>
+    <p class="sub" data-t="lab.heroSub">Competence shows in your signature documents.<br>Have a higher standard today.</p>
+    <form class="lx-url" id="heroUrl" novalidate>
+      <div class="lx-pill">
+        <input type="url" id="heroUrlIn" name="url" inputmode="url" autocomplete="url"
+               placeholder="Your URL" aria-labelledby="heroUrlCap" spellcheck="false">
+        <button type="submit" aria-label="Get a free assessment"><span aria-hidden="true">&rarr;</span></button>
+      </div>
+      <p class="lx-cap" id="heroUrlCap" data-t="lab.urlCap">Free assessment</p>
+    </form>
+''')
 
 # ── fold II, new: the work, right under the hero ───────────────────────
 # ── the owner's framework, as a readout (3 December, his third pass) ────
@@ -151,7 +184,7 @@ def _planet(cx, cy, r, suf, n, ro, bo, ring=False):
         o.append(f'<circle class="hx-ring" cx="{_n(cx)}" cy="{_n(cy)}" r="{_n(r + ro)}"/>')
     o.append('</g>')
     return "".join(o)
-def _ruler(c, cross, H, fr, rd, dashes):
+def _ruler(c, cross, H, fr, rd, dashes, ext=0):
     """the beauty line's measure, which turns: ticks outside it, a faint rule
        inside, very small numbers set between the crossings and turned along
        the arc, and a scatter of short dashes, as in the reference"""
@@ -160,7 +193,7 @@ def _ruler(c, cross, H, fr, rd, dashes):
     mids = [(p + q) / 2 for p, q in zip(cross, cross[1:])]
     majors = [th(m) for m in mids]
     sp = (majors[0] - majors[-1]) / (len(majors) - 1)
-    top, bot = th(-6), th(H + 6)
+    top, bot = th(-6 - ext), th(H + 6 + ext)
     while majors[0] + sp < top: majors.insert(0, majors[0] + sp)
     while majors[-1] - sp > bot: majors.append(majors[-1] - sp)
     pt = lambda a, rr: (cx - rr * math.cos(math.radians(a)), cy - rr * math.sin(math.radians(a)))
@@ -222,8 +255,11 @@ def _scan(g):
     O, R, PR, LXS = g["origins"], g["rows"], g["planet"], g["lxs"]
     y0, yD = O[0], O[-1]
     px, bx_ = (lambda y: _ox(C, y)), (lambda y: _ox(B, y))
-    vb = g.get("vx", 0)
-    pa = ' preserveAspectRatio="xMinYMid meet"' if vb else ""
+    vb, ext = g.get("vx", 0), g.get("ext", 0)
+    pa = f' preserveAspectRatio="{g["par"]}"' if g.get("par") else ""
+    # an orbit is drawn past the drawing's own height by ext, so on a screen
+    # taller than the drawing the lines run on to the edge of the fold
+    span = lambda c: (max(-4 - ext, c[1] - c[2] + .5), min(H + 4 + ext, c[1] + c[2] - .5))
     CT = (C[0], C[1], C[2] + g["ct"])     # where the clarity line's title runs
     BT = (B[0], B[1], B[2] - g["bt"])     # where the beauty line's two names run
     ts, bs = g["tspan"], H / 2 - 4
@@ -236,14 +272,18 @@ def _scan(g):
          f'<path id="hxc-{suf}" d="{_left_arc(CT, C[1] + ts, C[1] - ts, True)}"/>',
          f'<path id="hxb-{suf}" d="{_left_arc(BT, B[1] + bs, B[1] - bs, True)}"/>',
          '</defs>']
-    # the texture: particles and one glitter band, under everything
-    o.append(_particles(*g["dust"]))
-    o.append(_band(*g["band"]))
+    # the texture lives in the fold's sky now, behind the drawing, so it can
+    # move at its own depth; a drawing carries its own only if asked
+    if g.get("dust"):
+        o.append(_particles(*g["dust"]))
+        o.append(_band(*g["band"]))
     # the beauty line: the round ruler, its band of dots, and its two names
     cross = [O[0], O[2], O[4]]
-    o.append(_ruler(B, cross, H, g["fr"], g["rd"], g["dashes"]))
+    # the ruler sits on its own depth: it moves a little against the line
+    # it measures when the fold scrolls or the pointer moves
+    o.append('<g class="hx-par" data-depth=".3">' + _ruler(B, cross, H, g["fr"], g["rd"], g["dashes"], ext) + '</g>')
     run = (f"M{_n(px(yD))},{yD} H{_n(bx_(yD))} A{B[2]},{B[2]} 0 0 1 {_n(bx_(y0))},{y0} H{_n(px(y0))}")
-    o.append(f'<path class="hx-arc" d="{_left_arc(B, -4, H + 4, False)}"/>'
+    o.append(f'<path class="hx-arc" d="{_left_arc(B, *span(B), False)}"/>'
              f'<path class="hx-arc-hot" d="{run}"/><path class="hx-run" data-run="arc" d="{run}"/>')
     L0 = lambda y: _n(BT[2] * (_phi(BT, B[1] + bs) - _phi(BT, y)))
     o.append(f'<text class="hx-ot hx-vb" font-size="{g["fc"]}"><textPath href="#hxb-{suf}" startOffset="{L0((O[0] + O[2]) / 2)}" '
@@ -252,8 +292,8 @@ def _scan(g):
              f'text-anchor="middle" data-t="lab.hArc">Few see this line</textPath></text>')
     o.append(f'<line class="hx-scan" x1="{g["scan"][0]}" x2="{g["scan"][1]}" y1="0" y2="0"/>')
     # the clarity line: the whole orbit faint, its measure, and its title
-    o.append(f'<path class="hx-orb" d="{_left_arc(C, -4, H + 4, False)}"/>')
-    o.append(_ticks(C, [math.degrees(_phi(C, O[j])) for j in (0, 2, 4)], g["tsk"], g["tstep"], (8, H - 8)))
+    o.append(f'<path class="hx-orb" d="{_left_arc(C, *span(C), False)}"/>')
+    o.append(_ticks(C, [math.degrees(_phi(C, O[j])) for j in (0, 2, 4)], g["tsk"], g["tstep"], (8 - ext, H - 8 + ext)))
     o.append(f'<text class="hx-ot hx-vc" font-size="{g["fc"]}"><textPath href="#hxc-{suf}" startOffset="50%" '
              f'text-anchor="middle" data-t="lab.hClarity">Clarity line</textPath></text>')
     si = 0
@@ -308,17 +348,19 @@ def _scan(g):
     o.append('</svg>')
     return "".join(o)
 
-WIDE = dict(cls="dia-w", id="w", w=1000, h=430, vx=40, speed=180,
-            orb=(500, 215, 260), beauty=(1040, 215, 420), ct=38, tspan=190, bt=26,
-            origins=[80, 147.5, 215, 282.5, 350], rows=[36, 147.5, 246, 282.5, 392],
-            planet=13, ro=6, pb=12,
-            bends={"01": 690, "02": 668, "03": 688},
-            lxs=(820, 740, 776), lle=430, llx=440, drift=("11s", "13s", "9.5s"),
-            le=24, br=20, bw=2.5, bh=20, bo=10, box=8, tx=8, sy=13, gy=10, gg=5, hl=44,
-            fn=14, fs=10.5, fln=9, fm=7.5, fr=6.5, fc=7.5, fa=7.5,
-            seg=(14, 30), dg=4, dy=8, lw=24, pr=(12, 4.2), tstep=2.5, tsk=6, rd=9,
-            dashes=(22, 5), scan=(60, 600),
-            dust=(90, 52, 1000, 8, 422, 3), band=(190, 40, 1000, 314, 10, 9))
+#   The full drawing takes the fold: about 1.26 wide to 1 tall, which is the
+#   shape of the space the fold leaves it beside its text at 1440 x 900, and
+#   its orbits run on past the top and bottom (ext) to meet a taller screen.
+FULL = dict(cls="dia-f", id="f", w=1030, h=720, vx=120, par="xMaxYMid meet", ext=90, speed=230,
+            orb=(600, 360, 420), beauty=(1230, 360, 620), ct=42, tspan=230, bt=28,
+            origins=[130, 245, 360, 475, 590], rows=[86, 245, 396, 475, 636],
+            planet=15, ro=7, pb=14,
+            bends={"01": 690, "02": 648, "03": 684},
+            lxs=(820, 740, 780), lle=392, llx=404, drift=("11s", "13s", "9.5s"),
+            le=26, br=22, bw=2.8, bh=22, bo=11, box=9, tx=9, sy=14, gy=11, gg=5.5, hl=48,
+            fn=17, fs=12, fln=10.5, fm=8.5, fr=7.5, fc=9, fa=8.5,
+            seg=(15, 33), dg=4.5, dy=9, lw=26, pr=(14, 5), tstep=1.8, tsk=5, rd=10,
+            dashes=(34, 5), scan=(150, 700))
 PHONE = dict(cls="dia-p", id="p", w=360, h=446, speed=150,
              orb=(430, 230, 360), beauty=(700, 230, 545), ct=28, tspan=210, bt=20,
              origins=[50, 140, 230, 320, 410], rows=[50, 140, 230, 320, 410],
@@ -327,70 +369,179 @@ PHONE = dict(cls="dia-p", id="p", w=360, h=446, speed=150,
              le=18, br=15, bw=2, bh=17, bo=8, box=6, tx=6, sy=11, gy=8, gg=4, hl=28,
              fn=11.5, fs=7, fln=7, fm=6.5, fr=6, fc=6, fa=6,
              seg=(6, 14), dg=3.4, dy=6.5, lw=14, pr=(9, 3.4), tstep=1.5, tsk=3.5, rd=7,
-             dashes=(12, 5), scan=(16, 176),
-             dust=(44, 10, 350, 6, 440, 3), band=(70, 0, 360, 280, 5, 9))
-def diagram_wide():
-    return _scan(WIDE)
+             dashes=(12, 5), scan=(16, 176))
+def diagram_full():
+    return _scan(FULL)
 def diagram_phone():
     return _scan(PHONE)
+def _sky():
+    """the fold's texture on two depths behind the drawing: far dust that
+       moves most, and the glitter band with a few brighter grains nearer"""
+    far = ('<svg class="lw-sky" data-depth="1" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'
+           + _particles(170, 0, 1600, 0, 1000, 21) + '</svg>')
+    near = ('<svg class="lw-sky lw-near" data-depth=".5" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'
+            '<g transform="rotate(-9 800 500)">' + _band(320, -100, 1700, 610, 34, 9) + '</g>'
+            + _particles(36, 0, 1600, 0, 1000, 33) + '</svg>')
+    return far + near
 
+# ── II · how it works: the readout takes the fold, its text beside it ───
 WORK = '''
-<!-- LAB · fold II is the owner's big picture (2 December): the proof is
-     seeing the whole line, and the marks are the shallow layer under it -->
+<!-- LAB · fold II: how it works. The owner's framework as a readout that
+     takes the whole fold, the text to its right, on three depths -->
 <section class="work" id="work" data-tone="dark" aria-labelledby="workH2">
-  <div class="wrap">
-    <p class="eyebrow rv" data-t="lab.workEyebrow">The big picture</p>
-    <h2 class="rv" id="workH2" data-t="lab.workH2">Clarity gives you your time back.</h2>
+  ''' + _sky() + '''
+  <div class="wrap lx-head lw-head">
+    <p class="eyebrow lx-eb rv" data-t="lab.workEyebrow">How does it work</p>
+    <h2 class="rv" id="workH2" data-t="lab.workH2">Clarity first.</h2>
+  </div>
+  <div class="wrap lw-body">
     <p class="sr" data-t="lab.diaAlt">Purpose, brand and documents, three planets on one orbit, the clarity line.</p>
-    <div class="lw-dia">''' + diagram_wide() + diagram_phone() + '''</div>
-    <p class="lw-say lw-body" data-t="lab.feed">A brand built to sell puts money above the purpose.</p>
-    <p class="lw-row"><span class="lw-lbl" data-t="lab.rowL">Marks drawn for</span>
-      <a href="/brand/">Turvatikas</a><a href="/brand/">Figueiredo &amp; Velloso</a><a href="/brand/">Machado Gobbo</a><a href="/brand/">Boaventura Noleto Souza Souto</a><a href="/brand/">Wright Minussi</a><a href="/brand/">Venner Advice</a><a href="/brand/">Ilha dos Remédios</a><a href="/brand/">Offrire</a><a href="/brand/">Autotrac</a></p>
+    <div class="lw-dia">''' + diagram_full() + diagram_phone() + '''</div>
+    <div class="lw-say">
+      <p class="rv" data-t="lab.feed1">A brand built to sell puts money above the purpose.</p>
+      <p class="rv" data-t="lab.feed2">Off the line, both become loops.</p>
+    </div>
   </div>
 </section>
 '''
 sub("\n<!-- ACT III ─", WORK + "\n<!-- ACT III ─")
 
-# ── fold V, new: how it works, between the weights and the price ───────
-HOW = '''
-<!-- LAB · how the free step works, and who reads the page -->
-<section class="how" id="how" data-tone="light" aria-labelledby="howH2">
+# ── III · the tenders on the radar: three cards and the free review ─────
+#    The record on the left, the open tender in the middle with its clock,
+#    and an empty card on the right for the next one. Every id the clock
+#    writes to is kept on the middle card.
+OPEN = '''<section class="open lx-open" id="open" data-tone="light" aria-labelledby="openH2">
   <div class="wrap">
-    <p class="eyebrow rv" data-t="lab.howEyebrow">How it works</p>
-    <h2 class="rv" id="howH2" data-t="lab.howH2">One page in. A scored page back.</h2>
-    <ol class="lh-steps">
-      <li><i>01</i><b data-t="lab.s1T">Send one page</b><span data-t="lab.s1P">From a tender you lost: a method statement, a quality section, a capability answer. PDF, Word or a photo of the page.</span></li>
-      <li><i>02</i><b data-t="lab.s2T">It comes back scored</b><span data-t="lab.s2P">Against the criteria it was judged on, with the points located and a note on what the next bid should carry.</span></li>
-      <li><i>03</i><b data-t="lab.s3T">You decide</b><span data-t="lab.s3P">Stop there, or have the whole document rebuilt. Nothing is paid until you have approved the final files.</span></li>
-    </ol>
-    <div class="lh-trust">
-      <div><p class="lw-lbl" data-t="lab.t1L">Who reads it</p><p class="draft" data-t="lab.t1P">Atlas Sahrim, the designer who answers your email. Nobody else.</p></div>
-      <div><p class="lw-lbl" data-t="lab.t2L">What happens to the file</p><p class="draft" data-t="lab.t2P">It is used for your score and nothing else, and deleted within 30 days.</p></div>
-      <div class="lh-act"><button class="act act-grad" data-cta data-t="cta">Get your page scored</button></div>
+    <div class="lx-head">
+      <p class="eyebrow lx-eb rv" data-t="lab.openEyebrow">Open now</p>
+      <h2 class="rv" id="openH2" data-t="lab.openH2">Tenders on our radar today.</h2>
+    </div>
+    <div class="lx-cards">
+      <article class="lx-card lx-side lx-shut rv" id="openPast"></article>
+
+      <article class="tender lx-card lx-main rv">
+        <p class="lx-tag"><span class="lx-dot" aria-hidden="true"></span><span data-t="lab.tag">Open tender</span></p>
+        <p class="tt" data-t="open.title">Waste bins, four-year framework</p>
+        <p class="quote">
+          <b data-t="open.official">Named in the competition documents as</b>
+          <span lang="nn">Rammeavtale for fire år på kjøp av avfallsdunkar</span>
+        </p>
+        <p class="body" data-t="open.buyer">Søre Sunnmøre Reinhaldsverk IKS, Norway.</p>
+        <div class="clock" id="clock">
+          <p class="state" id="clockState">&nbsp;</p>
+          <p class="shutline" id="shutline">&nbsp;</p>
+          <div class="units" id="units">
+            <div><b id="uD">00</b><i data-t="_uDays">days</i></div>
+            <div><b id="uH">00</b><i data-t="_uHours">hours</i></div>
+            <div><b id="uM">00</b><i data-t="_uMin">minutes</i></div>
+          </div>
+        </div>
+        <div class="tl" id="tl" aria-hidden="true">
+          <i class="fill" id="tlFill"></i>
+          <i class="stop a"></i><i class="stop b"></i>
+          <i class="now" id="tlNow"></i>
+          <span class="lab a"><span data-t="_tlA">Published</span><b id="tlAv">&nbsp;</b></span>
+          <span class="lab b"><span data-t="_tlB">Tender deadline</span><b id="tlBv">&nbsp;</b></span>
+        </div>
+        <p class="sr" id="tlSr"></p>
+        <div class="files" id="openFiles" data-render="files"></div>
+      </article>
+
+      <article class="lx-card lx-side lx-next rv" aria-labelledby="nextT">
+        <p class="lx-tag" id="nextT" data-t="lab.nextTag">Next</p>
+        <div class="lx-radar" aria-hidden="true"><i></i></div>
+        <p class="lx-q" data-t="lab.nextP">On the radar</p>
+      </article>
+    </div>
+    <div class="lx-cta rv">
+      <button class="act act-grad" data-cta="page" data-t="lab.bidCta">Free bid review</button>
+      <p class="draft" data-t="lab.bidNote">No records kept.<br>Reply within 24h.</p>
     </div>
   </div>
 </section>
 '''
-sub("\n<!-- ACT V ─", HOW + "\n<!-- ACT V ─")
+between('<section class="open" id="open" data-tone="light">', '\n<!-- ACT III-b', OPEN)
+# the weights fold goes, and everything that writes to it is guarded below
+between('<!-- ACT III-b', '<!-- ACT V ─', '')
 
-# ── the close keeps its own markup; a dotted underline anywhere on the page
-#    marks a promise only the owner can make, explained in CLAUDE.md ──────
+# ── IV · the tiers: the owner's heading, three tiers and nothing under them
+sub('<p class="eyebrow rv" data-t="ladder.eyebrow">What it costs</p>',
+    '<p class="eyebrow lx-eb rv" data-t="ladder.eyebrow">Tiers</p>')
+cut(r'^    <p class="lede rv" data-t="ladder.lede">.*\n')
+sub('''    <div class="cmp">
+      <div class="freeline rv">
+        <p data-t="ladder.free">The first step is free, and it is the one the whole page is asking for.</p>
+        <button class="act act-grad" data-cta data-t="cta">Get your page scored</button>
+      </div>
+    </div>
+''', '')
+
+# ── V · the close: questions, then the footer ──────────────────────────
+sub('<section class="close" id="start" data-tone="light">',
+    '<section class="close lx-close" id="start" data-tone="light" aria-labelledby="closeH2">')
+#   question, answer, and whether the answer is a promise only the owner can make
+FAQ = [
+    ("What does the free assessment look at?",
+     "Your website, as a buyer or a client meets it: the mark, the type and the order the information comes in. A short written read comes back, of where your look and your competence disagree.", False),
+    ("What does the free bid review cover?",
+     "One page from a tender, read against the criteria it is scored on, with the points located and a note on what the next bid should carry.", False),
+    ("What happens to what I send?",
+     "It is read for your review and for nothing else. No records are kept.", True),
+    ("How fast is the reply?",
+     "Within 24 hours of receiving it.", True),
+    ("What does the next level cost?",
+     "Three tiers: €600, €2,400 and €8,000. Each one is credited in full into the one above it, and you pay once you have approved the final files.", False),
+]
+CLOSE = '''    <div class="lx-mid">
+      <div class="lx-head">
+        <p class="eyebrow lx-eb rv" data-t="lab.closeEyebrow">It&rsquo;s on</p>
+        <h2 class="rv" id="closeH2" data-t="lab.closeH2">Find the next level<br>with zero risk.</h2>
+      </div>
+      <div class="lx-faq rv">
+''' + "".join(f'''        <details name="faq"><summary data-t="lab.q{i}">{q}</summary><p{' class="draft"' if d else ''} data-t="lab.a{i}">{a}</p></details>
+''' for i, (q, a, d) in enumerate(FAQ, 1)) + '''      </div>
+    </div>
+'''
+between("    <!-- the brand close's signature, at size.", '    <div class="ft">', CLOSE)
+
+# ── the dialog: a website address as well as a page ────────────────────
+sub('<p class="intro" data-t="form.intro">', '<p class="intro" id="dlgIntro" data-t="form.intro">')
+sub('''    <div id="dlgBody">
+      <div style="margin-bottom:18px">''', '''    <div id="dlgBody">
+      <div id="urlBox" hidden style="margin-bottom:18px">
+        <label for="url" data-t="lab.aUrl">Your website</label>
+        <input type="url" id="url" name="url" autocomplete="url" inputmode="url" spellcheck="false" placeholder="yourcompany.com">
+        <p class="hint" data-t="lab.aUrlHint">The address people find you at.</p>
+      </div>
+      <div style="margin-bottom:18px">''')
+sub('<p class="hint" data-t="form.emailHint">', '<p class="hint" id="emHint" data-t="form.emailHint">')
+sub('''      <div>
+        <label data-t="form.file">The page</label>''', '''      <div id="fileBox">
+        <label data-t="form.file">The page</label>''')
+
+# ── a dotted underline anywhere on the page marks a promise only the owner
+#    can make, explained in CLAUDE.md ──────────────────────────────────
 sub("<main>\n", "<main>\n<!-- LAB: a dotted underline (.draft) marks a promise to confirm before promotion -->\n")
 
 # ── strings: new and changed copy, English in all three languages until it
 #    is approved, then translated once rather than three times ───────────
+import json
+FAQ_JS = "\n".join(f'  "lab.q{i}": {json.dumps(q, ensure_ascii=False)}, "lab.a{i}": {json.dumps(a, ensure_ascii=False)},'
+                   for i, (q, a, d) in enumerate(FAQ, 1))
 LAB_JS = r'''
 /* ══ LAB strings ═════════════════════════════════════════════════════════
    New and changed copy, flat keys. English in all three languages until
    the owner approves it: translating a line twice is the cost of
    translating it before it is settled. setLang reads this first. */
 const LAB = {
-  "lab.rWork": "Picture", "lab.rHow": "How",
-  "hero.eyebrow": "Tender documents and brand identity",
-  "hero.sub": "Arvorealta designs the documents and marks a company is judged by. Public buyers score what you hand in.",
-  "hero.second": "See the big picture",
-  "lab.workEyebrow": "The big picture",
-  "lab.workH2": "Clarity gives you your time back.",
+  "lab.r0": "Identity", "lab.rWork": "How", "lab.rOpen": "Tenders", "lab.rTiers": "Tiers", "lab.rStart": "Questions",
+  "cta": "Free assessment",
+  "lab.heroEyebrow": "Identity systems",
+  "lab.h1": "Health is looks.",
+  "lab.heroSub": "Competence shows in your signature documents.<br>Have a higher standard today.",
+  "lab.urlCap": "Free assessment",
+  "lab.workEyebrow": "How does it work",
+  "lab.workH2": "Clarity first.",
   "lab.diaAlt": "Three planets on one orbit named the clarity line: purpose, which is never money; brand, which is never the assets; and documents, which are never just the information. Inside it runs a second orbit, the beauty line, drawn as a round ruler, and every step crosses it on the way to its name; few see this line. Between the steps two weak, broken lines leave the clarity line and die before they reach the beauty line, each named loop: building to sell first can break this link, and having loose intel can break this link.",
   "lab.hP": "Purpose", "lab.hPs": "Never money",
   "lab.hL1a": "Building to sell first", "lab.hL1b": "can break this link.",
@@ -398,31 +549,31 @@ const LAB = {
   "lab.hL2a": "Having loose intel", "lab.hL2b": "can break this link.",
   "lab.hD": "Documents", "lab.hDs": "Never just the information",
   "lab.hClarity": "Clarity line", "lab.hBeauty": "Beauty line", "lab.hLoop": "Loop", "lab.hArc": "Few see this line",
-  "lab.feed": "A brand built to sell puts money above the purpose. Documents carry hierarchy, sequence, taste and alignment, not just information. Off the line, both become loops. On it the time comes back, and the time makes room for beauty, which a mentality of lack keeps out of sight.",
-  "lab.rowL": "Marks drawn for",
-  "lab.howEyebrow": "How it works",
-  "lab.howH2": "One page in.<br>A scored page back.",
-  "lab.s1T": "Send one page",
-  "lab.s1P": "From a tender you lost: a method statement, a quality section, a capability answer. PDF, Word or a photo of the page.",
-  "lab.s2T": "It comes back scored",
-  "lab.s2P": "Against the criteria it was judged on, with the points located and a note on what the next bid should carry.",
-  "lab.s3T": "You decide",
-  "lab.s3P": "Stop there, or have the whole document rebuilt. Nothing is paid until you have approved the final files.",
-  "lab.t1L": "Who reads it",
-  "lab.t1P": "Atlas Sahrim, the designer who answers your email. Nobody else.",
-  "lab.t2L": "What happens to the file",
-  "lab.t2P": "It is used for your score and nothing else, and deleted within 30 days.",
-  "ladder.lede": "Every tier credits into the one above it. Credits never expire. You pay once you have approved the final files.",
-  "close.body": "Send one page from a tender you lost. It comes back scored against the criteria it was judged on, with a note on what the next one should carry."
+  "lab.feed1": "A brand built to sell puts money above the purpose. Documents carry hierarchy, sequence, taste and alignment, not just information.",
+  "lab.feed2": "Off the line, both become loops. On it the time comes back, and the time makes room for beauty, which a mentality of lack keeps out of sight.",
+  "lab.openEyebrow": "Open now",
+  "lab.openH2": "Tenders on our radar today.",
+  "lab.tag": "Open tender", "lab.nextTag": "Next", "lab.nextP": "On the radar",
+  "lab.bidCta": "Free bid review",
+  "lab.bidNote": "No records kept.<br> Reply within 24h.",
+  "ladder.eyebrow": "Tiers",
+  "ladder.h2": "Our systems in<br>different levels.",
+  "lab.closeEyebrow": "It’s on",
+  "lab.closeH2": "Find the next level<br>with zero risk.",
+''' + FAQ_JS + r'''
+  "lab.aTitle": "Free assessment",
+  "lab.aIntro": "Send the address of your website. A short written read comes back to your email, of where your look and your competence disagree.",
+  "lab.aUrl": "Your website",
+  "lab.aUrlHint": "The address people find you at.",
+  "lab.aEmailHint": "Where the assessment goes back to. Nothing else is sent there.",
+  "lab.errUrl": "Add the address of your website.",
+  "lab.errEmail": "An email address is needed, or there is nowhere to send the assessment.",
+  "lab.aDone": "The assessment comes back to the address you gave. No charge and no call."
 };
 /* the strings that are rendered rather than bound, set in every language */
 for (const l of LANGS) {
-  STR[l].gate[0] = ["Who this is for", "Manufacturers in public tenders, and law firms with a new name."];
-  STR[l].open.eyebrow = "How we read a tender";
-  STR[l].open.h2 = "Every tender hides its points.<br>In this one, 30 sit on four answers.";
   STR[l].ladder.tiers[2].note = "Can be the first step. Your €2,400 credited if you started with the standard.";
   STR[l].ladder.tiers[2].draft = true;
-  STR[l].form.fileHint = "PDF, Word or an image of the page. Up to 10 MB. Read by one person, deleted within 30 days.";
 }
 '''
 sub("\nconst $  = s => document.querySelector(s);", LAB_JS + "\nconst $  = s => document.querySelector(s);")
@@ -434,13 +585,81 @@ sub("    const v = (EXTRA[LANG] && EXTRA[LANG][k] != null) ? EXTRA[LANG][k] : di
 sub('        <p class="note">${esc(x.note)}</p>',
     '        <p class="note${x.draft ? " draft" : ""}">${esc(x.note)}</p>')
 
+# ── the script, where it reached into what is gone ─────────────────────
+# the record is the left card now, not a row under the open one
+between('  put("#openPast", `<p class="lbl">', "\n\n  /* the bar's track widths", r'''  put("#openPast", (() => { const [title, buyer] = t.open.past[0], d = TENDERS[1]; return `
+    <span class="lx-stamp" aria-hidden="true">${esc(t.open.closed)}</span>
+    <div class="lx-in">
+      <p class="lx-tag">${esc(t.open.closed)} · ${esc(fmt(d.deadline))}</p>
+      <p class="tt">${esc(title)}</p>
+      <p class="lx-buyer">${esc(buyer)}</p>
+      <a class="lx-link" href="${d.notice}" target="_blank" rel="noopener">${esc(t.open.notice)}</a>
+    </div>`; })());''')
+# the weights fold is gone, so nothing renders its bar or binds it
+between("  /* the bar's track widths come from the data", '\n  put("#rungs"', '')
+sub("  bindSegs();\n  markReveals();", "  markReveals();")
+sub("""  const wr = weigh.getBoundingClientRect();
+  if (!weighPlayed && wr.top < vh * .45 && wr.bottom > vh * .55) playWeigh();""",
+    """  if (weigh) { const wr = weigh.getBoundingClientRect();
+    if (!weighPlayed && wr.top < vh * .45 && wr.bottom > vh * .55) playWeigh(); }""")
+# the fold's heading is fixed copy now; only the middle card turns at the deadline
+sub("""  $("#openEyebrow").textContent = shut ? x._shutEyebrow : t.open.eyebrow;
+  $("#openH2").innerHTML = shut ? x._shutH2 : t.open.h2;
+""", "")
+# the dialog opens in one of two modes: a website address, or a page
+sub('''$$("[data-cta]").forEach(b => b.addEventListener("click", () => {
+  clearErr(); dlg.showModal();
+  /* focus is moved by hand. Written as lowercase autofocus in a template
+     React dropped the attribute entirely and showModal fell back to the
+     close button; the live property is the only thing worth checking. */
+  requestAnimationFrame(() => $("#em").focus());
+}));''', r'''/* LAB: two free steps share the one dialog. "url" asks for a website
+   address and sends no file; "page" is the page to be scored, as before */
+let MODE = "page";
+function openDlg(mode, url){
+  MODE = mode === "url" ? "url" : "page";
+  const f = T().form, u = MODE === "url";
+  const set = (s, v) => { const el = $(s); if (el) el.textContent = v; };
+  const show = (s, on) => { const el = $(s); if (el) el.hidden = !on; };
+  set("#dlgTitle", u ? LAB["lab.aTitle"] : f.title);
+  set("#dlgIntro", u ? LAB["lab.aIntro"] : f.intro);
+  set("#emHint", u ? LAB["lab.aEmailHint"] : f.emailHint);
+  show("#urlBox", u); show("#fileBox", !u);
+  if (u && url != null && $("#url")) $("#url").value = url;
+  clearErr(); dlg.showModal();
+  /* focus is moved by hand: the address first if it is still empty */
+  requestAnimationFrame(() => { const el = u && $("#url") && !$("#url").value.trim() ? $("#url") : $("#em");
+    if (el) el.focus(); });
+}
+$$("[data-cta]").forEach(b => b.addEventListener("click", () => openDlg(b.dataset.cta)));
+const heroUrl = $("#heroUrl");
+if (heroUrl) heroUrl.addEventListener("submit", e => { e.preventDefault(); openDlg("url", $("#heroUrlIn").value.trim()); });''')
+sub("""function validate(){
+  const t = T().form;""", r"""function validate(){
+  const t = T().form;
+  if (MODE === "url") {
+    const u = ($("#url") ? $("#url").value.trim() : "").replace(/^https?:\/\//i, "");
+    if (!/^[^\s\/]+\.[^\s\/]{2,}/.test(u)) return LAB["lab.errUrl"];
+  }""")
+sub("  if (!email) return t.errEmail;", '  if (!email) return MODE === "url" ? LAB["lab.errEmail"] : t.errEmail;')
+sub("""  const f = fl.files && fl.files[0];
+  if (!f) return t.errFile;""", """  if (MODE === "url") return null;
+  const f = fl.files && fl.files[0];
+  if (!f) return t.errFile;""")
+sub('''    fd.append("file", fl.files[0]);''', r'''    if (MODE === "url") {
+      let u = $("#url").value.trim();
+      if (!/^https?:\/\//i.test(u)) u = "https://" + u;
+      fd.append("url", u); fd.append("kind", "assessment");
+    } else { fd.append("file", fl.files[0]); fd.append("kind", "bid review"); }''')
+sub('''<p class="intro">${esc(t.doneBody)}</p>''', '''<p class="intro">${esc(MODE === "url" ? LAB["lab.aDone"] : t.doneBody)}</p>''')
+
 # ── styles, appended last so they win at equal specificity ─────────────
 ANIM_JS = r'''
 /* ══ LAB · the big picture, in motion ══════════════════════════════════
    A readout, as in the owner's reference. A pulse runs down the clarity
    line; each planet it passes flares and its leader carries a bright bar
    to its label. At documents it turns and climbs the beauty line, which
-   fills behind it and lights its brackets, and it arrives back at the
+   fills behind it, and it arrives back at the
    purpose with a ring. The two loops never arrive: their broken lines
    waver in place and a dot goes out along each and comes back. The ruler
    turns a degree or so either way. It runs while the drawing is half in
@@ -532,6 +751,37 @@ ANIM_JS = r'''
       else if (!e.isIntersecting && on) stop();
     }), { threshold: [0, .5] }).observe(svg);
   });
+})();
+/* ══ LAB · fold II on three depths ═══════════════════════════════════════
+   The far dust moves most, the glitter band about half as much, the ruler
+   a little against the line it measures, and the drawing and its text not
+   at all. Two inputs: the fold's place on the screen, which is what shows
+   while the snap carries it in, and the pointer where there is one, which
+   is what shows at rest. Eased, run only while the fold is on screen, and
+   never under reduced motion. */
+(function depth(){
+  const sec = $("#work");
+  if (reduce || !sec || !("IntersectionObserver" in window)) return;
+  const layers = [...sec.querySelectorAll("[data-depth]")].map(el => ({ el, d: +el.dataset.depth,
+    svg: el instanceof SVGElement && !(el instanceof SVGSVGElement) }));
+  let mx = 0, my = 0, cx = 0, cy = 0, raf = 0, vis = false;
+  if (matchMedia("(pointer: fine)").matches) {
+    sec.addEventListener("pointermove", e => { mx = e.clientX / innerWidth * 2 - 1; my = e.clientY / innerHeight * 2 - 1; }, { passive: true });
+    sec.addEventListener("pointerleave", () => { mx = my = 0; });
+  }
+  function step(){
+    const r = sec.getBoundingClientRect(), vh = innerHeight;
+    const p = Math.max(-1.2, Math.min(1.2, (r.top + r.height / 2 - vh / 2) / vh));
+    cx += (mx - cx) * .06; cy += (my - cy) * .06;
+    for (const l of layers) {
+      const x = -cx * l.d * 22, y = p * l.d * 110 - cy * l.d * 14;
+      l.el.style.transform = l.svg ? `translate(${x.toFixed(2)}px,${y.toFixed(2)}px)`
+                                   : `translate3d(${x.toFixed(2)}px,${y.toFixed(2)}px,0)`;
+    }
+    raf = vis ? requestAnimationFrame(step) : 0;
+  }
+  new IntersectionObserver(es => { vis = es[0].isIntersecting; if (vis && !raf) raf = requestAnimationFrame(step); })
+    .observe(sec);
 })();
 '''
 sub('\n})();\n</script>\n</body>', '\n' + ANIM_JS + '})();\n</script>\n</body>')

@@ -900,39 +900,106 @@ body{background:var(--b-ink)}
   .ladder.calm #rungs{row-gap:clamp(56px,14vw,104px)}
   .ladder.calm .cmp{margin-top:clamp(56px,14vw,104px)}
 }
-/* ══ LAB · 2 December ════════════════════════════════════════════════════
+/* ══ LAB · 3 December, to the owner's two sketches ════════════════════════
    A sandbox over the live page: everything above this block is index.html
-   as it stands, and everything below is what the lab changes. Two new
-   folds (the work, and how it works), the lead tier argued again, the
-   close's mark on the text's edge, and a dotted underline on every line
-   that is a promise only the owner can make. Class names here carry an
-   lw- or lh- prefix, because this page has three silent class collisions
-   on record and .names, .step and .cap are already taken. */
+   as it stands, and everything below is what the lab changes. Five folds:
+   the hero with a field for a website address, how it works as a readout
+   that takes the whole fold, the tenders on the radar as three cards, the
+   tiers, and a close of questions. Class names here carry an lx- or lw-
+   prefix, because this page has three silent class collisions on record
+   and .names, .step and .cap are already taken. A dotted underline marks
+   a promise only the owner can make. */
 
 .draft{text-decoration:underline dotted rgba(189,144,89,.95);text-decoration-thickness:1px;
   text-underline-offset:4px}
 
-/* the fixed rail sits over the right edge from 980px up, so the two new
-   grids stop short of it, the way the ladder already does */
+/* the sketch's eyebrow: a label between two rules, each a long dash and a
+   short one, the short one nearer the word */
+.lx-eb{display:flex;align-items:center;justify-content:center;gap:14px}
+.lx-eb::before,.lx-eb::after{content:"";flex:none;width:clamp(34px,4.4vw,60px);height:1px;opacity:.6;
+  background:linear-gradient(to right,currentColor 0 60%,transparent 60% 74%,currentColor 74%)}
+.lx-eb::after{background:linear-gradient(to left,currentColor 0 60%,transparent 60% 74%,currentColor 74%)}
+.lx-head{display:grid;justify-items:center;text-align:center}
+.lx-head h2{margin:12px auto 0;max-width:none;text-wrap:balance}
+
+/* the fixed rail sits over the right edge from 980px up, so the grids stop
+   short of it, the way the ladder already does. The readout's row is a
+   .wrap itself, centred by auto margins, so a margin there only slides it
+   sideways: it takes the clearance as padding instead */
 @media (min-width:980px){
-  .lw-dia,.lw-say,.lw-row,.lh-steps,.lh-trust{margin-right:max(0px,calc(160px - max(32px,(100vw - 82rem) / 2 + 32px)))}
+  .lx-cards{margin-right:max(0px,calc(160px - max(32px,(100vw - 82rem) / 2 + 32px)))}
+  .lw-body{padding-right:calc(var(--gut) + max(0px,calc(160px - max(32px,(100vw - 82rem) / 2 + 32px))))}
 }
 
-/* ── II · the big picture, on ink: the owner's framework as a readout ──
-   Drawn in the language of his amber reference, after his red-ink pass. The wide drawing runs
-   from 900px up and is capped by height so a short laptop keeps the fold
-   to one screen; below 900px the tall drawing takes over. */
-.work{--ink:var(--b-ink);background:var(--b-ink);color:var(--b-bone);min-height:100svh;display:grid;
-  align-content:center;padding:clamp(80px,11svh,120px) 0 clamp(28px,5svh,60px)}
-.work .eyebrow{color:rgba(189,144,89,.78);letter-spacing:.26em}
+/* ── I · the hero: the owner's line and a field for the address ────────
+   On the live page's left column: centred, the stack would sit on the
+   man's white shirt, the one bright object in the photograph. */
+.hero .lx-eb{justify-content:flex-start;justify-self:start}
+.hero h1{max-width:none}
+.hero .sub{max-width:48ch}
+.lx-url{display:grid;gap:10px;justify-items:start;width:min(100%,460px);margin-top:clamp(4px,1.2svh,14px)}
+.lx-pill{display:flex;align-items:center;width:100%;border-radius:999px;padding:5px 5px 5px 24px;
+  background:rgba(12,10,8,.46);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  box-shadow:inset 0 0 0 1px rgba(239,236,231,.34),0 18px 34px -18px rgba(0,0,0,.75);
+  transition:box-shadow .3s var(--ease)}
+.lx-pill:focus-within{box-shadow:inset 0 0 0 1px rgba(239,236,231,.82),0 18px 34px -18px rgba(0,0,0,.75)}
+.lx-pill input{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--b-bone);
+  font:400 16px/1.2 "Geist",system-ui,sans-serif;letter-spacing:.01em;padding:13px 10px 13px 0}
+.lx-pill input::placeholder{color:rgba(239,236,231,.62)}
+.lx-pill button{flex:none;width:46px;height:46px;border-radius:999px;display:grid;place-items:center;
+  background:var(--b-bone);color:var(--b-ink);font:500 19px/1 "Geist",system-ui,sans-serif;cursor:pointer;
+  transition:transform .2s var(--ease),background .2s var(--ease)}
+.lx-pill button:hover{background:#fff}
+.lx-pill button:active{transform:scale(.96)}
+.lx-pill button:focus-visible{outline:2px solid var(--b-bone);outline-offset:3px}
+.lx-cap{font:600 10px/1.3 "Geist Mono",monospace;letter-spacing:.24em;text-transform:uppercase;
+  color:rgba(239,236,231,.8);padding-left:24px}
+/* on a phone the crop puts the man's white sleeve under the standfirst, so
+   the hero's words carry a soft shadow there; it is not a wash, the picture
+   is untouched around the letters */
+@media (max-width:760px){
+  .hero .sub,.hero .lx-cap,.hero h1,.hero .lx-eb{text-shadow:0 1px 2px rgba(10,8,6,.5),0 0 18px rgba(10,8,6,.55)}
+}
+
+/* ── II · how it works: the readout takes the fold ─────────────────────
+   Head, then the drawing and its text side by side. The drawing's cell
+   bleeds to the left edge of the screen, the drawing sits against the
+   text, and its orbits run on past its own height to the top and bottom of
+   the cell. Behind it, the fold's sky on two depths. Below 900px the tall
+   drawing takes over and everything stacks. */
+.work{--ink:var(--b-ink);position:relative;isolation:isolate;overflow:hidden;background:var(--b-ink);
+  color:var(--b-bone);min-height:100svh;padding:clamp(76px,10svh,100px) 0 clamp(18px,3.4svh,34px)}
+.work .eyebrow{color:rgba(189,144,89,.82);letter-spacing:.26em}
 .work h2{font-family:"EB Garamond",Georgia,serif;font-weight:400;letter-spacing:-.026em;
-  font-size:var(--t-head);line-height:1.02;margin:12px 0 clamp(14px,3svh,36px);text-wrap:balance}
-/* longhand: a margin shorthand here would cancel the rail's margin above */
-.lw-dia{margin-bottom:clamp(14px,3svh,34px)}
-.dia{display:block;width:100%;height:auto;overflow:visible}
-.dia-w{max-height:clamp(220px,47svh,480px)}
-.dia-p{display:none;max-width:520px}
-@media (max-width:899px){.dia-w{display:none}.dia-p{display:block}}
+  font-size:var(--t-head);line-height:1.02}
+.lw-sky{position:absolute;z-index:-1;left:-4%;top:-14%;width:108%;height:128%;pointer-events:none;
+  will-change:transform}
+.lw-sky .hx-pt{fill:#D9A866}
+.lw-sky .p1{fill-opacity:.55}.lw-sky .p2{fill-opacity:.3}.lw-sky .p3{fill-opacity:.16}
+.lw-near .p1{fill-opacity:.7}.lw-near .p2{fill-opacity:.42}
+@media (prefers-reduced-motion:no-preference){
+  .lw-sky .tw{animation:hx-tw 4.5s ease-in-out infinite;animation-delay:var(--d,0s)}
+}
+.lw-body{margin-top:clamp(16px,3svh,34px)}
+.lw-say p{font-size:clamp(16.5px,.82rem + .5vw,21px);line-height:1.56;color:rgba(239,236,231,.84);
+  max-width:34ch;text-wrap:pretty}
+.lw-say p+p{margin-top:1em}
+.dia{display:block;overflow:visible}
+.dia-f{width:100%;height:100%;overflow:hidden}
+.dia-p{display:none;width:100%;height:auto;max-width:520px;margin-inline:auto}
+@media (min-width:900px){
+  .work{height:100svh;display:grid;grid-template-rows:auto minmax(0,1fr)}
+  .lw-body{display:grid;grid-template-columns:minmax(0,1fr) clamp(250px,24vw,380px);
+    column-gap:clamp(24px,3.4vw,60px);min-height:0}
+  .lw-dia{min-height:0;height:100%;margin-left:calc(-1 * (max(0px, (100vw - var(--col)) / 2) + var(--gut)))}
+  .lw-say{align-self:center}
+}
+@media (max-width:899px){
+  .dia-f{display:none}
+  .dia-p{display:block}
+  .lw-say{margin-top:clamp(18px,4vw,30px)}
+}
+.hx .hx-par{will-change:transform}
 /* the readout, in the brand's amber, as two orbits: the clarity line
    faint round its whole circle and full strength from purpose to
    documents; the beauty line inside it as a round ruler, a band of dots
@@ -1010,67 +1077,131 @@ body{background:var(--b-ink)}
 @keyframes hx-fl{0%,100%{transform:translate(0,0)}25%{transform:translate(2px,-2.5px)}
   50%{transform:translate(3.5px,1px)}75%{transform:translate(1px,2.5px)}}
 @media (prefers-reduced-motion:reduce){.hx .hx-pulse,.hx .hx-ldot,.hx .hx-scan{display:none}.hx .hx-fl{animation:none}}
-.lw-say{margin-block:0}
-.lw-body{font-size:14.5px;line-height:1.58;color:rgba(239,236,231,.74);max-width:68ch}
-.lw-lbl{font:600 10px/1.3 "Geist Mono",monospace;letter-spacing:.2em;text-transform:uppercase;
-  color:rgba(189,144,89,.82)}
-.lw-row{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 18px;margin-top:clamp(14px,3svh,36px);
-  padding-top:12px;border-top:1px solid rgba(239,236,231,.13);font-size:13.5px;line-height:1.5}
-.lw-row .lw-lbl{margin-right:6px}
-.lw-row a{color:rgba(239,236,231,.8);text-decoration:none;min-height:24px;display:inline-flex;align-items:center}
-.lw-row a:hover{color:var(--b-bone);text-decoration:underline;text-underline-offset:4px}
+
+/* ── III · the tenders on the radar: three cards and the free review ────
+   The record on the left, quieter; the open tender in the middle, larger,
+   with its clock; an empty card on the right with a radar for the next.
+   On a phone the open one comes first. */
+.lx-open{padding:clamp(76px,10svh,100px) 0 clamp(18px,3.4svh,36px)}
+.lx-open .eyebrow{color:var(--brick)}
+.lx-cards{display:grid;gap:clamp(14px,1.8vw,26px);margin-top:clamp(18px,3.6svh,42px);align-items:center}
+@media (min-width:980px){.lx-cards{grid-template-columns:minmax(0,1fr) minmax(0,1.8fr) minmax(0,1fr)}}
+.lx-card{position:relative;border-radius:16px;border:1px solid var(--rule)}
+.lx-tag{display:flex;align-items:center;gap:8px;font:600 9.5px/1.3 "Geist Mono",monospace;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--ink-soft)}
+.lx-dot{width:7px;height:7px;border-radius:50%;background:var(--brick);box-shadow:0 0 0 0 rgba(142,74,69,.4)}
+@media (prefers-reduced-motion:no-preference){.lx-dot{animation:lx-ping 2.4s var(--ease) infinite}}
+@keyframes lx-ping{0%{box-shadow:0 0 0 0 rgba(142,74,69,.45)}70%,100%{box-shadow:0 0 0 9px rgba(142,74,69,0)}}
+.open .lx-main{padding:clamp(20px,2.2vw,32px);gap:clamp(10px,1.7svh,18px);
+  box-shadow:0 30px 60px -36px rgba(23,20,18,.35)}
+.lx-main .tt{font-size:var(--t-sub)}
+.lx-main .body{line-height:1.55}
+.lx-main .tl{margin:2px 0 28px}
+.lx-main .files{margin-top:2px}
+.lx-side{min-height:clamp(240px,40svh,400px);padding:clamp(18px,2vw,26px);overflow:hidden;background:none}
+.lx-shut{display:grid;align-content:end;color:var(--ink-soft)}
+.lx-shut .lx-in{display:grid;gap:8px;position:relative}
+.lx-shut .tt{font-family:"EB Garamond",Georgia,serif;font-weight:400;letter-spacing:-.018em;
+  font-size:clamp(19px,1.45vw,23px);line-height:1.12;color:var(--ink)}
+.lx-buyer{font-size:13.5px;line-height:1.45}
+.lx-link{justify-self:start;display:inline-flex;align-items:center;min-height:24px;font:600 9.5px/1.3 "Geist Mono",monospace;
+  letter-spacing:.18em;text-transform:uppercase;color:var(--ink);text-decoration:underline;
+  text-decoration-color:var(--rule);text-underline-offset:4px}
+.lx-link:hover{text-decoration-color:currentColor}
+/* the stamp is the sketch's word set across the card */
+.lx-stamp{position:absolute;left:50%;top:36%;translate:-50% -50%;rotate:-32deg;white-space:nowrap;
+  font:600 13px/1 "Geist Mono",monospace;letter-spacing:.34em;text-transform:uppercase;color:var(--brick);
+  border:1.5px solid currentColor;border-radius:6px;padding:9px 12px 9px 17px;opacity:.88}
+.lx-next{border-style:dashed;display:grid;grid-template-rows:auto 1fr auto;justify-items:center;text-align:center}
+.lx-next .lx-tag{justify-self:start}
+.lx-q{font:600 9.5px/1.3 "Geist Mono",monospace;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft)}
+.lx-radar{align-self:center;position:relative;width:clamp(104px,9.5vw,148px);aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle,rgba(23,20,18,.5) 0 2px,transparent 2.5px 32%,rgba(23,20,18,.13) 32.4% 33%,
+    transparent 33.4% 65.6%,rgba(23,20,18,.13) 66% 66.6%,transparent 67%);
+  box-shadow:inset 0 0 0 1px rgba(23,20,18,.18)}
+.lx-radar::before{content:"";position:absolute;inset:0;border-radius:50%;
+  background:conic-gradient(from 0deg,transparent 0 290deg,rgba(142,74,69,.32) 360deg)}
+.lx-radar::after{content:"";position:absolute;inset:0;border-radius:50%;
+  background:linear-gradient(rgba(23,20,18,.1),rgba(23,20,18,.1)) center/1px 100% no-repeat,
+    linear-gradient(rgba(23,20,18,.1),rgba(23,20,18,.1)) center/100% 1px no-repeat}
+.lx-radar i{position:absolute;left:68%;top:30%;width:6px;height:6px;border-radius:50%;background:var(--brick);opacity:.2}
+@media (prefers-reduced-motion:no-preference){
+  .lx-radar::before{animation:lx-sweep 4.8s linear infinite}
+  .lx-radar i{animation:lx-blip 4.8s linear infinite}
+}
+@keyframes lx-sweep{to{rotate:1turn}}
+@keyframes lx-blip{0%,10%{opacity:.15}14%{opacity:1}40%,100%{opacity:.15}}
+.lx-cta{display:grid;justify-items:center;gap:12px;text-align:center;margin-top:clamp(18px,3.4svh,40px)}
+.lx-cta .act-grad{background:var(--b-pink);color:var(--b-paper);border-color:var(--b-pink);padding:15px 28px;
+  box-shadow:0 16px 30px -16px rgba(23,20,18,.6)}
+.lx-cta .act-grad:hover{background:#2C2622;border-color:#2C2622}
+.lx-cta p{font:600 9.5px/1.7 "Geist Mono",monospace;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft)}
+@media (max-width:979px){
+  .lx-main{order:-1}
+  .lx-side{min-height:200px}
+  /* stacked, the record's card is short, so its stamp moves to the top
+     right where the text cannot run under it */
+  .lx-shut{min-height:0;padding-top:104px}
+  .lx-stamp{top:54px;left:auto;right:30px;translate:0 -50%;rotate:-14deg}
+}
+/* a short laptop: the air comes in, the note goes to one line, and the
+   quotation and the buyer come in a little, which is what keeps the fold
+   at one screen at 1280 x 720 and the Finnish at 1024 x 768 */
 @media (min-width:980px) and (max-height:800px){
-  .lw-body{font-size:13.5px;line-height:1.5}
+  .lx-open{padding-top:clamp(64px,9svh,76px)}
+  .lx-cards{margin-top:14px}
+  .lx-cta{margin-top:14px;gap:8px}
+  .lx-cta p br{display:none}
+  .open .lx-main{padding:18px 22px;gap:8px}
+  .lx-main .quote{font-size:11.5px}
+  .lx-main .body{font-size:14.5px}
+  .lx-main .units b{font-size:clamp(1.5rem,1rem + 1.4vw,2.2rem)}
+  .lx-main .file{padding:10px 16px}
+  .lx-side{min-height:clamp(220px,38svh,320px)}
 }
 
-/* ── V · how it works, on paper ───────────────────────────────────────── */
-.how{--ink:var(--b-pink);--rule:rgba(23,20,18,.16);background:var(--b-paper);color:var(--b-pink);
-  min-height:100svh;display:grid;align-content:center;padding:clamp(82px,11svh,120px) 0 clamp(30px,5svh,64px)}
-.how h2{font-family:"EB Garamond",Georgia,serif;font-weight:400;letter-spacing:-.026em;
-  font-size:var(--t-head);line-height:1.02;max-width:20ch;margin:12px 0 clamp(22px,4.6svh,56px);text-wrap:balance}
-.lh-steps{list-style:none;margin-block:0;margin-left:0;padding:0;display:grid;gap:clamp(22px,3vw,44px)}
-.lh-steps li{display:grid;gap:10px;align-content:start;border-top:1px solid var(--rule);padding-top:16px}
-.lh-steps i{font:600 10px/1 "Geist Mono",monospace;letter-spacing:.2em;font-style:normal;color:var(--brick)}
-.lh-steps b{font-family:"EB Garamond",Georgia,serif;font-weight:400;font-size:clamp(23px,1.9vw,30px);
-  line-height:1.1;letter-spacing:-.018em}
-.lh-steps span{font-size:15px;line-height:1.58;color:#4A4540;max-width:36ch}
-.lh-trust{display:grid;gap:clamp(18px,2.6vw,40px);margin-top:clamp(26px,5.4svh,64px);
-  padding:clamp(18px,2.4vw,28px);border-radius:14px;background:var(--b-paper2)}
-.lh-trust .lw-lbl{color:var(--brick);margin-bottom:6px}
-.lh-trust p:not(.lw-lbl){font-size:15px;line-height:1.55;max-width:36ch}
-.lh-act{display:flex;align-items:center}
-@media (max-width:400px){
-  .lh-trust{padding:16px}
-  .lh-act .act{white-space:normal;text-align:center;max-width:100%}
-}
-@media (min-width:980px){
-  .lh-steps{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .lh-trust{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;align-items:center}
-  .lh-act{justify-content:flex-end}
-}
-@media (min-width:980px) and (max-height:800px){
-  .lh-steps span,.lh-trust p:not(.lw-lbl){font-size:14px;line-height:1.5}
-}
-
-/* ── VI · the ladder: the lead tier is argued again ───────────────────
+/* ── IV · the tiers: the lead tier is argued again ────────────────────
    The cards went on 15 November and with them the only thing that said
    which tier is recommended: three equal columns say "pick one". A faint
    panel behind the lead column, and nothing else, says it again. */
 @media (min-width:980px){
-  .ladder.calm #rungs{isolation:isolate}
+  .ladder.calm #rungs{isolation:isolate;margin-top:clamp(18px,3svh,36px)}
   .ladder.calm .rung[data-lead]{position:relative}
   .ladder.calm .rung[data-lead]::after{content:"";position:absolute;z-index:-1;pointer-events:none;
     inset:clamp(-26px,-2.6svh,-14px) calc(clamp(28px,3.4vw,56px) / 2);border-radius:16px;
     background:rgba(239,236,231,.035);box-shadow:inset 0 0 0 1px rgba(239,236,231,.15)}
 }
+.ladder.calm h2{margin-top:12px}
+/* the rail's longest label is Questions now, in every language */
+@media (min-width:980px){
+  :root[lang] .ladder.calm #rungs{margin-right:max(0px,calc(170px - max(32px,(100vw - 82rem) / 2 + 32px)))}
+}
 
-/* ── VII · the close: the mark on the text's edge, not the screen's middle */
-.close .sig{place-items:center start}
+/* ── V · the close: questions, then the footer ────────────────────────── */
+.lx-close{min-height:100svh;align-items:stretch;padding:clamp(76px,10svh,100px) 0 clamp(16px,3svh,30px)}
+.lx-close .wrap{display:flex;flex-direction:column}
+.lx-mid{flex:1;display:flex;flex-direction:column;justify-content:center}
+:root[lang] .lx-close h2{font-size:var(--t-head);line-height:1.02;letter-spacing:-.026em;max-width:none;margin:12px auto 0}
+.lx-faq{width:min(100%,760px);margin:clamp(20px,4.4svh,48px) auto 0;border-bottom:1px solid var(--rule)}
+.lx-faq details{border-top:1px solid var(--rule)}
+.lx-faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;
+  gap:20px;min-height:44px;padding:clamp(11px,1.8svh,17px) 0;font-size:clamp(15.5px,.9rem + .25vw,18px);
+  font-weight:500;letter-spacing:-.005em;color:var(--ink)}
+.lx-faq summary::-webkit-details-marker{display:none}
+.lx-faq summary::after{content:"";flex:none;width:13px;height:13px;
+  background:linear-gradient(currentColor,currentColor) center/13px 1.5px no-repeat,
+    linear-gradient(currentColor,currentColor) center/1.5px 13px no-repeat;
+  transition:transform .35s var(--ease)}
+.lx-faq details[open] summary::after{transform:rotate(45deg)}
+.lx-faq summary:focus-visible{outline:1px solid currentColor;outline-offset:4px}
+.lx-close .lx-faq p:not(.eyebrow){max-width:62ch;margin:0;padding:0 0 clamp(14px,2.2svh,20px);
+  font-size:15px;line-height:1.6;color:var(--ink)}
+.lx-close .ft{margin-top:clamp(20px,4svh,44px)}
 
-@media (min-width:980px){.ladder.calm .lede{max-width:none}}
-/* the two hand-broken headlines: the measure comes off so each line holds */
-.how h2{max-width:none}
-@media (min-width:760px){.open h2{max-width:none}}
+/* the dialog's address field takes the email field's dress */
+.sheet input[type=url]{width:100%;padding:13px 15px;border-radius:11px;border:1px solid var(--rule);
+  background:#fff;font:inherit;font-size:16px;color:var(--ink)}
+.sheet input[type=url]:focus{border-color:var(--ink)}
 
 </style>
 </head>
@@ -1131,17 +1262,15 @@ body{background:var(--b-ink)}
 <header class="bar" id="bar">
   <a class="wm" href="/"><img src="/assets/img/arvo-mark-1-132.webp" alt="" width="132" height="49"><span>Arvorealta</span></a>
   <div class="langs" id="langs" role="group" aria-label="Language"></div>
-  <button class="act act-grad" data-cta data-t="cta">Get your page scored</button>
+  <button class="act act-grad" data-cta="url" data-t="cta">Get your page scored</button>
 </header>
 
 <nav class="rail" aria-label="Sections">
-  <a href="#top"   data-rail><span data-t="_r0">Bids</span><i></i></a>
-  <a href="#work"  data-rail><span data-t="lab.rWork">Picture</span><i></i></a>
-  <a href="#open"  data-rail><span data-t="_r1">Tender</span><i></i></a>
-  <a href="#weigh" data-rail><span data-t="_r3">Scored</span><i></i></a>
-  <a href="#how"   data-rail><span data-t="lab.rHow">How</span><i></i></a>
-  <a href="#price" data-rail><span data-t="_r4">Cost</span><i></i></a>
-  <a href="#start" data-rail><span data-t="_r5">Start</span><i></i></a>
+  <a href="#top"   data-rail><span data-t="lab.r0">Identity</span><i></i></a>
+  <a href="#work"  data-rail><span data-t="lab.rWork">How</span><i></i></a>
+  <a href="#open"  data-rail><span data-t="lab.rOpen">Tenders</span><i></i></a>
+  <a href="#price" data-rail><span data-t="lab.rTiers">Tiers</span><i></i></a>
+  <a href="#start" data-rail><span data-t="lab.rStart">Questions</span><i></i></a>
 </nav>
 
 <main>
@@ -1163,53 +1292,56 @@ body{background:var(--b-ink)}
   </div>
 
   <div class="inner wrap">
-    <p class="eyebrow" data-t="hero.eyebrow">Industrial manufacturer bids</p>
-    <h1>
-      <span class="ln"><span data-t="hero.h1a">Written once.</span></span>
-      <span class="ln"><span data-t="hero.h1b">Right every time.</span></span>
-    </h1>
-    <p class="sub" data-t="hero.sub">Public buyers score the documents you hand in. Not the plant, not the price list, not the twenty years.</p>
-    <div class="acts">
-      <button class="act act-grad" data-cta data-t="cta">Get your page scored</button>
-      <a class="act act-line" href="#work" data-t="hero.second">See the big picture</a>
-    </div>
-    <!-- the gate strip lives at the foot of the hero, because every
-         fold here is one screen and a strip cannot be a fold -->
-    <div class="gate"><div class="row" id="gate" data-render="gate"></div></div>
+    <p class="eyebrow lx-eb" data-t="lab.heroEyebrow">Identity systems</p>
+    <h1><span class="ln"><span data-t="lab.h1">Health is looks.</span></span></h1>
+    <p class="sub" data-t="lab.heroSub">Competence shows in your signature documents.<br>Have a higher standard today.</p>
+    <form class="lx-url" id="heroUrl" novalidate>
+      <div class="lx-pill">
+        <input type="url" id="heroUrlIn" name="url" inputmode="url" autocomplete="url"
+               placeholder="Your URL" aria-labelledby="heroUrlCap" spellcheck="false">
+        <button type="submit" aria-label="Get a free assessment"><span aria-hidden="true">&rarr;</span></button>
+      </div>
+      <p class="lx-cap" id="heroUrlCap" data-t="lab.urlCap">Free assessment</p>
+    </form>
   </div>
 </section>
 
-<!-- LAB · fold II is the owner's big picture (2 December): the proof is
-     seeing the whole line, and the marks are the shallow layer under it -->
+<!-- LAB · fold II: how it works. The owner's framework as a readout that
+     takes the whole fold, the text to its right, on three depths -->
 <section class="work" id="work" data-tone="dark" aria-labelledby="workH2">
-  <div class="wrap">
-    <p class="eyebrow rv" data-t="lab.workEyebrow">The big picture</p>
-    <h2 class="rv" id="workH2" data-t="lab.workH2">Clarity gives you your time back.</h2>
+  <svg class="lw-sky" data-depth="1" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle class="hx-pt p1 tw" style="--d:-1.69s" cx="1137.8" cy="309.6" r="0.7"/><circle class="hx-pt p3" cx="1268" cy="889.3" r="0.6"/><circle class="hx-pt p3" cx="1250.1" cy="378.2" r="1.1"/><circle class="hx-pt p2" cx="165.1" cy="395.5" r="1.5"/><circle class="hx-pt p3 tw" style="--d:-1.81s" cx="741.3" cy="40.9" r="0.6"/><circle class="hx-pt p3" cx="923" cy="69.9" r="0.7"/><circle class="hx-pt p2" cx="1465" cy="503.9" r="1.4"/><circle class="hx-pt p1" cx="672.6" cy="223.8" r="0.5"/><circle class="hx-pt p3 tw" style="--d:-1.04s" cx="907" cy="195.4" r="1"/><circle class="hx-pt p2" cx="1155.8" cy="431.4" r="0.7"/><circle class="hx-pt p3" cx="572.9" cy="108.2" r="0.5"/><circle class="hx-pt p3" cx="923.3" cy="842" r="1.3"/><circle class="hx-pt p2 tw" style="--d:-0.41s" cx="116.4" cy="460.2" r="0.9"/><circle class="hx-pt p3" cx="633.9" cy="39" r="1.5"/><circle class="hx-pt p1" cx="1000.3" cy="26.9" r="1"/><circle class="hx-pt p2" cx="223.5" cy="341.7" r="0.5"/><circle class="hx-pt p3 tw" style="--d:-3.76s" cx="1399.7" cy="943.1" r="0.5"/><circle class="hx-pt p3" cx="1248.4" cy="28.3" r="1.2"/><circle class="hx-pt p2" cx="318.6" cy="798.5" r="1.1"/><circle class="hx-pt p3" cx="1243" cy="219.6" r="0.9"/><circle class="hx-pt p3 tw" style="--d:-2.42s" cx="1027.7" cy="259.9" r="0.6"/><circle class="hx-pt p1" cx="655.9" cy="549" r="0.9"/><circle class="hx-pt p3" cx="313" cy="6" r="0.6"/><circle class="hx-pt p3" cx="429.4" cy="965.9" r="0.7"/><circle class="hx-pt p2 tw" style="--d:-2.56s" cx="1113.9" cy="461.9" r="0.6"/><circle class="hx-pt p3" cx="229.7" cy="148.9" r="1.3"/><circle class="hx-pt p3" cx="1037.4" cy="555" r="1.1"/><circle class="hx-pt p2" cx="1190.1" cy="824.4" r="0.6"/><circle class="hx-pt p1 tw" style="--d:-3.00s" cx="872.2" cy="726.3" r="0.9"/><circle class="hx-pt p3" cx="454.2" cy="454.8" r="1.4"/><circle class="hx-pt p2" cx="1451.2" cy="452.6" r="1.2"/><circle class="hx-pt p3" cx="519.4" cy="921" r="0.5"/><circle class="hx-pt p3 tw" style="--d:-1.83s" cx="724.9" cy="344.3" r="0.8"/><circle class="hx-pt p2" cx="967.6" cy="211.5" r="0.9"/><circle class="hx-pt p3" cx="1239.7" cy="304.9" r="0.5"/><circle class="hx-pt p1" cx="1264.3" cy="888.9" r="0.7"/><circle class="hx-pt p2 tw" style="--d:-3.55s" cx="75.1" cy="167.3" r="0.5"/><circle class="hx-pt p3" cx="298.8" cy="774.7" r="1.2"/><circle class="hx-pt p3" cx="1092.7" cy="744.2" r="0.7"/><circle class="hx-pt p2" cx="650.2" cy="995.7" r="0.7"/><circle class="hx-pt p3 tw" style="--d:-2.00s" cx="545.8" cy="561.8" r="1"/><circle class="hx-pt p3" cx="184.1" cy="481.3" r="1.5"/><circle class="hx-pt p1" cx="644.5" cy="882" r="1.2"/><circle class="hx-pt p3" cx="1433.8" cy="608.9" r="0.5"/><circle class="hx-pt p3 tw" style="--d:-0.01s" cx="1403.8" cy="339.1" r="0.6"/><circle class="hx-pt p2" cx="1434.7" cy="649" r="0.5"/><circle class="hx-pt p3" cx="205.2" cy="940.7" r="1.3"/><circle class="hx-pt p3" cx="951.8" cy="6.9" r="1.1"/><circle class="hx-pt p2 tw" style="--d:-1.67s" cx="310.3" cy="54.4" r="0.5"/><circle class="hx-pt p1" cx="878.3" cy="971.3" r="0.5"/><circle class="hx-pt p3" cx="784.9" cy="473.6" r="0.8"/><circle class="hx-pt p2" cx="1325.4" cy="272.8" r="0.5"/><circle class="hx-pt p3 tw" style="--d:-1.00s" cx="1391.8" cy="443.3" r="0.9"/><circle class="hx-pt p3" cx="239.3" cy="339.4" r="0.6"/><circle class="hx-pt p2" cx="748.5" cy="298.3" r="0.5"/><circle class="hx-pt p3" cx="1364.3" cy="725.2" r="1.2"/><circle class="hx-pt p1 tw" style="--d:-1.58s" cx="671.1" cy="279.3" r="0.5"/><circle class="hx-pt p2" cx="492.6" cy="572.2" r="1.1"/><circle class="hx-pt p3" cx="1233.6" cy="917.4" r="0.7"/><circle class="hx-pt p3" cx="231.1" cy="220.8" r="0.5"/><circle class="hx-pt p2 tw" style="--d:-1.02s" cx="23.3" cy="629.5" r="1.2"/><circle class="hx-pt p3" cx="1443.9" cy="207.9" r="0.5"/><circle class="hx-pt p3" cx="487.8" cy="165.7" r="1.4"/><circle class="hx-pt p1" cx="1505.6" cy="513.4" r="1.5"/><circle class="hx-pt p3 tw" style="--d:-1.17s" cx="395" cy="822.1" r="1.4"/><circle class="hx-pt p3" cx="626.5" cy="457.3" r="0.6"/><circle class="hx-pt p2" cx="322.2" cy="541.1" r="1"/><circle class="hx-pt p3" cx="850.7" cy="387.3" r="1.1"/><circle class="hx-pt p3 tw" style="--d:-0.38s" cx="346.8" cy="640.4" r="1"/><circle class="hx-pt p2" cx="106.8" cy="319.3" r="0.6"/><circle class="hx-pt p1" cx="659.3" cy="362.3" r="0.5"/><circle class="hx-pt p3" cx="1520.3" cy="728.1" r="0.5"/><circle class="hx-pt p2 tw" style="--d:-2.90s" cx="976.3" cy="885.9" r="1.6"/><circle class="hx-pt p3" cx="277.6" cy="32.8" r="1.5"/><circle class="hx-pt p3" cx="279.5" cy="40" r="0.6"/><circle class="hx-pt p2" cx="198.4" cy="846.9" r="0.9"/><circle class="hx-pt p3 tw" style="--d:-3.03s" cx="1336.9" cy="81.1" r="1.1"/><circle class="hx-pt p1" cx="1509.8" cy="493.9" r="0.5"/><circle class="hx-pt p2" cx="1443.6" cy="577.7" r="1.1"/><circle class="hx-pt p3" cx="128.7" cy="400.2" r="0.5"/><circle class="hx-pt p3 tw" style="--d:-3.78s" cx="565" cy="194.5" r="1"/><circle class="hx-pt p2" cx="179" cy="368.7" r="0.5"/><circle class="hx-pt p3" cx="532.8" cy="385.5" r="1.1"/><circle class="hx-pt p3" cx="1127.6" cy="551.8" r="0.8"/><circle class="hx-pt p1 tw" style="--d:-1.53s" cx="17.3" cy="632.6" r="0.5"/><circle class="hx-pt p3" cx="983.3" cy="495.4" r="0.8"/><circle class="hx-pt p3" cx="71.4" cy="705" r="1"/><circle class="hx-pt p2" cx="527.5" cy="870.4" r="0.6"/><circle class="hx-pt p3 tw" style="--d:-0.19s" cx="1188.7" cy="517.3" r="0.6"/><circle class="hx-pt p3" cx="556" cy="187.7" r="0.8"/><circle class="hx-pt p2" cx="1570" cy="571.5" r="0.5"/><circle class="hx-pt p1" cx="1009.5" cy="134.8" r="0.8"/><circle class="hx-pt p3 tw" style="--d:-0.60s" cx="151.2" cy="241.9" r="0.9"/><circle class="hx-pt p2" cx="322.1" cy="71.7" r="1.5"/><circle class="hx-pt p3" cx="542.1" cy="195.3" r="0.8"/><circle class="hx-pt p3" cx="776.4" cy="930.1" r="0.8"/><circle class="hx-pt p2 tw" style="--d:-1.03s" cx="97.2" cy="829.4" r="0.8"/><circle class="hx-pt p3" cx="597.9" cy="561.5" r="0.7"/><circle class="hx-pt p1" cx="1227.7" cy="928.6" r="0.5"/><circle class="hx-pt p2" cx="1242.8" cy="377.4" r="0.6"/><circle class="hx-pt p3 tw" style="--d:-0.07s" cx="1507.1" cy="404" r="1.6"/><circle class="hx-pt p3" cx="1580.4" cy="167.1" r="0.5"/><circle class="hx-pt p2" cx="524" cy="638.3" r="0.5"/><circle class="hx-pt p3" cx="1127.7" cy="149" r="1.5"/><circle class="hx-pt p3 tw" style="--d:-0.67s" cx="431.7" cy="559.7" r="0.7"/><circle class="hx-pt p1" cx="274.4" cy="954.5" r="1.5"/><circle class="hx-pt p3" cx="724" cy="221.9" r="0.6"/><circle class="hx-pt p3" cx="844.8" cy="286.4" r="0.8"/><circle class="hx-pt p2 tw" style="--d:-1.77s" cx="31.5" cy="684.2" r="0.9"/><circle class="hx-pt p3" cx="649.1" cy="646.2" r="1.1"/><circle class="hx-pt p3" cx="302.7" cy="775.3" r="1.1"/><circle class="hx-pt p2" cx="260" cy="627.7" r="0.7"/><circle class="hx-pt p1 tw" style="--d:-3.50s" cx="1211.4" cy="322" r="0.6"/><circle class="hx-pt p3" cx="1522.3" cy="511.6" r="1.1"/><circle class="hx-pt p2" cx="887.2" cy="202.1" r="0.6"/><circle class="hx-pt p3" cx="1253.7" cy="586.3" r="1.2"/><circle class="hx-pt p3 tw" style="--d:-1.42s" cx="9.4" cy="138.1" r="0.8"/><circle class="hx-pt p2" cx="438" cy="381.3" r="0.5"/><circle class="hx-pt p3" cx="1309.1" cy="960.2" r="0.5"/><circle class="hx-pt p1" cx="1140.5" cy="612.9" r="0.5"/><circle class="hx-pt p2 tw" style="--d:-0.32s" cx="72.7" cy="93.1" r="0.7"/><circle class="hx-pt p3" cx="1395.8" cy="535.4" r="0.5"/><circle class="hx-pt p3" cx="272.9" cy="178.1" r="0.6"/><circle class="hx-pt p2" cx="945.9" cy="992.9" r="1.3"/><circle class="hx-pt p3 tw" style="--d:-2.73s" cx="1249.3" cy="138.6" r="1.1"/><circle class="hx-pt p3" cx="323.7" cy="679.2" r="0.7"/><circle class="hx-pt p1" cx="327.4" cy="48.4" r="1"/><circle class="hx-pt p3" cx="1047.6" cy="294.4" r="1.5"/><circle class="hx-pt p3 tw" style="--d:-3.23s" cx="408" cy="864.2" r="0.8"/><circle class="hx-pt p2" cx="461.8" cy="209.9" r="1.1"/><circle class="hx-pt p3" cx="724.8" cy="724.2" r="1.2"/><circle class="hx-pt p3" cx="410.1" cy="698.7" r="0.8"/><circle class="hx-pt p2 tw" style="--d:-0.33s" cx="979" cy="387.8" r="1.5"/><circle class="hx-pt p1" cx="513.8" cy="279.3" r="0.6"/><circle class="hx-pt p3" cx="876.2" cy="423.8" r="0.6"/><circle class="hx-pt p2" cx="1051.5" cy="94.7" r="1.4"/><circle class="hx-pt p3 tw" style="--d:-0.13s" cx="1315.1" cy="667.4" r="0.9"/><circle class="hx-pt p3" cx="122.6" cy="185.7" r="0.6"/><circle class="hx-pt p2" cx="320.8" cy="484.8" r="0.5"/><circle class="hx-pt p3" cx="169" cy="998.6" r="0.7"/><circle class="hx-pt p1 tw" style="--d:-2.97s" cx="1033.4" cy="396.1" r="0.9"/><circle class="hx-pt p2" cx="1135.4" cy="904.3" r="0.5"/><circle class="hx-pt p3" cx="593.4" cy="263.6" r="1.5"/><circle class="hx-pt p3" cx="293.2" cy="308.4" r="0.9"/><circle class="hx-pt p2 tw" style="--d:-3.44s" cx="1144.6" cy="906.8" r="0.5"/><circle class="hx-pt p3" cx="321.3" cy="652.3" r="1.1"/><circle class="hx-pt p3" cx="1300.4" cy="981.2" r="1.2"/><circle class="hx-pt p1" cx="830.6" cy="64.6" r="0.5"/><circle class="hx-pt p3 tw" style="--d:-1.50s" cx="1397.8" cy="775.6" r="0.5"/><circle class="hx-pt p3" cx="1089.2" cy="748.9" r="0.6"/><circle class="hx-pt p2" cx="1125.8" cy="142" r="0.5"/><circle class="hx-pt p3" cx="873.1" cy="667.5" r="0.6"/><circle class="hx-pt p3 tw" style="--d:-1.25s" cx="648.6" cy="336.3" r="0.8"/><circle class="hx-pt p2" cx="299.2" cy="573.2" r="0.5"/><circle class="hx-pt p1" cx="308.7" cy="482.2" r="1"/><circle class="hx-pt p3" cx="120.7" cy="449.6" r="0.7"/><circle class="hx-pt p2 tw" style="--d:-3.07s" cx="1595.9" cy="481.3" r="1.3"/><circle class="hx-pt p3" cx="649.8" cy="107.6" r="0.6"/><circle class="hx-pt p3" cx="1282.9" cy="863" r="0.5"/><circle class="hx-pt p2" cx="634.9" cy="153.3" r="0.5"/><circle class="hx-pt p3 tw" style="--d:-2.94s" cx="356" cy="330.7" r="1.3"/><circle class="hx-pt p1" cx="1034.2" cy="169.4" r="1.4"/><circle class="hx-pt p2" cx="1382.7" cy="963.3" r="1.1"/><circle class="hx-pt p3" cx="798.1" cy="507.3" r="1.1"/><circle class="hx-pt p3 tw" style="--d:-2.93s" cx="1583.3" cy="85.9" r="1.5"/><circle class="hx-pt p2" cx="744.1" cy="557.3" r="1.1"/><circle class="hx-pt p3" cx="892.6" cy="98.2" r="0.7"/><circle class="hx-pt p3" cx="641.8" cy="452.9" r="0.9"/><circle class="hx-pt p1 tw" style="--d:-1.63s" cx="1523.3" cy="608.9" r="0.6"/><circle class="hx-pt p3" cx="96.3" cy="759.7" r="1"/></svg><svg class="lw-sky lw-near" data-depth=".5" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g transform="rotate(-9 800 500)"><circle class="hx-pt p3 tw" style="--d:-1.11s" cx="1555.9" cy="618.6" r="0.5"/><circle class="hx-pt p2" cx="413.8" cy="604.5" r="0.4"/><circle class="hx-pt p2" cx="647.5" cy="616.4" r="0.6"/><circle class="hx-pt p1" cx="816.8" cy="628.3" r="1.2"/><circle class="hx-pt p3" cx="93.3" cy="611.8" r="0.4"/><circle class="hx-pt p2 tw" style="--d:-1.89s" cx="964.3" cy="617.7" r="0.4"/><circle class="hx-pt p1" cx="479.1" cy="617.8" r="0.4"/><circle class="hx-pt p2" cx="855.2" cy="613.1" r="0.4"/><circle class="hx-pt p2" cx="618.7" cy="631.1" r="0.5"/><circle class="hx-pt p1" cx="499.9" cy="599.8" r="0.4"/><circle class="hx-pt p2 tw" style="--d:-0.65s" cx="1288.5" cy="606.4" r="0.4"/><circle class="hx-pt p2" cx="425.2" cy="615.1" r="0.9"/><circle class="hx-pt p2" cx="1382.1" cy="619.8" r="0.4"/><circle class="hx-pt p2" cx="1402.3" cy="618.9" r="0.6"/><circle class="hx-pt p3" cx="1674.2" cy="611" r="0.4"/><circle class="hx-pt p1 tw" style="--d:-3.92s" cx="577.8" cy="629.7" r="0.7"/><circle class="hx-pt p2" cx="496.1" cy="616.4" r="0.4"/><circle class="hx-pt p2" cx="145" cy="620" r="0.4"/><circle class="hx-pt p2" cx="299" cy="609.3" r="0.4"/><circle class="hx-pt p2" cx="1231" cy="610.3" r="0.9"/><circle class="hx-pt p3 tw" style="--d:-0.09s" cx="76.5" cy="608.9" r="0.6"/><circle class="hx-pt p3" cx="-94.6" cy="614.4" r="1"/><circle class="hx-pt p2" cx="1113" cy="591.6" r="0.4"/><circle class="hx-pt p2" cx="1222.7" cy="595.4" r="0.4"/><circle class="hx-pt p1" cx="748" cy="604.2" r="0.7"/><circle class="hx-pt p2 tw" style="--d:-0.48s" cx="1007.6" cy="629.1" r="0.4"/><circle class="hx-pt p2" cx="672.3" cy="615.8" r="1"/><circle class="hx-pt p1" cx="965.6" cy="610.5" r="0.9"/><circle class="hx-pt p3" cx="110.4" cy="599.2" r="0.9"/><circle class="hx-pt p3" cx="1583.3" cy="607.1" r="0.7"/><circle class="hx-pt p1 tw" style="--d:-3.29s" cx="745.1" cy="614.1" r="0.4"/><circle class="hx-pt p2" cx="558.4" cy="631.9" r="0.5"/><circle class="hx-pt p2" cx="1258.3" cy="624.9" r="0.4"/><circle class="hx-pt p1" cx="580.2" cy="625.1" r="0.4"/><circle class="hx-pt p3" cx="1632.4" cy="610.2" r="1.1"/><circle class="hx-pt p2 tw" style="--d:-1.07s" cx="1013.7" cy="606.6" r="1.2"/><circle class="hx-pt p1" cx="1204" cy="619.8" r="0.6"/><circle class="hx-pt p2" cx="533.8" cy="620.3" r="0.5"/><circle class="hx-pt p2" cx="741.9" cy="627.1" r="0.5"/><circle class="hx-pt p2" cx="1405.8" cy="604.5" r="0.4"/><circle class="hx-pt p2 tw" style="--d:-0.03s" cx="176.7" cy="613.1" r="0.5"/><circle class="hx-pt p2" cx="1248.4" cy="611" r="0.9"/><circle class="hx-pt p2" cx="1327.6" cy="617.4" r="1"/><circle class="hx-pt p2" cx="716.3" cy="616.7" r="0.6"/><circle class="hx-pt p3" cx="1508.8" cy="622.6" r="0.4"/><circle class="hx-pt p3 tw" style="--d:-2.30s" cx="1484.9" cy="623.9" r="0.6"/><circle class="hx-pt p2" cx="1359.7" cy="621.5" r="0.6"/><circle class="hx-pt p3" cx="1605.4" cy="598.8" r="0.9"/><circle class="hx-pt p1" cx="794.2" cy="614.1" r="0.9"/><circle class="hx-pt p2" cx="1146.1" cy="607.2" r="1"/><circle class="hx-pt p3 tw" style="--d:-1.87s" cx="22.6" cy="618.5" r="0.4"/><circle class="hx-pt p1" cx="431.9" cy="615.1" r="0.4"/><circle class="hx-pt p2" cx="1394" cy="601.8" r="0.8"/><circle class="hx-pt p3" cx="1654.8" cy="612.7" r="0.8"/><circle class="hx-pt p3" cx="54.9" cy="610.9" r="0.4"/><circle class="hx-pt p2 tw" style="--d:-3.58s" cx="482.1" cy="588" r="0.4"/><circle class="hx-pt p2" cx="764.7" cy="610.4" r="1.1"/><circle class="hx-pt p3" cx="1639.2" cy="615.2" r="0.4"/><circle class="hx-pt p2" cx="876.6" cy="601.7" r="0.8"/><circle class="hx-pt p3" cx="21.6" cy="611.7" r="0.6"/><circle class="hx-pt p2 tw" style="--d:-1.57s" cx="1268.5" cy="614" r="1"/><circle class="hx-pt p2" cx="1438.6" cy="619.1" r="0.7"/><circle class="hx-pt p2" cx="476.1" cy="611.7" r="0.4"/><circle class="hx-pt p3" cx="-56.9" cy="618.9" r="0.4"/><circle class="hx-pt p2" cx="991.1" cy="625.1" r="1.2"/><circle class="hx-pt p2 tw" style="--d:-3.29s" cx="1380.4" cy="598" r="0.6"/><circle class="hx-pt p1" cx="989.4" cy="599.7" r="1.2"/><circle class="hx-pt p3" cx="1.5" cy="604.3" r="1.1"/><circle class="hx-pt p3" cx="1660.2" cy="621.6" r="0.4"/><circle class="hx-pt p3" cx="1693.8" cy="606.1" r="0.6"/><circle class="hx-pt p3 tw" style="--d:-2.02s" cx="103.6" cy="621.9" r="0.4"/><circle class="hx-pt p3" cx="-96.4" cy="614.8" r="0.7"/><circle class="hx-pt p3" cx="-9.8" cy="607.8" r="1.1"/><circle class="hx-pt p2" cx="1405.5" cy="604.1" r="0.4"/><circle class="hx-pt p2" cx="1367.7" cy="613.1" r="0.4"/><circle class="hx-pt p2 tw" style="--d:-3.46s" cx="1310.4" cy="626" r="0.5"/><circle class="hx-pt p2" cx="779" cy="617" r="0.5"/><circle class="hx-pt p2" cx="651.9" cy="590.8" r="1.2"/><circle class="hx-pt p1" cx="468.6" cy="604" r="0.5"/><circle class="hx-pt p3" cx="84.2" cy="605.9" r="0.9"/><circle class="hx-pt p2 tw" style="--d:-1.88s" cx="1091" cy="619.9" r="1.1"/><circle class="hx-pt p1" cx="904.6" cy="608.1" r="0.4"/><circle class="hx-pt p2" cx="987.6" cy="592.4" r="1"/><circle class="hx-pt p2" cx="795.1" cy="611.3" r="0.4"/><circle class="hx-pt p1" cx="697.7" cy="637.3" r="0.4"/><circle class="hx-pt p2 tw" style="--d:-0.57s" cx="922.1" cy="629.2" r="0.4"/><circle class="hx-pt p2" cx="1473.5" cy="615.1" r="0.4"/><circle class="hx-pt p1" cx="682.1" cy="627.4" r="1.1"/><circle class="hx-pt p2" cx="988.6" cy="597.5" r="0.4"/><circle class="hx-pt p2" cx="1182.1" cy="601" r="0.9"/><circle class="hx-pt p2 tw" style="--d:-0.25s" cx="263.3" cy="597.3" r="0.8"/><circle class="hx-pt p2" cx="868.5" cy="616.1" r="0.6"/><circle class="hx-pt p2" cx="1218.3" cy="621.7" r="1"/><circle class="hx-pt p1" cx="1015.4" cy="621.1" r="0.6"/><circle class="hx-pt p2" cx="361.3" cy="602.4" r="0.9"/><circle class="hx-pt p2 tw" style="--d:-2.01s" cx="1177.9" cy="617.4" r="1"/><circle class="hx-pt p3" cx="-84.1" cy="603.1" r="0.9"/><circle class="hx-pt p2" cx="1001" cy="583.9" r="0.8"/><circle class="hx-pt p2" cx="1359.3" cy="606.5" r="0.7"/><circle class="hx-pt p1" cx="585.7" cy="604.2" r="0.4"/><circle class="hx-pt p2 tw" style="--d:-2.57s" cx="1336.6" cy="592.1" r="0.6"/><circle class="hx-pt p2" cx="1471.9" cy="609.6" r="0.4"/><circle class="hx-pt p3" cx="-74.8" cy="609.2" r="0.4"/><circle class="hx-pt p3" cx="1697.9" cy="604.3" r="0.4"/><circle class="hx-pt p2" cx="1001.6" cy="614.4" r="0.4"/><circle class="hx-pt p3 tw" style="--d:-2.38s" cx="1508.4" cy="611" r="0.5"/><circle class="hx-pt p2" cx="1150.5" cy="626" r="0.5"/><circle class="hx-pt p2" cx="1168.9" cy="623.2" r="0.6"/><circle class="hx-pt p3" cx="-12.7" cy="612.8" r="0.8"/><circle class="hx-pt p2" cx="1292.6" cy="618.5" r="0.6"/><circle class="hx-pt p2 tw" style="--d:-3.83s" cx="574.3" cy="621.1" r="0.4"/><circle class="hx-pt p1" cx="1156.6" cy="612" r="0.5"/><circle class="hx-pt p2" cx="1206.6" cy="616.4" r="0.5"/><circle class="hx-pt p2" cx="646.3" cy="621.6" r="0.6"/><circle class="hx-pt p2" cx="1396.3" cy="610.6" r="1.2"/><circle class="hx-pt p3 tw" style="--d:-1.25s" cx="1688.2" cy="617.3" r="0.7"/><circle class="hx-pt p3" cx="-46.1" cy="618.7" r="1.1"/><circle class="hx-pt p2" cx="340.5" cy="618.8" r="0.4"/><circle class="hx-pt p3" cx="108.2" cy="604.3" r="0.4"/><circle class="hx-pt p2" cx="1174.9" cy="607.8" r="0.7"/><circle class="hx-pt p1 tw" style="--d:-2.69s" cx="639.9" cy="613.2" r="0.5"/><circle class="hx-pt p2" cx="868.8" cy="592.8" r="0.5"/><circle class="hx-pt p2" cx="1202" cy="597.6" r="0.4"/><circle class="hx-pt p1" cx="896" cy="607.8" r="0.6"/><circle class="hx-pt p3" cx="1593.2" cy="611.2" r="0.8"/><circle class="hx-pt p2 tw" style="--d:-3.27s" cx="410.4" cy="610.8" r="1.1"/><circle class="hx-pt p2" cx="239.7" cy="602.5" r="0.6"/><circle class="hx-pt p3" cx="-12.4" cy="604.2" r="0.6"/><circle class="hx-pt p3" cx="1680.1" cy="611.5" r="0.5"/><circle class="hx-pt p2" cx="1470.7" cy="613.7" r="0.5"/><circle class="hx-pt p2 tw" style="--d:-3.54s" cx="692.1" cy="637.7" r="1.1"/><circle class="hx-pt p2" cx="1107.6" cy="614" r="0.5"/><circle class="hx-pt p2" cx="264.1" cy="610.1" r="0.4"/><circle class="hx-pt p3" cx="13.2" cy="619.9" r="0.6"/><circle class="hx-pt p2" cx="970" cy="607" r="0.4"/><circle class="hx-pt p3 tw" style="--d:-0.65s" cx="-55.5" cy="607" r="0.7"/><circle class="hx-pt p2" cx="904.1" cy="595.7" r="0.4"/><circle class="hx-pt p3" cx="108.7" cy="598.5" r="0.4"/><circle class="hx-pt p3" cx="1502.7" cy="599.4" r="0.4"/><circle class="hx-pt p2" cx="928.4" cy="584.6" r="1.2"/><circle class="hx-pt p2 tw" style="--d:-4.00s" cx="299.6" cy="606.8" r="0.4"/><circle class="hx-pt p2" cx="1343.4" cy="620.9" r="1.1"/><circle class="hx-pt p3" cx="52.4" cy="615" r="0.5"/><circle class="hx-pt p2" cx="559.2" cy="629.5" r="0.5"/><circle class="hx-pt p1" cx="1043" cy="612.6" r="0.6"/><circle class="hx-pt p2 tw" style="--d:-1.85s" cx="877" cy="625.6" r="0.9"/><circle class="hx-pt p2" cx="734.8" cy="630" r="0.4"/><circle class="hx-pt p1" cx="1056.4" cy="604.2" r="0.4"/><circle class="hx-pt p3" cx="-58" cy="607.1" r="0.7"/><circle class="hx-pt p2" cx="477.9" cy="604.3" r="0.4"/><circle class="hx-pt p2 tw" style="--d:-2.61s" cx="1274.4" cy="611.8" r="1.1"/><circle class="hx-pt p2" cx="203.8" cy="599" r="0.4"/><circle class="hx-pt p2" cx="153.6" cy="609.7" r="0.8"/><circle class="hx-pt p1" cx="953" cy="624.4" r="0.6"/><circle class="hx-pt p3" cx="1614.7" cy="613.8" r="0.4"/><circle class="hx-pt p3 tw" style="--d:-1.34s" cx="22.4" cy="605.7" r="0.4"/><circle class="hx-pt p1" cx="900.5" cy="585.3" r="0.9"/><circle class="hx-pt p2" cx="1146.7" cy="599.5" r="0.5"/><circle class="hx-pt p2" cx="808" cy="609.7" r="0.5"/><circle class="hx-pt p1" cx="440.1" cy="626.2" r="0.7"/><circle class="hx-pt p2 tw" style="--d:-1.89s" cx="1432.2" cy="621.5" r="0.4"/><circle class="hx-pt p2" cx="738.3" cy="604.2" r="0.5"/><circle class="hx-pt p3" cx="12.4" cy="617.9" r="0.4"/><circle class="hx-pt p2" cx="475.3" cy="621.1" r="0.7"/><circle class="hx-pt p2" cx="713.4" cy="640.5" r="0.7"/><circle class="hx-pt p1 tw" style="--d:-2.01s" cx="714.3" cy="631.6" r="0.4"/><circle class="hx-pt p2" cx="1203.9" cy="601.3" r="0.5"/><circle class="hx-pt p3" cx="1647.3" cy="611.9" r="0.4"/><circle class="hx-pt p3" cx="1505.8" cy="610" r="0.4"/><circle class="hx-pt p2" cx="1316.4" cy="609.5" r="1"/><circle class="hx-pt p2 tw" style="--d:-2.28s" cx="1210.7" cy="605" r="0.7"/><circle class="hx-pt p3" cx="88.6" cy="603.9" r="1.1"/><circle class="hx-pt p3" cx="-29.3" cy="612.5" r="0.7"/><circle class="hx-pt p2" cx="734.8" cy="614" r="0.4"/><circle class="hx-pt p3" cx="87.7" cy="624.7" r="0.4"/><circle class="hx-pt p3 tw" style="--d:-2.51s" cx="61.5" cy="600" r="0.5"/><circle class="hx-pt p2" cx="213" cy="619.7" r="0.6"/><circle class="hx-pt p2" cx="1275.5" cy="600.8" r="0.5"/><circle class="hx-pt p2" cx="759.8" cy="621.6" r="0.7"/><circle class="hx-pt p3" cx="110.4" cy="619.2" r="0.4"/><circle class="hx-pt p1 tw" style="--d:-3.73s" cx="1241.2" cy="611.3" r="1.1"/><circle class="hx-pt p2" cx="842.3" cy="590.3" r="0.5"/><circle class="hx-pt p2" cx="1111.5" cy="625.8" r="0.6"/><circle class="hx-pt p2" cx="1255.4" cy="609.7" r="0.8"/><circle class="hx-pt p2" cx="140" cy="615.9" r="0.4"/><circle class="hx-pt p3 tw" style="--d:-1.28s" cx="30.6" cy="617.2" r="0.4"/><circle class="hx-pt p1" cx="1124.1" cy="609.2" r="0.6"/><circle class="hx-pt p2" cx="902.4" cy="606.1" r="0.4"/><circle class="hx-pt p2" cx="598.4" cy="591.1" r="0.4"/><circle class="hx-pt p1" cx="525.5" cy="603.8" r="0.4"/><circle class="hx-pt p2 tw" style="--d:-3.48s" cx="244.1" cy="614" r="1.1"/><circle class="hx-pt p2" cx="942.7" cy="613.4" r="0.5"/><circle class="hx-pt p3" cx="1551.7" cy="617.1" r="0.4"/><circle class="hx-pt p2" cx="421.1" cy="589.7" r="0.4"/><circle class="hx-pt p3" cx="13.1" cy="614.1" r="0.4"/><circle class="hx-pt p2 tw" style="--d:-0.22s" cx="177.9" cy="619.2" r="0.9"/><circle class="hx-pt p2" cx="1364.9" cy="607.6" r="1.1"/><circle class="hx-pt p2" cx="236.5" cy="612.1" r="0.6"/><circle class="hx-pt p1" cx="1248.2" cy="622.6" r="1.2"/><circle class="hx-pt p2" cx="523.7" cy="592.3" r="0.4"/><circle class="hx-pt p2 tw" style="--d:-0.24s" cx="1466.8" cy="615.8" r="1.1"/><circle class="hx-pt p3" cx="-40" cy="603.9" r="0.8"/><circle class="hx-pt p3" cx="1526.9" cy="607.7" r="1.1"/><circle class="hx-pt p2" cx="781" cy="615.3" r="0.4"/><circle class="hx-pt p1" cx="629.8" cy="629.9" r="0.4"/><circle class="hx-pt p2 tw" style="--d:-1.43s" cx="502.7" cy="610.6" r="0.8"/><circle class="hx-pt p2" cx="300.3" cy="612.8" r="0.6"/><circle class="hx-pt p1" cx="1026.2" cy="608.7" r="0.5"/><circle class="hx-pt p2" cx="1474.4" cy="615.3" r="0.8"/><circle class="hx-pt p2" cx="1162.2" cy="603.5" r="0.6"/><circle class="hx-pt p3 tw" style="--d:-3.87s" cx="39.1" cy="608.9" r="0.4"/><circle class="hx-pt p2" cx="1323.6" cy="613.1" r="0.6"/><circle class="hx-pt p2" cx="431.5" cy="620.8" r="0.4"/><circle class="hx-pt p3" cx="-6" cy="607.4" r="0.9"/><circle class="hx-pt p3" cx="-73.8" cy="602.6" r="0.7"/><circle class="hx-pt p2 tw" style="--d:-0.35s" cx="1206.3" cy="619" r="0.5"/><circle class="hx-pt p1" cx="586.9" cy="617.6" r="0.4"/><circle class="hx-pt p3" cx="1572" cy="618.8" r="0.5"/><circle class="hx-pt p3" cx="-29.6" cy="612.2" r="0.4"/><circle class="hx-pt p1" cx="1243.9" cy="602.5" r="0.6"/><circle class="hx-pt p3 tw" style="--d:-1.63s" cx="1676.7" cy="609.9" r="0.6"/><circle class="hx-pt p2" cx="353.1" cy="627" r="0.6"/><circle class="hx-pt p3" cx="1679.3" cy="609.7" r="1.1"/><circle class="hx-pt p2" cx="1232.8" cy="625" r="0.4"/><circle class="hx-pt p2" cx="175.2" cy="615.3" r="0.5"/><circle class="hx-pt p2 tw" style="--d:-3.21s" cx="1369.6" cy="616.3" r="0.6"/><circle class="hx-pt p2" cx="966.3" cy="613.4" r="0.7"/><circle class="hx-pt p2" cx="967.5" cy="620.2" r="1"/><circle class="hx-pt p1" cx="572.7" cy="617.9" r="0.4"/><circle class="hx-pt p3" cx="1512.5" cy="596.4" r="0.4"/><circle class="hx-pt p3 tw" style="--d:-1.99s" cx="-74.7" cy="607.6" r="0.6"/><circle class="hx-pt p1" cx="539.4" cy="609.4" r="0.4"/><circle class="hx-pt p2" cx="1051.2" cy="623.7" r="1"/><circle class="hx-pt p2" cx="548.6" cy="612.1" r="1.2"/><circle class="hx-pt p3" cx="1616" cy="611.5" r="1"/><circle class="hx-pt p3 tw" style="--d:-1.95s" cx="1602.8" cy="611.2" r="1"/><circle class="hx-pt p2" cx="769.5" cy="605.9" r="1.1"/><circle class="hx-pt p2" cx="203.2" cy="610" r="0.4"/><circle class="hx-pt p2" cx="1411.5" cy="608.8" r="0.4"/><circle class="hx-pt p2" cx="420.6" cy="605.3" r="0.5"/><circle class="hx-pt p1 tw" style="--d:-3.17s" cx="975.5" cy="615.9" r="0.8"/><circle class="hx-pt p2" cx="418.7" cy="601.6" r="0.4"/><circle class="hx-pt p2" cx="714" cy="631.3" r="0.6"/><circle class="hx-pt p3" cx="1535.5" cy="616.1" r="0.8"/><circle class="hx-pt p2" cx="1438.6" cy="619.1" r="0.4"/><circle class="hx-pt p2 tw" style="--d:-0.50s" cx="1376.5" cy="614.6" r="0.6"/><circle class="hx-pt p3" cx="1606.8" cy="610.7" r="1.1"/><circle class="hx-pt p2" cx="212.8" cy="600.9" r="1.1"/><circle class="hx-pt p2" cx="1389.6" cy="606.7" r="0.4"/><circle class="hx-pt p1" cx="1244.5" cy="613.4" r="1.2"/><circle class="hx-pt p2 tw" style="--d:-0.68s" cx="600.3" cy="613.7" r="0.5"/><circle class="hx-pt p2" cx="730.3" cy="590.7" r="1.1"/><circle class="hx-pt p1" cx="718.1" cy="617.4" r="0.4"/><circle class="hx-pt p2" cx="1029.3" cy="601.2" r="0.4"/><circle class="hx-pt p2" cx="1286.3" cy="613.7" r="0.7"/><circle class="hx-pt p1 tw" style="--d:-1.37s" cx="947.6" cy="613.4" r="0.9"/><circle class="hx-pt p2" cx="1458.9" cy="621.9" r="0.7"/><circle class="hx-pt p3" cx="1668.5" cy="614.2" r="1.2"/><circle class="hx-pt p1" cx="403.2" cy="603.9" r="0.9"/><circle class="hx-pt p2" cx="1335.3" cy="615.1" r="0.4"/><circle class="hx-pt p3 tw" style="--d:-2.10s" cx="1479.5" cy="597.6" r="0.4"/><circle class="hx-pt p1" cx="749.3" cy="610.6" r="0.8"/><circle class="hx-pt p2" cx="1297.3" cy="605.7" r="0.6"/><circle class="hx-pt p2" cx="1464.8" cy="618.3" r="0.4"/><circle class="hx-pt p3" cx="-69.1" cy="610.9" r="0.7"/><circle class="hx-pt p3 tw" style="--d:-0.51s" cx="1561.5" cy="607.9" r="0.9"/><circle class="hx-pt p2" cx="841.1" cy="605.3" r="1"/><circle class="hx-pt p1" cx="486.9" cy="599.9" r="1.2"/><circle class="hx-pt p3" cx="104.9" cy="610.7" r="0.4"/><circle class="hx-pt p3" cx="41" cy="607.1" r="0.7"/><circle class="hx-pt p3 tw" style="--d:-0.32s" cx="1476.5" cy="616.7" r="0.4"/><circle class="hx-pt p2" cx="283.8" cy="626.8" r="0.4"/><circle class="hx-pt p3" cx="1680.4" cy="612.7" r="0.4"/><circle class="hx-pt p1" cx="760.1" cy="589" r="0.4"/><circle class="hx-pt p2" cx="991.7" cy="606.5" r="0.4"/><circle class="hx-pt p2 tw" style="--d:-3.68s" cx="814.3" cy="585.4" r="0.4"/><circle class="hx-pt p1" cx="820.1" cy="634.6" r="0.8"/><circle class="hx-pt p2" cx="1301.6" cy="598.4" r="0.9"/><circle class="hx-pt p3" cx="1655.4" cy="609.4" r="0.4"/><circle class="hx-pt p2" cx="1439.4" cy="611.2" r="0.5"/><circle class="hx-pt p2 tw" style="--d:-0.44s" cx="1047.6" cy="635.8" r="0.5"/><circle class="hx-pt p2" cx="1446.9" cy="601.6" r="0.8"/><circle class="hx-pt p1" cx="828.5" cy="604.5" r="0.8"/><circle class="hx-pt p3" cx="1549.6" cy="607.3" r="0.4"/><circle class="hx-pt p2" cx="888.9" cy="613.2" r="0.4"/><circle class="hx-pt p1 tw" style="--d:-3.72s" cx="860.3" cy="614" r="0.4"/><circle class="hx-pt p3" cx="68.1" cy="606.5" r="0.4"/><circle class="hx-pt p3" cx="1568.5" cy="617.1" r="1"/><circle class="hx-pt p2" cx="1345.4" cy="615.7" r="0.5"/><circle class="hx-pt p3" cx="38.5" cy="610.3" r="0.8"/><circle class="hx-pt p2 tw" style="--d:-0.59s" cx="917.6" cy="622.6" r="0.4"/><circle class="hx-pt p3" cx="1493.3" cy="615" r="1"/><circle class="hx-pt p2" cx="951.1" cy="610.4" r="0.5"/><circle class="hx-pt p2" cx="1174.2" cy="624" r="0.5"/><circle class="hx-pt p1" cx="962.9" cy="618.9" r="0.4"/><circle class="hx-pt p2 tw" style="--d:-3.71s" cx="188.5" cy="622.9" r="0.9"/><circle class="hx-pt p2" cx="948.1" cy="597.9" r="0.5"/><circle class="hx-pt p3" cx="29.4" cy="613.9" r="0.4"/><circle class="hx-pt p2" cx="453.6" cy="602.5" r="0.6"/><circle class="hx-pt p2" cx="617" cy="611.6" r="0.4"/><circle class="hx-pt p1 tw" style="--d:-0.69s" cx="904.2" cy="624.9" r="0.4"/><circle class="hx-pt p3" cx="116.2" cy="601.2" r="0.9"/><circle class="hx-pt p2" cx="1433.7" cy="613.8" r="0.4"/><circle class="hx-pt p2" cx="1341.2" cy="604.6" r="0.6"/><circle class="hx-pt p2" cx="1432.9" cy="600.7" r="0.4"/><circle class="hx-pt p2 tw" style="--d:-2.47s" cx="583.8" cy="621.8" r="0.4"/><circle class="hx-pt p1" cx="998.2" cy="609.4" r="0.5"/><circle class="hx-pt p2" cx="1079.6" cy="609.1" r="0.6"/><circle class="hx-pt p2" cx="1194.1" cy="620.7" r="0.8"/><circle class="hx-pt p2" cx="1395.8" cy="606.7" r="0.4"/><circle class="hx-pt p2 tw" style="--d:-1.79s" cx="1186.3" cy="617.9" r="0.4"/><circle class="hx-pt p2" cx="1316.6" cy="627.8" r="0.5"/><circle class="hx-pt p1" cx="651.9" cy="607.2" r="0.4"/><circle class="hx-pt p2" cx="368.2" cy="609.5" r="0.6"/><circle class="hx-pt p2" cx="1235.6" cy="623.5" r="0.9"/><circle class="hx-pt p3 tw" style="--d:-1.99s" cx="1512" cy="598.8" r="0.6"/><circle class="hx-pt p2" cx="1206.4" cy="627.2" r="0.8"/><circle class="hx-pt p2" cx="566" cy="604.6" r="0.6"/><circle class="hx-pt p2" cx="259.5" cy="617.8" r="1.2"/><circle class="hx-pt p2" cx="543.8" cy="626.4" r="0.5"/></g><circle class="hx-pt p1 tw" style="--d:-1.06s" cx="919.5" cy="618.6" r="1"/><circle class="hx-pt p3" cx="932.1" cy="451.8" r="0.7"/><circle class="hx-pt p3" cx="433.4" cy="665.9" r="0.5"/><circle class="hx-pt p2" cx="301.6" cy="594.3" r="1.3"/><circle class="hx-pt p3 tw" style="--d:-3.12s" cx="696.4" cy="228.8" r="1.3"/><circle class="hx-pt p3" cx="1522.1" cy="234.1" r="0.8"/><circle class="hx-pt p2" cx="1055" cy="724.7" r="1"/><circle class="hx-pt p1" cx="871.7" cy="922.6" r="0.9"/><circle class="hx-pt p3 tw" style="--d:-2.10s" cx="723.5" cy="814.5" r="1.4"/><circle class="hx-pt p2" cx="738.8" cy="773.3" r="1.3"/><circle class="hx-pt p3" cx="1221" cy="548" r="0.5"/><circle class="hx-pt p3" cx="1134.5" cy="571.5" r="0.6"/><circle class="hx-pt p2 tw" style="--d:-1.36s" cx="673.9" cy="161.5" r="1.2"/><circle class="hx-pt p3" cx="1020.9" cy="76.1" r="0.6"/><circle class="hx-pt p1" cx="319.8" cy="532.5" r="0.5"/><circle class="hx-pt p2" cx="871.6" cy="558.8" r="1.2"/><circle class="hx-pt p3 tw" style="--d:-2.70s" cx="503.9" cy="755.4" r="0.6"/><circle class="hx-pt p3" cx="1221.9" cy="154.8" r="1.3"/><circle class="hx-pt p2" cx="949.8" cy="535.7" r="1.4"/><circle class="hx-pt p3" cx="1123.5" cy="910.4" r="1"/><circle class="hx-pt p3 tw" style="--d:-2.66s" cx="789.6" cy="892.4" r="0.6"/><circle class="hx-pt p1" cx="801.5" cy="557.6" r="0.6"/><circle class="hx-pt p3" cx="710.2" cy="549.2" r="0.6"/><circle class="hx-pt p3" cx="58.2" cy="989.3" r="0.6"/><circle class="hx-pt p2 tw" style="--d:-3.17s" cx="474.8" cy="404.9" r="1.4"/><circle class="hx-pt p3" cx="470.5" cy="307.1" r="1.4"/><circle class="hx-pt p3" cx="156.7" cy="793.8" r="0.6"/><circle class="hx-pt p2" cx="1178.1" cy="342.7" r="0.8"/><circle class="hx-pt p1 tw" style="--d:-3.57s" cx="599.4" cy="620.4" r="1"/><circle class="hx-pt p3" cx="1586.7" cy="670.2" r="0.5"/><circle class="hx-pt p2" cx="1418.2" cy="85.7" r="0.5"/><circle class="hx-pt p3" cx="358.9" cy="636.6" r="0.6"/><circle class="hx-pt p3 tw" style="--d:-1.81s" cx="1262.7" cy="949.8" r="1.2"/><circle class="hx-pt p2" cx="903.4" cy="813.6" r="1.4"/><circle class="hx-pt p3" cx="27.5" cy="242" r="0.6"/><circle class="hx-pt p1" cx="1595.9" cy="847.8" r="0.5"/></svg>
+  <div class="wrap lx-head lw-head">
+    <p class="eyebrow lx-eb rv" data-t="lab.workEyebrow">How does it work</p>
+    <h2 class="rv" id="workH2" data-t="lab.workH2">Clarity first.</h2>
+  </div>
+  <div class="wrap lw-body">
     <p class="sr" data-t="lab.diaAlt">Purpose, brand and documents, three planets on one orbit, the clarity line.</p>
-    <div class="lw-dia"><svg class="dia hx dia-w" viewBox="40 0 960 430" preserveAspectRatio="xMinYMid meet" data-speed="180" aria-hidden="true"><defs><radialGradient id="hxpg-w"><stop offset="0" stop-color="#E9BE80" stop-opacity=".5"/><stop offset=".38" stop-color="#BD9059" stop-opacity=".16"/><stop offset="1" stop-color="#BD9059" stop-opacity="0"/></radialGradient><linearGradient id="hxlf-w" gradientUnits="userSpaceOnUse" x1="248.9" y1="0" x2="430" y2="0"><stop offset="0" stop-color="#BD9059" stop-opacity=".72"/><stop offset="1" stop-color="#BD9059" stop-opacity=".1"/></linearGradient><path id="hxc-w" d="M270.4,405 A298,298 0 0 1 270.4,25"/><path id="hxb-w" d="M707.3,426 A394,394 0 0 1 707.3,4"/></defs><circle class="hx-pt p1 tw" style="--d:-3.90s" cx="307.4" cy="95.5" r="0.5"/><circle class="hx-pt p3" cx="450.1" cy="349.7" r="0.5"/><circle class="hx-pt p3" cx="333.1" cy="231" r="0.5"/><circle class="hx-pt p2" cx="908.3" cy="22.2" r="1.2"/><circle class="hx-pt p3 tw" style="--d:-3.29s" cx="637.6" cy="52.3" r="0.5"/><circle class="hx-pt p3" cx="911.3" cy="118.6" r="0.5"/><circle class="hx-pt p2" cx="704.3" cy="411.3" r="1"/><circle class="hx-pt p1" cx="166.7" cy="185.2" r="1.5"/><circle class="hx-pt p3 tw" style="--d:-2.68s" cx="852.6" cy="9.3" r="1"/><circle class="hx-pt p2" cx="107.8" cy="214.9" r="1.5"/><circle class="hx-pt p3" cx="323.4" cy="247" r="1.3"/><circle class="hx-pt p3" cx="754.6" cy="313.2" r="0.8"/><circle class="hx-pt p2 tw" style="--d:-2.79s" cx="651.2" cy="269.3" r="1.4"/><circle class="hx-pt p3" cx="178.2" cy="16.3" r="0.8"/><circle class="hx-pt p1" cx="111.9" cy="182.1" r="0.6"/><circle class="hx-pt p2" cx="249" cy="153.4" r="1"/><circle class="hx-pt p3 tw" style="--d:-1.28s" cx="516.8" cy="108.5" r="0.8"/><circle class="hx-pt p3" cx="469.8" cy="201" r="0.7"/><circle class="hx-pt p2" cx="202.3" cy="145.5" r="0.5"/><circle class="hx-pt p3" cx="77" cy="379.1" r="1.4"/><circle class="hx-pt p3 tw" style="--d:-2.33s" cx="181.2" cy="345.7" r="1.5"/><circle class="hx-pt p1" cx="641.3" cy="185.3" r="0.9"/><circle class="hx-pt p3" cx="800.1" cy="403.6" r="1.2"/><circle class="hx-pt p3" cx="235.1" cy="185.5" r="0.9"/><circle class="hx-pt p2 tw" style="--d:-2.48s" cx="218" cy="335.2" r="1.2"/><circle class="hx-pt p3" cx="144.5" cy="192.4" r="1.2"/><circle class="hx-pt p3" cx="993.1" cy="410.7" r="0.6"/><circle class="hx-pt p2" cx="120.4" cy="176.8" r="0.5"/><circle class="hx-pt p1 tw" style="--d:-3.37s" cx="812.5" cy="235.3" r="1.5"/><circle class="hx-pt p3" cx="418.6" cy="239.3" r="1.6"/><circle class="hx-pt p2" cx="765.7" cy="107.2" r="1"/><circle class="hx-pt p3" cx="846.6" cy="174.7" r="1.5"/><circle class="hx-pt p3 tw" style="--d:-2.32s" cx="523.9" cy="412.4" r="0.9"/><circle class="hx-pt p2" cx="198.1" cy="8.1" r="1"/><circle class="hx-pt p3" cx="420" cy="355.7" r="1"/><circle class="hx-pt p1" cx="708.9" cy="274.8" r="0.6"/><circle class="hx-pt p2 tw" style="--d:-3.85s" cx="935.2" cy="313" r="1.2"/><circle class="hx-pt p3" cx="182.7" cy="116.7" r="1.3"/><circle class="hx-pt p3" cx="689.6" cy="244.4" r="1.5"/><circle class="hx-pt p2" cx="393.5" cy="99.9" r="0.6"/><circle class="hx-pt p3 tw" style="--d:-1.11s" cx="401.4" cy="343.7" r="0.5"/><circle class="hx-pt p3" cx="685.5" cy="193" r="1.3"/><circle class="hx-pt p1" cx="128.9" cy="248.5" r="0.7"/><circle class="hx-pt p3" cx="103.5" cy="134.1" r="0.5"/><circle class="hx-pt p3 tw" style="--d:-3.95s" cx="276.8" cy="71.7" r="0.6"/><circle class="hx-pt p2" cx="442.2" cy="372" r="1.4"/><circle class="hx-pt p3" cx="337.7" cy="290.1" r="1.1"/><circle class="hx-pt p3" cx="401.4" cy="297.1" r="0.5"/><circle class="hx-pt p2 tw" style="--d:-3.79s" cx="429.8" cy="123.2" r="0.7"/><circle class="hx-pt p1" cx="630.6" cy="99.3" r="1.3"/><circle class="hx-pt p3" cx="344.5" cy="69.8" r="1.3"/><circle class="hx-pt p2" cx="541.4" cy="318.8" r="0.6"/><circle class="hx-pt p3 tw" style="--d:-3.04s" cx="623.1" cy="23" r="1.1"/><circle class="hx-pt p3" cx="612.6" cy="132.6" r="0.7"/><circle class="hx-pt p2" cx="868.4" cy="125.2" r="0.7"/><circle class="hx-pt p3" cx="728.6" cy="245.3" r="0.7"/><circle class="hx-pt p1 tw" style="--d:-1.91s" cx="160.1" cy="14.1" r="0.6"/><circle class="hx-pt p2" cx="638.5" cy="294.4" r="0.9"/><circle class="hx-pt p3" cx="554.3" cy="351" r="1"/><circle class="hx-pt p3" cx="998.6" cy="399.6" r="0.5"/><circle class="hx-pt p2 tw" style="--d:-2.57s" cx="394.6" cy="186.2" r="0.6"/><circle class="hx-pt p3" cx="101.6" cy="367.6" r="0.5"/><circle class="hx-pt p3" cx="899.9" cy="19.8" r="0.5"/><circle class="hx-pt p1" cx="959.3" cy="246.6" r="0.5"/><circle class="hx-pt p3 tw" style="--d:-0.46s" cx="858.6" cy="363.9" r="1"/><circle class="hx-pt p3" cx="803.9" cy="230.8" r="1.3"/><circle class="hx-pt p2" cx="375.5" cy="117.3" r="1"/><circle class="hx-pt p3" cx="848.3" cy="367.8" r="1.6"/><circle class="hx-pt p3 tw" style="--d:-2.25s" cx="783.8" cy="90.5" r="1.5"/><circle class="hx-pt p2" cx="826.1" cy="359.8" r="0.8"/><circle class="hx-pt p1" cx="85.9" cy="268.7" r="0.9"/><circle class="hx-pt p3" cx="346.6" cy="66.4" r="1.4"/><circle class="hx-pt p2 tw" style="--d:-2.24s" cx="538.3" cy="243.9" r="0.5"/><circle class="hx-pt p3" cx="827.3" cy="320.8" r="0.5"/><circle class="hx-pt p3" cx="921.4" cy="311.6" r="0.7"/><circle class="hx-pt p2" cx="432.9" cy="109" r="0.8"/><circle class="hx-pt p3 tw" style="--d:-2.57s" cx="561" cy="98.4" r="0.6"/><circle class="hx-pt p1" cx="803" cy="90.8" r="1.4"/><circle class="hx-pt p2" cx="426.5" cy="230" r="1.2"/><circle class="hx-pt p3" cx="507.6" cy="78.1" r="1.5"/><circle class="hx-pt p3 tw" style="--d:-0.30s" cx="72.3" cy="364.8" r="1.3"/><circle class="hx-pt p2" cx="481.8" cy="15.7" r="0.6"/><circle class="hx-pt p3" cx="780.4" cy="106.9" r="0.6"/><circle class="hx-pt p3" cx="627.4" cy="219.9" r="0.9"/><circle class="hx-pt p1 tw" style="--d:-0.41s" cx="356.1" cy="60.5" r="0.6"/><circle class="hx-pt p3" cx="608.7" cy="344" r="1.5"/><circle class="hx-pt p3" cx="924.5" cy="355.8" r="0.5"/><circle class="hx-pt p2" cx="511.7" cy="128.3" r="0.8"/><circle class="hx-pt p3 tw" style="--d:-3.70s" cx="482.3" cy="337.7" r="1.3"/><circle class="hx-pt p3" cx="120" cy="166.4" r="0.5"/><circle class="hx-pt p3 tw" style="--d:-1.11s" cx="923.2" cy="316.5" r="0.5"/><circle class="hx-pt p2" cx="314" cy="312.4" r="0.4"/><circle class="hx-pt p2" cx="438.7" cy="315.9" r="0.6"/><circle class="hx-pt p1" cx="529" cy="319.4" r="1.2"/><circle class="hx-pt p3" cx="143.1" cy="314.5" r="0.4"/><circle class="hx-pt p2 tw" style="--d:-1.89s" cx="607.6" cy="316.3" r="0.4"/><circle class="hx-pt p1" cx="348.9" cy="316.3" r="0.4"/><circle class="hx-pt p2" cx="549.4" cy="314.9" r="0.4"/><circle class="hx-pt p2" cx="423.3" cy="320.2" r="0.5"/><circle class="hx-pt p1" cx="359.9" cy="311" r="0.4"/><circle class="hx-pt p2 tw" style="--d:-0.65s" cx="780.5" cy="312.9" r="0.4"/><circle class="hx-pt p2" cx="320.1" cy="315.5" r="0.9"/><circle class="hx-pt p2" cx="830.5" cy="316.9" r="0.4"/><circle class="hx-pt p2" cx="841.2" cy="316.6" r="0.6"/><circle class="hx-pt p3" cx="986.2" cy="314.3" r="0.4"/><circle class="hx-pt p1 tw" style="--d:-3.92s" cx="401.5" cy="319.8" r="0.7"/><circle class="hx-pt p2" cx="357.9" cy="315.9" r="0.4"/><circle class="hx-pt p2" cx="170.7" cy="316.9" r="0.4"/><circle class="hx-pt p2" cx="252.8" cy="313.8" r="0.4"/><circle class="hx-pt p2" cx="749.9" cy="314.1" r="0.9"/><circle class="hx-pt p3 tw" style="--d:-0.09s" cx="134.1" cy="313.7" r="0.6"/><circle class="hx-pt p3" cx="42.9" cy="315.3" r="1"/><circle class="hx-pt p2" cx="686.9" cy="308.6" r="0.4"/><circle class="hx-pt p2" cx="745.5" cy="309.7" r="0.4"/><circle class="hx-pt p1" cx="492.3" cy="312.3" r="0.7"/><circle class="hx-pt p2 tw" style="--d:-0.48s" cx="630.7" cy="319.6" r="0.4"/><circle class="hx-pt p2" cx="451.9" cy="315.7" r="1"/><circle class="hx-pt p1" cx="608.3" cy="314.2" r="0.9"/><circle class="hx-pt p3" cx="152.2" cy="310.8" r="0.9"/><circle class="hx-pt p3" cx="937.8" cy="313.1" r="0.7"/><circle class="hx-pt p1 tw" style="--d:-3.29s" cx="490.7" cy="315.2" r="0.4"/><circle class="hx-pt p2" cx="391.2" cy="320.4" r="0.5"/><circle class="hx-pt p2" cx="764.4" cy="318.4" r="0.4"/><circle class="hx-pt p1" cx="402.8" cy="318.5" r="0.4"/><circle class="hx-pt p3" cx="964" cy="314" r="1.1"/><circle class="hx-pt p2 tw" style="--d:-1.07s" cx="634" cy="313" r="1.2"/><circle class="hx-pt p1" cx="735.5" cy="316.9" r="0.6"/><circle class="hx-pt p2" cx="378" cy="317" r="0.5"/><circle class="hx-pt p2" cx="489" cy="319" r="0.5"/><circle class="hx-pt p2" cx="843.1" cy="312.4" r="0.4"/><circle class="hx-pt p2 tw" style="--d:-0.03s" cx="187.6" cy="314.9" r="0.5"/><circle class="hx-pt p2" cx="759.1" cy="314.3" r="0.9"/><circle class="hx-pt p2" cx="801.4" cy="316.2" r="1"/><circle class="hx-pt p2" cx="475.4" cy="316" r="0.6"/><circle class="hx-pt p3" cx="898" cy="317.7" r="0.4"/><circle class="hx-pt p3 tw" style="--d:-2.30s" cx="885.3" cy="318.1" r="0.6"/><circle class="hx-pt p2" cx="818.5" cy="317.4" r="0.6"/><circle class="hx-pt p3" cx="949.6" cy="310.7" r="0.9"/><circle class="hx-pt p1" cx="516.9" cy="315.2" r="0.9"/><circle class="hx-pt p2" cx="704.6" cy="313.2" r="1"/><circle class="hx-pt p3 tw" style="--d:-1.87s" cx="105.4" cy="316.5" r="0.4"/><circle class="hx-pt p1" cx="323.7" cy="315.5" r="0.4"/><circle class="hx-pt p2" cx="836.8" cy="311.6" r="0.8"/><circle class="hx-pt p3" cx="975.9" cy="314.8" r="0.8"/><circle class="hx-pt p3" cx="122.6" cy="314.3" r="0.4"/><circle class="hx-pt p2 tw" style="--d:-3.58s" cx="350.5" cy="307.5" r="0.4"/><circle class="hx-pt p2" cx="501.2" cy="314.1" r="1.1"/><circle class="hx-pt p3" cx="967.6" cy="315.5" r="0.4"/><circle class="hx-pt p2" cx="560.9" cy="311.5" r="0.8"/><circle class="hx-pt p3" cx="104.9" cy="314.5" r="0.6"/><circle class="hx-pt p2 tw" style="--d:-1.57s" cx="769.9" cy="315.2" r="1"/><circle class="hx-pt p2" cx="860.6" cy="316.7" r="0.7"/><circle class="hx-pt p2" cx="347.3" cy="314.5" r="0.4"/><circle class="hx-pt p3" cx="63" cy="316.6" r="0.4"/><circle class="hx-pt p2" cx="621.9" cy="318.4" r="1.2"/><circle class="hx-pt p2 tw" style="--d:-3.29s" cx="829.5" cy="310.5" r="0.6"/><circle class="hx-pt p1" cx="621" cy="311" r="1.2"/><circle class="hx-pt p3" cx="94.1" cy="312.3" r="1.1"/><circle class="hx-pt p3" cx="978.8" cy="317.4" r="0.4"/><circle class="hx-pt p3" cx="996.7" cy="312.9" r="0.6"/><circle class="hx-pt p3 tw" style="--d:-2.02s" cx="148.6" cy="317.5" r="0.4"/><circle class="hx-pt p3" cx="41.9" cy="315.4" r="0.7"/><circle class="hx-pt p3" cx="88.1" cy="313.4" r="1.1"/><circle class="hx-pt p2" cx="842.9" cy="312.3" r="0.4"/><circle class="hx-pt p2" cx="822.8" cy="314.9" r="0.4"/><circle class="hx-pt p2 tw" style="--d:-3.46s" cx="792.2" cy="318.7" r="0.5"/><circle class="hx-pt p2" cx="508.8" cy="316" r="0.5"/><circle class="hx-pt p2" cx="441" cy="308.3" r="1.2"/><circle class="hx-pt p1" cx="343.2" cy="312.2" r="0.5"/><circle class="hx-pt p3" cx="138.3" cy="312.8" r="0.9"/><circle class="hx-pt p2 tw" style="--d:-1.88s" cx="675.2" cy="316.9" r="1.1"/><circle class="hx-pt p1" cx="575.8" cy="313.4" r="0.4"/><circle class="hx-pt p2" cx="620" cy="308.8" r="1"/><circle class="hx-pt p2" cx="517.4" cy="314.4" r="0.4"/><circle class="hx-pt p1" cx="465.4" cy="322" r="0.4"/><circle class="hx-pt p2 tw" style="--d:-0.57s" cx="585.1" cy="319.7" r="0.4"/><circle class="hx-pt p2" cx="879.2" cy="315.5" r="0.4"/><circle class="hx-pt p1" cx="457.1" cy="319.1" r="1.1"/><circle class="hx-pt p2" cx="620.6" cy="310.3" r="0.4"/><circle class="hx-pt p2" cx="723.8" cy="311.4" r="0.9"/><circle class="hx-pt p2 tw" style="--d:-0.25s" cx="233.8" cy="310.3" r="0.8"/><circle class="hx-pt p2" cx="556.5" cy="315.8" r="0.6"/><circle class="hx-pt p2" cx="743.1" cy="317.4" r="1"/><circle class="hx-pt p1" cx="634.9" cy="317.3" r="0.6"/><circle class="hx-pt p2" cx="286" cy="311.8" r="0.9"/><circle class="hx-pt p2 tw" style="--d:-2.01s" cx="721.6" cy="316.2" r="1"/><circle class="hx-pt p3" cx="48.5" cy="312" r="0.9"/><circle class="hx-pt p2" cx="627.2" cy="306.3" r="0.8"/><circle class="hx-pt p2" cx="818.3" cy="313" r="0.7"/><circle class="hx-pt p1" cx="405.7" cy="312.3" r="0.4"/><circle class="hx-pt p2 tw" style="--d:-2.57s" cx="806.2" cy="308.7" r="0.6"/><circle class="hx-pt p2" cx="878.4" cy="313.9" r="0.4"/><circle class="hx-pt p3" cx="53.5" cy="313.8" r="0.4"/><circle class="hx-pt p3" cx="998.9" cy="312.3" r="0.4"/><circle class="hx-pt p2" cx="627.5" cy="315.3" r="0.4"/><circle class="hx-pt p3 tw" style="--d:-2.38s" cx="897.8" cy="314.3" r="0.5"/><circle class="hx-pt p2" cx="707" cy="318.7" r="0.5"/><circle class="hx-pt p2" cx="716.7" cy="317.9" r="0.6"/><circle class="hx-pt p3" cx="86.6" cy="314.8" r="0.8"/><circle class="hx-pt p2" cx="782.7" cy="316.5" r="0.6"/><circle class="hx-pt p2 tw" style="--d:-3.83s" cx="399.6" cy="317.3" r="0.4"/><circle class="hx-pt p1" cx="710.2" cy="314.6" r="0.5"/><circle class="hx-pt p2" cx="736.9" cy="315.9" r="0.5"/><circle class="hx-pt p2" cx="438" cy="317.4" r="0.6"/><circle class="hx-pt p2" cx="838" cy="314.2" r="1.2"/><circle class="hx-pt p3 tw" style="--d:-1.25s" cx="993.7" cy="316.1" r="0.7"/><circle class="hx-pt p3" cx="68.8" cy="316.6" r="1.1"/><circle class="hx-pt p2" cx="274.9" cy="316.6" r="0.4"/><circle class="hx-pt p3" cx="151.1" cy="312.3" r="0.4"/><circle class="hx-pt p2" cx="720" cy="313.4" r="0.7"/><circle class="hx-pt p1 tw" style="--d:-2.69s" cx="434.6" cy="314.9" r="0.5"/><circle class="hx-pt p2" cx="556.7" cy="308.9" r="0.5"/><circle class="hx-pt p2" cx="734.4" cy="310.4" r="0.4"/><circle class="hx-pt p1" cx="571.2" cy="313.3" r="0.6"/><circle class="hx-pt p3" cx="943" cy="314.4" r="0.8"/><circle class="hx-pt p2 tw" style="--d:-3.27s" cx="312.2" cy="314.2" r="1.1"/><circle class="hx-pt p2" cx="221.2" cy="311.8" r="0.6"/><circle class="hx-pt p3" cx="86.7" cy="312.3" r="0.6"/><circle class="hx-pt p3" cx="989.4" cy="314.4" r="0.5"/><circle class="hx-pt p2" cx="877.7" cy="315.1" r="0.5"/><circle class="hx-pt p2 tw" style="--d:-3.54s" cx="462.5" cy="322.2" r="1.1"/><circle class="hx-pt p2" cx="684" cy="315.2" r="0.5"/><circle class="hx-pt p2" cx="234.2" cy="314" r="0.4"/><circle class="hx-pt p3" cx="100.4" cy="316.9" r="0.6"/><circle class="hx-pt p2" cx="610.7" cy="313.1" r="0.4"/><circle class="hx-pt p3 tw" style="--d:-0.65s" cx="63.7" cy="313.1" r="0.7"/><circle class="hx-pt p2" cx="575.5" cy="309.8" r="0.4"/><circle class="hx-pt p3" cx="151.3" cy="310.6" r="0.4"/><circle class="hx-pt p3" cx="894.8" cy="310.9" r="0.4"/><circle class="hx-pt p2" cx="588.5" cy="306.5" r="1.2"/><circle class="hx-pt p2 tw" style="--d:-4.00s" cx="253.1" cy="313.1" r="0.4"/><circle class="hx-pt p2" cx="809.8" cy="317.2" r="1.1"/><circle class="hx-pt p3" cx="121.3" cy="315.5" r="0.5"/><circle class="hx-pt p2" cx="391.6" cy="319.7" r="0.5"/><circle class="hx-pt p1" cx="649.6" cy="314.8" r="0.6"/><circle class="hx-pt p2 tw" style="--d:-1.85s" cx="561.1" cy="318.6" r="0.9"/><circle class="hx-pt p2" cx="485.2" cy="319.9" r="0.4"/><circle class="hx-pt p1" cx="656.7" cy="312.3" r="0.4"/><circle class="hx-pt p3" cx="62.4" cy="313.1" r="0.7"/><circle class="hx-pt p2" cx="348.2" cy="312.3" r="0.4"/><circle class="hx-pt p2 tw" style="--d:-2.61s" cx="773" cy="314.5" r="1.1"/><circle class="hx-pt p2" cx="202" cy="310.8" r="0.4"/><circle class="hx-pt p2" cx="175.3" cy="313.9" r="0.8"/><circle class="hx-pt p1" cx="601.6" cy="318.2" r="0.6"/><circle class="hx-pt p3" cx="954.5" cy="315.1" r="0.4"/><circle class="hx-pt p3 tw" style="--d:-1.34s" cx="105.3" cy="312.7" r="0.4"/><circle class="hx-pt p1" cx="573.6" cy="306.7" r="0.9"/><circle class="hx-pt p2" cx="704.9" cy="310.9" r="0.5"/><circle class="hx-pt p2" cx="524.2" cy="313.9" r="0.5"/><circle class="hx-pt p1" cx="328.1" cy="318.8" r="0.7"/><circle class="hx-pt p2 tw" style="--d:-1.89s" cx="857.2" cy="317.4" r="0.4"/><circle class="hx-pt p2" cx="487.1" cy="312.3" r="0.5"/><circle class="hx-pt p3" cx="99.9" cy="316.3" r="0.4"/><circle class="hx-pt p2" cx="346.8" cy="317.3" r="0.7"/><circle class="hx-pt p2" cx="473.8" cy="323" r="0.7"/><circle class="hx-pt p1 tw" style="--d:-2.01s" cx="474.3" cy="320.4" r="0.4"/><circle class="hx-pt p2" cx="735.4" cy="311.4" r="0.5"/><circle class="hx-pt p3" cx="971.9" cy="314.6" r="0.4"/><circle class="hx-pt p3" cx="896.5" cy="314" r="0.4"/><circle class="hx-pt p2" cx="795.4" cy="313.9" r="1"/><circle class="hx-pt p2 tw" style="--d:-2.28s" cx="739" cy="312.5" r="0.7"/><circle class="hx-pt p3" cx="140.6" cy="312.2" r="1.1"/><circle class="hx-pt p3" cx="77.7" cy="314.7" r="0.7"/><circle class="hx-pt p2" cx="485.2" cy="315.2" r="0.4"/><circle class="hx-pt p3" cx="140.1" cy="318.3" r="0.4"/><circle class="hx-pt p3 tw" style="--d:-2.51s" cx="126.1" cy="311.1" r="0.5"/><circle class="hx-pt p2" cx="207" cy="316.9" r="0.6"/><circle class="hx-pt p2" cx="773.6" cy="311.3" r="0.5"/><circle class="hx-pt p2" cx="498.6" cy="317.4" r="0.7"/><circle class="hx-pt p3" cx="152.2" cy="316.7" r="0.4"/><circle class="hx-pt p1 tw" style="--d:-3.73s" cx="755.3" cy="314.4" r="1.1"/><circle class="hx-pt p2" cx="542.6" cy="308.2" r="0.5"/><circle class="hx-pt p2" cx="686.2" cy="318.7" r="0.6"/><circle class="hx-pt p2" cx="762.9" cy="313.9" r="0.8"/><circle class="hx-pt p2" cx="168" cy="315.7" r="0.4"/><circle class="hx-pt p3 tw" style="--d:-1.28s" cx="109.7" cy="316.1" r="0.4"/><circle class="hx-pt p1" cx="692.9" cy="313.8" r="0.6"/><circle class="hx-pt p2" cx="574.6" cy="312.9" r="0.4"/><circle class="hx-pt p2" cx="412.5" cy="308.4" r="0.4"/><circle class="hx-pt p1" cx="373.6" cy="312.2" r="0.4"/><g class="hx-ruler" data-cx="1040" data-cy="215"><path class="hx-rd" d="M690.5,-1.3 A411,411 0 0 0 690.5,431.3"/><path class="hx-rt" d="M666.5,18.5 L657.7,13.9 M658.9,33.8 L655.7,32.3 M651.9,49.3 L648.7,47.9 M645.5,65.1 L642.3,63.8 M639.8,81.1 L634.1,79.2 M634.7,97.4 L631.4,96.4 M630.3,113.8 L626.9,113 M626.6,130.4 L623.1,129.7 M623.5,147.2 L613.6,145.6 M621.1,164 L617.6,163.6 M619.4,181 L615.9,180.7 M618.3,198 L614.8,197.8 M618,215 L612,215 M618.3,232 L614.8,232.2 M619.4,249 L615.9,249.3 M621.1,266 L617.6,266.4 M623.5,282.8 L613.6,284.4 M626.6,299.6 L623.1,300.3 M630.3,316.2 L626.9,317 M634.7,332.6 L631.4,333.6 M639.8,348.9 L634.1,350.8 M645.5,364.9 L642.3,366.2 M651.9,380.7 L648.7,382.1 M658.9,396.2 L655.7,397.7 M666.5,411.5 L657.7,416.1 M674.7,426.4 L671.7,428.1"/><path class="hx-ds" d="M627.1,435.2 l-1.8,3 M606.2,388.7 l3.4,-0.6 M633,398.3 l1.9,6.3 M619.3,61.9 l0.6,5.1 M596.9,367.2 l6.1,0.7 M616.4,366 l4.1,1.9 M599.3,126.8 l-5.1,-3.1 M639.9,9.3 l2.3,-2.3 M589.3,128.6 l-6,-2.1 M642.8,-15.8 l6,3.1 M616.4,30.5 l-2.7,-2.3 M573.6,197.4 l0.7,6.6 M628.5,6.6 l-3.4,0.1 M571.3,200 l3.6,3.6 M590.6,302.6 l1.5,6.5 M585.2,122.3 l-3.1,-4.3 M589.7,195.3 l-5.8,-0.3 M569.9,232.4 l6.3,-0.1 M636.9,443.9 l-0.5,-5.9 M615.1,17 l3.4,-6 M631.4,0.1 l3.9,-0.3 M576.3,151.1 l0.7,5.7"/><text class="hx-rn" x="651.5" y="13" font-size="6.5" text-anchor="middle" transform="rotate(-62.3 651.5 10.6)">120</text><text class="hx-rn" x="606.7" y="146.8" font-size="6.5" text-anchor="middle" transform="rotate(-80.8 606.7 144.4)">135</text><text class="hx-rn" x="606.7" y="287.9" font-size="6.5" text-anchor="middle" transform="rotate(-99.2 606.7 285.6)">150</text><text class="hx-rn" x="651.5" y="421.7" font-size="6.5" text-anchor="middle" transform="rotate(-117.7 651.5 419.4)">165</text></g><path class="hx-arc" d="M681.6,-4 A420,420 0 0 0 681.6,434"/><path class="hx-arc-hot" d="M277.8,350 H642.3 A420,420 0 0 1 642.3,80 H277.8"/><path class="hx-run" data-run="arc" d="M277.8,350 H642.3 A420,420 0 0 1 642.3,80 H277.8"/><text class="hx-ot hx-vb" font-size="7.5"><textPath href="#hxb-w" startOffset="290.5" text-anchor="middle" data-t="lab.hBeauty">Beauty line</textPath></text><text class="hx-at" font-size="7.5"><textPath href="#hxb-w" startOffset="154.8" text-anchor="middle" data-t="lab.hArc">Few see this line</textPath></text><line class="hx-scan" x1="60" x2="600" y1="0" y2="0"/><path class="hx-orb" d="M359.9,-4 A260,260 0 0 0 359.9,434"/><path class="hx-tk" d="M339.9,6.3 L337.8,3.6 M330.9,13.5 L325.8,7.4 M322.3,21.1 L320,18.5 M314,29 L311.6,26.6 M306.1,37.3 L303.5,35 M298.5,45.9 L292.4,40.8 M291.3,54.9 L288.6,52.8 M261.6,103.9 L258.5,102.4 M257,114.4 L253.8,113 M252.9,125 L245.3,122.3 M249.2,135.9 L245.8,134.9 M246,146.9 L242.6,146 M243.2,158.1 L239.8,157.3 M241,169.3 L233.1,167.9 M239.3,180.7 L235.8,180.2 M239.3,249.3 L235.8,249.8 M241,260.7 L233.1,262.1 M243.2,271.9 L239.8,272.7 M246,283.1 L242.6,284 M249.2,294.1 L245.8,295.1 M252.9,305 L245.3,307.7 M257,315.6 L253.8,317 M261.6,326.1 L258.5,327.6 M291.3,375.1 L288.6,377.2 M298.5,384.1 L292.4,389.2 M306.1,392.7 L303.5,395 M314,401 L311.6,403.4 M322.3,408.9 L320,411.5 M330.9,416.5 L325.8,422.6 M339.9,423.7 L337.8,426.4"/><text class="hx-ot hx-vc" font-size="7.5"><textPath href="#hxc-w" startOffset="50%" text-anchor="middle" data-t="lab.hClarity">Clarity line</textPath></text><g class="hx-step" data-step="1" data-at="0.0"><path class="hx-ld" d="M306.8,80 H683 Q690,80 694.9,75.1 L729.1,40.9 Q734,36 741,36 H796"/><path class="hx-hot" d="M306.8,80 H683 Q690,80 694.9,75.1 L729.1,40.9 Q734,36 741,36 H796"/><text class="hx-mi" x="308.8" y="75" font-size="7.5">01</text><circle class="hx-dt" cx="309.8" cy="88" r=".9"/><circle class="hx-dt" cx="313.8" cy="88" r=".9"/><circle class="hx-dt" cx="317.8" cy="88" r=".9"/><circle class="hx-dt" cx="321.8" cy="88" r=".9"/><circle class="hx-dt" cx="325.8" cy="88" r=".9"/><circle class="hx-dt" cx="329.8" cy="88" r=".9"/><path class="hx-seg" d="M628.3,80 H658.3"/><rect class="hx-br" x="800" y="26" width="2.5" height="20"/><rect class="hx-bx" x="810" y="32" width="8" height="8"/><rect class="hx-bd" x="812.8" y="34.8" width="2.5" height="2.5"/><g class="hx-fl" style="--fd:11s"><text class="hx-nm" x="828" y="33" font-size="14" data-t="lab.hP">Purpose</text><text class="hx-sb" x="828" y="49" font-size="10.5" data-t="lab.hPs">Never money</text><circle class="hx-gd" cx="829" cy="59" r=".8"/><circle class="hx-gd" cx="834" cy="59" r=".8"/><circle class="hx-gd" cx="839" cy="59" r=".8"/><circle class="hx-gd" cx="844" cy="59" r=".8"/><circle class="hx-gd" cx="849" cy="59" r=".8"/><circle class="hx-gd" cx="854" cy="59" r=".8"/><circle class="hx-gd" cx="859" cy="59" r=".8"/><circle class="hx-gd" cx="864" cy="59" r=".8"/><circle class="hx-gd" cx="869" cy="59" r=".8"/><circle class="hx-gd" cx="874" cy="59" r=".8"/><circle class="hx-gd" cx="879" cy="59" r=".8"/><circle class="hx-gd" cx="884" cy="59" r=".8"/><circle class="hx-gd" cx="889" cy="59" r=".8"/><circle class="hx-gd" cx="894" cy="59" r=".8"/><path class="hx-hl" d="M904,59 H948"/><path class="hx-hb" d="M904,59 H917.2"/></g></g><g class="hx-loop" data-loop="1"><path class="hx-ll" d="M252.9,147.5 H430" stroke="url(#hxlf-w)" stroke-dasharray="7 2.4 6.7 2.8 6.4 3.1 6.1 3.5 5.8 3.8 5.4 4.2 5.1 4.5 4.8 4.9 4.5 5.2 4.2 5.6 3.9 6 3.5 6.3 3.2 6.7 2.9 7.1 2.6 7.5 2.2 7.8 1.9 8.2 1.6 8.6 1.2 9 1.2 9 1.2 9 1.2 9"/><text class="hx-lw" x="276.9" y="142.5" font-size="7.5" data-t="lab.hLoop">Loop</text><text class="hx-ln" x="440" y="146" font-size="9" data-t="lab.hL1a">Building to sell first</text><text class="hx-ln" x="440" y="158.2" font-size="9" data-t="lab.hL1b">can break this link.</text><circle class="hx-ldot" r="2.94"/><rect class="hx-jn" x="247.2" y="145.75" width="3.5" height="3.5"/></g><g class="hx-step" data-step="2" data-at="141.9"><path class="hx-ld" d="M269,215 H661 Q668,215 672.9,219.9 L694.1,241.1 Q699,246 706,246 H716"/><path class="hx-hot" d="M269,215 H661 Q668,215 672.9,219.9 L694.1,241.1 Q699,246 706,246 H716"/><text class="hx-mi" x="271" y="210" font-size="7.5">02</text><circle class="hx-dt" cx="272" cy="223" r=".9"/><circle class="hx-dt" cx="276" cy="223" r=".9"/><circle class="hx-dt" cx="280" cy="223" r=".9"/><circle class="hx-dt" cx="284" cy="223" r=".9"/><circle class="hx-dt" cx="288" cy="223" r=".9"/><circle class="hx-dt" cx="292" cy="223" r=".9"/><path class="hx-seg" d="M606,215 H636"/><rect class="hx-br" x="720" y="236" width="2.5" height="20"/><rect class="hx-bx" x="730" y="242" width="8" height="8"/><rect class="hx-bd" x="732.8" y="244.8" width="2.5" height="2.5"/><g class="hx-fl" style="--fd:13s"><text class="hx-nm" x="748" y="243" font-size="14" data-t="lab.hB">Brand</text><text class="hx-sb" x="748" y="259" font-size="10.5" data-t="lab.hBs">Never the assets</text><circle class="hx-gd" cx="749" cy="269" r=".8"/><circle class="hx-gd" cx="754" cy="269" r=".8"/><circle class="hx-gd" cx="759" cy="269" r=".8"/><circle class="hx-gd" cx="764" cy="269" r=".8"/><circle class="hx-gd" cx="769" cy="269" r=".8"/><circle class="hx-gd" cx="774" cy="269" r=".8"/><circle class="hx-gd" cx="779" cy="269" r=".8"/><circle class="hx-gd" cx="784" cy="269" r=".8"/><circle class="hx-gd" cx="789" cy="269" r=".8"/><circle class="hx-gd" cx="794" cy="269" r=".8"/><circle class="hx-gd" cx="799" cy="269" r=".8"/><circle class="hx-gd" cx="804" cy="269" r=".8"/><circle class="hx-gd" cx="809" cy="269" r=".8"/><circle class="hx-gd" cx="814" cy="269" r=".8"/><path class="hx-hl" d="M824,269 H868"/><path class="hx-hb" d="M824,269 H837.2"/></g></g><g class="hx-loop" data-loop="2"><path class="hx-ll" d="M252.9,282.5 H430" stroke="url(#hxlf-w)" stroke-dasharray="7 2.4 6.7 2.8 6.4 3.1 6.1 3.5 5.8 3.8 5.4 4.2 5.1 4.5 4.8 4.9 4.5 5.2 4.2 5.6 3.9 6 3.5 6.3 3.2 6.7 2.9 7.1 2.6 7.5 2.2 7.8 1.9 8.2 1.6 8.6 1.2 9 1.2 9 1.2 9 1.2 9"/><text class="hx-lw" x="276.9" y="277.5" font-size="7.5" data-t="lab.hLoop">Loop</text><text class="hx-ln" x="440" y="281" font-size="9" data-t="lab.hL2a">Having loose intel</text><text class="hx-ln" x="440" y="293.1" font-size="9" data-t="lab.hL2b">can break this link.</text><circle class="hx-ldot" r="2.94"/><rect class="hx-jn" x="247.2" y="280.75" width="3.5" height="3.5"/></g><g class="hx-step" data-step="3" data-at="283.9"><path class="hx-ld" d="M306.8,350 H681 Q688,350 692.9,354.9 L725.1,387.1 Q730,392 737,392 H752"/><path class="hx-hot" d="M306.8,350 H681 Q688,350 692.9,354.9 L725.1,387.1 Q730,392 737,392 H752"/><text class="hx-mi" x="308.8" y="345" font-size="7.5">03</text><circle class="hx-dt" cx="309.8" cy="358" r=".9"/><circle class="hx-dt" cx="313.8" cy="358" r=".9"/><circle class="hx-dt" cx="317.8" cy="358" r=".9"/><circle class="hx-dt" cx="321.8" cy="358" r=".9"/><circle class="hx-dt" cx="325.8" cy="358" r=".9"/><circle class="hx-dt" cx="329.8" cy="358" r=".9"/><path class="hx-seg" d="M628.3,350 H658.3"/><rect class="hx-br" x="756" y="382" width="2.5" height="20"/><rect class="hx-bx" x="766" y="388" width="8" height="8"/><rect class="hx-bd" x="768.8" y="390.8" width="2.5" height="2.5"/><g class="hx-fl" style="--fd:9.5s"><text class="hx-nm" x="784" y="389" font-size="14" data-t="lab.hD">Documents</text><text class="hx-sb" x="784" y="405" font-size="10.5" data-t="lab.hDs">Never just the information</text><circle class="hx-gd" cx="785" cy="415" r=".8"/><circle class="hx-gd" cx="790" cy="415" r=".8"/><circle class="hx-gd" cx="795" cy="415" r=".8"/><circle class="hx-gd" cx="800" cy="415" r=".8"/><circle class="hx-gd" cx="805" cy="415" r=".8"/><circle class="hx-gd" cx="810" cy="415" r=".8"/><circle class="hx-gd" cx="815" cy="415" r=".8"/><circle class="hx-gd" cx="820" cy="415" r=".8"/><circle class="hx-gd" cx="825" cy="415" r=".8"/><circle class="hx-gd" cx="830" cy="415" r=".8"/><circle class="hx-gd" cx="835" cy="415" r=".8"/><circle class="hx-gd" cx="840" cy="415" r=".8"/><circle class="hx-gd" cx="845" cy="415" r=".8"/><circle class="hx-gd" cx="850" cy="415" r=".8"/><path class="hx-hl" d="M860,415 H904"/><path class="hx-hb" d="M860,415 H873.2"/></g></g><path class="hx-sp" d="M277.8,80 A260,260 0 0 0 277.8,350"/><path class="hx-run" data-run="spine" d="M277.8,80 A260,260 0 0 0 277.8,350"/><g class="hx-pl" data-pl="1"><circle class="hx-gl" cx="277.8" cy="80" r="44.2" fill="url(#hxpg-w)"/><circle class="hx-bo" cx="277.8" cy="80" r="13"/><circle class="hx-rg" cx="277.8" cy="80" r="19"/><circle class="hx-r2" cx="277.8" cy="80" r="25"/><circle class="hx-ring" cx="277.8" cy="80" r="19"/></g><g class="hx-pl" data-pl="2"><circle class="hx-gl" cx="240" cy="215" r="44.2" fill="url(#hxpg-w)"/><circle class="hx-bo" cx="240" cy="215" r="13"/><circle class="hx-rg" cx="240" cy="215" r="19"/><circle class="hx-r2" cx="240" cy="215" r="25"/></g><g class="hx-pl" data-pl="3"><circle class="hx-gl" cx="277.8" cy="350" r="44.2" fill="url(#hxpg-w)"/><circle class="hx-bo" cx="277.8" cy="350" r="13"/><circle class="hx-rg" cx="277.8" cy="350" r="19"/><circle class="hx-r2" cx="277.8" cy="350" r="25"/></g><g class="hx-pulse"><circle r="12" class="halo"/><circle r="4.2" class="core"/></g></svg><svg class="dia hx dia-p" viewBox="0 0 360 446" data-speed="150" aria-hidden="true"><defs><radialGradient id="hxpg-p"><stop offset="0" stop-color="#E9BE80" stop-opacity=".5"/><stop offset=".38" stop-color="#BD9059" stop-opacity=".16"/><stop offset="1" stop-color="#BD9059" stop-opacity="0"/></radialGradient><linearGradient id="hxlf-p" gradientUnits="userSpaceOnUse" x1="81.4" y1="0" x2="150" y2="0"><stop offset="0" stop-color="#BD9059" stop-opacity=".72"/><stop offset="1" stop-color="#BD9059" stop-opacity=".1"/></linearGradient><path id="hxc-p" d="M103.7,440 A388,388 0 0 1 103.7,20"/><path id="hxb-p" d="M222.9,449 A525,525 0 0 1 222.9,11"/></defs><circle class="hx-pt p1 tw" style="--d:-3.90s" cx="101.6" cy="97.8" r="0.5"/><circle class="hx-pt p3" cx="152.8" cy="364.2" r="0.5"/><circle class="hx-pt p3" cx="110.8" cy="239.8" r="0.5"/><circle class="hx-pt p2" cx="317.1" cy="20.9" r="1.2"/><circle class="hx-pt p3 tw" style="--d:-3.29s" cx="220" cy="52.5" r="0.5"/><circle class="hx-pt p3" cx="318.2" cy="122" r="0.5"/><circle class="hx-pt p2" cx="243.9" cy="428.8" r="1"/><circle class="hx-pt p1" cx="51.1" cy="191.8" r="1.5"/><circle class="hx-pt p3 tw" style="--d:-2.68s" cx="297.2" cy="7.4" r="1"/><circle class="hx-pt p2" cx="30" cy="222.9" r="1.5"/><circle class="hx-pt p3" cx="107.3" cy="256.5" r="1.3"/><circle class="hx-pt p3" cx="262" cy="325.9" r="0.8"/><circle class="hx-pt p2 tw" style="--d:-2.79s" cx="224.9" cy="279.9" r="1.4"/><circle class="hx-pt p3" cx="55.3" cy="14.7" r="0.8"/><circle class="hx-pt p1" cx="31.5" cy="188.5" r="0.6"/><circle class="hx-pt p2" cx="80.6" cy="158.4" r="1"/><circle class="hx-pt p3 tw" style="--d:-1.28s" cx="176.7" cy="111.4" r="0.8"/><circle class="hx-pt p3" cx="159.8" cy="208.3" r="0.7"/><circle class="hx-pt p2" cx="63.9" cy="150.2" r="0.5"/><circle class="hx-pt p3" cx="19" cy="395" r="1.4"/><circle class="hx-pt p3 tw" style="--d:-2.33s" cx="56.3" cy="360" r="1.5"/><circle class="hx-pt p1" cx="221.4" cy="191.9" r="0.9"/><circle class="hx-pt p3" cx="278.3" cy="420.7" r="1.2"/><circle class="hx-pt p3" cx="75.7" cy="192.1" r="0.9"/><circle class="hx-pt p2 tw" style="--d:-2.48s" cx="69.5" cy="349" r="1.2"/><circle class="hx-pt p3" cx="43.2" cy="199.3" r="1.2"/><circle class="hx-pt p3" cx="347.5" cy="428.2" r="0.6"/><circle class="hx-pt p2" cx="34.5" cy="183" r="0.5"/><circle class="hx-pt p1 tw" style="--d:-3.37s" cx="282.8" cy="244.2" r="1.5"/><circle class="hx-pt p3" cx="141.5" cy="248.4" r="1.6"/><circle class="hx-pt p2" cx="266" cy="110" r="1"/><circle class="hx-pt p3" cx="295" cy="180.7" r="1.5"/><circle class="hx-pt p3 tw" style="--d:-2.32s" cx="179.2" cy="430" r="0.9"/><circle class="hx-pt p2" cx="62.4" cy="6.1" r="1"/><circle class="hx-pt p3" cx="142" cy="370.5" r="1"/><circle class="hx-pt p1" cx="245.6" cy="285.7" r="0.6"/><circle class="hx-pt p2 tw" style="--d:-3.85s" cx="326.8" cy="325.7" r="1.2"/><circle class="hx-pt p3" cx="56.9" cy="120" r="1.3"/><circle class="hx-pt p3" cx="238.7" cy="253.8" r="1.5"/><circle class="hx-pt p2" cx="132.5" cy="102.4" r="0.6"/><circle class="hx-pt p3 tw" style="--d:-1.11s" cx="135.3" cy="358" r="0.5"/><circle class="hx-pt p3" cx="237.2" cy="199.9" r="1.3"/><circle class="hx-pt p1" cx="37.6" cy="258.1" r="0.7"/><circle class="hx-pt p3" cx="28.5" cy="138.2" r="0.5"/><circle class="hx-pt p3 tw" style="--d:-1.11s" cx="331.2" cy="281.3" r="0.5"/><circle class="hx-pt p2" cx="102.8" cy="279.2" r="0.4"/><circle class="hx-pt p2" cx="149.5" cy="280.9" r="0.6"/><circle class="hx-pt p1" cx="183.4" cy="282.7" r="1.2"/><circle class="hx-pt p3" cx="38.7" cy="280.3" r="0.4"/><circle class="hx-pt p2 tw" style="--d:-1.89s" cx="212.9" cy="281.1" r="0.4"/><circle class="hx-pt p1" cx="115.8" cy="281.1" r="0.4"/><circle class="hx-pt p2" cx="191" cy="280.4" r="0.4"/><circle class="hx-pt p2" cx="143.7" cy="283.1" r="0.5"/><circle class="hx-pt p1" cx="120" cy="278.5" r="0.4"/><circle class="hx-pt p2 tw" style="--d:-0.65s" cx="277.7" cy="279.5" r="0.4"/><circle class="hx-pt p2" cx="105" cy="280.7" r="0.9"/><circle class="hx-pt p2" cx="296.4" cy="281.4" r="0.4"/><circle class="hx-pt p2" cx="300.5" cy="281.3" r="0.6"/><circle class="hx-pt p3" cx="354.8" cy="280.2" r="0.4"/><circle class="hx-pt p1 tw" style="--d:-3.92s" cx="135.6" cy="282.9" r="0.7"/><circle class="hx-pt p2" cx="119.2" cy="280.9" r="0.4"/><circle class="hx-pt p2" cx="49" cy="281.5" r="0.4"/><circle class="hx-pt p2" cx="79.8" cy="279.9" r="0.4"/><circle class="hx-pt p2" cx="266.2" cy="280" r="0.9"/><circle class="hx-pt p3 tw" style="--d:-0.09s" cx="35.3" cy="279.8" r="0.6"/><circle class="hx-pt p3" cx="1.1" cy="280.6" r="1"/><circle class="hx-pt p2" cx="242.6" cy="277.3" r="0.4"/><circle class="hx-pt p2" cx="264.5" cy="277.9" r="0.4"/><circle class="hx-pt p1" cx="169.6" cy="279.2" r="0.7"/><circle class="hx-pt p2 tw" style="--d:-0.48s" cx="221.5" cy="282.8" r="0.4"/><circle class="hx-pt p2" cx="154.5" cy="280.9" r="1"/><circle class="hx-pt p1" cx="213.1" cy="280.1" r="0.9"/><circle class="hx-pt p3" cx="42.1" cy="278.4" r="0.9"/><circle class="hx-pt p3" cx="336.7" cy="279.6" r="0.7"/><circle class="hx-pt p1 tw" style="--d:-3.29s" cx="169" cy="280.6" r="0.4"/><circle class="hx-pt p2" cx="131.7" cy="283.2" r="0.5"/><circle class="hx-pt p2" cx="271.7" cy="282.2" r="0.4"/><circle class="hx-pt p1" cx="136" cy="282.2" r="0.4"/><circle class="hx-pt p3" cx="346.5" cy="280" r="1.1"/><circle class="hx-pt p2 tw" style="--d:-1.07s" cx="222.7" cy="279.5" r="1.2"/><circle class="hx-pt p1" cx="260.8" cy="281.4" r="0.6"/><circle class="hx-pt p2" cx="126.8" cy="281.5" r="0.5"/><circle class="hx-pt p2" cx="168.4" cy="282.5" r="0.5"/><circle class="hx-pt p2" cx="301.2" cy="279.2" r="0.4"/><circle class="hx-pt p2 tw" style="--d:-0.03s" cx="55.3" cy="280.5" r="0.5"/><circle class="hx-pt p2" cx="269.7" cy="280.1" r="0.9"/><circle class="hx-pt p2" cx="285.5" cy="281.1" r="1"/><circle class="hx-pt p2" cx="163.3" cy="281" r="0.6"/><circle class="hx-pt p3" cx="321.8" cy="281.9" r="0.4"/><circle class="hx-pt p3 tw" style="--d:-2.30s" cx="317" cy="282" r="0.6"/><circle class="hx-pt p2" cx="291.9" cy="281.7" r="0.6"/><circle class="hx-pt p3" cx="341.1" cy="278.3" r="0.9"/><circle class="hx-pt p1" cx="178.8" cy="280.6" r="0.9"/><circle class="hx-pt p2" cx="249.2" cy="279.6" r="1"/><circle class="hx-pt p3 tw" style="--d:-1.87s" cx="24.5" cy="281.2" r="0.4"/><circle class="hx-pt p1" cx="106.4" cy="280.7" r="0.4"/><circle class="hx-pt p2" cx="298.8" cy="278.8" r="0.8"/><circle class="hx-pt p3" cx="351" cy="280.4" r="0.8"/><circle class="hx-pt p3" cx="31" cy="280.1" r="0.4"/><circle class="hx-pt p2 tw" style="--d:-3.58s" cx="116.4" cy="276.8" r="0.4"/><circle class="hx-pt p2" cx="172.9" cy="280.1" r="1.1"/><circle class="hx-pt p3" cx="347.8" cy="280.8" r="0.4"/><circle class="hx-pt p2" cx="195.3" cy="278.8" r="0.8"/><circle class="hx-pt p3" cx="24.3" cy="280.3" r="0.6"/><circle class="hx-pt p2 tw" style="--d:-1.57s" cx="273.7" cy="280.6" r="1"/><circle class="hx-pt p2" cx="307.7" cy="281.3" r="0.7"/><circle class="hx-pt p2" cx="115.2" cy="280.2" r="0.4"/><circle class="hx-pt p3" cx="8.6" cy="281.3" r="0.4"/><circle class="hx-pt p2" cx="218.2" cy="282.2" r="1.2"/><circle class="hx-pt p2 tw" style="--d:-3.29s" cx="296.1" cy="278.2" r="0.6"/><circle class="hx-pt p1" cx="217.9" cy="278.5" r="1.2"/><circle class="hx-pt p3" cx="20.3" cy="279.2" r="1.1"/><circle class="hx-pt p3" cx="352" cy="281.7" r="0.4"/><circle class="hx-pt p3" cx="358.8" cy="279.4" r="0.6"/><g class="hx-ruler" data-cx="700" data-cy="230"><path class="hx-rd" d="M215.1,-3 A538,538 0 0 0 208.7,449.1"/><path class="hx-rt" d="M160.5,139.7 L150.6,138 M157.2,162.1 L153.8,161.7 M154.9,184.7 L151.4,184.4 M153.5,207.3 L150,207.2 M153,230 L147,230 M153.5,252.7 L150,252.8 M154.9,275.3 L151.4,275.6 M157.2,297.9 L153.8,298.3 M160.5,320.3 L150.6,322 M164.7,342.6 L161.3,343.3 M169.8,364.7 L166.5,365.6 M175.9,386.6 L172.5,387.6 M182.8,408.2 L177.2,410.1 M190.7,429.5 L187.4,430.7 M199.4,450.4 L196.2,451.8"/><path class="hx-ds" d="M146.9,443.9 l-1.8,3 M131.5,396 l3.4,-0.6 M156.7,408.2 l1.9,6.3 M150.9,67.7 l0.6,5.1 M124.1,374.1 l6.1,0.7 M143.6,374.5 l4.1,1.9 M133.7,133.6 l-5.1,-3.1 M167.3,13.6 l2.3,-2.3 M123.7,135.7 l-6,-2.1 M168,-11.9 l6,3.1 M145.7,36.7 l-2.7,-2.3 M108.8,204.1 l0.7,6.6"/><text class="hx-rn" x="143.7" y="139" font-size="6" text-anchor="middle" transform="rotate(-80.5 143.7 136.9)">120</text><text class="hx-rn" x="143.7" y="325.3" font-size="6" text-anchor="middle" transform="rotate(-99.5 143.7 323.1)">135</text></g><path class="hx-arc" d="M207.8,-4 A545,545 0 0 0 201.4,450"/><path class="hx-arc-hot" d="M118.2,410 H185.6 A545,545 0 0 1 185.6,50 H118.2"/><path class="hx-run" data-run="arc" d="M118.2,410 H185.6 A545,545 0 0 1 185.6,50 H118.2"/><text class="hx-ot hx-vb" font-size="6"><textPath href="#hxb-p" startOffset="316.4" text-anchor="middle" data-t="lab.hBeauty">Beauty line</textPath></text><text class="hx-at" font-size="6"><textPath href="#hxb-p" startOffset="135.5" text-anchor="middle" data-t="lab.hArc">Few see this line</textPath></text><line class="hx-scan" x1="16" x2="176" y1="0" y2="0"/><path class="hx-orb" d="M156.4,-4 A360,360 0 0 0 145,450"/><path class="hx-tk" d="M142,9 L139.2,6.9 M136.3,16.6 L129.9,11.9 M130.8,24.4 L128,22.4 M102.4,73.7 L99.2,72.2 M98.4,82.4 L91.1,79.1 M94.6,91.1 L91.4,89.7 M91.1,99.9 L87.8,98.7 M87.8,108.8 L84.5,107.7 M84.8,117.8 L77.2,115.4 M81.9,126.9 L78.6,125.9 M79.4,136 L76,135.1 M77,145.3 L73.6,144.4 M74.9,154.5 L67.1,152.9 M73.1,163.8 L69.6,163.2 M71.5,173.2 L68,172.7 M70.1,182.6 L66.6,182.2 M69,192.1 L61,191.2 M68.1,201.5 L64.6,201.2 M68.1,258.5 L64.6,258.8 M69,267.9 L61,268.8 M70.1,277.4 L66.6,277.8 M71.5,286.8 L68,287.3 M73.1,296.2 L69.6,296.8 M74.9,305.5 L67.1,307.1 M77,314.7 L73.6,315.6 M79.4,324 L76,324.9 M81.9,333.1 L78.6,334.1 M84.8,342.2 L77.2,344.6 M87.8,351.2 L84.5,352.3 M91.1,360.1 L87.8,361.3 M94.6,368.9 L91.4,370.3 M98.4,377.6 L91.1,380.9 M102.4,386.3 L99.2,387.8 M130.8,435.6 L128,437.6"/><text class="hx-ot hx-vc" font-size="6"><textPath href="#hxc-p" startOffset="50%" text-anchor="middle" data-t="lab.hClarity">Clarity line</textPath></text><g class="hx-step" data-step="1" data-at="0.0"><path class="hx-ld" d="M140.7,50 H210"/><path class="hx-hot" d="M140.7,50 H210"/><text class="hx-mi" x="142.7" y="45" font-size="6.5">01</text><circle class="hx-dt" cx="143.7" cy="56.5" r=".9"/><circle class="hx-dt" cx="147.1" cy="56.5" r=".9"/><circle class="hx-dt" cx="150.5" cy="56.5" r=".9"/><circle class="hx-dt" cx="153.9" cy="56.5" r=".9"/><circle class="hx-dt" cx="157.3" cy="56.5" r=".9"/><circle class="hx-dt" cx="160.7" cy="56.5" r=".9"/><path class="hx-seg" d="M179.6,50 H193.6"/><rect class="hx-br" x="213" y="41.5" width="2" height="17"/><rect class="hx-bx" x="220" y="47" width="6" height="6"/><rect class="hx-bd" x="221.8" y="48.8" width="2.5" height="2.5"/><g class="hx-fl" style="--fd:11s"><text class="hx-nm" x="234" y="47" font-size="11.5" data-t="lab.hP">Purpose</text><text class="hx-sb" x="234" y="61" font-size="7" data-t="lab.hPs">Never money</text><circle class="hx-gd" cx="235" cy="69" r=".8"/><circle class="hx-gd" cx="239" cy="69" r=".8"/><circle class="hx-gd" cx="243" cy="69" r=".8"/><circle class="hx-gd" cx="247" cy="69" r=".8"/><circle class="hx-gd" cx="251" cy="69" r=".8"/><circle class="hx-gd" cx="255" cy="69" r=".8"/><circle class="hx-gd" cx="259" cy="69" r=".8"/><circle class="hx-gd" cx="263" cy="69" r=".8"/><circle class="hx-gd" cx="267" cy="69" r=".8"/><circle class="hx-gd" cx="271" cy="69" r=".8"/><circle class="hx-gd" cx="275" cy="69" r=".8"/><circle class="hx-gd" cx="279" cy="69" r=".8"/><circle class="hx-gd" cx="283" cy="69" r=".8"/><circle class="hx-gd" cx="287" cy="69" r=".8"/><path class="hx-hl" d="M296,69 H324"/><path class="hx-hb" d="M296,69 H304.4"/></g></g><g class="hx-loop" data-loop="1"><path class="hx-ll" d="M85.4,140 H150" stroke="url(#hxlf-p)" stroke-dasharray="7 2.4 6.2 3.4 5.3 4.3 4.4 5.3 3.6 6.3 2.7 7.3 1.8 8.3 1.2 9 1.2 9 1.2 9"/><text class="hx-lw" x="99.4" y="135" font-size="6.5" data-t="lab.hLoop">Loop</text><text class="hx-ln" x="196" y="138.5" font-size="7" data-t="lab.hL1a">Building to sell first</text><text class="hx-ln" x="196" y="147.9" font-size="7" data-t="lab.hL1b">can break this link.</text><circle class="hx-ldot" r="2.38"/><rect class="hx-jn" x="79.7" y="138.25" width="3.5" height="3.5"/></g><g class="hx-step" data-step="2" data-at="188.5"><path class="hx-ld" d="M92.5,230 H188"/><path class="hx-hot" d="M92.5,230 H188"/><text class="hx-mi" x="94.5" y="225" font-size="6.5">02</text><circle class="hx-dt" cx="95.5" cy="236.5" r=".9"/><circle class="hx-dt" cx="98.9" cy="236.5" r=".9"/><circle class="hx-dt" cx="102.3" cy="236.5" r=".9"/><circle class="hx-dt" cx="105.7" cy="236.5" r=".9"/><circle class="hx-dt" cx="109.1" cy="236.5" r=".9"/><circle class="hx-dt" cx="112.5" cy="236.5" r=".9"/><path class="hx-seg" d="M149,230 H163"/><rect class="hx-br" x="191" y="221.5" width="2" height="17"/><rect class="hx-bx" x="198" y="227" width="6" height="6"/><rect class="hx-bd" x="199.8" y="228.8" width="2.5" height="2.5"/><g class="hx-fl" style="--fd:13s"><text class="hx-nm" x="212" y="227" font-size="11.5" data-t="lab.hB">Brand</text><text class="hx-sb" x="212" y="241" font-size="7" data-t="lab.hBs">Never the assets</text><circle class="hx-gd" cx="213" cy="249" r=".8"/><circle class="hx-gd" cx="217" cy="249" r=".8"/><circle class="hx-gd" cx="221" cy="249" r=".8"/><circle class="hx-gd" cx="225" cy="249" r=".8"/><circle class="hx-gd" cx="229" cy="249" r=".8"/><circle class="hx-gd" cx="233" cy="249" r=".8"/><circle class="hx-gd" cx="237" cy="249" r=".8"/><circle class="hx-gd" cx="241" cy="249" r=".8"/><circle class="hx-gd" cx="245" cy="249" r=".8"/><circle class="hx-gd" cx="249" cy="249" r=".8"/><circle class="hx-gd" cx="253" cy="249" r=".8"/><circle class="hx-gd" cx="257" cy="249" r=".8"/><circle class="hx-gd" cx="261" cy="249" r=".8"/><circle class="hx-gd" cx="265" cy="249" r=".8"/><path class="hx-hl" d="M274,249 H302"/><path class="hx-hb" d="M274,249 H282.4"/></g></g><g class="hx-loop" data-loop="2"><path class="hx-ll" d="M85.4,320 H150" stroke="url(#hxlf-p)" stroke-dasharray="7 2.4 6.2 3.4 5.3 4.3 4.4 5.3 3.6 6.3 2.7 7.3 1.8 8.3 1.2 9 1.2 9 1.2 9"/><text class="hx-lw" x="99.4" y="315" font-size="6.5" data-t="lab.hLoop">Loop</text><text class="hx-ln" x="196" y="318.5" font-size="7" data-t="lab.hL2a">Having loose intel</text><text class="hx-ln" x="196" y="327.9" font-size="7" data-t="lab.hL2b">can break this link.</text><circle class="hx-ldot" r="2.38"/><rect class="hx-jn" x="79.7" y="318.25" width="3.5" height="3.5"/></g><g class="hx-step" data-step="3" data-at="377.0"><path class="hx-ld" d="M140.7,410 H196"/><path class="hx-hot" d="M140.7,410 H196"/><text class="hx-mi" x="142.7" y="405" font-size="6.5">03</text><circle class="hx-dt" cx="143.7" cy="416.5" r=".9"/><circle class="hx-dt" cx="147.1" cy="416.5" r=".9"/><circle class="hx-dt" cx="150.5" cy="416.5" r=".9"/><circle class="hx-dt" cx="153.9" cy="416.5" r=".9"/><circle class="hx-dt" cx="157.3" cy="416.5" r=".9"/><circle class="hx-dt" cx="160.7" cy="416.5" r=".9"/><path class="hx-seg" d="M179.6,410 H193.6"/><rect class="hx-br" x="199" y="401.5" width="2" height="17"/><rect class="hx-bx" x="206" y="407" width="6" height="6"/><rect class="hx-bd" x="207.8" y="408.8" width="2.5" height="2.5"/><g class="hx-fl" style="--fd:9.5s"><text class="hx-nm" x="220" y="407" font-size="11.5" data-t="lab.hD">Documents</text><text class="hx-sb" x="220" y="421" font-size="7" data-t="lab.hDs">Never just the information</text><circle class="hx-gd" cx="221" cy="429" r=".8"/><circle class="hx-gd" cx="225" cy="429" r=".8"/><circle class="hx-gd" cx="229" cy="429" r=".8"/><circle class="hx-gd" cx="233" cy="429" r=".8"/><circle class="hx-gd" cx="237" cy="429" r=".8"/><circle class="hx-gd" cx="241" cy="429" r=".8"/><circle class="hx-gd" cx="245" cy="429" r=".8"/><circle class="hx-gd" cx="249" cy="429" r=".8"/><circle class="hx-gd" cx="253" cy="429" r=".8"/><circle class="hx-gd" cx="257" cy="429" r=".8"/><circle class="hx-gd" cx="261" cy="429" r=".8"/><circle class="hx-gd" cx="265" cy="429" r=".8"/><circle class="hx-gd" cx="269" cy="429" r=".8"/><circle class="hx-gd" cx="273" cy="429" r=".8"/><path class="hx-hl" d="M282,429 H310"/><path class="hx-hb" d="M282,429 H290.4"/></g></g><path class="hx-sp" d="M118.2,50 A360,360 0 0 0 118.2,410"/><path class="hx-run" data-run="spine" d="M118.2,50 A360,360 0 0 0 118.2,410"/><g class="hx-pl" data-pl="1"><circle class="hx-gl" cx="118.2" cy="50" r="32.3" fill="url(#hxpg-p)"/><circle class="hx-bo" cx="118.2" cy="50" r="9.5"/><circle class="hx-rg" cx="118.2" cy="50" r="14"/><circle class="hx-r2" cx="118.2" cy="50" r="18.5"/><circle class="hx-ring" cx="118.2" cy="50" r="14"/></g><g class="hx-pl" data-pl="2"><circle class="hx-gl" cx="70" cy="230" r="32.3" fill="url(#hxpg-p)"/><circle class="hx-bo" cx="70" cy="230" r="9.5"/><circle class="hx-rg" cx="70" cy="230" r="14"/><circle class="hx-r2" cx="70" cy="230" r="18.5"/></g><g class="hx-pl" data-pl="3"><circle class="hx-gl" cx="118.2" cy="410" r="32.3" fill="url(#hxpg-p)"/><circle class="hx-bo" cx="118.2" cy="410" r="9.5"/><circle class="hx-rg" cx="118.2" cy="410" r="14"/><circle class="hx-r2" cx="118.2" cy="410" r="18.5"/></g><g class="hx-pulse"><circle r="9" class="halo"/><circle r="3.4" class="core"/></g></svg></div>
-    <p class="lw-say lw-body" data-t="lab.feed">A brand built to sell puts money above the purpose.</p>
-    <p class="lw-row"><span class="lw-lbl" data-t="lab.rowL">Marks drawn for</span>
-      <a href="/brand/">Turvatikas</a><a href="/brand/">Figueiredo &amp; Velloso</a><a href="/brand/">Machado Gobbo</a><a href="/brand/">Boaventura Noleto Souza Souto</a><a href="/brand/">Wright Minussi</a><a href="/brand/">Venner Advice</a><a href="/brand/">Ilha dos Remédios</a><a href="/brand/">Offrire</a><a href="/brand/">Autotrac</a></p>
+    <div class="lw-dia"><svg class="dia hx dia-f" viewBox="120 0 910 720" preserveAspectRatio="xMaxYMid meet" data-speed="230" aria-hidden="true"><defs><radialGradient id="hxpg-f"><stop offset="0" stop-color="#E9BE80" stop-opacity=".5"/><stop offset=".38" stop-color="#BD9059" stop-opacity=".16"/><stop offset="1" stop-color="#BD9059" stop-opacity="0"/></radialGradient><linearGradient id="hxlf-f" gradientUnits="userSpaceOnUse" x1="196.1" y1="0" x2="392" y2="0"><stop offset="0" stop-color="#BD9059" stop-opacity=".72"/><stop offset="1" stop-color="#BD9059" stop-opacity=".1"/></linearGradient><path id="hxc-f" d="M199.3,590 A462,462 0 0 1 199.3,130"/><path id="hxb-f" d="M757,716 A592,592 0 0 1 757,4"/></defs><g class="hx-par" data-depth=".3"><g class="hx-ruler" data-cx="1230" data-cy="360"><path class="hx-rd" d="M816.7,-88.6 A610,610 0 0 0 816.7,808.6"/><path class="hx-rt" d="M702.9,29.8 L694.4,24.5 M688.1,54.7 L685,53 M674.4,80.3 L671.3,78.7 M662,106.5 L658.8,105.1 M650.8,133.3 L645.2,131.1 M640.9,160.5 L637.5,159.4 M632.2,188.2 L628.8,187.2 M624.8,216.3 L621.4,215.4 M618.8,244.6 L609,242.8 M614.1,273.3 L610.6,272.8 M610.7,302.1 L607.2,301.7 M608.7,331 L605.2,330.8 M608,360 L602,360 M608.7,389 L605.2,389.2 M610.7,417.9 L607.2,418.3 M614.1,446.7 L610.6,447.2 M618.8,475.4 L609,477.2 M624.8,503.7 L621.4,504.6 M632.2,531.8 L628.8,532.8 M640.9,559.5 L637.5,560.6 M650.8,586.7 L645.2,588.9 M662,613.5 L658.8,614.9 M674.4,639.7 L671.3,641.3 M688.1,665.3 L685,667 M702.9,690.2 L694.4,695.5 M718.9,714.5 L716,716.4 M736,737.9 L733.2,740 M754.1,760.5 L751.4,762.8 M773.3,782.3 L768.9,786.3 M793.5,803.1 L791,805.6"/><path class="hx-ds" d="M733.7,806.7 l-1.8,3 M667.6,718.9 l3.4,-0.6 M711,744.2 l1.9,6.3 M666.3,40.2 l0.6,5.1 M641.9,677.4 l6.1,0.7 M664.2,678.8 l4.1,1.9 M609.1,170.1 l-5.1,-3.1 M737.8,-63.8 l2.3,-2.3 M597.4,175.5 l-6,-2.1 M763.2,-105.5 l6,3.1 M689,-21.4 l-2.7,-2.3 M564.1,326.2 l0.7,6.6 M723.3,-65.2 l-3.4,0.1 M561.7,330 l3.6,3.6 M600.5,549.9 l1.5,6.5 M596.4,161.7 l-3.1,-4.3 M580.6,317.6 l-5.8,-0.3 M560.6,397 l6.3,-0.1 M750.9,820 l-0.5,-5.9 M700.7,-47.6 l3.4,-6 M734.3,-77.7 l3.9,-0.3 M575,227.7 l0.7,5.7 M648,72.4 l-3,-2.1 M590.8,230.2 l3.1,-1.1 M636.3,74.7 l-2.5,-4.9 M669.5,36 l2.4,-5.5 M589.4,558.1 l6.2,0.1 M657.1,702 l3.4,-1.6 M733.5,-84.1 l2.8,-3.2 M780,-111 l2.1,-3.5 M597.1,198.9 l-1.6,-2.7 M732.1,-74.7 l-2.6,3 M579.5,264.7 l-5,0.8 M600.8,171.4 l-1.7,4.4"/><text class="hx-rn" x="688.5" y="23.4" font-size="7.5" text-anchor="middle" transform="rotate(-57.9 688.5 20.7)">120</text><text class="hx-rn" x="602.1" y="244.2" font-size="7.5" text-anchor="middle" transform="rotate(-79.3 602.1 241.5)">135</text><text class="hx-rn" x="602.1" y="481.2" font-size="7.5" text-anchor="middle" transform="rotate(-100.7 602.1 478.5)">150</text><text class="hx-rn" x="688.5" y="702" font-size="7.5" text-anchor="middle" transform="rotate(-122.1 688.5 699.3)">165</text></g></g><path class="hx-arc" d="M807.8,-94 A620,620 0 0 0 807.8,814"/><path class="hx-arc-hot" d="M248.6,590 H654.2 A620,620 0 0 1 654.2,130 H248.6"/><path class="hx-run" data-run="arc" d="M248.6,590 H654.2 A620,620 0 0 1 654.2,130 H248.6"/><text class="hx-ot hx-vb" font-size="9"><textPath href="#hxb-f" startOffset="497.7" text-anchor="middle" data-t="lab.hBeauty">Beauty line</textPath></text><text class="hx-at" font-size="8.5"><textPath href="#hxb-f" startOffset="266.2" text-anchor="middle" data-t="lab.hArc">Few see this line</textPath></text><line class="hx-scan" x1="150" x2="700" y1="0" y2="0"/><path class="hx-orb" d="M579.5,-59.5 A420,420 0 0 0 579.5,779.5"/><path class="hx-tk" d="M586.7,-62.8 L586.6,-66.3 M573.4,-62.2 L573.2,-65.7 M560.2,-61.1 L559.9,-64.6 M547,-59.7 L546,-67.6 M533.8,-57.8 L533.3,-61.2 M520.7,-55.5 L520.1,-58.9 M507.7,-52.8 L507,-56.2 M494.8,-49.7 L492.8,-57.5 M482,-46.2 L481,-49.6 M469.3,-42.3 L468.2,-45.6 M456.7,-38 L455.5,-41.3 M444.3,-33.3 L441.3,-40.7 M432,-28.2 L430.6,-31.4 M419.9,-22.7 L418.4,-25.9 M408,-16.9 L406.4,-20 M396.2,-10.7 L392.4,-17.7 M384.7,-4.1 L382.9,-7.1 M373.3,2.8 L371.5,-0.1 M362.2,10.1 L360.3,7.3 M351.4,17.8 L346.7,11.3 M340.7,25.8 L338.6,23 M330.4,34.1 L328.1,31.4 M320.3,42.7 L318,40.1 M310.4,51.6 L305,45.8 M300.9,60.9 L298.4,58.4 M291.6,70.4 L289.1,68 M282.7,80.3 L280.1,78 M274.1,90.4 L267.9,85.3 M223.1,168 L220,166.4 M217.3,179.9 L210,176.5 M211.8,192 L208.6,190.6 M206.7,204.3 L203.5,203 M202,216.7 L198.7,215.5 M197.7,229.3 L190.1,226.8 M193.8,242 L190.4,241 M190.3,254.8 L186.9,253.9 M187.2,267.7 L183.8,267 M184.5,280.7 L176.6,279.2 M182.2,293.8 L178.8,293.3 M180.3,307 L176.9,306.5 M178.9,320.2 L175.4,319.9 M178.9,399.8 L175.4,400.1 M180.3,413 L176.9,413.5 M182.2,426.2 L178.8,426.7 M184.5,439.3 L176.6,440.8 M187.2,452.3 L183.8,453 M190.3,465.2 L186.9,466.1 M193.8,478 L190.4,479 M197.7,490.7 L190.1,493.2 M202,503.3 L198.7,504.5 M206.7,515.7 L203.5,517 M211.8,528 L208.6,529.4 M217.3,540.1 L210,543.5 M223.1,552 L220,553.6 M274.1,629.6 L267.9,634.7 M282.7,639.7 L280.1,642 M291.6,649.6 L289.1,652 M300.9,659.1 L298.4,661.6 M310.4,668.4 L305,674.2 M320.3,677.3 L318,679.9 M330.4,685.9 L328.1,688.6 M340.7,694.2 L338.6,697 M351.4,702.2 L346.7,708.7 M362.2,709.9 L360.3,712.7 M373.3,717.2 L371.5,720.1 M384.7,724.1 L382.9,727.1 M396.2,730.7 L392.4,737.7 M408,736.9 L406.4,740 M419.9,742.7 L418.4,745.9 M432,748.2 L430.6,751.4 M444.3,753.3 L441.3,760.7 M456.7,758 L455.5,761.3 M469.3,762.3 L468.2,765.6 M482,766.2 L481,769.6 M494.8,769.7 L492.8,777.5 M507.7,772.8 L507,776.2 M520.7,775.5 L520.1,778.9 M533.8,777.8 L533.3,781.2 M547,779.7 L546,787.6 M560.2,781.1 L559.9,784.6 M573.4,782.2 L573.2,785.7 M586.7,782.8 L586.6,786.3"/><text class="hx-ot hx-vc" font-size="9"><textPath href="#hxc-f" startOffset="50%" text-anchor="middle" data-t="lab.hClarity">Clarity line</textPath></text><g class="hx-step" data-step="1" data-at="0.0"><path class="hx-ld" d="M281.6,130 H683 Q690,130 694.9,125.1 L729.1,90.9 Q734,86 741,86 H794"/><path class="hx-hot" d="M281.6,130 H683 Q690,130 694.9,125.1 L729.1,90.9 Q734,86 741,86 H794"/><text class="hx-mi" x="283.6" y="125" font-size="8.5">01</text><circle class="hx-dt" cx="284.6" cy="139" r=".9"/><circle class="hx-dt" cx="289.1" cy="139" r=".9"/><circle class="hx-dt" cx="293.6" cy="139" r=".9"/><circle class="hx-dt" cx="298.1" cy="139" r=".9"/><circle class="hx-dt" cx="302.6" cy="139" r=".9"/><circle class="hx-dt" cx="307.1" cy="139" r=".9"/><path class="hx-seg" d="M639.2,130 H672.2"/><rect class="hx-br" x="798" y="75" width="2.8" height="22"/><rect class="hx-bx" x="809" y="81.5" width="9" height="9"/><rect class="hx-bd" x="812.2" y="84.8" width="2.5" height="2.5"/><g class="hx-fl" style="--fd:11s"><text class="hx-nm" x="829" y="83" font-size="17" data-t="lab.hP">Purpose</text><text class="hx-sb" x="829" y="100" font-size="12" data-t="lab.hPs">Never money</text><circle class="hx-gd" cx="830" cy="111" r=".8"/><circle class="hx-gd" cx="835.5" cy="111" r=".8"/><circle class="hx-gd" cx="841" cy="111" r=".8"/><circle class="hx-gd" cx="846.5" cy="111" r=".8"/><circle class="hx-gd" cx="852" cy="111" r=".8"/><circle class="hx-gd" cx="857.5" cy="111" r=".8"/><circle class="hx-gd" cx="863" cy="111" r=".8"/><circle class="hx-gd" cx="868.5" cy="111" r=".8"/><circle class="hx-gd" cx="874" cy="111" r=".8"/><circle class="hx-gd" cx="879.5" cy="111" r=".8"/><circle class="hx-gd" cx="885" cy="111" r=".8"/><circle class="hx-gd" cx="890.5" cy="111" r=".8"/><circle class="hx-gd" cx="896" cy="111" r=".8"/><circle class="hx-gd" cx="901.5" cy="111" r=".8"/><path class="hx-hl" d="M912,111 H960"/><path class="hx-hb" d="M912,111 H926.4"/></g></g><g class="hx-loop" data-loop="1"><path class="hx-ll" d="M200.1,245 H392" stroke="url(#hxlf-f)" stroke-dasharray="7 2.4 6.7 2.7 6.4 3 6.1 3.4 5.9 3.7 5.6 4 5.3 4.4 5 4.7 4.7 5 4.4 5.4 4.1 5.7 3.8 6 3.5 6.4 3.2 6.7 2.9 7 2.6 7.4 2.3 7.7 2 8.1 1.7 8.4 1.4 8.8 1.2 9 1.2 9 1.2 9"/><text class="hx-lw" x="226.1" y="240" font-size="8.5" data-t="lab.hLoop">Loop</text><text class="hx-ln" x="404" y="243.5" font-size="10.5" data-t="lab.hL1a">Building to sell first</text><text class="hx-ln" x="404" y="257.7" font-size="10.5" data-t="lab.hL1b">can break this link.</text><circle class="hx-ldot" r="3.5"/><rect class="hx-jn" x="194.3" y="243.25" width="3.5" height="3.5"/></g><g class="hx-step" data-step="2" data-at="243.4"><path class="hx-ld" d="M213,360 H641 Q648,360 652.9,364.9 L679.1,391.1 Q684,396 691,396 H714"/><path class="hx-hot" d="M213,360 H641 Q648,360 652.9,364.9 L679.1,391.1 Q684,396 691,396 H714"/><text class="hx-mi" x="215" y="355" font-size="8.5">02</text><circle class="hx-dt" cx="216" cy="369" r=".9"/><circle class="hx-dt" cx="220.5" cy="369" r=".9"/><circle class="hx-dt" cx="225" cy="369" r=".9"/><circle class="hx-dt" cx="229.5" cy="369" r=".9"/><circle class="hx-dt" cx="234" cy="369" r=".9"/><circle class="hx-dt" cx="238.5" cy="369" r=".9"/><path class="hx-seg" d="M595,360 H628"/><rect class="hx-br" x="718" y="385" width="2.8" height="22"/><rect class="hx-bx" x="729" y="391.5" width="9" height="9"/><rect class="hx-bd" x="732.2" y="394.8" width="2.5" height="2.5"/><g class="hx-fl" style="--fd:13s"><text class="hx-nm" x="749" y="393" font-size="17" data-t="lab.hB">Brand</text><text class="hx-sb" x="749" y="410" font-size="12" data-t="lab.hBs">Never the assets</text><circle class="hx-gd" cx="750" cy="421" r=".8"/><circle class="hx-gd" cx="755.5" cy="421" r=".8"/><circle class="hx-gd" cx="761" cy="421" r=".8"/><circle class="hx-gd" cx="766.5" cy="421" r=".8"/><circle class="hx-gd" cx="772" cy="421" r=".8"/><circle class="hx-gd" cx="777.5" cy="421" r=".8"/><circle class="hx-gd" cx="783" cy="421" r=".8"/><circle class="hx-gd" cx="788.5" cy="421" r=".8"/><circle class="hx-gd" cx="794" cy="421" r=".8"/><circle class="hx-gd" cx="799.5" cy="421" r=".8"/><circle class="hx-gd" cx="805" cy="421" r=".8"/><circle class="hx-gd" cx="810.5" cy="421" r=".8"/><circle class="hx-gd" cx="816" cy="421" r=".8"/><circle class="hx-gd" cx="821.5" cy="421" r=".8"/><path class="hx-hl" d="M832,421 H880"/><path class="hx-hb" d="M832,421 H846.4"/></g></g><g class="hx-loop" data-loop="2"><path class="hx-ll" d="M200.1,475 H392" stroke="url(#hxlf-f)" stroke-dasharray="7 2.4 6.7 2.7 6.4 3 6.1 3.4 5.9 3.7 5.6 4 5.3 4.4 5 4.7 4.7 5 4.4 5.4 4.1 5.7 3.8 6 3.5 6.4 3.2 6.7 2.9 7 2.6 7.4 2.3 7.7 2 8.1 1.7 8.4 1.4 8.8 1.2 9 1.2 9 1.2 9"/><text class="hx-lw" x="226.1" y="470" font-size="8.5" data-t="lab.hLoop">Loop</text><text class="hx-ln" x="404" y="473.5" font-size="10.5" data-t="lab.hL2a">Having loose intel</text><text class="hx-ln" x="404" y="487.7" font-size="10.5" data-t="lab.hL2b">can break this link.</text><circle class="hx-ldot" r="3.5"/><rect class="hx-jn" x="194.3" y="473.25" width="3.5" height="3.5"/></g><g class="hx-step" data-step="3" data-at="486.8"><path class="hx-ld" d="M281.6,590 H677 Q684,590 688.9,594.9 L725.1,631.1 Q730,636 737,636 H754"/><path class="hx-hot" d="M281.6,590 H677 Q684,590 688.9,594.9 L725.1,631.1 Q730,636 737,636 H754"/><text class="hx-mi" x="283.6" y="585" font-size="8.5">03</text><circle class="hx-dt" cx="284.6" cy="599" r=".9"/><circle class="hx-dt" cx="289.1" cy="599" r=".9"/><circle class="hx-dt" cx="293.6" cy="599" r=".9"/><circle class="hx-dt" cx="298.1" cy="599" r=".9"/><circle class="hx-dt" cx="302.6" cy="599" r=".9"/><circle class="hx-dt" cx="307.1" cy="599" r=".9"/><path class="hx-seg" d="M639.2,590 H672.2"/><rect class="hx-br" x="758" y="625" width="2.8" height="22"/><rect class="hx-bx" x="769" y="631.5" width="9" height="9"/><rect class="hx-bd" x="772.2" y="634.8" width="2.5" height="2.5"/><g class="hx-fl" style="--fd:9.5s"><text class="hx-nm" x="789" y="633" font-size="17" data-t="lab.hD">Documents</text><text class="hx-sb" x="789" y="650" font-size="12" data-t="lab.hDs">Never just the information</text><circle class="hx-gd" cx="790" cy="661" r=".8"/><circle class="hx-gd" cx="795.5" cy="661" r=".8"/><circle class="hx-gd" cx="801" cy="661" r=".8"/><circle class="hx-gd" cx="806.5" cy="661" r=".8"/><circle class="hx-gd" cx="812" cy="661" r=".8"/><circle class="hx-gd" cx="817.5" cy="661" r=".8"/><circle class="hx-gd" cx="823" cy="661" r=".8"/><circle class="hx-gd" cx="828.5" cy="661" r=".8"/><circle class="hx-gd" cx="834" cy="661" r=".8"/><circle class="hx-gd" cx="839.5" cy="661" r=".8"/><circle class="hx-gd" cx="845" cy="661" r=".8"/><circle class="hx-gd" cx="850.5" cy="661" r=".8"/><circle class="hx-gd" cx="856" cy="661" r=".8"/><circle class="hx-gd" cx="861.5" cy="661" r=".8"/><path class="hx-hl" d="M872,661 H920"/><path class="hx-hb" d="M872,661 H886.4"/></g></g><path class="hx-sp" d="M248.6,130 A420,420 0 0 0 248.6,590"/><path class="hx-run" data-run="spine" d="M248.6,130 A420,420 0 0 0 248.6,590"/><g class="hx-pl" data-pl="1"><circle class="hx-gl" cx="248.6" cy="130" r="51" fill="url(#hxpg-f)"/><circle class="hx-bo" cx="248.6" cy="130" r="15"/><circle class="hx-rg" cx="248.6" cy="130" r="22"/><circle class="hx-r2" cx="248.6" cy="130" r="29"/><circle class="hx-ring" cx="248.6" cy="130" r="22"/></g><g class="hx-pl" data-pl="2"><circle class="hx-gl" cx="180" cy="360" r="51" fill="url(#hxpg-f)"/><circle class="hx-bo" cx="180" cy="360" r="15"/><circle class="hx-rg" cx="180" cy="360" r="22"/><circle class="hx-r2" cx="180" cy="360" r="29"/></g><g class="hx-pl" data-pl="3"><circle class="hx-gl" cx="248.6" cy="590" r="51" fill="url(#hxpg-f)"/><circle class="hx-bo" cx="248.6" cy="590" r="15"/><circle class="hx-rg" cx="248.6" cy="590" r="22"/><circle class="hx-r2" cx="248.6" cy="590" r="29"/></g><g class="hx-pulse"><circle r="14" class="halo"/><circle r="5" class="core"/></g></svg><svg class="dia hx dia-p" viewBox="0 0 360 446" data-speed="150" aria-hidden="true"><defs><radialGradient id="hxpg-p"><stop offset="0" stop-color="#E9BE80" stop-opacity=".5"/><stop offset=".38" stop-color="#BD9059" stop-opacity=".16"/><stop offset="1" stop-color="#BD9059" stop-opacity="0"/></radialGradient><linearGradient id="hxlf-p" gradientUnits="userSpaceOnUse" x1="81.4" y1="0" x2="150" y2="0"><stop offset="0" stop-color="#BD9059" stop-opacity=".72"/><stop offset="1" stop-color="#BD9059" stop-opacity=".1"/></linearGradient><path id="hxc-p" d="M103.7,440 A388,388 0 0 1 103.7,20"/><path id="hxb-p" d="M222.9,449 A525,525 0 0 1 222.9,11"/></defs><g class="hx-par" data-depth=".3"><g class="hx-ruler" data-cx="700" data-cy="230"><path class="hx-rd" d="M215.1,-3 A538,538 0 0 0 208.7,449.1"/><path class="hx-rt" d="M160.5,139.7 L150.6,138 M157.2,162.1 L153.8,161.7 M154.9,184.7 L151.4,184.4 M153.5,207.3 L150,207.2 M153,230 L147,230 M153.5,252.7 L150,252.8 M154.9,275.3 L151.4,275.6 M157.2,297.9 L153.8,298.3 M160.5,320.3 L150.6,322 M164.7,342.6 L161.3,343.3 M169.8,364.7 L166.5,365.6 M175.9,386.6 L172.5,387.6 M182.8,408.2 L177.2,410.1 M190.7,429.5 L187.4,430.7 M199.4,450.4 L196.2,451.8"/><path class="hx-ds" d="M146.9,443.9 l-1.8,3 M131.5,396 l3.4,-0.6 M156.7,408.2 l1.9,6.3 M150.9,67.7 l0.6,5.1 M124.1,374.1 l6.1,0.7 M143.6,374.5 l4.1,1.9 M133.7,133.6 l-5.1,-3.1 M167.3,13.6 l2.3,-2.3 M123.7,135.7 l-6,-2.1 M168,-11.9 l6,3.1 M145.7,36.7 l-2.7,-2.3 M108.8,204.1 l0.7,6.6"/><text class="hx-rn" x="143.7" y="139" font-size="6" text-anchor="middle" transform="rotate(-80.5 143.7 136.9)">120</text><text class="hx-rn" x="143.7" y="325.3" font-size="6" text-anchor="middle" transform="rotate(-99.5 143.7 323.1)">135</text></g></g><path class="hx-arc" d="M207.8,-4 A545,545 0 0 0 201.4,450"/><path class="hx-arc-hot" d="M118.2,410 H185.6 A545,545 0 0 1 185.6,50 H118.2"/><path class="hx-run" data-run="arc" d="M118.2,410 H185.6 A545,545 0 0 1 185.6,50 H118.2"/><text class="hx-ot hx-vb" font-size="6"><textPath href="#hxb-p" startOffset="316.4" text-anchor="middle" data-t="lab.hBeauty">Beauty line</textPath></text><text class="hx-at" font-size="6"><textPath href="#hxb-p" startOffset="135.5" text-anchor="middle" data-t="lab.hArc">Few see this line</textPath></text><line class="hx-scan" x1="16" x2="176" y1="0" y2="0"/><path class="hx-orb" d="M156.4,-4 A360,360 0 0 0 145,450"/><path class="hx-tk" d="M142,9 L139.2,6.9 M136.3,16.6 L129.9,11.9 M130.8,24.4 L128,22.4 M102.4,73.7 L99.2,72.2 M98.4,82.4 L91.1,79.1 M94.6,91.1 L91.4,89.7 M91.1,99.9 L87.8,98.7 M87.8,108.8 L84.5,107.7 M84.8,117.8 L77.2,115.4 M81.9,126.9 L78.6,125.9 M79.4,136 L76,135.1 M77,145.3 L73.6,144.4 M74.9,154.5 L67.1,152.9 M73.1,163.8 L69.6,163.2 M71.5,173.2 L68,172.7 M70.1,182.6 L66.6,182.2 M69,192.1 L61,191.2 M68.1,201.5 L64.6,201.2 M68.1,258.5 L64.6,258.8 M69,267.9 L61,268.8 M70.1,277.4 L66.6,277.8 M71.5,286.8 L68,287.3 M73.1,296.2 L69.6,296.8 M74.9,305.5 L67.1,307.1 M77,314.7 L73.6,315.6 M79.4,324 L76,324.9 M81.9,333.1 L78.6,334.1 M84.8,342.2 L77.2,344.6 M87.8,351.2 L84.5,352.3 M91.1,360.1 L87.8,361.3 M94.6,368.9 L91.4,370.3 M98.4,377.6 L91.1,380.9 M102.4,386.3 L99.2,387.8 M130.8,435.6 L128,437.6"/><text class="hx-ot hx-vc" font-size="6"><textPath href="#hxc-p" startOffset="50%" text-anchor="middle" data-t="lab.hClarity">Clarity line</textPath></text><g class="hx-step" data-step="1" data-at="0.0"><path class="hx-ld" d="M140.7,50 H210"/><path class="hx-hot" d="M140.7,50 H210"/><text class="hx-mi" x="142.7" y="45" font-size="6.5">01</text><circle class="hx-dt" cx="143.7" cy="56.5" r=".9"/><circle class="hx-dt" cx="147.1" cy="56.5" r=".9"/><circle class="hx-dt" cx="150.5" cy="56.5" r=".9"/><circle class="hx-dt" cx="153.9" cy="56.5" r=".9"/><circle class="hx-dt" cx="157.3" cy="56.5" r=".9"/><circle class="hx-dt" cx="160.7" cy="56.5" r=".9"/><path class="hx-seg" d="M179.6,50 H193.6"/><rect class="hx-br" x="213" y="41.5" width="2" height="17"/><rect class="hx-bx" x="220" y="47" width="6" height="6"/><rect class="hx-bd" x="221.8" y="48.8" width="2.5" height="2.5"/><g class="hx-fl" style="--fd:11s"><text class="hx-nm" x="234" y="47" font-size="11.5" data-t="lab.hP">Purpose</text><text class="hx-sb" x="234" y="61" font-size="7" data-t="lab.hPs">Never money</text><circle class="hx-gd" cx="235" cy="69" r=".8"/><circle class="hx-gd" cx="239" cy="69" r=".8"/><circle class="hx-gd" cx="243" cy="69" r=".8"/><circle class="hx-gd" cx="247" cy="69" r=".8"/><circle class="hx-gd" cx="251" cy="69" r=".8"/><circle class="hx-gd" cx="255" cy="69" r=".8"/><circle class="hx-gd" cx="259" cy="69" r=".8"/><circle class="hx-gd" cx="263" cy="69" r=".8"/><circle class="hx-gd" cx="267" cy="69" r=".8"/><circle class="hx-gd" cx="271" cy="69" r=".8"/><circle class="hx-gd" cx="275" cy="69" r=".8"/><circle class="hx-gd" cx="279" cy="69" r=".8"/><circle class="hx-gd" cx="283" cy="69" r=".8"/><circle class="hx-gd" cx="287" cy="69" r=".8"/><path class="hx-hl" d="M296,69 H324"/><path class="hx-hb" d="M296,69 H304.4"/></g></g><g class="hx-loop" data-loop="1"><path class="hx-ll" d="M85.4,140 H150" stroke="url(#hxlf-p)" stroke-dasharray="7 2.4 6.2 3.4 5.3 4.3 4.4 5.3 3.6 6.3 2.7 7.3 1.8 8.3 1.2 9 1.2 9 1.2 9"/><text class="hx-lw" x="99.4" y="135" font-size="6.5" data-t="lab.hLoop">Loop</text><text class="hx-ln" x="196" y="138.5" font-size="7" data-t="lab.hL1a">Building to sell first</text><text class="hx-ln" x="196" y="147.9" font-size="7" data-t="lab.hL1b">can break this link.</text><circle class="hx-ldot" r="2.38"/><rect class="hx-jn" x="79.7" y="138.25" width="3.5" height="3.5"/></g><g class="hx-step" data-step="2" data-at="188.5"><path class="hx-ld" d="M92.5,230 H188"/><path class="hx-hot" d="M92.5,230 H188"/><text class="hx-mi" x="94.5" y="225" font-size="6.5">02</text><circle class="hx-dt" cx="95.5" cy="236.5" r=".9"/><circle class="hx-dt" cx="98.9" cy="236.5" r=".9"/><circle class="hx-dt" cx="102.3" cy="236.5" r=".9"/><circle class="hx-dt" cx="105.7" cy="236.5" r=".9"/><circle class="hx-dt" cx="109.1" cy="236.5" r=".9"/><circle class="hx-dt" cx="112.5" cy="236.5" r=".9"/><path class="hx-seg" d="M149,230 H163"/><rect class="hx-br" x="191" y="221.5" width="2" height="17"/><rect class="hx-bx" x="198" y="227" width="6" height="6"/><rect class="hx-bd" x="199.8" y="228.8" width="2.5" height="2.5"/><g class="hx-fl" style="--fd:13s"><text class="hx-nm" x="212" y="227" font-size="11.5" data-t="lab.hB">Brand</text><text class="hx-sb" x="212" y="241" font-size="7" data-t="lab.hBs">Never the assets</text><circle class="hx-gd" cx="213" cy="249" r=".8"/><circle class="hx-gd" cx="217" cy="249" r=".8"/><circle class="hx-gd" cx="221" cy="249" r=".8"/><circle class="hx-gd" cx="225" cy="249" r=".8"/><circle class="hx-gd" cx="229" cy="249" r=".8"/><circle class="hx-gd" cx="233" cy="249" r=".8"/><circle class="hx-gd" cx="237" cy="249" r=".8"/><circle class="hx-gd" cx="241" cy="249" r=".8"/><circle class="hx-gd" cx="245" cy="249" r=".8"/><circle class="hx-gd" cx="249" cy="249" r=".8"/><circle class="hx-gd" cx="253" cy="249" r=".8"/><circle class="hx-gd" cx="257" cy="249" r=".8"/><circle class="hx-gd" cx="261" cy="249" r=".8"/><circle class="hx-gd" cx="265" cy="249" r=".8"/><path class="hx-hl" d="M274,249 H302"/><path class="hx-hb" d="M274,249 H282.4"/></g></g><g class="hx-loop" data-loop="2"><path class="hx-ll" d="M85.4,320 H150" stroke="url(#hxlf-p)" stroke-dasharray="7 2.4 6.2 3.4 5.3 4.3 4.4 5.3 3.6 6.3 2.7 7.3 1.8 8.3 1.2 9 1.2 9 1.2 9"/><text class="hx-lw" x="99.4" y="315" font-size="6.5" data-t="lab.hLoop">Loop</text><text class="hx-ln" x="196" y="318.5" font-size="7" data-t="lab.hL2a">Having loose intel</text><text class="hx-ln" x="196" y="327.9" font-size="7" data-t="lab.hL2b">can break this link.</text><circle class="hx-ldot" r="2.38"/><rect class="hx-jn" x="79.7" y="318.25" width="3.5" height="3.5"/></g><g class="hx-step" data-step="3" data-at="377.0"><path class="hx-ld" d="M140.7,410 H196"/><path class="hx-hot" d="M140.7,410 H196"/><text class="hx-mi" x="142.7" y="405" font-size="6.5">03</text><circle class="hx-dt" cx="143.7" cy="416.5" r=".9"/><circle class="hx-dt" cx="147.1" cy="416.5" r=".9"/><circle class="hx-dt" cx="150.5" cy="416.5" r=".9"/><circle class="hx-dt" cx="153.9" cy="416.5" r=".9"/><circle class="hx-dt" cx="157.3" cy="416.5" r=".9"/><circle class="hx-dt" cx="160.7" cy="416.5" r=".9"/><path class="hx-seg" d="M179.6,410 H193.6"/><rect class="hx-br" x="199" y="401.5" width="2" height="17"/><rect class="hx-bx" x="206" y="407" width="6" height="6"/><rect class="hx-bd" x="207.8" y="408.8" width="2.5" height="2.5"/><g class="hx-fl" style="--fd:9.5s"><text class="hx-nm" x="220" y="407" font-size="11.5" data-t="lab.hD">Documents</text><text class="hx-sb" x="220" y="421" font-size="7" data-t="lab.hDs">Never just the information</text><circle class="hx-gd" cx="221" cy="429" r=".8"/><circle class="hx-gd" cx="225" cy="429" r=".8"/><circle class="hx-gd" cx="229" cy="429" r=".8"/><circle class="hx-gd" cx="233" cy="429" r=".8"/><circle class="hx-gd" cx="237" cy="429" r=".8"/><circle class="hx-gd" cx="241" cy="429" r=".8"/><circle class="hx-gd" cx="245" cy="429" r=".8"/><circle class="hx-gd" cx="249" cy="429" r=".8"/><circle class="hx-gd" cx="253" cy="429" r=".8"/><circle class="hx-gd" cx="257" cy="429" r=".8"/><circle class="hx-gd" cx="261" cy="429" r=".8"/><circle class="hx-gd" cx="265" cy="429" r=".8"/><circle class="hx-gd" cx="269" cy="429" r=".8"/><circle class="hx-gd" cx="273" cy="429" r=".8"/><path class="hx-hl" d="M282,429 H310"/><path class="hx-hb" d="M282,429 H290.4"/></g></g><path class="hx-sp" d="M118.2,50 A360,360 0 0 0 118.2,410"/><path class="hx-run" data-run="spine" d="M118.2,50 A360,360 0 0 0 118.2,410"/><g class="hx-pl" data-pl="1"><circle class="hx-gl" cx="118.2" cy="50" r="32.3" fill="url(#hxpg-p)"/><circle class="hx-bo" cx="118.2" cy="50" r="9.5"/><circle class="hx-rg" cx="118.2" cy="50" r="14"/><circle class="hx-r2" cx="118.2" cy="50" r="18.5"/><circle class="hx-ring" cx="118.2" cy="50" r="14"/></g><g class="hx-pl" data-pl="2"><circle class="hx-gl" cx="70" cy="230" r="32.3" fill="url(#hxpg-p)"/><circle class="hx-bo" cx="70" cy="230" r="9.5"/><circle class="hx-rg" cx="70" cy="230" r="14"/><circle class="hx-r2" cx="70" cy="230" r="18.5"/></g><g class="hx-pl" data-pl="3"><circle class="hx-gl" cx="118.2" cy="410" r="32.3" fill="url(#hxpg-p)"/><circle class="hx-bo" cx="118.2" cy="410" r="9.5"/><circle class="hx-rg" cx="118.2" cy="410" r="14"/><circle class="hx-r2" cx="118.2" cy="410" r="18.5"/></g><g class="hx-pulse"><circle r="9" class="halo"/><circle r="3.4" class="core"/></g></svg></div>
+    <div class="lw-say">
+      <p class="rv" data-t="lab.feed1">A brand built to sell puts money above the purpose.</p>
+      <p class="rv" data-t="lab.feed2">Off the line, both become loops.</p>
+    </div>
   </div>
 </section>
 
 <!-- ACT III ─────────────────────────────────────────────────────────── -->
-<section class="open" id="open" data-tone="light">
+<section class="open lx-open" id="open" data-tone="light" aria-labelledby="openH2">
   <div class="wrap">
-    <p class="eyebrow rv" id="openEyebrow" data-t="open.eyebrow">Open now</p>
-    <h2 class="rv" id="openH2" data-t="open.h2">If you are bidding on this one, 30 points sit on four answers.</h2>
+    <div class="lx-head">
+      <p class="eyebrow lx-eb rv" data-t="lab.openEyebrow">Open now</p>
+      <h2 class="rv" id="openH2" data-t="lab.openH2">Tenders on our radar today.</h2>
+    </div>
+    <div class="lx-cards">
+      <article class="lx-card lx-side lx-shut rv" id="openPast"></article>
 
-    <div class="tender rv">
-      <div class="top">
-        <div style="display:grid;gap:16px">
-          <p class="tt" data-t="open.title">Waste bins, four-year framework</p>
-          <p class="quote">
-            <b data-t="open.official">Named in the competition documents as</b>
-            <span lang="nn">Rammeavtale for fire år på kjøp av avfallsdunkar</span>
-          </p>
-          <p class="body" data-t="open.buyer">Søre Sunnmøre Reinhaldsverk IKS, Norway.</p>
-        </div>
-
+      <article class="tender lx-card lx-main rv">
+        <p class="lx-tag"><span class="lx-dot" aria-hidden="true"></span><span data-t="lab.tag">Open tender</span></p>
+        <p class="tt" data-t="open.title">Waste bins, four-year framework</p>
+        <p class="quote">
+          <b data-t="open.official">Named in the competition documents as</b>
+          <span lang="nn">Rammeavtale for fire år på kjøp av avfallsdunkar</span>
+        </p>
+        <p class="body" data-t="open.buyer">Søre Sunnmøre Reinhaldsverk IKS, Norway.</p>
         <div class="clock" id="clock">
           <p class="state" id="clockState">&nbsp;</p>
           <p class="shutline" id="shutline">&nbsp;</p>
@@ -1219,64 +1351,26 @@ body{background:var(--b-ink)}
             <div><b id="uM">00</b><i data-t="_uMin">minutes</i></div>
           </div>
         </div>
-      </div>
-
-      <div class="tl" id="tl" aria-hidden="true">
-        <i class="fill" id="tlFill"></i>
-        <i class="stop a"></i><i class="stop b"></i>
-        <i class="now" id="tlNow"></i>
-        <span class="lab a"><span data-t="_tlA">Published</span><b id="tlAv">&nbsp;</b></span>
-        <span class="lab b"><span data-t="_tlB">Tender deadline</span><b id="tlBv">&nbsp;</b></span>
-      </div>
-      <p class="sr" id="tlSr"></p>
-
-      <p class="body" data-t="open.body">Climate and environment carries 30 of the 100 points.</p>
-      <div class="files" id="openFiles" data-render="files"></div>
-    </div>
-    <div class="past" id="openPast"></div>
-  </div>
-</section>
-
-<!-- ACT III-b ───────────────────────────────────────────────────────── -->
-<!-- ACT IV ──────────────────────────────────────────────────────────── -->
-<section class="weigh on-ink calm" id="weigh" data-tone="dark">
-  <div class="stick">
-    <div class="wrap">
-      <p class="eyebrow" data-t="weigh.eyebrow">How it is scored</p>
-      <h2 data-t="weigh.h2">Most of the score is not the price.</h2>
-    </div>
-    <div class="wrap">
-      <p class="sr" data-t="weigh.alt">The award is scored out of 100 points.</p>
-      <div class="chart" aria-hidden="true">
-        <div class="dim" id="dim">
-          <div class="span" id="dimSpan">
-            <i class="ruleL"></i>
-            <span class="fig">50</span><span class="of">/ 100</span>
-            <i class="ruleR"></i>
-          </div>
+        <div class="tl" id="tl" aria-hidden="true">
+          <i class="fill" id="tlFill"></i>
+          <i class="stop a"></i><i class="stop b"></i>
+          <i class="now" id="tlNow"></i>
+          <span class="lab a"><span data-t="_tlA">Published</span><b id="tlAv">&nbsp;</b></span>
+          <span class="lab b"><span data-t="_tlB">Tender deadline</span><b id="tlBv">&nbsp;</b></span>
         </div>
-        <div class="segs" id="segs"></div>
-        <div class="names" id="names"></div>
-      </div>
-    </div>
-    <div class="wrap"><p class="note" data-t="weigh.body">Read from the award criteria in the notice itself.</p></div>
-  </div>
-</section>
+        <p class="sr" id="tlSr"></p>
+        <div class="files" id="openFiles" data-render="files"></div>
+      </article>
 
-<!-- LAB · how the free step works, and who reads the page -->
-<section class="how" id="how" data-tone="light" aria-labelledby="howH2">
-  <div class="wrap">
-    <p class="eyebrow rv" data-t="lab.howEyebrow">How it works</p>
-    <h2 class="rv" id="howH2" data-t="lab.howH2">One page in. A scored page back.</h2>
-    <ol class="lh-steps">
-      <li><i>01</i><b data-t="lab.s1T">Send one page</b><span data-t="lab.s1P">From a tender you lost: a method statement, a quality section, a capability answer. PDF, Word or a photo of the page.</span></li>
-      <li><i>02</i><b data-t="lab.s2T">It comes back scored</b><span data-t="lab.s2P">Against the criteria it was judged on, with the points located and a note on what the next bid should carry.</span></li>
-      <li><i>03</i><b data-t="lab.s3T">You decide</b><span data-t="lab.s3P">Stop there, or have the whole document rebuilt. Nothing is paid until you have approved the final files.</span></li>
-    </ol>
-    <div class="lh-trust">
-      <div><p class="lw-lbl" data-t="lab.t1L">Who reads it</p><p class="draft" data-t="lab.t1P">Atlas Sahrim, the designer who answers your email. Nobody else.</p></div>
-      <div><p class="lw-lbl" data-t="lab.t2L">What happens to the file</p><p class="draft" data-t="lab.t2P">It is used for your score and nothing else, and deleted within 30 days.</p></div>
-      <div class="lh-act"><button class="act act-grad" data-cta data-t="cta">Get your page scored</button></div>
+      <article class="lx-card lx-side lx-next rv" aria-labelledby="nextT">
+        <p class="lx-tag" id="nextT" data-t="lab.nextTag">Next</p>
+        <div class="lx-radar" aria-hidden="true"><i></i></div>
+        <p class="lx-q" data-t="lab.nextP">On the radar</p>
+      </article>
+    </div>
+    <div class="lx-cta rv">
+      <button class="act act-grad" data-cta="page" data-t="lab.bidCta">Free bid review</button>
+      <p class="draft" data-t="lab.bidNote">No records kept.<br>Reply within 24h.</p>
     </div>
   </div>
 </section>
@@ -1284,21 +1378,14 @@ body{background:var(--b-ink)}
 <!-- ACT V ───────────────────────────────────────────────────────────── -->
 <section class="ladder on-ink calm" id="price" data-tone="dark">
   <div class="wrap">
-    <p class="eyebrow rv" data-t="ladder.eyebrow">What it costs</p>
+    <p class="eyebrow lx-eb rv" data-t="ladder.eyebrow">Tiers</p>
     <h2 class="rv" data-t="ladder.h2">Then make it a system.</h2>
-    <p class="lede rv" data-t="ladder.lede">Every tier credits into the one above it. Credits never expire.</p>
     <div id="rungs" data-render="tiers"></div>
-    <div class="cmp">
-      <div class="freeline rv">
-        <p data-t="ladder.free">The first step is free, and it is the one the whole page is asking for.</p>
-        <button class="act act-grad" data-cta data-t="cta">Get your page scored</button>
-      </div>
-    </div>
   </div>
 </section>
 
 <!-- ACT VI ──────────────────────────────────────────────────────────── -->
-<section class="close" id="start" data-tone="light">
+<section class="close lx-close" id="start" data-tone="light" aria-labelledby="closeH2">
   <div class="bed" aria-hidden="true">
     <img src="/assets/video/ground-paper-2-720.jpg" alt="" width="1280" height="720" loading="lazy">
     <video id="closev" muted playsinline loop preload="none" poster="/assets/video/ground-paper-2-720.jpg">
@@ -1306,17 +1393,19 @@ body{background:var(--b-ink)}
     </video>
   </div>
   <div class="wrap">
-    <!-- the brand close's signature, at size. The bar carries it small, since 2 December -->
-    <div class="sig rv">
-      <img src="/assets/img/arvo-mark-1-1200.webp" width="1200" height="443" loading="lazy"
-           sizes="(min-width:1100px) 340px, 44vw"
-           srcset="/assets/img/arvo-mark-1-600.webp 600w, /assets/img/arvo-mark-1-1200.webp 1200w"
-           alt="The Arvorealta mark">
+    <div class="lx-mid">
+      <div class="lx-head">
+        <p class="eyebrow lx-eb rv" data-t="lab.closeEyebrow">It&rsquo;s on</p>
+        <h2 class="rv" id="closeH2" data-t="lab.closeH2">Find the next level<br>with zero risk.</h2>
+      </div>
+      <div class="lx-faq rv">
+        <details name="faq"><summary data-t="lab.q1">What does the free assessment look at?</summary><p data-t="lab.a1">Your website, as a buyer or a client meets it: the mark, the type and the order the information comes in. A short written read comes back, of where your look and your competence disagree.</p></details>
+        <details name="faq"><summary data-t="lab.q2">What does the free bid review cover?</summary><p data-t="lab.a2">One page from a tender, read against the criteria it is scored on, with the points located and a note on what the next bid should carry.</p></details>
+        <details name="faq"><summary data-t="lab.q3">What happens to what I send?</summary><p class="draft" data-t="lab.a3">It is read for your review and for nothing else. No records are kept.</p></details>
+        <details name="faq"><summary data-t="lab.q4">How fast is the reply?</summary><p class="draft" data-t="lab.a4">Within 24 hours of receiving it.</p></details>
+        <details name="faq"><summary data-t="lab.q5">What does the next level cost?</summary><p data-t="lab.a5">Three tiers: €600, €2,400 and €8,000. Each one is credited in full into the one above it, and you pay once you have approved the final files.</p></details>
+      </div>
     </div>
-    <p class="eyebrow rv" data-t="close.eyebrow">Where to start</p>
-    <h2 class="rv" data-t="close.h2">Find out what it cost you.<br>For nothing.</h2>
-    <p class="rv" data-t="close.body">Send one page from a tender you lost.</p>
-    <div class="rv"><button class="act act-grad" data-cta data-t="cta">Get your page scored</button></div>
     <div class="ft">
       <span>Arvorealta &nbsp;/&nbsp; Atlas Sahrim</span>
       <span><a href="/brand/" data-t="foot.brand">Brand and identity</a> &nbsp;/&nbsp; <a href="/video/" data-t="foot.video">Video</a></span>
@@ -1332,15 +1421,20 @@ body{background:var(--b-ink)}
       <h2 id="dlgTitle" data-t="form.title">Send one page</h2>
       <button type="button" class="xbtn" id="dlgX" aria-label="Close">&#10005;</button>
     </div>
-    <p class="intro" data-t="form.intro">One page from a tender you lost.</p>
+    <p class="intro" id="dlgIntro" data-t="form.intro">One page from a tender you lost.</p>
 
     <div id="dlgBody">
+      <div id="urlBox" hidden style="margin-bottom:18px">
+        <label for="url" data-t="lab.aUrl">Your website</label>
+        <input type="url" id="url" name="url" autocomplete="url" inputmode="url" spellcheck="false" placeholder="yourcompany.com">
+        <p class="hint" data-t="lab.aUrlHint">The address people find you at.</p>
+      </div>
       <div style="margin-bottom:18px">
         <label for="em" data-t="form.email">Your email</label>
         <input type="email" id="em" name="email" autocomplete="email" inputmode="email" required>
-        <p class="hint" data-t="form.emailHint">Where the scored page goes back to.</p>
+        <p class="hint" id="emHint" data-t="form.emailHint">Where the scored page goes back to.</p>
       </div>
-      <div>
+      <div id="fileBox">
         <label data-t="form.file">The page</label>
         <div class="pick">
           <input type="file" id="fl" name="file">
@@ -1736,12 +1830,14 @@ const EXTRA = {
    the owner approves it: translating a line twice is the cost of
    translating it before it is settled. setLang reads this first. */
 const LAB = {
-  "lab.rWork": "Picture", "lab.rHow": "How",
-  "hero.eyebrow": "Tender documents and brand identity",
-  "hero.sub": "Arvorealta designs the documents and marks a company is judged by. Public buyers score what you hand in.",
-  "hero.second": "See the big picture",
-  "lab.workEyebrow": "The big picture",
-  "lab.workH2": "Clarity gives you your time back.",
+  "lab.r0": "Identity", "lab.rWork": "How", "lab.rOpen": "Tenders", "lab.rTiers": "Tiers", "lab.rStart": "Questions",
+  "cta": "Free assessment",
+  "lab.heroEyebrow": "Identity systems",
+  "lab.h1": "Health is looks.",
+  "lab.heroSub": "Competence shows in your signature documents.<br>Have a higher standard today.",
+  "lab.urlCap": "Free assessment",
+  "lab.workEyebrow": "How does it work",
+  "lab.workH2": "Clarity first.",
   "lab.diaAlt": "Three planets on one orbit named the clarity line: purpose, which is never money; brand, which is never the assets; and documents, which are never just the information. Inside it runs a second orbit, the beauty line, drawn as a round ruler, and every step crosses it on the way to its name; few see this line. Between the steps two weak, broken lines leave the clarity line and die before they reach the beauty line, each named loop: building to sell first can break this link, and having loose intel can break this link.",
   "lab.hP": "Purpose", "lab.hPs": "Never money",
   "lab.hL1a": "Building to sell first", "lab.hL1b": "can break this link.",
@@ -1749,31 +1845,35 @@ const LAB = {
   "lab.hL2a": "Having loose intel", "lab.hL2b": "can break this link.",
   "lab.hD": "Documents", "lab.hDs": "Never just the information",
   "lab.hClarity": "Clarity line", "lab.hBeauty": "Beauty line", "lab.hLoop": "Loop", "lab.hArc": "Few see this line",
-  "lab.feed": "A brand built to sell puts money above the purpose. Documents carry hierarchy, sequence, taste and alignment, not just information. Off the line, both become loops. On it the time comes back, and the time makes room for beauty, which a mentality of lack keeps out of sight.",
-  "lab.rowL": "Marks drawn for",
-  "lab.howEyebrow": "How it works",
-  "lab.howH2": "One page in.<br>A scored page back.",
-  "lab.s1T": "Send one page",
-  "lab.s1P": "From a tender you lost: a method statement, a quality section, a capability answer. PDF, Word or a photo of the page.",
-  "lab.s2T": "It comes back scored",
-  "lab.s2P": "Against the criteria it was judged on, with the points located and a note on what the next bid should carry.",
-  "lab.s3T": "You decide",
-  "lab.s3P": "Stop there, or have the whole document rebuilt. Nothing is paid until you have approved the final files.",
-  "lab.t1L": "Who reads it",
-  "lab.t1P": "Atlas Sahrim, the designer who answers your email. Nobody else.",
-  "lab.t2L": "What happens to the file",
-  "lab.t2P": "It is used for your score and nothing else, and deleted within 30 days.",
-  "ladder.lede": "Every tier credits into the one above it. Credits never expire. You pay once you have approved the final files.",
-  "close.body": "Send one page from a tender you lost. It comes back scored against the criteria it was judged on, with a note on what the next one should carry."
+  "lab.feed1": "A brand built to sell puts money above the purpose. Documents carry hierarchy, sequence, taste and alignment, not just information.",
+  "lab.feed2": "Off the line, both become loops. On it the time comes back, and the time makes room for beauty, which a mentality of lack keeps out of sight.",
+  "lab.openEyebrow": "Open now",
+  "lab.openH2": "Tenders on our radar today.",
+  "lab.tag": "Open tender", "lab.nextTag": "Next", "lab.nextP": "On the radar",
+  "lab.bidCta": "Free bid review",
+  "lab.bidNote": "No records kept.<br> Reply within 24h.",
+  "ladder.eyebrow": "Tiers",
+  "ladder.h2": "Our systems in<br>different levels.",
+  "lab.closeEyebrow": "It’s on",
+  "lab.closeH2": "Find the next level<br>with zero risk.",
+  "lab.q1": "What does the free assessment look at?", "lab.a1": "Your website, as a buyer or a client meets it: the mark, the type and the order the information comes in. A short written read comes back, of where your look and your competence disagree.",
+  "lab.q2": "What does the free bid review cover?", "lab.a2": "One page from a tender, read against the criteria it is scored on, with the points located and a note on what the next bid should carry.",
+  "lab.q3": "What happens to what I send?", "lab.a3": "It is read for your review and for nothing else. No records are kept.",
+  "lab.q4": "How fast is the reply?", "lab.a4": "Within 24 hours of receiving it.",
+  "lab.q5": "What does the next level cost?", "lab.a5": "Three tiers: €600, €2,400 and €8,000. Each one is credited in full into the one above it, and you pay once you have approved the final files.",
+  "lab.aTitle": "Free assessment",
+  "lab.aIntro": "Send the address of your website. A short written read comes back to your email, of where your look and your competence disagree.",
+  "lab.aUrl": "Your website",
+  "lab.aUrlHint": "The address people find you at.",
+  "lab.aEmailHint": "Where the assessment goes back to. Nothing else is sent there.",
+  "lab.errUrl": "Add the address of your website.",
+  "lab.errEmail": "An email address is needed, or there is nowhere to send the assessment.",
+  "lab.aDone": "The assessment comes back to the address you gave. No charge and no call."
 };
 /* the strings that are rendered rather than bound, set in every language */
 for (const l of LANGS) {
-  STR[l].gate[0] = ["Who this is for", "Manufacturers in public tenders, and law firms with a new name."];
-  STR[l].open.eyebrow = "How we read a tender";
-  STR[l].open.h2 = "Every tender hides its points.<br>In this one, 30 sit on four answers.";
   STR[l].ladder.tiers[2].note = "Can be the first step. Your €2,400 credited if you started with the standard.";
   STR[l].ladder.tiers[2].draft = true;
-  STR[l].form.fileHint = "PDF, Word or an image of the page. Up to 10 MB. Read by one person, deleted within 30 days.";
 }
 
 const $  = s => document.querySelector(s);
@@ -1830,27 +1930,15 @@ function renderLists(){
   put("#openFiles",
     `<a class="file" href="${TENDER.notice}" target="_blank" rel="noopener">
        <b>${esc(t.open.notice)}</b><i>${esc(t.open.noticeMeta)}</i></a>`);
-  put("#openPast", `<p class="lbl">${esc(t.open.pastLabel)}</p>` +
-    t.open.past.map(([title, buyer], i) => { const d = TENDERS[i + 1]; return `
-    <p class="row"><span><a href="${d.notice}" target="_blank" rel="noopener"><b>${esc(title)}</b></a>, ${esc(buyer)}</span>
-      <span class="when">${esc(t.open.closed)} ${esc(fmt(d.deadline))}</span></p>`; }).join(""));
+  put("#openPast", (() => { const [title, buyer] = t.open.past[0], d = TENDERS[1]; return `
+    <span class="lx-stamp" aria-hidden="true">${esc(t.open.closed)}</span>
+    <div class="lx-in">
+      <p class="lx-tag">${esc(t.open.closed)} · ${esc(fmt(d.deadline))}</p>
+      <p class="tt">${esc(title)}</p>
+      <p class="lx-buyer">${esc(buyer)}</p>
+      <a class="lx-link" href="${d.notice}" target="_blank" rel="noopener">${esc(t.open.notice)}</a>
+    </div>`; })());
 
-  /* the bar's track widths come from the data, and every track is
-     minmax(0,Nfr): an fr track takes its min-content width as a floor, so a
-     long name would otherwise push its own column wider than the segment
-     above it and the three rows would stop lining up */
-  const segs = t.weigh.segs;
-  const total = segs.reduce((n, [, p]) => n + p, 0);
-  const cols  = segs.map(([, p]) => `minmax(0,${p}fr)`).join(" ");
-  $("#segs").style.gridTemplateColumns = cols;
-  $("#segs").style.gridAutoFlow = "column";
-  $("#names").style.gridTemplateColumns = cols;
-  $("#names").style.gridAutoFlow = "column";
-  $("#dim").style.gridTemplateColumns = `minmax(0,${segs[0][1] + segs[1][1]}fr) minmax(0,${segs[2][1]}fr)`;
-  $("#dimSpan .fig").textContent = segs[0][1] + segs[1][1];
-  put("#segs", segs.map(([, p], i) =>
-    `<div class="s" data-s="${i}"><b>${p}</b></div>`).join("") + `<div class="curtain" id="curtain"></div>`);
-  put("#names", segs.map(([n]) => `<span>${esc(n)}</span>`).join(""));
 
   put("#rungs", t.ladder.tiers.map(x => `
     <div class="rung"${x.lead ? " data-lead" : ""} tabindex="0">
@@ -1876,7 +1964,6 @@ function renderLists(){
   $("#dlgAlt").innerHTML =
     `<a href="mailto:atlas@arvorealta.com?subject=${encodeURIComponent(m.subject)}&body=${encodeURIComponent(m.body)}">atlas@arvorealta.com</a>`;
 
-  bindSegs();
   markReveals();
 }
 
@@ -1976,8 +2063,6 @@ function tick(){
   const a = TENDER.questions.getTime(), b = TENDER.deadline.getTime();
   const shut = now >= b;
 
-  $("#openEyebrow").textContent = shut ? x._shutEyebrow : t.open.eyebrow;
-  $("#openH2").innerHTML = shut ? x._shutH2 : t.open.h2;
   clock.classList.toggle("shut", shut);
   $("#tlAv").textContent = fmt(TENDER.questions);
   $("#tlBv").textContent = fmt(TENDER.deadline);
@@ -2133,8 +2218,8 @@ function frame(){
      therefore always in view. */
   /* a one-screen fold cannot be scrubbed, so the curtain plays once
      when the fold has arrived, over the same geometry as before */
-  const wr = weigh.getBoundingClientRect();
-  if (!weighPlayed && wr.top < vh * .45 && wr.bottom > vh * .55) playWeigh();
+  if (weigh) { const wr = weigh.getBoundingClientRect();
+    if (!weighPlayed && wr.top < vh * .45 && wr.bottom > vh * .55) playWeigh(); }
 }
 addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(frame) } }, { passive:true });
 addEventListener("resize", () => { if (!ticking) { ticking = true; requestAnimationFrame(frame) } }, { passive:true });
@@ -2157,13 +2242,27 @@ let busy = false;
 function fail(msg){ errEl.textContent = msg; errEl.hidden = false; }
 function clearErr(){ errEl.hidden = true; errEl.textContent = ""; }
 
-$$("[data-cta]").forEach(b => b.addEventListener("click", () => {
+/* LAB: two free steps share the one dialog. "url" asks for a website
+   address and sends no file; "page" is the page to be scored, as before */
+let MODE = "page";
+function openDlg(mode, url){
+  MODE = mode === "url" ? "url" : "page";
+  const f = T().form, u = MODE === "url";
+  const set = (s, v) => { const el = $(s); if (el) el.textContent = v; };
+  const show = (s, on) => { const el = $(s); if (el) el.hidden = !on; };
+  set("#dlgTitle", u ? LAB["lab.aTitle"] : f.title);
+  set("#dlgIntro", u ? LAB["lab.aIntro"] : f.intro);
+  set("#emHint", u ? LAB["lab.aEmailHint"] : f.emailHint);
+  show("#urlBox", u); show("#fileBox", !u);
+  if (u && url != null && $("#url")) $("#url").value = url;
   clearErr(); dlg.showModal();
-  /* focus is moved by hand. Written as lowercase autofocus in a template
-     React dropped the attribute entirely and showModal fell back to the
-     close button; the live property is the only thing worth checking. */
-  requestAnimationFrame(() => $("#em").focus());
-}));
+  /* focus is moved by hand: the address first if it is still empty */
+  requestAnimationFrame(() => { const el = u && $("#url") && !$("#url").value.trim() ? $("#url") : $("#em");
+    if (el) el.focus(); });
+}
+$$("[data-cta]").forEach(b => b.addEventListener("click", () => openDlg(b.dataset.cta)));
+const heroUrl = $("#heroUrl");
+if (heroUrl) heroUrl.addEventListener("submit", e => { e.preventDefault(); openDlg("url", $("#heroUrlIn").value.trim()); });
 $("#dlgX").addEventListener("click", () => dlg.close());
 $("#dlgCancel").addEventListener("click", () => dlg.close());
 sheet.addEventListener("submit", e => e.preventDefault());
@@ -2186,9 +2285,14 @@ fl.addEventListener("change", () => {
    for the upload. */
 function validate(){
   const t = T().form;
+  if (MODE === "url") {
+    const u = ($("#url") ? $("#url").value.trim() : "").replace(/^https?:\/\//i, "");
+    if (!/^[^\s\/]+\.[^\s\/]{2,}/.test(u)) return LAB["lab.errUrl"];
+  }
   const email = $("#em").value.trim();
-  if (!email) return t.errEmail;
+  if (!email) return MODE === "url" ? LAB["lab.errEmail"] : t.errEmail;
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return t.errEmailBad;
+  if (MODE === "url") return null;
   const f = fl.files && fl.files[0];
   if (!f) return t.errFile;
   const ext = (f.name.split(".").pop() || "").toLowerCase();
@@ -2212,7 +2316,11 @@ sendBtn.addEventListener("click", async () => {
   try {
     const fd = new FormData();
     fd.append("email", $("#em").value.trim());
-    fd.append("file", fl.files[0]);
+    if (MODE === "url") {
+      let u = $("#url").value.trim();
+      if (!/^https?:\/\//i.test(u)) u = "https://" + u;
+      fd.append("url", u); fd.append("kind", "assessment");
+    } else { fd.append("file", fl.files[0]); fd.append("kind", "bid review"); }
     fd.append("page", location.href);
     fd.append("language", LANG);
     /* Accept: application/json is not optional. Without it Basin answers a
@@ -2225,7 +2333,7 @@ sendBtn.addEventListener("click", async () => {
     if (!res.ok) throw new Error("http " + res.status);
     $("#dlgBody").innerHTML =
       `<p style="font-family:'EB Garamond',Georgia,serif;font-size:1.5rem;line-height:1.2;margin-bottom:10px">${esc(t.doneTitle)}</p>
-       <p class="intro">${esc(t.doneBody)}</p>`;
+       <p class="intro">${esc(MODE === "url" ? LAB["lab.aDone"] : t.doneBody)}</p>`;
     $("#dlgActs").innerHTML = "";
     const close = document.createElement("button");
     close.type = "button"; close.className = "act act-line"; close.textContent = t.cancel;
@@ -2269,7 +2377,7 @@ sendBtn.addEventListener("click", async () => {
    A readout, as in the owner's reference. A pulse runs down the clarity
    line; each planet it passes flares and its leader carries a bright bar
    to its label. At documents it turns and climbs the beauty line, which
-   fills behind it and lights its brackets, and it arrives back at the
+   fills behind it, and it arrives back at the
    purpose with a ring. The two loops never arrive: their broken lines
    waver in place and a dot goes out along each and comes back. The ruler
    turns a degree or so either way. It runs while the drawing is half in
@@ -2361,6 +2469,37 @@ sendBtn.addEventListener("click", async () => {
       else if (!e.isIntersecting && on) stop();
     }), { threshold: [0, .5] }).observe(svg);
   });
+})();
+/* ══ LAB · fold II on three depths ═══════════════════════════════════════
+   The far dust moves most, the glitter band about half as much, the ruler
+   a little against the line it measures, and the drawing and its text not
+   at all. Two inputs: the fold's place on the screen, which is what shows
+   while the snap carries it in, and the pointer where there is one, which
+   is what shows at rest. Eased, run only while the fold is on screen, and
+   never under reduced motion. */
+(function depth(){
+  const sec = $("#work");
+  if (reduce || !sec || !("IntersectionObserver" in window)) return;
+  const layers = [...sec.querySelectorAll("[data-depth]")].map(el => ({ el, d: +el.dataset.depth,
+    svg: el instanceof SVGElement && !(el instanceof SVGSVGElement) }));
+  let mx = 0, my = 0, cx = 0, cy = 0, raf = 0, vis = false;
+  if (matchMedia("(pointer: fine)").matches) {
+    sec.addEventListener("pointermove", e => { mx = e.clientX / innerWidth * 2 - 1; my = e.clientY / innerHeight * 2 - 1; }, { passive: true });
+    sec.addEventListener("pointerleave", () => { mx = my = 0; });
+  }
+  function step(){
+    const r = sec.getBoundingClientRect(), vh = innerHeight;
+    const p = Math.max(-1.2, Math.min(1.2, (r.top + r.height / 2 - vh / 2) / vh));
+    cx += (mx - cx) * .06; cy += (my - cy) * .06;
+    for (const l of layers) {
+      const x = -cx * l.d * 22, y = p * l.d * 110 - cy * l.d * 14;
+      l.el.style.transform = l.svg ? `translate(${x.toFixed(2)}px,${y.toFixed(2)}px)`
+                                   : `translate3d(${x.toFixed(2)}px,${y.toFixed(2)}px,0)`;
+    }
+    raf = vis ? requestAnimationFrame(step) : 0;
+  }
+  new IntersectionObserver(es => { vis = es[0].isIntersecting; if (vis && !raf) raf = requestAnimationFrame(step); })
+    .observe(sec);
 })();
 })();
 </script>

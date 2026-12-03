@@ -230,7 +230,7 @@ alone.** Checked against every published page's own tag:
 | `home/` | `noindex, follow` | a stub redirecting `/home/` to `/` |
 | `proposta-motorhome/` | `noindex` | a Portuguese offer page, its own prices |
 | `templates/` | `noindex` | belt and braces: it is also swept by `pages.yml` |
-| `lab/home/` | `noindex, nofollow` | the homepage sandbox of 2 December, built by `_tools/lab/build_home.py` |
+| `lab/home/` | `noindex, nofollow` | the homepage sandbox of 2 December, rebuilt to the owner's sketches on 3 December, built by `_tools/lab/build_home.py` |
 
 `reference/` is the near-copy, so without the label it would be a second
 `index.html` bidding against the first for the same terms.
@@ -3550,7 +3550,9 @@ the build loudly instead of shipping a lab that differs somewhere nobody
 looked. **Rerun it after any change to `index.html`**; that is what keeps
 the lab from falling behind. It also checks the comment and brace counts.
 
-What the lab changes, against the nine items:
+What the lab changed, against the nine items. **Since 3 December most of
+this list is history**: the lab follows the owner's two sketches, and
+*`lab/home/` rebuilt to the owner's sketches* below says what holds now.
 
 - **The bar carries the mark**, because `index.html` on this branch does.
 - **The head** is a sandbox's: `Lab: home`, `noindex, nofollow`, no
@@ -3703,7 +3705,8 @@ reduced motion. **Nothing is hidden at rest.**
 
 It is one function, `_scan()` in `_tools/lab/build_home.py`, drawing two
 SVGs from two geometries: wide (viewBox 40 0 960 430, left-aligned and
-capped at 47svh) and tall below 900px (360 × 446). The two orbits are
+capped at 47svh, replaced on 3 December by the full geometry below) and
+tall below 900px (360 × 446). The two orbits are
 `orb` and `beauty` in each geometry. The names are Geist
 Mono capitals at 500, the heaviest weight the site ships. The ruler's
 numbers and the step numbers are not translated. Verified: seven folds at
@@ -3714,9 +3717,9 @@ drift running and still under reduced motion. **`Few see this line`,
 session's wording** and wait for his approval.
 
 **A dotted amber underline (`.draft`) marks a promise only the owner can
-make**: who reads the page, that the file is deleted within 30 days, and
-the identity note. The same deletion line is added to the dialog's file
-hint. **Check each before promoting**; a promise shipped by accident is
+make**: since 3 December, `No records kept. Reply within 24h.`, the two
+FAQ answers that repeat it, and the identity note. The 30-day deletion
+line and the who-reads-it line left with the fold that carried them. **Check each before promoting**; a promise shipped by accident is
 worse than invented proof, because a client will hold you to it.
 
 **New and changed copy is English in all three languages** until the owner
@@ -3735,6 +3738,85 @@ scroll down to 320; the new grids clear the rail; the rail lands on
 `#work`, `#how` and `#price` with the snap back on `y mandatory` and the
 chrome on the right colour; 18 of 18 reveals; the dialog opens with focus
 in the email field. **The hero video and the paper loop cannot play here.**
+
+### `lab/home/` rebuilt to the owner's sketches (3 December)
+
+**The owner sent two hand sketches of the page's copy and structure** and
+asked for the readout's text beside it, larger, the client names gone,
+and the readout taking the whole fold with a parallax. The lab is five
+folds now, each one screen from 980px up:
+
+1. **Hero.** `Identity systems` / `Health is looks.` / `Competence shows in
+   your signature documents.` / `Have a higher standard today.`, then a
+   pill field, `Your URL`, with `Free assessment` under it. **It stays on
+   the live page's left column, not the sketch's centre**: centred, the
+   stack lands on the man's white shirt, the one bright object in the
+   photograph. The gate strip and the two actions are gone. On a phone the
+   words carry a soft shadow, because the crop puts his sleeve under the
+   standfirst there.
+2. **How does it work** / `Clarity first.` The readout fills the fold
+   beside its text. Its cell bleeds to the left edge of the screen, the
+   drawing sits against the text, and its orbits run 90 units past its own
+   height (`ext`), so a taller screen gets more line, not empty space. The
+   geometry is `FULL`, viewBox 120 0 910 720, about 1.26 to 1, which is the
+   shape of the space at 1440 × 900. The paragraph is split in two and set
+   at 16.5 to 21px. The row of client names is gone.
+3. **Open now** / `Tenders on our radar today.` Three cards: Valdres on the
+   left with a `Closed` stamp, Søre Sunnmøre in the middle with its clock
+   and rail, and a dashed card on the right with a radar sweep for the
+   next one. Then a filled pill, `Free bid review`, and `No records kept.
+   Reply within 24h.` On a phone the open tender comes first. The clock no
+   longer writes the fold's heading, only its own card.
+4. **Tiers** / `Our systems in different levels.` The three tiers as they
+   were, with the lede and the free-step line under them removed.
+5. **It's on** / `Find the next level with zero risk.` Five questions in
+   one accordion (only one opens at a time), then the footer. The
+   signature mark, the body line and the action left this fold.
+
+**The weights fold and the how-it-works fold are gone**, because the
+sketches do not carry them. Every line of script that wrote to the weights
+fold is removed or guarded, which is the trap this file records: a node
+removed while something still writes to it takes the page down.
+
+**Two free steps share one dialog.** The hero's field and the bar's action
+open it as `Free assessment`: website address and email, no file, posted
+to Basin as `url` with `kind=assessment`. `Free bid review` opens it as
+the old page upload, with `kind=bid review`. The bar's action reads `Free
+assessment` now.
+
+**The parallax is three depths and the drawing is not one of them.** The
+far dust moves most, the glitter band about half as much, and the ruler a
+little against the line it measures. The planets, the leaders and the
+text stay still, because they have to stay in register with each other.
+It follows the fold's place on the screen, which shows while the snap
+carries it in, and the pointer where there is one, which shows at rest.
+It is eased, runs only while the fold is on screen, and is off under
+reduced motion. The texture moved out of the drawing into the fold's sky
+to make this possible.
+
+**What waits for the owner:**
+
+- **`No records kept` is not true by default.** Basin keeps a submission
+  for 30 days. It holds only if each one is deleted from Basin once it has
+  been answered.
+- **`Reply within 24h` is a promise**, and the outreach still carries five
+  working days for delivery. A reply is not a delivery, but a reader may
+  read it as one.
+- **The FAQ is a session's wording**, and so are the dialog's assessment
+  lines and the empty card's `Next` and `On the radar`.
+- **Every headline carries a full stop**, which the sketches do not show.
+  They come off on his word.
+- **`Our systems in different levels` is set as he wrote it**. The usual
+  preposition is `at`.
+- **The tiers keep their columns**, the owner's decision of 15 November,
+  where the sketch draws three boxes.
+
+Verified: five folds at exactly one screen at 1920 × 1080, 1440 × 900,
+1366 × 768, 1280 × 800, 1280 × 720, 1180 × 720 and 1024 × 768 in three
+languages; nothing under the rail; no sideways scroll down to 320; the rail
+lands on all five with the snap back on `y mandatory`; 15 of 15 reveals;
+both dialog modes validate and post the right fields; one FAQ answer open
+keeps the close at one screen at 1280 × 720; no page errors.
 
 ## The tender set, promoted on 19 November (it was the annex lab)
 
