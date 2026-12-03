@@ -3608,35 +3608,45 @@ layer. His answers, which the drawing and the copy now follow:
   decisions. It is not `lost intel`, which this file and the first
   drawing said for a day.
 
-**The first drawing copied his sketch and was redrawn at his word, to be
-simpler.** The design skills' rule for a comparison is to draw the
-difference, so it is now **the same three layers and two roads**: loops
-on the left (`Built to sell`, `Loose intel`, ending in `Time lost` and
-`Exposure to error`) and the straight line on the right, which runs on to
-`Time back` and `Beauty` and back up to Purpose. The loops sit on the left
-because a reader meets the problem first and the answer second. His sketch
-had the resolution flowing leftward, which reads backwards.
+**It is drawn in the language of his reference, an x-ray readout with
+callouts, since the same day.** The two-road drawing that came before it
+put loops and clarity side by side; this one reads the company as a
+**spine**:
 
-**Two dots run both roads at the same speed, 230 units of the drawing per
-second.** The loop road is late because it is longer, each lobe run
-twice, so the motion is the argument and not decoration. The clarity dot
-turns amber at Beauty, the return line brightens as it passes, and
-Purpose lights amber when it arrives. **Nothing is hidden at rest**: the
-drawing is complete without the dots, so the rule that reveals never gate
-pictures holds. It runs when the drawing is half in view, by an
-`IntersectionObserver` (safe here, because nothing waits on it), replays
-each time the fold comes back, and never runs under reduced motion.
-Measured in Chromium: the clarity dot reaches Beauty at about 2.3 s and
-Purpose at about 4.5 s; the loop dot ends at about 6.7 s.
+- **Purpose, brand and documents are the spine, and the straight line
+  through them is the clarity.**
+- **The two loops hang off the line between the layers**: dotted, a step
+  quieter.
+- **The line runs on past `Time back` to `Beauty`**, in amber.
+- **A faint amber arc on the left takes beauty back to the purpose**,
+  with a measure of ticks, and is labelled `Few see this line`.
+- **Each layer has a callout**, the leaders fanning out from the spine
+  the way the reference's do, saying what the layer is never (`Never
+  money`, `Never the assets`, `Never just the information`) and lettered
+  A to D at the right edge, as the reference letters its readings.
+  Beauty is D. Each loop's callout ends in what it costs, `Time lost` and
+  `Exposure to error`, instead of a letter.
 
-Two inline SVGs, one wide (1060 × 372) and one tall below 900px
-(360 × 496), both written by `_tools/lab/build_home.py`. The wide one is
-capped at 40svh so the fold stays one screen on a short laptop, and its
-left edge sits on the headline's. Verified: seven folds at one screen at
-1920 × 1080, 1440 × 900, 1366 × 768, 1280 × 720, 1180 × 720 and
-1024 × 768 in three languages, the rail clear, no page errors.
-**`Loops`, `Clarity`, `Beauty feeds the purpose` and the paragraph under
-the drawing are a session's wording** and wait for his approval.
+**The motion is a readout.** A pulse leaves Purpose and runs down the
+spine with a scan line beside it. Each layer it passes sends a bright bar
+out along its callout, the reference's own highlight. At Beauty it turns
+amber, climbs the arc, which fills behind it, and lights the reticle on
+Purpose, and then the cycle repeats. **The two loops run the whole time
+at the same speed and count their laps**, so the line closes a cycle in
+about 4.2 s while each loop goes round two and a half times and gets
+nowhere. It runs only while the drawing is half in view, stops and resets
+when it leaves, and never runs under reduced motion. **Nothing is hidden
+at rest.**
+
+It is one function, `_scan()` in `_tools/lab/build_home.py`, drawing two
+SVGs from two geometries: wide (viewBox 80 0 1120 430, left-aligned and
+capped at 47svh) and tall below 900px (360 × 520, no fan, the loop's cost
+on its own line). The names are Geist Mono capitals. `LAP 00` is not
+translated. Verified: seven folds at one screen at 1920 × 1080,
+1440 × 900, 1280 × 720, 1180 × 720 and 1024 × 768 in three languages, the
+rail clear, no page errors. **`Few see this line`, the callout lines and
+the paragraph under the drawing are a session's wording** and wait for
+his approval.
 
 **A dotted amber underline (`.draft`) marks a promise only the owner can
 make**: who reads the page, that the file is deleted within 30 days, and

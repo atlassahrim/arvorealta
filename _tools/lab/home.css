@@ -16,9 +16,8 @@
   .lw-dia,.lw-say,.lw-row,.lh-steps,.lh-trust{margin-right:max(0px,calc(160px - max(32px,(100vw - 82rem) / 2 + 32px)))}
 }
 
-/* ── II · the big picture, on ink: the owner's diagram ─────────────────
-   The straight line is bone, the loops a third of it, and the one curve
-   in amber is beauty going back to the purpose. The wide drawing runs
+/* ── II · the big picture, on ink: the owner's framework as a scan ─────
+   Drawn in the language of his x-ray reference. The wide drawing runs
    from 900px up and is capped by height so a short laptop keeps the fold
    to one screen; below 900px the tall drawing takes over. */
 .work{--ink:var(--b-ink);background:var(--b-ink);color:var(--b-bone);min-height:100svh;display:grid;
@@ -29,42 +28,71 @@
 /* longhand: a margin shorthand here would cancel the rail's margin above */
 .lw-dia{margin-bottom:clamp(14px,3svh,34px)}
 .dia{display:block;width:100%;height:auto;overflow:visible}
-.dia-w{max-height:clamp(200px,40svh,400px)}
+.dia-w{max-height:clamp(220px,47svh,480px)}
 .dia-p{display:none;max-width:520px}
 @media (max-width:899px){.dia-w{display:none}.dia-p{display:block}}
-.dia .dl{stroke:rgba(239,236,231,.78);stroke-width:1.6;fill:none}
-.dia .dlp{stroke:rgba(239,236,231,.36);stroke-width:1.4;fill:none}
-.dia .dr{stroke:none;fill:none}
-.dia .da{stroke:#BD9059;stroke-width:1.5;fill:none;stroke-dasharray:3 7;stroke-opacity:.42;stroke-linecap:round}
-.dia .ah{fill:#BD9059}
-.dia .dd{fill:#EFECE7}
-.dia .d-beauty{fill:#BD9059;transition:filter .6s var(--ease)}
-.dia .dn{font-family:"EB Garamond",Georgia,serif;fill:#EFECE7;letter-spacing:-.01em}
-.dia .dm{font-family:"Geist Mono",monospace;font-weight:600;letter-spacing:.18em;text-transform:uppercase;fill:#EFECE7}
-.dia .dq{fill:rgba(239,236,231,.5)}
-.dia .dw{fill:rgba(239,236,231,.72)}
-.dia .ds{font-family:"Geist",system-ui,sans-serif;fill:rgba(239,236,231,.52)}
-.dia .de{font-family:"EB Garamond",Georgia,serif;font-style:italic;fill:rgba(239,236,231,.62)}
-.dia .da-t{fill:rgba(189,144,89,.82)}
-.dia .d-bt{fill:#BD9059}
-.dia .d-lost,.dia .d-back{transition:fill .6s var(--ease)}
-.dia .pt{opacity:0;transition:opacity .45s var(--ease)}
-.dia.run .pt{opacity:1}
-.dia .pt .halo{fill:rgba(239,236,231,.16)}
-.dia .pt .core{fill:#EFECE7;transition:fill .5s var(--ease)}
-.dia.beauty .pt-line .core{fill:#BD9059}
-.dia.beauty .pt-line .halo{fill:rgba(189,144,89,.24)}
-.dia.beauty .d-beauty{filter:drop-shadow(0 0 6px rgba(189,144,89,.9))}
-.dia.beauty .d-back{fill:#EFECE7}
-.dia.lost .d-lost{fill:rgba(239,236,231,.92)}
-.dia.arrived .d-purpose{animation:lw-arrive 1.4s var(--ease)}
-@keyframes lw-arrive{0%{fill:#EFECE7}35%{fill:#BD9059}100%{fill:#EFECE7}}
-@media (prefers-reduced-motion:reduce){.dia .pt{display:none}}
-.lw-say{display:grid;gap:clamp(12px,2vw,40px);align-items:start}
-.lw-never{font-family:"EB Garamond",Georgia,serif;font-size:var(--t-sub);line-height:1.18;letter-spacing:-.016em}
-.lw-never span{display:block}
-.lw-body{font-size:14.5px;line-height:1.58;color:rgba(239,236,231,.74);max-width:52ch}
-@media (min-width:980px){.lw-say{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}}
+/* the readout: hairlines in bone, the one line that matters at full
+   strength, amber only for beauty and the way back to the purpose */
+.hx .hx-px{stroke:rgba(239,236,231,.3);stroke-width:1;fill:none}
+.hx .hx-tk{stroke:rgba(189,144,89,.34);stroke-width:1;fill:none}
+.hx .hx-arc{stroke:rgba(189,144,89,.4);stroke-width:1.2;fill:none}
+.hx .hx-arc-hot{stroke:#BD9059;stroke-width:2;fill:none;opacity:0;transition:opacity .9s var(--ease)}
+.hx.beauty .hx-arc-hot{opacity:1}
+.hx .hx-run{stroke:none;fill:none}
+.hx .hx-at{font-family:"Geist Mono",monospace;font-weight:600;letter-spacing:.2em;text-transform:uppercase;
+  fill:rgba(189,144,89,.62)}
+.hx .hx-scan{stroke:rgba(239,236,231,.5);stroke-width:1;stroke-dasharray:1 3;opacity:0;transition:opacity .5s var(--ease)}
+.hx.scanning .hx-scan{opacity:1}
+.hx .hx-sp{stroke:rgba(239,236,231,.92);stroke-width:1.8;fill:none}
+.hx .hx-ld{stroke:rgba(239,236,231,.34);stroke-width:1;fill:none}
+.hx .hx-hot{stroke:#EFECE7;stroke-width:2.4;fill:none;stroke-dasharray:0 100000}
+.hx .hx-hot.amb{stroke:#BD9059}
+.hx .hx-br{fill:#EFECE7}
+.hx .hx-bx{fill:none;stroke:rgba(239,236,231,.62);stroke-width:1}
+.hx .hx-bd{fill:#EFECE7}
+.hx .hx-ct{stroke:rgba(239,236,231,.3);stroke-width:1;fill:none}
+.hx .hx-gd{fill:rgba(239,236,231,.3)}
+.hx .hx-nm,.hx .hx-sb,.hx .hx-ln,.hx .hx-ls,.hx .hx-out,.hx .hx-lap,.hx .hx-tb{font-family:"Geist Mono",monospace;
+  text-transform:uppercase;letter-spacing:.14em}
+.hx .hx-nm{font-weight:600;fill:#EFECE7}
+.hx .hx-sb{font-weight:500;fill:rgba(239,236,231,.6)}
+.hx .hx-let{font-family:"Geist",system-ui,sans-serif;font-weight:300;fill:rgba(239,236,231,.6);
+  transition:fill .5s var(--ease)}
+.hx .hx-dm{fill:var(--b-ink,#070D0B);stroke:#EFECE7;stroke-width:1.2;transition:fill .4s var(--ease)}
+.hx .hx-dc{fill:#EFECE7}
+.hx .lit .hx-let{fill:#EFECE7}
+.hx .lit .hx-dm{fill:#EFECE7}
+.hx .hx-beauty .hx-nm,.hx .hx-beauty .hx-bd,.hx .hx-beauty .hx-br{fill:#BD9059}
+.hx .hx-beauty .hx-let{fill:rgba(189,144,89,.7)}
+.hx .hx-beauty .hx-dm{stroke:#BD9059}
+.hx .hx-beauty .hx-dc{fill:#BD9059}
+.hx .hx-beauty.lit .hx-let{fill:#BD9059}
+.hx .hx-beauty.lit .hx-dm{fill:#BD9059}
+/* the loops: dotted, a step quieter, and they never end */
+.hx .hx-orbit{stroke:rgba(239,236,231,.55);stroke-width:1.3;fill:none;stroke-dasharray:1 4;stroke-linecap:round}
+.hx .hx-ll{stroke:rgba(239,236,231,.26);stroke-width:1;fill:none;stroke-dasharray:2 4}
+.hx .hx-lc{stroke:rgba(239,236,231,.22);stroke-width:1;fill:none;stroke-dasharray:1 4;stroke-linecap:round}
+.hx .hx-lo{fill:none;stroke:rgba(239,236,231,.5);stroke-width:1}
+.hx .hx-jn{fill:var(--b-ink,#070D0B);stroke:rgba(239,236,231,.6);stroke-width:1}
+.hx .hx-ln{font-weight:600;fill:rgba(239,236,231,.74)}
+.hx .hx-ls{font-weight:500;fill:rgba(239,236,231,.46)}
+.hx .hx-out{font-weight:600;fill:#EFECE7;fill-opacity:.55}
+.hx .hx-lap{font-weight:500;fill:rgba(239,236,231,.36);font-variant-numeric:tabular-nums}
+.hx .hx-tb{font-weight:600;fill:rgba(239,236,231,.58)}
+.hx .hx-ret{fill:none;stroke:rgba(239,236,231,.42);stroke-width:1;transform-box:fill-box;transform-origin:center}
+.hx.arrived .hx-ret{stroke:#BD9059;animation:hx-ret 1.2s var(--ease)}
+@keyframes hx-ret{0%{transform:scale(1.5);opacity:0}40%{opacity:1}100%{transform:scale(1);opacity:1}}
+.hx .hx-pulse,.hx .hx-ldot{opacity:0;transition:opacity .4s var(--ease)}
+.hx.going .hx-pulse,.hx.live .hx-ldot{opacity:1}
+.hx .hx-pulse .halo{fill:rgba(239,236,231,.18)}
+.hx .hx-pulse .core{fill:#EFECE7;transition:fill .4s var(--ease)}
+.hx.beauty .hx-pulse .core{fill:#BD9059}
+.hx.beauty .hx-pulse .halo{fill:rgba(189,144,89,.26)}
+.hx .hx-ldot .halo{fill:rgba(239,236,231,.12)}
+.hx .hx-ldot .core{fill:rgba(239,236,231,.85)}
+@media (prefers-reduced-motion:reduce){.hx .hx-pulse,.hx .hx-ldot,.hx .hx-scan{display:none}}
+.lw-say{margin-block:0}
+.lw-body{font-size:14.5px;line-height:1.58;color:rgba(239,236,231,.74);max-width:68ch}
 .lw-lbl{font:600 10px/1.3 "Geist Mono",monospace;letter-spacing:.2em;text-transform:uppercase;
   color:rgba(189,144,89,.82)}
 .lw-row{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 18px;margin-top:clamp(14px,3svh,36px);
@@ -73,7 +101,6 @@
 .lw-row a{color:rgba(239,236,231,.8);text-decoration:none;min-height:24px;display:inline-flex;align-items:center}
 .lw-row a:hover{color:var(--b-bone);text-decoration:underline;text-underline-offset:4px}
 @media (min-width:980px) and (max-height:800px){
-  .lw-never{font-size:clamp(20px,1.7vw,24px)}
   .lw-body{font-size:13.5px;line-height:1.5}
 }
 

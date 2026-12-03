@@ -918,9 +918,8 @@ body{background:var(--b-ink)}
   .lw-dia,.lw-say,.lw-row,.lh-steps,.lh-trust{margin-right:max(0px,calc(160px - max(32px,(100vw - 82rem) / 2 + 32px)))}
 }
 
-/* ── II · the big picture, on ink: the owner's diagram ─────────────────
-   The straight line is bone, the loops a third of it, and the one curve
-   in amber is beauty going back to the purpose. The wide drawing runs
+/* ── II · the big picture, on ink: the owner's framework as a scan ─────
+   Drawn in the language of his x-ray reference. The wide drawing runs
    from 900px up and is capped by height so a short laptop keeps the fold
    to one screen; below 900px the tall drawing takes over. */
 .work{--ink:var(--b-ink);background:var(--b-ink);color:var(--b-bone);min-height:100svh;display:grid;
@@ -931,42 +930,71 @@ body{background:var(--b-ink)}
 /* longhand: a margin shorthand here would cancel the rail's margin above */
 .lw-dia{margin-bottom:clamp(14px,3svh,34px)}
 .dia{display:block;width:100%;height:auto;overflow:visible}
-.dia-w{max-height:clamp(200px,40svh,400px)}
+.dia-w{max-height:clamp(220px,47svh,480px)}
 .dia-p{display:none;max-width:520px}
 @media (max-width:899px){.dia-w{display:none}.dia-p{display:block}}
-.dia .dl{stroke:rgba(239,236,231,.78);stroke-width:1.6;fill:none}
-.dia .dlp{stroke:rgba(239,236,231,.36);stroke-width:1.4;fill:none}
-.dia .dr{stroke:none;fill:none}
-.dia .da{stroke:#BD9059;stroke-width:1.5;fill:none;stroke-dasharray:3 7;stroke-opacity:.42;stroke-linecap:round}
-.dia .ah{fill:#BD9059}
-.dia .dd{fill:#EFECE7}
-.dia .d-beauty{fill:#BD9059;transition:filter .6s var(--ease)}
-.dia .dn{font-family:"EB Garamond",Georgia,serif;fill:#EFECE7;letter-spacing:-.01em}
-.dia .dm{font-family:"Geist Mono",monospace;font-weight:600;letter-spacing:.18em;text-transform:uppercase;fill:#EFECE7}
-.dia .dq{fill:rgba(239,236,231,.5)}
-.dia .dw{fill:rgba(239,236,231,.72)}
-.dia .ds{font-family:"Geist",system-ui,sans-serif;fill:rgba(239,236,231,.52)}
-.dia .de{font-family:"EB Garamond",Georgia,serif;font-style:italic;fill:rgba(239,236,231,.62)}
-.dia .da-t{fill:rgba(189,144,89,.82)}
-.dia .d-bt{fill:#BD9059}
-.dia .d-lost,.dia .d-back{transition:fill .6s var(--ease)}
-.dia .pt{opacity:0;transition:opacity .45s var(--ease)}
-.dia.run .pt{opacity:1}
-.dia .pt .halo{fill:rgba(239,236,231,.16)}
-.dia .pt .core{fill:#EFECE7;transition:fill .5s var(--ease)}
-.dia.beauty .pt-line .core{fill:#BD9059}
-.dia.beauty .pt-line .halo{fill:rgba(189,144,89,.24)}
-.dia.beauty .d-beauty{filter:drop-shadow(0 0 6px rgba(189,144,89,.9))}
-.dia.beauty .d-back{fill:#EFECE7}
-.dia.lost .d-lost{fill:rgba(239,236,231,.92)}
-.dia.arrived .d-purpose{animation:lw-arrive 1.4s var(--ease)}
-@keyframes lw-arrive{0%{fill:#EFECE7}35%{fill:#BD9059}100%{fill:#EFECE7}}
-@media (prefers-reduced-motion:reduce){.dia .pt{display:none}}
-.lw-say{display:grid;gap:clamp(12px,2vw,40px);align-items:start}
-.lw-never{font-family:"EB Garamond",Georgia,serif;font-size:var(--t-sub);line-height:1.18;letter-spacing:-.016em}
-.lw-never span{display:block}
-.lw-body{font-size:14.5px;line-height:1.58;color:rgba(239,236,231,.74);max-width:52ch}
-@media (min-width:980px){.lw-say{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}}
+/* the readout: hairlines in bone, the one line that matters at full
+   strength, amber only for beauty and the way back to the purpose */
+.hx .hx-px{stroke:rgba(239,236,231,.3);stroke-width:1;fill:none}
+.hx .hx-tk{stroke:rgba(189,144,89,.34);stroke-width:1;fill:none}
+.hx .hx-arc{stroke:rgba(189,144,89,.4);stroke-width:1.2;fill:none}
+.hx .hx-arc-hot{stroke:#BD9059;stroke-width:2;fill:none;opacity:0;transition:opacity .9s var(--ease)}
+.hx.beauty .hx-arc-hot{opacity:1}
+.hx .hx-run{stroke:none;fill:none}
+.hx .hx-at{font-family:"Geist Mono",monospace;font-weight:600;letter-spacing:.2em;text-transform:uppercase;
+  fill:rgba(189,144,89,.62)}
+.hx .hx-scan{stroke:rgba(239,236,231,.5);stroke-width:1;stroke-dasharray:1 3;opacity:0;transition:opacity .5s var(--ease)}
+.hx.scanning .hx-scan{opacity:1}
+.hx .hx-sp{stroke:rgba(239,236,231,.92);stroke-width:1.8;fill:none}
+.hx .hx-ld{stroke:rgba(239,236,231,.34);stroke-width:1;fill:none}
+.hx .hx-hot{stroke:#EFECE7;stroke-width:2.4;fill:none;stroke-dasharray:0 100000}
+.hx .hx-hot.amb{stroke:#BD9059}
+.hx .hx-br{fill:#EFECE7}
+.hx .hx-bx{fill:none;stroke:rgba(239,236,231,.62);stroke-width:1}
+.hx .hx-bd{fill:#EFECE7}
+.hx .hx-ct{stroke:rgba(239,236,231,.3);stroke-width:1;fill:none}
+.hx .hx-gd{fill:rgba(239,236,231,.3)}
+.hx .hx-nm,.hx .hx-sb,.hx .hx-ln,.hx .hx-ls,.hx .hx-out,.hx .hx-lap,.hx .hx-tb{font-family:"Geist Mono",monospace;
+  text-transform:uppercase;letter-spacing:.14em}
+.hx .hx-nm{font-weight:600;fill:#EFECE7}
+.hx .hx-sb{font-weight:500;fill:rgba(239,236,231,.6)}
+.hx .hx-let{font-family:"Geist",system-ui,sans-serif;font-weight:300;fill:rgba(239,236,231,.6);
+  transition:fill .5s var(--ease)}
+.hx .hx-dm{fill:var(--b-ink,#070D0B);stroke:#EFECE7;stroke-width:1.2;transition:fill .4s var(--ease)}
+.hx .hx-dc{fill:#EFECE7}
+.hx .lit .hx-let{fill:#EFECE7}
+.hx .lit .hx-dm{fill:#EFECE7}
+.hx .hx-beauty .hx-nm,.hx .hx-beauty .hx-bd,.hx .hx-beauty .hx-br{fill:#BD9059}
+.hx .hx-beauty .hx-let{fill:rgba(189,144,89,.7)}
+.hx .hx-beauty .hx-dm{stroke:#BD9059}
+.hx .hx-beauty .hx-dc{fill:#BD9059}
+.hx .hx-beauty.lit .hx-let{fill:#BD9059}
+.hx .hx-beauty.lit .hx-dm{fill:#BD9059}
+/* the loops: dotted, a step quieter, and they never end */
+.hx .hx-orbit{stroke:rgba(239,236,231,.55);stroke-width:1.3;fill:none;stroke-dasharray:1 4;stroke-linecap:round}
+.hx .hx-ll{stroke:rgba(239,236,231,.26);stroke-width:1;fill:none;stroke-dasharray:2 4}
+.hx .hx-lc{stroke:rgba(239,236,231,.22);stroke-width:1;fill:none;stroke-dasharray:1 4;stroke-linecap:round}
+.hx .hx-lo{fill:none;stroke:rgba(239,236,231,.5);stroke-width:1}
+.hx .hx-jn{fill:var(--b-ink,#070D0B);stroke:rgba(239,236,231,.6);stroke-width:1}
+.hx .hx-ln{font-weight:600;fill:rgba(239,236,231,.74)}
+.hx .hx-ls{font-weight:500;fill:rgba(239,236,231,.46)}
+.hx .hx-out{font-weight:600;fill:#EFECE7;fill-opacity:.55}
+.hx .hx-lap{font-weight:500;fill:rgba(239,236,231,.36);font-variant-numeric:tabular-nums}
+.hx .hx-tb{font-weight:600;fill:rgba(239,236,231,.58)}
+.hx .hx-ret{fill:none;stroke:rgba(239,236,231,.42);stroke-width:1;transform-box:fill-box;transform-origin:center}
+.hx.arrived .hx-ret{stroke:#BD9059;animation:hx-ret 1.2s var(--ease)}
+@keyframes hx-ret{0%{transform:scale(1.5);opacity:0}40%{opacity:1}100%{transform:scale(1);opacity:1}}
+.hx .hx-pulse,.hx .hx-ldot{opacity:0;transition:opacity .4s var(--ease)}
+.hx.going .hx-pulse,.hx.live .hx-ldot{opacity:1}
+.hx .hx-pulse .halo{fill:rgba(239,236,231,.18)}
+.hx .hx-pulse .core{fill:#EFECE7;transition:fill .4s var(--ease)}
+.hx.beauty .hx-pulse .core{fill:#BD9059}
+.hx.beauty .hx-pulse .halo{fill:rgba(189,144,89,.26)}
+.hx .hx-ldot .halo{fill:rgba(239,236,231,.12)}
+.hx .hx-ldot .core{fill:rgba(239,236,231,.85)}
+@media (prefers-reduced-motion:reduce){.hx .hx-pulse,.hx .hx-ldot,.hx .hx-scan{display:none}}
+.lw-say{margin-block:0}
+.lw-body{font-size:14.5px;line-height:1.58;color:rgba(239,236,231,.74);max-width:68ch}
 .lw-lbl{font:600 10px/1.3 "Geist Mono",monospace;letter-spacing:.2em;text-transform:uppercase;
   color:rgba(189,144,89,.82)}
 .lw-row{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 18px;margin-top:clamp(14px,3svh,36px);
@@ -975,7 +1003,6 @@ body{background:var(--b-ink)}
 .lw-row a{color:rgba(239,236,231,.8);text-decoration:none;min-height:24px;display:inline-flex;align-items:center}
 .lw-row a:hover{color:var(--b-bone);text-decoration:underline;text-underline-offset:4px}
 @media (min-width:980px) and (max-height:800px){
-  .lw-never{font-size:clamp(20px,1.7vw,24px)}
   .lw-body{font-size:13.5px;line-height:1.5}
 }
 
@@ -1142,11 +1169,8 @@ body{background:var(--b-ink)}
     <p class="eyebrow rv" data-t="lab.workEyebrow">The big picture</p>
     <h2 class="rv" id="workH2" data-t="lab.workH2">Clarity gives you your time back.</h2>
     <p class="sr" data-t="lab.diaAlt">Purpose, brand and documents, joined by one straight line of clarity.</p>
-    <div class="lw-dia"><svg class="dia dia-w" viewBox="0 0 1060 372" preserveAspectRatio="xMinYMid meet" aria-hidden="true"><defs><marker id="ahw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="ah"/></marker></defs><text class="dm dq" x="330" y="22" font-size="11" text-anchor="middle" data-t="lab.dLoops">Loops</text><text class="dm dq" x="670" y="22" font-size="11" text-anchor="middle" data-t="lab.dClarity">Clarity</text><path d="M330,64 V77 C303,77 292.5,102.8 277.5,124 C262.5,145.2 240,149 217.5,149 C192,149 180,136.5 180,124 C180,111.5 192,99 217.5,99 C240,99 262.5,102.8 277.5,124 C292.5,145.2 303,171 330,171 V184 V197 C303,197 292.5,222.8 277.5,244 C262.5,265.2 240,269 217.5,269 C192,269 180,256.5 180,244 C180,231.5 192,219 217.5,219 C240,219 262.5,222.8 277.5,244 C292.5,265.2 303,291 330,291 V304 V330" class="dlp"/><path d="M330,64 V77 C303,77 292.5,102.8 277.5,124 C262.5,145.2 240,149 217.5,149 C192,149 180,136.5 180,124 C180,111.5 192,99 217.5,99 C240,99 262.5,102.8 277.5,124 C262.5,145.2 240,149 217.5,149 C192,149 180,136.5 180,124 C180,111.5 192,99 217.5,99 C240,99 262.5,102.8 277.5,124 C292.5,145.2 303,171 330,171 V184 V197 C303,197 292.5,222.8 277.5,244 C262.5,265.2 240,269 217.5,269 C192,269 180,256.5 180,244 C180,231.5 192,219 217.5,219 C240,219 262.5,222.8 277.5,244 C262.5,265.2 240,269 217.5,269 C192,269 180,256.5 180,244 C180,231.5 192,219 217.5,219 C240,219 262.5,222.8 277.5,244 C292.5,265.2 303,291 330,291 V304 V330" class="dr" data-run="loop"/><text class="dm dw" x="158" y="115" font-size="13" text-anchor="end" data-t="lab.dL1">Built to sell</text><text class="ds" x="158" y="137" font-size="14" text-anchor="end" data-t="lab.dL1s">Money, sales, prestige</text><text class="dm dw" x="158" y="235" font-size="13" text-anchor="end" data-t="lab.dL2">Loose intel</text><text class="ds" x="158" y="257" font-size="14" text-anchor="end" data-t="lab.dL2s">Rework, a loose pipeline</text><text class="de d-lost" x="330" y="352" font-size="22" text-anchor="middle" data-t="lab.dLost">Time lost</text><text class="dm dq" x="330" y="370" font-size="10" text-anchor="middle" data-t="lab.dErr">Exposure to error</text><path d="M670,64 V304 H960" class="dl"/><path d="M670,64 V304 H960" class="dr" data-run="line"/><path d="M960,304 C1072,304 1072,64 684,64" class="da d-arc" marker-end="url(#ahw)"/><path d="M960,304 C1072,304 1072,64 684,64" class="dr" data-run="back"/><text class="de da-t" x="872" y="190" font-size="20" text-anchor="middle" data-t="lab.dFeeds">Beauty feeds the purpose</text><circle cx="330" cy="64" r="4.5" class="dd"/><circle cx="670" cy="64" r="4.5" class="dd"/><circle cx="330" cy="184" r="4.5" class="dd"/><circle cx="670" cy="184" r="4.5" class="dd"/><circle cx="330" cy="304" r="4.5" class="dd"/><circle cx="670" cy="304" r="4.5" class="dd"/><circle cx="815" cy="304" r="4.5" class="dd"/><circle cx="960" cy="304" r="5.5" class="dd d-beauty"/><text class="dm d-back" x="815" y="334" font-size="13" text-anchor="middle" data-t="lab.dBack">Time back</text><text class="dm d-bt" x="960" y="334" font-size="13" text-anchor="middle" data-t="lab.dBeauty">Beauty</text><text class="dn d-purpose" x="500" y="64" dominant-baseline="central" font-size="40" text-anchor="middle" data-t="lab.dP">Purpose</text><text class="dn" x="500" y="184" dominant-baseline="central" font-size="40" text-anchor="middle" data-t="lab.dB">Brand</text><text class="dn" x="500" y="304" dominant-baseline="central" font-size="40" text-anchor="middle" data-t="lab.dD">Documents</text><g class="pt pt-loop"><circle r="11" class="halo"/><circle r="4.5" class="core"/></g><g class="pt pt-line"><circle r="11" class="halo"/><circle r="4.5" class="core"/></g></svg><svg class="dia dia-p" viewBox="0 0 360 496" aria-hidden="true"><defs><marker id="ahp" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="ah"/></marker></defs><text class="dm dq" x="84" y="30" font-size="9.5" text-anchor="middle" data-t="lab.dLoops">Loops</text><text class="dm dq" x="276" y="30" font-size="9.5" text-anchor="middle" data-t="lab.dClarity">Clarity</text><path d="M84,76 V88 C73.9,88 70,123.2 64.4,141 C58.8,158.8 50.4,162 42,162 C32.5,162 28,151.5 28,141 C28,130.5 32.5,120 42,120 C50.4,120 58.8,123.2 64.4,141 C70,158.8 73.9,194 84,194 V206 V218 C73.9,218 70,253.2 64.4,271 C58.8,288.9 50.4,292 42,292 C32.5,292 28,281.5 28,271 C28,260.5 32.5,250 42,250 C50.4,250 58.8,253.2 64.4,271 C70,288.9 73.9,324 84,324 V336 V392" class="dlp"/><path d="M84,76 V88 C73.9,88 70,123.2 64.4,141 C58.8,158.8 50.4,162 42,162 C32.5,162 28,151.5 28,141 C28,130.5 32.5,120 42,120 C50.4,120 58.8,123.2 64.4,141 C58.8,158.8 50.4,162 42,162 C32.5,162 28,151.5 28,141 C28,130.5 32.5,120 42,120 C50.4,120 58.8,123.2 64.4,141 C70,158.8 73.9,194 84,194 V206 V218 C73.9,218 70,253.2 64.4,271 C58.8,288.9 50.4,292 42,292 C32.5,292 28,281.5 28,271 C28,260.5 32.5,250 42,250 C50.4,250 58.8,253.2 64.4,271 C58.8,288.9 50.4,292 42,292 C32.5,292 28,281.5 28,271 C28,260.5 32.5,250 42,250 C50.4,250 58.8,253.2 64.4,271 C70,288.9 73.9,324 84,324 V336 V392" class="dr" data-run="loop"/><text class="dm dw" x="13" y="141" font-size="8.5" text-anchor="middle" transform="rotate(-90 13 141)" data-t="lab.dL1">Built to sell</text><text class="dm dw" x="13" y="271" font-size="8.5" text-anchor="middle" transform="rotate(-90 13 271)" data-t="lab.dL2">Loose intel</text><text class="de d-lost" x="84" y="418" font-size="17" text-anchor="middle" data-t="lab.dLost">Time lost</text><text class="dm dq" x="84" y="436" font-size="8" text-anchor="middle" data-t="lab.dErr">Exposure to error</text><path d="M276,76 V470" class="dl"/><path d="M276,76 V470" class="dr" data-run="line"/><path d="M276,470 C346,470 346,76 288,76" class="da d-arc" marker-end="url(#ahp)"/><path d="M276,470 C346,470 346,76 288,76" class="dr" data-run="back"/><text class="de da-t" x="318" y="273" font-size="13" text-anchor="middle" transform="rotate(-90 318 273)" data-t="lab.dFeeds">Beauty feeds the purpose</text><circle cx="84" cy="76" r="3.5" class="dd"/><circle cx="276" cy="76" r="3.5" class="dd"/><circle cx="84" cy="206" r="3.5" class="dd"/><circle cx="276" cy="206" r="3.5" class="dd"/><circle cx="84" cy="336" r="3.5" class="dd"/><circle cx="276" cy="336" r="3.5" class="dd"/><circle cx="276" cy="404" r="3.5" class="dd"/><circle cx="276" cy="470" r="4.5" class="dd d-beauty"/><text class="dm d-back" x="262" y="404" dominant-baseline="central" font-size="10" text-anchor="end" data-t="lab.dBack">Time back</text><text class="dm d-bt" x="262" y="470" dominant-baseline="central" font-size="10" text-anchor="end" data-t="lab.dBeauty">Beauty</text><text class="dn d-purpose" x="180" y="76" dominant-baseline="central" font-size="25" text-anchor="middle" data-t="lab.dP">Purpose</text><text class="dn" x="180" y="206" dominant-baseline="central" font-size="25" text-anchor="middle" data-t="lab.dB">Brand</text><text class="dn" x="180" y="336" dominant-baseline="central" font-size="25" text-anchor="middle" data-t="lab.dD">Documents</text><g class="pt pt-loop"><circle r="8" class="halo"/><circle r="3.5" class="core"/></g><g class="pt pt-line"><circle r="8" class="halo"/><circle r="3.5" class="core"/></g></svg></div>
-    <div class="lw-say">
-      <p class="lw-never"><span data-t="lab.n1">Purpose is never money.</span> <span data-t="lab.n2">A brand is never its assets.</span> <span data-t="lab.n3">Documents are never just the information.</span></p>
-      <p class="lw-body" data-t="lab.feed">A brand built to sell puts money above the purpose.</p>
-    </div>
+    <div class="lw-dia"><svg class="dia hx dia-w" viewBox="80 0 1120 430" preserveAspectRatio="xMinYMid meet" data-speed="170" aria-hidden="true"><defs><radialGradient id="hxg-w"><stop offset="0" stop-color="#C9D6D2" stop-opacity=".11"/><stop offset=".55" stop-color="#C9D6D2" stop-opacity=".04"/><stop offset="1" stop-color="#C9D6D2" stop-opacity="0"/></radialGradient><path id="hxa-w" d="M250,344 A134,119 0 0 1 250,106"/></defs><ellipse cx="250" cy="225" rx="240" ry="215" fill="url(#hxg-w)"/><path class="hx-px" d="M114,52 H122 M118,48 V56"/><path class="hx-px" d="M122,398 H130 M126,394 V402"/><path class="hx-px" d="M556,150 H564 M560,146 V154"/><path class="hx-px" d="M556,294 H564 M560,290 V298"/><path class="hx-px" d="M976,150 H984 M980,146 V154"/><path class="hx-tk" d="M236.7,362.5 L236.4,366.5 M223.5,360.9 L222.9,364.9 M210.5,358.3 L209.5,362.2 M197.8,354.7 L196.5,358.5 M185.4,350.1 L183.9,353.8 M173.6,344.6 L169.5,352.6 M162.4,338.1 L160.2,341.5 M151.8,330.8 L149.4,334 M141.9,322.7 L139.3,325.7 M132.9,313.8 L130,316.5 M124.8,304.3 L121.6,306.7 M117.6,294.1 L110,299 M111.4,283.4 L107.8,285.3 M106.3,272.3 L102.6,273.8 M102.2,260.8 L98.4,261.9 M99.3,249 L95.4,249.8 M97.6,237.1 L93.6,237.4 M97,225 L88,225 M97.6,212.9 L93.6,212.6 M99.3,201 L95.4,200.2 M102.2,189.2 L98.4,188.1 M106.3,177.7 L102.6,176.2 M111.4,166.6 L107.8,164.7 M117.6,155.9 L110,151 M124.8,145.7 L121.6,143.3 M132.9,136.2 L130,133.5 M141.9,127.3 L139.3,124.3 M151.8,119.2 L149.4,116 M162.4,111.9 L160.2,108.5 M173.6,105.4 L169.5,97.4 M185.4,99.9 L183.9,96.2 M197.8,95.3 L196.5,91.5 M210.5,91.7 L209.5,87.8 M223.5,89.1 L222.9,85.1 M236.7,87.5 L236.4,83.5"/><path class="hx-arc" d="M250,360 A150,135 0 0 1 250,90"/><path class="hx-arc-hot" d="M250,360 A150,135 0 0 1 250,90"/><path class="hx-run" data-run="arc" d="M250,360 A150,135 0 0 1 250,90"/><text class="hx-at" font-size="10.5"><textPath href="#hxa-w" startOffset="50%" text-anchor="middle" data-t="lab.hArc">Few see this line</textPath></text><line class="hx-scan" x1="70" x2="420" y1="0" y2="0"/><g class="hx-row" data-row="A" data-y="90"><path class="hx-ld" d="M270,90 H441 Q448,90 452.9,85.1 L491.1,46.9 Q496,42 503,42 H594"/><path class="hx-hot" d="M270,90 H441 Q448,90 452.9,85.1 L491.1,46.9 Q496,42 503,42 H594"/><rect class="hx-br" x="600" y="31.0" width="3" height="22"/><rect class="hx-bx" x="610" y="37.5" width="9" height="9"/><rect class="hx-bd" x="613" y="40.5" width="3" height="3"/><text class="hx-nm" x="628" y="39" font-size="16" data-t="lab.hP">Purpose</text><text class="hx-sb" x="628" y="55" font-size="11.5" data-t="lab.hPs">Never money</text><path class="hx-ct" d="M888,42 H1146"/><rect class="hx-bd" x="1146" y="40" width="4" height="4"/><circle class="hx-gd" cx="908" cy="53" r="1.1"/><circle class="hx-gd" cx="922" cy="53" r="1.1"/><circle class="hx-gd" cx="936" cy="53" r="1.1"/><circle class="hx-gd" cx="950" cy="53" r="1.1"/><circle class="hx-gd" cx="964" cy="53" r="1.1"/><circle class="hx-gd" cx="978" cy="53" r="1.1"/><circle class="hx-gd" cx="992" cy="53" r="1.1"/><circle class="hx-gd" cx="1006" cy="53" r="1.1"/><circle class="hx-gd" cx="1020" cy="53" r="1.1"/><text class="hx-let" x="1180" y="55" font-size="36" text-anchor="middle">A</text><path class="hx-dm" d="M250,84 L256,90 L250,96 L244,90 Z"/><circle class="hx-dc" cx="250" cy="90" r="2"/></g><g class="hx-loop" data-loop="1"><path class="hx-ll" d="M382,138 H465 Q472,138 476.9,133.1 L491.1,118.9 Q496,114 503,114 H594"/><path class="hx-orbit" d="M250,138 a66,17 0 0 0 132,0 a66,17 0 0 0 -132,0"/><circle class="hx-lo" cx="614.5" cy="114" r="3"/><text class="hx-ln" x="628" y="111" font-size="14" data-t="lab.hL1">Built to sell</text><text class="hx-ls" x="628" y="127" font-size="11.5" data-t="lab.hL1s">Money · sales · prestige</text><path class="hx-lc" d="M888,114 H1030"/><text class="hx-out" x="1190" y="118" font-size="11.5" text-anchor="end" data-t="lab.hO1">Time lost</text><text class="hx-lap" x="1190" y="134" font-size="10" text-anchor="end">LAP 00</text><g class="hx-ldot"><circle r="8.399999999999999" class="halo"/><circle r="3.3600000000000003" class="core"/></g><circle class="hx-jn" cx="250" cy="138" r="2.6"/></g><g class="hx-row" data-row="B" data-y="186"><path class="hx-ld" d="M259,186 H594"/><path class="hx-hot" d="M259,186 H594"/><rect class="hx-br" x="600" y="175.0" width="3" height="22"/><rect class="hx-bx" x="610" y="181.5" width="9" height="9"/><rect class="hx-bd" x="613" y="184.5" width="3" height="3"/><text class="hx-nm" x="628" y="183" font-size="16" data-t="lab.hB">Brand</text><text class="hx-sb" x="628" y="199" font-size="11.5" data-t="lab.hBs">Never the assets</text><path class="hx-ct" d="M888,186 H1146"/><rect class="hx-bd" x="1146" y="184" width="4" height="4"/><circle class="hx-gd" cx="908" cy="197" r="1.1"/><circle class="hx-gd" cx="922" cy="197" r="1.1"/><circle class="hx-gd" cx="936" cy="197" r="1.1"/><circle class="hx-gd" cx="950" cy="197" r="1.1"/><circle class="hx-gd" cx="964" cy="197" r="1.1"/><circle class="hx-gd" cx="978" cy="197" r="1.1"/><circle class="hx-gd" cx="992" cy="197" r="1.1"/><circle class="hx-gd" cx="1006" cy="197" r="1.1"/><circle class="hx-gd" cx="1020" cy="197" r="1.1"/><text class="hx-let" x="1180" y="199" font-size="36" text-anchor="middle">B</text><path class="hx-dm" d="M250,180 L256,186 L250,192 L244,186 Z"/><circle class="hx-dc" cx="250" cy="186" r="2"/></g><g class="hx-loop" data-loop="2"><path class="hx-ll" d="M382,234 H465 Q472,234 476.9,238.9 L491.1,253.1 Q496,258 503,258 H594"/><path class="hx-orbit" d="M250,234 a66,17 0 0 0 132,0 a66,17 0 0 0 -132,0"/><circle class="hx-lo" cx="614.5" cy="258" r="3"/><text class="hx-ln" x="628" y="255" font-size="14" data-t="lab.hL2">Loose intel</text><text class="hx-ls" x="628" y="271" font-size="11.5" data-t="lab.hL2s">Rework · a loose pipeline</text><path class="hx-lc" d="M888,258 H1030"/><text class="hx-out" x="1190" y="262" font-size="11.5" text-anchor="end" data-t="lab.hO2">Exposure to error</text><text class="hx-lap" x="1190" y="278" font-size="10" text-anchor="end">LAP 00</text><g class="hx-ldot"><circle r="8.399999999999999" class="halo"/><circle r="3.3600000000000003" class="core"/></g><circle class="hx-jn" cx="250" cy="234" r="2.6"/></g><g class="hx-row" data-row="C" data-y="282"><path class="hx-ld" d="M259,282 H441 Q448,282 452.9,286.9 L491.1,325.1 Q496,330 503,330 H594"/><path class="hx-hot" d="M259,282 H441 Q448,282 452.9,286.9 L491.1,325.1 Q496,330 503,330 H594"/><rect class="hx-br" x="600" y="319.0" width="3" height="22"/><rect class="hx-bx" x="610" y="325.5" width="9" height="9"/><rect class="hx-bd" x="613" y="328.5" width="3" height="3"/><text class="hx-nm" x="628" y="327" font-size="16" data-t="lab.hD">Documents</text><text class="hx-sb" x="628" y="343" font-size="11.5" data-t="lab.hDs">Never just the information</text><path class="hx-ct" d="M888,330 H1146"/><rect class="hx-bd" x="1146" y="328" width="4" height="4"/><circle class="hx-gd" cx="908" cy="341" r="1.1"/><circle class="hx-gd" cx="922" cy="341" r="1.1"/><circle class="hx-gd" cx="936" cy="341" r="1.1"/><circle class="hx-gd" cx="950" cy="341" r="1.1"/><circle class="hx-gd" cx="964" cy="341" r="1.1"/><circle class="hx-gd" cx="978" cy="341" r="1.1"/><circle class="hx-gd" cx="992" cy="341" r="1.1"/><circle class="hx-gd" cx="1006" cy="341" r="1.1"/><circle class="hx-gd" cx="1020" cy="341" r="1.1"/><text class="hx-let" x="1180" y="343" font-size="36" text-anchor="middle">C</text><path class="hx-dm" d="M250,276 L256,282 L250,288 L244,282 Z"/><circle class="hx-dc" cx="250" cy="282" r="2"/></g><g class="hx-row hx-beauty" data-row="D" data-y="360"><path class="hx-ld" d="M259,360 H417 Q424,360 428.9,364.9 L461.1,397.1 Q466,402 473,402 H594"/><path class="hx-hot" d="M259,360 H417 Q424,360 428.9,364.9 L461.1,397.1 Q466,402 473,402 H594"/><rect class="hx-br" x="600" y="391.0" width="3" height="22"/><rect class="hx-bx" x="610" y="397.5" width="9" height="9"/><rect class="hx-bd" x="613" y="400.5" width="3" height="3"/><text class="hx-nm" x="628" y="399" font-size="16" data-t="lab.hY">Beauty</text><text class="hx-sb" x="628" y="415" font-size="11.5" data-t="lab.hYs">Feeds the purpose</text><path class="hx-ct" d="M888,402 H1146"/><rect class="hx-bd" x="1146" y="400" width="4" height="4"/><circle class="hx-gd" cx="908" cy="413" r="1.1"/><circle class="hx-gd" cx="922" cy="413" r="1.1"/><circle class="hx-gd" cx="936" cy="413" r="1.1"/><circle class="hx-gd" cx="950" cy="413" r="1.1"/><circle class="hx-gd" cx="964" cy="413" r="1.1"/><circle class="hx-gd" cx="978" cy="413" r="1.1"/><circle class="hx-gd" cx="992" cy="413" r="1.1"/><circle class="hx-gd" cx="1006" cy="413" r="1.1"/><circle class="hx-gd" cx="1020" cy="413" r="1.1"/><text class="hx-let" x="1180" y="415" font-size="36" text-anchor="middle">D</text><path class="hx-dm" d="M250,354 L256,360 L250,366 L244,360 Z"/><circle class="hx-dc" cx="250" cy="360" r="2"/></g><path class="hx-sp" d="M250,90 V360"/><path class="hx-run" data-run="spine" data-y0="90" d="M250,90 V360"/><text class="hx-tb" x="262" y="326" font-size="10.5" data-t="lab.hBack">Time back</text><g class="hx-ret"><circle cx="250" cy="90" r="15"/><path d="M229,90 H233 M267,90 H271 M250,69 V73 M250,107 V111"/></g><g class="hx-pulse"><circle r="12" class="halo"/><circle r="4.2" class="core"/></g></svg><svg class="dia hx dia-p" viewBox="0 0 360 520" data-speed="150" aria-hidden="true"><defs><radialGradient id="hxg-p"><stop offset="0" stop-color="#C9D6D2" stop-opacity=".11"/><stop offset=".55" stop-color="#C9D6D2" stop-opacity=".04"/><stop offset="1" stop-color="#C9D6D2" stop-opacity="0"/></radialGradient><path id="hxa-p" d="M66,462 A26,202 0 0 1 66,58"/></defs><ellipse cx="66" cy="260" rx="120" ry="260" fill="url(#hxg-p)"/><path class="hx-px" d="M26,20 H34 M30,16 V24"/><path class="hx-px" d="M126,500 H134 M130,496 V504"/><path class="hx-tk" d="M61.2,477.9 L59.5,481.5 M57,474.9 L54.2,477.8 M53.2,470.3 L49.9,472.6 M49.6,464.3 L46.1,466.1 M46.3,456.9 L42.6,458.3 M43.1,448 L34.6,450.7 M40.2,437.7 L36.3,438.7 M37.4,426.1 L33.5,427 M34.8,413.3 L30.8,414 M32.4,399.3 L28.4,399.9 M30.3,384.3 L26.3,384.8 M28.4,368.3 L19.4,369.3 M26.8,351.5 L22.8,351.9 M25.4,334.1 L21.4,334.3 M24.4,316.1 L20.4,316.3 M23.6,297.6 L19.6,297.7 M23.2,278.9 L19.2,278.9 M23,260 L14,260 M23.2,241.1 L19.2,241.1 M23.6,222.4 L19.6,222.3 M24.4,203.9 L20.4,203.7 M25.4,185.9 L21.4,185.7 M26.8,168.5 L22.8,168.1 M28.4,151.7 L19.4,150.7 M30.3,135.7 L26.3,135.2 M32.4,120.7 L28.4,120.1 M34.8,106.7 L30.8,106 M37.4,93.9 L33.5,93 M40.2,82.3 L36.3,81.3 M43.1,72 L34.6,69.3 M46.3,63.1 L42.6,61.7 M49.6,55.7 L46.1,53.9 M53.2,49.7 L49.9,47.4 M57,45.1 L54.2,42.2 M61.2,42.1 L59.5,38.5"/><path class="hx-arc" d="M66,476 A40,216 0 0 1 66,44"/><path class="hx-arc-hot" d="M66,476 A40,216 0 0 1 66,44"/><path class="hx-run" data-run="arc" d="M66,476 A40,216 0 0 1 66,44"/><text class="hx-at" font-size="8.5"><textPath href="#hxa-p" startOffset="50%" text-anchor="middle" data-t="lab.hArc">Few see this line</textPath></text><line class="hx-scan" x1="18" x2="140" y1="0" y2="0"/><g class="hx-row" data-row="A" data-y="44"><path class="hx-ld" d="M83,44 H130"/><path class="hx-hot" d="M83,44 H130"/><rect class="hx-br" x="135" y="34.0" width="2.5" height="20"/><rect class="hx-bx" x="142" y="40.5" width="7" height="7"/><rect class="hx-bd" x="144" y="42.5" width="3" height="3"/><text class="hx-nm" x="156" y="41" font-size="12.5" data-t="lab.hP">Purpose</text><text class="hx-sb" x="156" y="55" font-size="8.6" data-t="lab.hPs">Never money</text><text class="hx-let" x="354" y="51.9" font-size="22" text-anchor="end">A</text><path class="hx-dm" d="M66,39 L71,44 L66,49 L61,44 Z"/><circle class="hx-dc" cx="66" cy="44" r="1.7"/></g><g class="hx-loop" data-loop="1"><path class="hx-ll" d="M118,128 H130"/><path class="hx-orbit" d="M66,128 a26,15 0 0 0 52,0 a26,15 0 0 0 -52,0"/><circle class="hx-lo" cx="145.5" cy="128" r="3"/><text class="hx-ln" x="156" y="119" font-size="11.5" data-t="lab.hL1">Built to sell</text><text class="hx-ls" x="156" y="133" font-size="8.6" data-t="lab.hL1s">Money · sales · prestige</text><rect class="hx-bd" x="156" y="143" width="5" height="5"/><text class="hx-out" x="166" y="148.5" font-size="9" data-t="lab.hO1">Time lost</text><text class="hx-lap" x="354" y="148.5" font-size="8.5" text-anchor="end">LAP 00</text><g class="hx-ldot"><circle r="6.3" class="halo"/><circle r="2.72" class="core"/></g><circle class="hx-jn" cx="66" cy="128" r="2.6"/></g><g class="hx-row" data-row="B" data-y="212"><path class="hx-ld" d="M75,212 H130"/><path class="hx-hot" d="M75,212 H130"/><rect class="hx-br" x="135" y="202.0" width="2.5" height="20"/><rect class="hx-bx" x="142" y="208.5" width="7" height="7"/><rect class="hx-bd" x="144" y="210.5" width="3" height="3"/><text class="hx-nm" x="156" y="209" font-size="12.5" data-t="lab.hB">Brand</text><text class="hx-sb" x="156" y="223" font-size="8.6" data-t="lab.hBs">Never the assets</text><text class="hx-let" x="354" y="219.9" font-size="22" text-anchor="end">B</text><path class="hx-dm" d="M66,207 L71,212 L66,217 L61,212 Z"/><circle class="hx-dc" cx="66" cy="212" r="1.7"/></g><g class="hx-loop" data-loop="2"><path class="hx-ll" d="M118,296 H130"/><path class="hx-orbit" d="M66,296 a26,15 0 0 0 52,0 a26,15 0 0 0 -52,0"/><circle class="hx-lo" cx="145.5" cy="296" r="3"/><text class="hx-ln" x="156" y="287" font-size="11.5" data-t="lab.hL2">Loose intel</text><text class="hx-ls" x="156" y="301" font-size="8.6" data-t="lab.hL2s">Rework · a loose pipeline</text><rect class="hx-bd" x="156" y="311" width="5" height="5"/><text class="hx-out" x="166" y="316.5" font-size="9" data-t="lab.hO2">Exposure to error</text><text class="hx-lap" x="354" y="316.5" font-size="8.5" text-anchor="end">LAP 00</text><g class="hx-ldot"><circle r="6.3" class="halo"/><circle r="2.72" class="core"/></g><circle class="hx-jn" cx="66" cy="296" r="2.6"/></g><g class="hx-row" data-row="C" data-y="380"><path class="hx-ld" d="M75,380 H130"/><path class="hx-hot" d="M75,380 H130"/><rect class="hx-br" x="135" y="370.0" width="2.5" height="20"/><rect class="hx-bx" x="142" y="376.5" width="7" height="7"/><rect class="hx-bd" x="144" y="378.5" width="3" height="3"/><text class="hx-nm" x="156" y="377" font-size="12.5" data-t="lab.hD">Documents</text><text class="hx-sb" x="156" y="391" font-size="8.6" data-t="lab.hDs">Never just the information</text><text class="hx-let" x="354" y="387.9" font-size="22" text-anchor="end">C</text><path class="hx-dm" d="M66,375 L71,380 L66,385 L61,380 Z"/><circle class="hx-dc" cx="66" cy="380" r="1.7"/></g><g class="hx-row hx-beauty" data-row="D" data-y="476"><path class="hx-ld" d="M75,476 H130"/><path class="hx-hot" d="M75,476 H130"/><rect class="hx-br" x="135" y="466.0" width="2.5" height="20"/><rect class="hx-bx" x="142" y="472.5" width="7" height="7"/><rect class="hx-bd" x="144" y="474.5" width="3" height="3"/><text class="hx-nm" x="156" y="473" font-size="12.5" data-t="lab.hY">Beauty</text><text class="hx-sb" x="156" y="487" font-size="8.6" data-t="lab.hYs">Feeds the purpose</text><text class="hx-let" x="354" y="483.9" font-size="22" text-anchor="end">D</text><path class="hx-dm" d="M66,471 L71,476 L66,481 L61,476 Z"/><circle class="hx-dc" cx="66" cy="476" r="1.7"/></g><path class="hx-sp" d="M66,44 V476"/><path class="hx-run" data-run="spine" data-y0="44" d="M66,44 V476"/><text class="hx-tb" x="78" y="432" font-size="8.5" data-t="lab.hBack">Time back</text><g class="hx-ret"><circle cx="66" cy="44" r="12"/><path d="M48,44 H52 M80,44 H84 M66,26 V30 M66,58 V62"/></g><g class="hx-pulse"><circle r="9" class="halo"/><circle r="3.4" class="core"/></g></svg></div>
+    <p class="lw-say lw-body" data-t="lab.feed">A brand built to sell puts money above the purpose.</p>
     <p class="lw-row"><span class="lw-lbl" data-t="lab.rowL">Marks drawn for</span>
       <a href="/brand/">Turvatikas</a><a href="/brand/">Figueiredo &amp; Velloso</a><a href="/brand/">Machado Gobbo</a><a href="/brand/">Boaventura Noleto Souza Souto</a><a href="/brand/">Wright Minussi</a><a href="/brand/">Venner Advice</a><a href="/brand/">Ilha dos Remédios</a><a href="/brand/">Offrire</a><a href="/brand/">Autotrac</a></p>
   </div>
@@ -1701,15 +1725,15 @@ const LAB = {
   "hero.second": "See the big picture",
   "lab.workEyebrow": "The big picture",
   "lab.workH2": "Clarity gives you your time back.",
-  "lab.diaAlt": "Purpose, brand and documents, and two roads down them. On the first the road loops: a brand built to sell, and information that is not tied to one line of decisions. It ends in time lost and an exposure to error. On the second the road runs straight. It gives the time back, the time makes room for beauty, and beauty returns to the purpose.",
-  "lab.dP": "Purpose", "lab.dB": "Brand", "lab.dD": "Documents",
-  "lab.dLoops": "Loops", "lab.dClarity": "Clarity",
-  "lab.dL1": "Built to sell", "lab.dL1s": "Money, sales, prestige",
-  "lab.dL2": "Loose intel", "lab.dL2s": "Rework, a loose pipeline",
-  "lab.dLost": "Time lost", "lab.dErr": "Exposure to error",
-  "lab.dBack": "Time back", "lab.dBeauty": "Beauty", "lab.dFeeds": "Beauty feeds the purpose",
-  "lab.n1": "Purpose is never money.", "lab.n2": "A brand is never its assets.", "lab.n3": "Documents are never just the information.",
-  "lab.feed": "A brand built to sell puts money above the purpose. Documents carry more than information: hierarchy, sequence, taste and alignment. The time a straight line gives back makes room for beauty, and a mentality of lack hides how beauty serves the purpose.",
+  "lab.diaAlt": "A company read as a spine of three layers, joined by one straight line. Purpose is never money, a brand is never its assets, and documents are never just the information. Between the layers two loops hang off the line: a brand built to sell, which costs time, and information that is not tied to one line of decisions, which leaves you exposed to error. The line runs on, gives the time back and makes room for beauty, and a faint line few see takes beauty back to the purpose.",
+  "lab.hP": "Purpose", "lab.hPs": "Never money",
+  "lab.hL1": "Built to sell", "lab.hL1s": "Money · sales · prestige", "lab.hO1": "Time lost",
+  "lab.hB": "Brand", "lab.hBs": "Never the assets",
+  "lab.hL2": "Loose intel", "lab.hL2s": "Rework · a loose pipeline", "lab.hO2": "Exposure to error",
+  "lab.hD": "Documents", "lab.hDs": "Never just the information",
+  "lab.hY": "Beauty", "lab.hYs": "Feeds the purpose",
+  "lab.hBack": "Time back", "lab.hArc": "Few see this line",
+  "lab.feed": "A brand built to sell puts money above the purpose. Documents carry hierarchy, sequence, taste and alignment, not just information. Off the line, both become loops. On it the time comes back, and the time makes room for beauty, which a mentality of lack keeps out of sight.",
   "lab.rowL": "Marks drawn for",
   "lab.howEyebrow": "How it works",
   "lab.howH2": "One page in.<br>A scored page back.",
@@ -2224,56 +2248,98 @@ sendBtn.addEventListener("click", async () => {
   obs.observe(dlg, { attributes:true, attributeFilter:["open"] });
   addEventListener("resize", place);
 })();
+
 /* ══ LAB · the big picture, in motion ══════════════════════════════════
-   Two dots leave Purpose at the same speed. The one on the loop road takes
-   the longer way round and ends in time lost. The one on the straight
-   road arrives, gives the time back, turns amber at Beauty and returns to
-   Purpose along the faint line few see. It runs when the drawing is half in
-   view and again each time the fold comes back, and never under reduced
-   motion: nothing is hidden at rest, so the drawing is complete without it. */
+   A readout, as in the owner's reference. A pulse leaves Purpose and runs
+   down the spine with a scan line beside it, and each layer it passes
+   lights its callout. At Documents the time comes back, at Beauty the
+   pulse turns amber and climbs the faint line to Purpose, and the cycle
+   starts again. The two loops run at the same speed the whole time and go
+   nowhere, counting their laps. It runs while the drawing is half in view
+   and never under reduced motion: nothing is hidden at rest, so the
+   drawing is complete without it. */
 (function bigPicture(){
   if (reduce || !("IntersectionObserver" in window)) return;
-  const SPEED = 230;                       // units of drawing per second, both roads
-  document.querySelectorAll(".dia").forEach(svg => {
-    const q = s => svg.querySelector(s);
-    const runL = q('[data-run="loop"]'), runA = q('[data-run="line"]'), runB = q('[data-run="back"]');
-    const pL = q(".pt-loop"), pA = q(".pt-line"), arc = q(".d-arc");
-    if (!runL || !runA || !runB || !pL || !pA) return;
-    let LL = 0, LA = 0, LB = 0, raf = 0, state = "idle";
-    const put = (g, path, len) => { const p = path.getPointAtLength(len);
-      g.setAttribute("transform", `translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})`); };
-    function reset(){
-      cancelAnimationFrame(raf); state = "idle";
-      svg.classList.remove("run", "beauty", "arrived", "lost");
-      pL.style.opacity = pA.style.opacity = ""; arc.style.strokeOpacity = "";
+  document.querySelectorAll(".hx").forEach(svg => {
+    const q = s => svg.querySelector(s), qa = s => [...svg.querySelectorAll(s)];
+    const spine = q('[data-run="spine"]'), arc = q('[data-run="arc"]');
+    const pulse = q(".hx-pulse"), scan = q(".hx-scan"), arcHot = q(".hx-arc-hot");
+    if (!spine || !arc || !pulse || !scan || !arcHot) return;
+    const SPEED = +svg.dataset.speed || 160, HOLD = 1.2, REST = 1.4, BAR = 70;
+    const y0 = +spine.dataset.y0;
+    const rows = qa("[data-row]").map(g => ({ g, y: +g.dataset.y, hot: g.querySelector(".hx-hot"), lit: 0 }));
+    const last = rows[rows.length - 1];
+    const loops = qa("[data-loop]").map(g => ({ path: g.querySelector(".hx-orbit"), dot: g.querySelector(".hx-ldot"),
+      lap: g.querySelector(".hx-lap"), out: g.querySelector(".hx-out"), n: 0, len: 0 }));
+    let LS = 0, LA = 0, raf = 0, on = false, t0 = 0, c0 = 0;
+    const fired = new Set();
+    const has = c => svg.classList.contains(c);
+    const put = (el, path, d) => { const p = path.getPointAtLength(d);
+      el.setAttribute("transform", `translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})`); return p; };
+    const pad = n => String(n % 100).padStart(2, "0");
+    function fire(r, amber, now){
+      r.g.classList.add("lit"); r.lit = now;
+      if (!r.hot || !r.hot.animate) return;
+      const L = r.hot.getTotalLength();
+      r.hot.classList.toggle("amb", amber);
+      r.hot.style.strokeDasharray = `${BAR} ${L + BAR}`;
+      r.hot.style.strokeDashoffset = BAR;
+      r.hot.animate([{ strokeDashoffset: BAR }, { strokeDashoffset: -L }],
+        { duration: 700 + L * 1.4, easing: "cubic-bezier(.3,.55,.25,1)" });
     }
-    function run(){
-      reset(); state = "running";
-      LL = runL.getTotalLength(); LA = runA.getTotalLength(); LB = runB.getTotalLength();
-      const end = Math.max(LL, LA + LB);
-      put(pL, runL, 0); put(pA, runA, 0);
-      svg.classList.add("run");
-      const t0 = performance.now();
-      (function frame(now){
-        const d = (now - t0) / 1000 * SPEED;
-        if (d < LL) put(pL, runL, d);
-        else if (!svg.classList.contains("lost")) { put(pL, runL, LL); svg.classList.add("lost"); pL.style.opacity = "0"; }
-        if (d < LA) put(pA, runA, d);
-        else {
-          svg.classList.add("beauty");
-          const k = Math.min(1, (d - LA) / LB);
-          put(pA, runB, k * LB);
-          arc.style.strokeOpacity = (.32 + .58 * Math.sin(Math.PI * k)).toFixed(3);
-          if (k >= 1 && !svg.classList.contains("arrived")) {
-            svg.classList.add("arrived"); pA.style.opacity = "0"; arc.style.strokeOpacity = "";
-          }
+    function clearCycle(){
+      svg.classList.remove("going", "scanning", "beauty", "arrived");
+      fired.clear(); arcHot.style.strokeDashoffset = LA;
+    }
+    function stop(){
+      on = false; cancelAnimationFrame(raf); clearCycle();
+      rows.forEach(r => { r.g.classList.remove("lit"); r.lit = 0; });
+      loops.forEach(l => { l.n = 0; if (l.lap) l.lap.textContent = "LAP 00"; });
+      svg.classList.remove("live");
+    }
+    function start(){
+      LS = spine.getTotalLength(); LA = arc.getTotalLength();
+      arcHot.style.strokeDasharray = `${LA} ${LA}`; arcHot.style.strokeDashoffset = LA;
+      loops.forEach(l => { l.len = l.path.getTotalLength(); l.n = 0; });
+      on = true; t0 = c0 = performance.now(); svg.classList.add("live");
+      raf = requestAnimationFrame(frame);
+    }
+    function frame(now){
+      if (!on) return;
+      const t = (now - t0) / 1000;
+      for (const l of loops) {
+        const d = t * SPEED; put(l.dot, l.path, d % l.len);
+        const n = Math.floor(d / l.len);
+        if (n !== l.n) {
+          l.n = n; if (l.lap) l.lap.textContent = "LAP " + pad(n);
+          if (l.out && l.out.animate) l.out.animate([{ fillOpacity: 1 }, { fillOpacity: .55 }], { duration: 650, easing: "ease-out" });
         }
-        if (d < end + SPEED * .4) raf = requestAnimationFrame(frame); else state = "done";
-      })(t0);
+      }
+      const c = (now - c0) / 1000 * SPEED;
+      if (c < LS) {
+        if (!has("going")) svg.classList.add("going", "scanning");
+        const p = put(pulse, spine, c);
+        scan.setAttribute("transform", `translate(0 ${p.y.toFixed(1)})`);
+        for (const r of rows) if (r !== last && !fired.has(r) && r.y - y0 <= c + .5) { fired.add(r); fire(r, false, now); }
+      } else if (c < LS + LA) {
+        if (!has("beauty")) { svg.classList.add("beauty"); svg.classList.remove("scanning"); fired.add(last); fire(last, true, now); }
+        put(pulse, arc, c - LS);
+        arcHot.style.strokeDashoffset = (LA - (c - LS)).toFixed(1);
+      } else if (!has("arrived")) {
+        svg.classList.add("arrived"); svg.classList.remove("going");
+        arcHot.style.strokeDashoffset = 0;
+        fire(rows[0], true, now);
+      } else if (c > LS + LA + SPEED * (HOLD + REST)) {
+        clearCycle(); c0 = now;
+      } else if (c > LS + LA + SPEED * HOLD && has("beauty")) {
+        svg.classList.remove("beauty", "arrived");
+      }
+      for (const r of rows) if (r.lit && now - r.lit > 1300) { r.g.classList.remove("lit"); r.lit = 0; }
+      raf = requestAnimationFrame(frame);
     }
     new IntersectionObserver(es => es.forEach(e => {
-      if (e.intersectionRatio >= .5 && state === "idle") run();
-      else if (!e.isIntersecting && state !== "idle") reset();
+      if (e.intersectionRatio >= .5 && !on) start();
+      else if (!e.isIntersecting && on) stop();
     }), { threshold: [0, .5] }).observe(svg);
   });
 })();
