@@ -3618,27 +3618,48 @@ corrections changed:
   one straight line. `Beauty` as a fourth row, `Time back`, the letters
   A to D and the whole right-hand column (`Time lost`, `Exposure to
   error`, the lap counters) are gone.
-- **The two vertical lines are named.** The straight line is `Clarity`,
-  set on its side beside it. The arc on the left is `Beauty`, set along
-  its outside, with `Few see this line` along its inside, which he kept.
+- **The two vertical lines are named.** The straight line is titled
+  `Clarity line`, set on its side and centred on it. The arc on the left
+  is `Beauty`, set along its outside, with `Few see this line` along its
+  inside, which he kept.
 - **The loops are weak lines, not circles.** Each leaves the clarity line
   between two steps as a dashed line that breaks up and fades along its
-  length, named `Loop` on the line, and dies before its label (`Built to
-  sell`, `Loose intel`, each with its sub-line).
+  length, named `Loop` on the line, and dies before its sentence.
 - **Everything is the brand's amber**, with the names in paper.
 - **The quiet data he asked for, none of it read**: a big round ruler
   whose arc crosses the leaders, its very small numbers set between the
-  label rows so none sits on a line; planets lit as spheres in chamfered
-  brackets; square brackets around the beauty line; a scale beside the
-  clarity line; beside each step its number, a short bright bar and a row
-  of dots; under each label a row of dots and a hairline; particles, fog
-  and two dotted contours.
+  label rows so none sits on a line; planets in chamfered brackets; a
+  scale beside the clarity line; beside each step its number, a short
+  bright bar and a row of dots; under each label a row of dots and a
+  hairline; particles, fog and two dotted contours.
+
+**His second pass, the same day, changed six things:**
+
+- **The loops are an aside, not a step.** Each loop's label is one small
+  sentence in sentence case, his words: `Building to sell first can break
+  this link.` and `Having loose intel can break this link.` It is 9 units
+  in amber at 70 per cent, against 14 for a step's name, and takes two
+  lines on a phone. The sub-lines `Money · sales · prestige` and `Rework ·
+  a loose pipeline` are gone.
+- **The three names float.** Purpose, brand and documents sit at three
+  different places, off one column and off their rows (wide x 806, 716,
+  762; phone 224, 210, 196), and drift a few units each on its own period
+  while the drawing runs. Each name's bar and box stay put; only the words
+  move. Still under reduced motion.
+- **The planets are one size, flat and ringed.** No gradient and no rim
+  stroke: one flat amber disc (13 units wide, 9.5 on a phone, about 30 per
+  cent under the old large ones), its glow kept, and a ring round it.
+- **The square brackets along the beauty line are gone**, with the code
+  that lit them.
+- **`Clarity line` is the title**, at his clarification that he meant the
+  words `clarity line`, not `clarity` alone: 7.5 units, regular weight,
+  `.62em` of tracking, paper at 50 per cent, so it is a quiet thing.
+  `Beauty` keeps its own setting, which he has not asked to change.
 
 **The motion is a readout.** A pulse runs down the clarity line with a
 scan line beside it; each planet it passes flares and its leader carries
 a bright bar to the label. At documents it climbs the beauty line, which
-fills behind it and lights its brackets, and arrives at purpose with a
-ring. A cycle is about 6 s. **The loops never arrive**: their broken
+fills behind it, and arrives at purpose with a ring. A cycle is about 6 s. **The loops never arrive**: their broken
 lines waver in place and a dot goes out along each and comes back. The
 ruler turns about a degree each way. It runs only while the drawing is
 half in view, stops and resets when it leaves, and never runs under
