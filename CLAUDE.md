@@ -3984,10 +3984,11 @@ links and language chips are 24px targets.
   one.
 - **The sun is the owner's symbol**, `brand/book-arv/img/arvo-symbol-amber-2.svg`,
   flattened by the build and moved so the point its spokes meet is the
-  origin. Around it: a bloom, rays that carry the spokes on, the crown
-  echoed as a measure with ticks and very small numbers (the way fold
-  two's beauty line is drawn), two waves, a glint and sparks. It recedes
-  as the page leaves it.
+  origin, and **drawn in thin lines since the same evening** (see the
+  next section). Around it: a bloom, hairline rays that carry the ribs
+  on, the crown echoed as a measure with ticks and very small numbers
+  (the way fold two's beauty line is drawn), two waves and sparks. It
+  recedes as the page leaves it.
 - **It is sized to the space between the words and the rail**: the crown
   is `min(100vw − inset − 710px, 62svh)` wide, and from 980px up its outer
   rings fade before the rail. On a phone it sits above the words.
@@ -4054,6 +4055,69 @@ Verified:
   does not change between frames;
 - the container caps even a blank page at 24 frames a second, and the lab
   runs at that cap.
+
+### The logo in thin lines (3 December, later)
+
+**At the owner's word, the lab draws the symbol as the shape in thin
+lines, not as its outline.** An outline of each piece doubles every
+stroke, and he said so before it shipped. What is drawn is one hairline
+down the middle of each stroke of the mark:
+
+- **the crown**: the band's centre line, easing out to meet the
+  silhouette at its two points over the last 24 degrees (over 7 it made
+  a shoulder);
+- **seven ribs**, from the point the spokes meet;
+- **a stem**, from that point down to the tip;
+- **the base**, the leaf's own lower edge, from the tip out to the two
+  points.
+
+`_line_mark()` in `_tools/lab/build_home.py` builds it from the symbol
+file, so a redrawn symbol redraws the lines.
+
+**It is used three times**: the hero's sun, the close's star and the
+bar, where it replaces the live page's gold raster
+(`arvo-mark-1-132.webp`). `/` still carries the raster.
+
+**In the hero:**
+
+- The lines draw on from the tip outward.
+- A light travels them in order, at one speed: up the stem and along the
+  base, out along the ribs, then from the top of the crown to both
+  points. Each part's timing comes from its own length, which the build
+  writes into the markup, so the hand-offs meet.
+- A soft glow sits behind the lines, and the outer rays are hairlines
+  too.
+- The filled metal, its blurred halo and the glint are gone.
+- Under reduced motion the lines are drawn and nothing travels.
+
+**One trap, general to any SVG hairline that animates.** A non-scaling
+stroke (`vector-effect`) keeps a line thin at any size. But Chromium then
+lays dashes out in screen pixels, so a dash-based draw-on or travelling
+light breaks. Measured: a 50/50 dash on `pathLength="100"` drew solid. So
+each drawing carries `data-k`. A script writes `--k`, the drawing's units
+per pixel, and every width is `calc(<px> * var(--k))`. The stylesheet's
+default `--k` is right at 1440 × 900 for a reader without script.
+
+**This crosses the brand book, and it is a sandbox, so it is noted
+rather than asked.**
+
+- The book lists five versions of the mark, and a line version is not
+  one of them.
+- The book says the render stops reading below about 96px and that the
+  flat symbol is the version for anything smaller.
+
+The line drawing is a sixth version. It holds at 32px in the bar. **If
+it is promoted, it goes into the book first**, with its own card and
+files.
+
+Verified:
+
+- five folds at one screen at all seven sizes in three languages, with
+  any answer open;
+- the hairline at 1.15px on screen from 1920 down to 390;
+- the bar's action keeps its gutter at 320, 390 and 1440;
+- the rail, the reveals and the form unchanged;
+- no page errors.
 
 ## The tender set, promoted on 19 November (it was the annex lab)
 

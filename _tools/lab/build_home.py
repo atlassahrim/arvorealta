@@ -139,43 +139,114 @@ def _symbol():
     tip = max((p for p in poly), key=lambda p: p[1])
     return path, edge, tip
 
+_LM = []
+LIGHT_V = 1500          # the light's speed along the lines, in the file's units a second
+def _line_mark():
+    """the symbol as the shape in thin lines, not as its outline: one hairline
+       down the middle of each of its strokes. The crown is the band's centre
+       line, bending out to meet the silhouette at its two ends; seven ribs run
+       from the point the spokes meet; a stem drops from there to the tip; and
+       the base is the leaf's own lower edge, from the tip out to the ends.
+       Every part runs from the tip outward, so a light can travel the shape
+       in order. Returns (d, length, start, group): start is when the light
+       enters that part, in seconds, and group orders the drawing-on"""
+    if _LM: return _LM
+    path, edge, tip = _symbol()
+    def sample(sub):
+        tok = re.findall(r"[MCZ]|-?\d*\.?\d+", sub); pts, cur, cmd, i = [], None, None, 0
+        while i < len(tok):
+            t = tok[i]
+            if t in "MCZ": cmd = t; i += 1; continue
+            if cmd == "M": cur = (float(tok[i]), float(tok[i + 1])); pts.append(cur); i += 2; continue
+            a, b, c, e = cur, *[(float(tok[i + k]), float(tok[i + k + 1])) for k in (0, 2, 4)]; i += 6
+            for k in range(1, 41):
+                s = k / 40; u = 1 - s
+                pts.append((u**3*a[0] + 3*u*u*s*b[0] + 3*u*s*s*c[0] + s**3*e[0],
+                            u**3*a[1] + 3*u*u*s*b[1] + 3*u*s*s*c[1] + s**3*e[1]))
+            cur = e
+        return pts
+    subs = [sample(s) for s in re.findall(r"M[^M]*", path)]
+    outer, holes = subs[0], subs[1:]
+    def hit(poly, adeg):
+        a = math.radians(adeg); dx, dy = math.cos(a), -math.sin(a); best = None
+        for (x1, y1), (x2, y2) in zip(poly, poly[1:] + poly[:1]):
+            ex, ey = x2 - x1, y2 - y1; den = dx * ey - dy * ex
+            if abs(den) < 1e-9: continue
+            t = (x1 * ey - y1 * ex) / den; u = (x1 * dy - y1 * dx) / den
+            if t > 0 and 0 <= u <= 1: best = t if best is None else max(best, t)
+        return best
+    # the crown band's inner edge is the openings' far edge; where a rib
+    # stands between two openings, it is read across from either side
+    rat = []
+    for k in range(40, 870):
+        a = k / 5; rin = max((r for r in (hit(h, a) for h in holes) if r), default=None)
+        if rin: rat.append((a, rin / edge(a)))
+    def ratio(a):
+        lo = max((p for p in rat if p[0] <= a), default=rat[0], key=lambda p: p[0])
+        hi = min((p for p in rat if p[0] >= a), default=rat[-1], key=lambda p: p[0])
+        return lo[1] if hi[0] == lo[0] else lo[1] + (a - lo[0]) / (hi[0] - lo[0]) * (hi[1] - lo[1])
+    P = lambda a, r: (r * math.cos(math.radians(a)), -r * math.sin(math.radians(a)))
+    il = min(range(len(outer)), key=lambda i: outer[i][0])
+    ir = max(range(len(outer)), key=lambda i: outer[i][0])
+    it = max(range(len(outer)), key=lambda i: outer[i][1])
+    L, R = outer[il], outer[ir]
+    aL, aR = math.degrees(math.atan2(-L[1], L[0])), math.degrees(math.atan2(-R[1], R[0]))
+    def crown_r(a):
+        m = edge(a) * (1 + ratio(a)) / 2
+        w = max(0, 1 - min(a - aR, aL - a) / 24); w = w * w * (3 - 2 * w)   # ease out to the point
+        return m + (edge(a) - m) * w
+    def run(i0, i1):
+        n, seq, i = len(outer), [], i0
+        while True:
+            seq.append(outer[i])
+            if i == i1: return seq
+            i = (i + 1) % n
+    # the base: the lower edge, which runs from one end through the tip to the other
+    b1 = run(ir, il)
+    base = b1 if it in [(ir + k) % len(outer) for k in range(len(b1))] else run(il, ir)
+    k = base.index(outer[it])
+    halves = [base[:k + 1][::-1], base[k:]]
+    top = SPOKES[3]
+    cr = [[P(a, crown_r(a)) for a in [top + s * j * .75 for j in range(int(abs(end - top) / .75) + 1)]] + [pt]
+          for s, end, pt in ((-1, aR, R), (1, aL, L))]
+    ribs = [[(0, 0), P(a, crown_r(a))] for a in SPOKES]
+    stem = [tip, (0, 0)]
+    ln = lambda pts: sum(math.dist(p, q) for p, q in zip(pts, pts[1:]))
+    d = lambda pts: "M" + " L".join(f"{_n(x)},{_n(y)}" for x, y in pts)
+    t_rib = ln(stem) / LIGHT_V
+    t_crown = t_rib + ln(ribs[3]) / LIGHT_V
+    _LM.extend([(d(stem), ln(stem), 0, 0)] + [(d(h), ln(h), 0, 0) for h in halves] +
+               [(d(r), ln(r), t_rib, 1) for r in ribs] + [(d(c), ln(c), t_crown, 2) for c in cr])
+    return _LM
+
 def sun_svg():
-    """the symbol as a sun: a bloom behind it, its spokes carried on out as
-       rays, the crown's own outline echoed outward as a measure and as two
-       waves that leave it, a glint that crosses the metal, and sparks. The
-       origin is the point the spokes meet; every unit is the file's own"""
+    """the symbol as a sun, drawn in thin lines: a bloom behind it, its ribs
+       carried on out as rays, the crown echoed outward as a measure and as
+       two waves that leave it, a light that travels the lines, and sparks.
+       The origin is the point the spokes meet; every unit is the file's own.
+       Line widths are in pixels times --k, which a script keeps at the
+       file's units per pixel, so a hairline stays a hairline at any size"""
     path, edge, tip = _symbol()
     P = lambda a, r: (r * math.cos(math.radians(a)), -r * math.sin(math.radians(a)))
     crown = lambda s, a0=7, a1=173, st=1.5: "M" + " L".join(
         f"{_n(P(a0 + k * st, edge(a0 + k * st) * s)[0])},{_n(P(a0 + k * st, edge(a0 + k * st) * s)[1])}"
         for k in range(int((a1 - a0) / st) + 1))
-    o = ['<svg class="lx-sun-svg" viewBox="-2400 -2300 4800 2700" aria-hidden="true">', '<defs>',
+    o = ['<svg class="lx-sun-svg" viewBox="-2400 -2300 4800 2700" data-k aria-hidden="true">', '<defs>',
          '<radialGradient id="sunBloom" cx="0" cy="-170" r="1650" gradientUnits="userSpaceOnUse">'
          '<stop offset="0" stop-color="#FFE7BC" stop-opacity=".46"/><stop offset=".22" stop-color="#F0C483" stop-opacity=".22"/>'
          '<stop offset=".55" stop-color="#BD9059" stop-opacity=".07"/><stop offset="1" stop-color="#BD9059" stop-opacity="0"/></radialGradient>',
-         '<radialGradient id="sunFill" cx="0" cy="-120" r="1750" gradientUnits="userSpaceOnUse">'
-         '<stop offset="0" stop-color="#F8DCAA"/><stop offset=".34" stop-color="#D6A569"/><stop offset="1" stop-color="#A9793F"/></radialGradient>',
          '<radialGradient id="sunRay" cx="0" cy="0" r="2900" gradientUnits="userSpaceOnUse">'
-         '<stop offset=".3" stop-color="#F3CF95" stop-opacity=".75"/><stop offset=".55" stop-color="#D9A866" stop-opacity=".32"/>'
+         '<stop offset=".3" stop-color="#F3CF95" stop-opacity=".8"/><stop offset=".55" stop-color="#D9A866" stop-opacity=".36"/>'
          '<stop offset="1" stop-color="#BD9059" stop-opacity="0"/></radialGradient>',
-         '<radialGradient id="sunGlint" cx="0" cy="0" r="1800" gradientUnits="userSpaceOnUse">'
-         '<stop offset="0" stop-color="#FFF6E4" stop-opacity="0"/><stop offset=".45" stop-color="#FFF6E4" stop-opacity=".8"/>'
-         '<stop offset="1" stop-color="#FFF6E4" stop-opacity=".1"/></radialGradient>',
-         f'<clipPath id="sunClip"><path clip-rule="evenodd" d="{path}"/></clipPath>',
-         '<filter id="sunHalo" x="-40%" y="-80%" width="180%" height="260%"><feGaussianBlur stdDeviation="70"/></filter>',
+         '<filter id="sunGlow" x="-20%" y="-30%" width="140%" height="160%"><feGaussianBlur stdDeviation="22"/></filter>',
          '</defs>',
          '<circle class="sb" cx="0" cy="-170" r="1650" fill="url(#sunBloom)"/>']
-    # the rays: each spoke, and each arm, carried on past the crown and
-    # tapering to nothing; the arms are shorter, and so are the low spokes
+    # the rays: each rib, and each end of the crown, carried on past it as a
+    # hairline that fades to nothing; the low ones are shorter
     o.append('<g class="sr">')
     for i, a in enumerate((ARMS[0],) + SPOKES + (ARMS[1],)):
-        r0 = edge(a) + 60
-        r1 = edge(a) + 1080 * (.42 + .58 * math.sin(math.radians(a)))
-        w0, w1 = 26, 3
-        (x0, y0), (x1, y1) = P(a, r0), P(a, r1)
-        nx, ny = math.sin(math.radians(a)), math.cos(math.radians(a))
-        pts = [(x0 + nx * w0, y0 + ny * w0), (x1 + nx * w1, y1 + ny * w1), (x1 - nx * w1, y1 - ny * w1), (x0 - nx * w0, y0 - ny * w0)]
-        o.append(f'<path style="--i:{i}" d="M{" L".join(f"{_n(x)},{_n(y)}" for x, y in pts)}Z"/>')
+        (x0, y0), (x1, y1) = P(a, edge(a) + 70), P(a, edge(a) + 1080 * (.42 + .58 * math.sin(math.radians(a))))
+        o.append(f'<path style="--i:{i}" d="M{_n(x0)},{_n(y0)} L{_n(x1)},{_n(y1)}"/>')
     o.append('</g>')
     # the measure: the crown's outline at 1.3 times, dotted, with ticks, very
     # small numbers turned along it and a scatter of dashes, as the readout's
@@ -201,12 +272,12 @@ def sun_svg():
     o.append(f'<path class="so" d="{crown(1.62, 9, 171)}"/>')
     # two waves leave the crown, one after the other
     o.append(f'<path class="sw" d="{crown(1.02)}"/><path class="sw sw2" d="{crown(1.02)}"/>')
-    # the metal: a soft copy behind for the shine, the symbol, and a glint
-    o.append(f'<path class="sh" fill-rule="evenodd" d="{path}"/>')
-    o.append(f'<path class="ss" fill-rule="evenodd" fill="url(#sunFill)" d="{path}"/>')
-    o.append('<g clip-path="url(#sunClip)"><g class="sg">'
-             '<path d="M0,0 L-170,-1900 L170,-1900Z" fill="url(#sunGlint)" opacity=".35"/>'
-             '<path d="M0,0 L-70,-1900 L70,-1900Z" fill="url(#sunGlint)"/></g></g>')
+    # the mark in thin lines: a soft glow behind, the lines, which draw on
+    # from the tip outward, and a light that travels them in the same order
+    lm = _line_mark()
+    o.append('<g class="sh">' + "".join(f'<path d="{d}"/>' for d, *_ in lm) + '</g>')
+    o.append('<g class="ss">' + "".join(f'<path pathLength="100" style="--g:{g}" d="{d}"/>' for d, _, _, g in lm) + '</g>')
+    o.append('<g class="sl">' + "".join(f'<path data-l="{_n(l)}" data-s="{s:.3f}" d="{d}"/>' for d, l, s, _ in lm) + '</g>')
     # sparks in the light, on the side the light goes
     o.append('<g class="sp">')
     for i in range(48):
@@ -220,10 +291,13 @@ def sun_svg():
     return "".join(o)
 
 def mark_svg(cls):
-    """the symbol alone, small, for the close: the sun again, now a star"""
-    path, edge, tip = _symbol()
-    return (f'<svg class="{cls}" viewBox="-1700 -1000 3400 1300" aria-hidden="true">'
-            f'<path fill-rule="evenodd" fill="url(#sunFill)" d="{path}"/></svg>')
+    """the symbol alone, small, for the close: the sun again, in the same
+       thin lines, now a star"""
+    return (f'<svg class="{cls}" viewBox="-1700 -1000 3400 1300" data-k aria-hidden="true">'
+            + "".join(f'<path d="{d}"/>' for d, *_ in _line_mark()) + '</svg>')
+
+# the bar's mark is the same drawing, in place of the live page's gold raster
+sub('<img src="/assets/img/arvo-mark-1-132.webp" alt="" width="132" height="49">', mark_svg("lx-bar-m"))
 
 # ── I · the hero: the sun, and the one thing the page asks for ─────────
 #    The photograph and its loop go. The words keep the live page's left
@@ -834,6 +908,40 @@ sub('''<p class="intro">${esc(t.doneBody)}</p>''', '''<p class="intro">${esc(MOD
 
 # ── styles, appended last so they win at equal specificity ─────────────
 ANIM_JS = r'''
+/* ══ LAB · the logo in thin lines ══════════════════════════════════════
+   The sun and the close's star are drawn as hairlines. A non-scaling stroke
+   would keep them thin, but Chromium then lays dashes out in screen pixels,
+   which breaks the drawing-on and the light. So each drawing carries --k,
+   the file's units per pixel, and the stylesheet sets widths as pixels
+   times --k. Without script --k keeps the stylesheet's default. */
+(function hairline(){
+  const svgs = [...document.querySelectorAll("svg[data-k]")];
+  if (!svgs.length) return;
+  const set = () => svgs.forEach(s => {
+    const w = s.clientWidth || s.getBoundingClientRect().width;
+    if (w > 0) s.style.setProperty("--k", (s.viewBox.baseVal.width / w).toFixed(3));
+  });
+  set(); addEventListener("resize", set, { passive: true }); addEventListener("load", set);
+  if ("ResizeObserver" in window) { const ro = new ResizeObserver(set); svgs.forEach(s => ro.observe(s)); }
+})();
+/* A light travels the sun's lines in order, at one speed: up the stem and
+   out along the base, then out along the seven ribs, then from the top of
+   the crown to its ends. Each part's timing comes from its own length,
+   written into the markup by the build, so the hand-offs meet. */
+(function sunLight(){
+  if (reduce || !Element.prototype.animate) return;
+  const CYC = 6800, V = ''' + str(LIGHT_V) + r''' / 1000;
+  document.querySelectorAll(".lx-sun-svg .sl path").forEach(p => {
+    const L = +p.dataset.l, s = +p.dataset.s * 1000, e = s + L / V;
+    const D = Math.min(150, L * .4), f = Math.min(90, (e - s) * .18), o = x => Math.min(.999, x / CYC);
+    p.style.strokeDasharray = D + " " + (L + D);
+    p.animate([
+      { offset: 0, strokeDashoffset: D, opacity: 0 }, { offset: o(s), strokeDashoffset: D, opacity: 0 },
+      { offset: o(s + f), opacity: 1 }, { offset: o(e - f), opacity: 1 },
+      { offset: o(e), strokeDashoffset: -L, opacity: 0 }, { offset: 1, strokeDashoffset: -L, opacity: 0 }
+    ], { duration: CYC, delay: 2700, iterations: Infinity });
+  });
+})();
 /* ══ LAB · the big picture, in motion ══════════════════════════════════
    A readout, as in the owner's reference. A pulse runs down the clarity
    line; each planet it passes flares and its leader carries a bright bar

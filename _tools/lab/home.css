@@ -76,23 +76,29 @@ body{background:transparent}
   .hero .inner{padding-bottom:clamp(28px,6svh,64px)}
 }
 
-/* the sun, drawn: a bloom that breathes, rays that shimmer one after the
-   other, the crown's outline echoed as a measure that turns a degree each
-   way, two waves that leave the crown, a soft copy behind the metal for
-   its shine, a glint that crosses it, and sparks. Every keyframe starts
+/* the sun, drawn in thin lines: the mark as one hairline down each of its
+   strokes, drawn on from the tip outward, with a glow behind it and a light
+   that travels it; a bloom that breathes; rays that carry the ribs on and
+   shimmer one after the other; the crown echoed as a measure that turns a
+   degree each way; two waves that leave the crown; and sparks. Widths are
+   pixels times --k, the drawing's units per pixel, which the script keeps
+   current; the default here is right at 1440 x 900. Every keyframe starts
    and ends at rest, because under reduced motion the page's own rule runs
    each animation to its last frame at once. */
+.lx-sun-svg{--k:6}
 .lx-sun-svg .sb{transform-box:fill-box;transform-origin:center}
-.lx-sun-svg .sr path{fill:url(#sunRay)}
-.lx-sun-svg .sm-d{fill:none;stroke:rgba(217,168,102,.5);stroke-width:7;stroke-linecap:round;stroke-dasharray:0 34}
-.lx-sun-svg .sm-t{fill:none;stroke:rgba(189,144,89,.42);stroke-width:4.5}
-.lx-sun-svg .sm-s{fill:none;stroke:rgba(189,144,89,.4);stroke-width:5;stroke-linecap:round}
+.lx-sun-svg .sr path{fill:none;stroke:url(#sunRay);stroke-width:calc(1 * var(--k));stroke-linecap:round}
+.lx-sun-svg .sm-d{fill:none;stroke:rgba(217,168,102,.5);stroke-width:calc(1.6 * var(--k));stroke-linecap:round;stroke-dasharray:0 34}
+.lx-sun-svg .sm-t{fill:none;stroke:rgba(189,144,89,.42);stroke-width:calc(.8 * var(--k))}
+.lx-sun-svg .sm-s{fill:none;stroke:rgba(189,144,89,.4);stroke-width:calc(.9 * var(--k));stroke-linecap:round}
 .lx-sun-svg text{font-family:"Geist Mono",monospace;font-size:44px;letter-spacing:.06em;fill:rgba(226,184,124,.7);
   font-variant-numeric:tabular-nums}
-.lx-sun-svg .so{fill:none;stroke:rgba(189,144,89,.24);stroke-width:4;stroke-dasharray:2 26;stroke-linecap:round}
+.lx-sun-svg .so{fill:none;stroke:rgba(189,144,89,.3);stroke-width:calc(1 * var(--k));stroke-dasharray:2 26;stroke-linecap:round}
 .lx-sun-svg .sw{fill:none;stroke:rgba(240,204,146,.6);stroke-width:1.2;vector-effect:non-scaling-stroke;opacity:0}
-.lx-sun-svg .sh{fill:#E9B676;filter:url(#sunHalo);opacity:.5}
-.lx-sun-svg .sg{opacity:0}
+.lx-sun-svg .sh path{fill:none;stroke:#E9B676;stroke-width:18;stroke-linecap:round;stroke-linejoin:round}
+.lx-sun-svg .sh{filter:url(#sunGlow);opacity:.34}
+.lx-sun-svg .ss path{fill:none;stroke:#F3D29E;stroke-width:calc(1.15 * var(--k));stroke-linecap:round;stroke-linejoin:round}
+.lx-sun-svg .sl path{fill:none;stroke:#FFF3DE;stroke-width:calc(2 * var(--k));stroke-linecap:round;opacity:0}
 .lx-sun-svg .sp circle{fill:#F3D29E;opacity:.55}
 .lx-sun-svg .lx-tip{fill:#FFF0D6}
 .lx-sun-svg{animation:lx-rise 2.4s var(--ease) .15s both}
@@ -100,20 +106,20 @@ body{background:transparent}
 @media (prefers-reduced-motion:no-preference){
   .lx-sun-svg .sb{animation:lx-breathe 8s ease-in-out infinite}
   .lx-sun-svg .sh{animation:lx-shine 8s ease-in-out infinite}
+  .lx-sun-svg .ss path{stroke-dasharray:100 100;animation:lx-draw 1.5s var(--ease) both;
+    animation-delay:calc(.35s + var(--g) * .38s)}
   .lx-sun-svg .sr path{animation:lx-ray 5.4s ease-in-out infinite;animation-delay:calc(var(--i) * -.6s)}
   .lx-sun-svg .sm{animation:lx-turn 22s ease-in-out infinite}
   .lx-sun-svg .sw{animation:lx-wave 7s cubic-bezier(.2,.6,.3,1) infinite}
   .lx-sun-svg .sw2{animation-delay:-3.5s}
-  .lx-sun-svg .sg{animation:lx-glint 9s ease-in-out 1.6s infinite}
   .lx-sun-svg .sp .tw{animation:lx-spark 4.6s ease-in-out infinite;animation-delay:var(--d,0s)}
 }
 @keyframes lx-breathe{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.06);opacity:.82}}
-@keyframes lx-shine{0%,100%{opacity:.5}50%{opacity:.72}}
+@keyframes lx-shine{0%,100%{opacity:.34}50%{opacity:.56}}
+@keyframes lx-draw{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
 @keyframes lx-ray{0%,100%{opacity:1}50%{opacity:.45}}
 @keyframes lx-turn{0%,100%{transform:rotate(0)}25%{transform:rotate(1deg)}75%{transform:rotate(-1deg)}}
 @keyframes lx-wave{0%{transform:scale(1);opacity:0}8%{opacity:.75}100%{transform:scale(2.1);opacity:0}}
-@keyframes lx-glint{0%{transform:rotate(-78deg);opacity:0}6%{opacity:1}38%{opacity:1}
-  44%{transform:rotate(78deg);opacity:0}100%{transform:rotate(78deg);opacity:0}}
 @keyframes lx-spark{0%,100%{opacity:.55}50%{opacity:.08}}
 
 /* the field: the sketch's pill with a round arrow, and the offer under it */
@@ -372,9 +378,16 @@ body{background:transparent}
 :root[lang] .lx-close h2{font-size:var(--t-head);line-height:1.02;letter-spacing:-.026em;max-width:none;margin:12px auto 0}
 .lx-close .eyebrow{color:rgba(189,144,89,.82)}
 .lx-end{display:grid;place-items:center;margin-bottom:clamp(10px,2svh,22px)}
-.lx-end-m{width:clamp(54px,5vw,76px);height:auto;overflow:visible;filter:drop-shadow(0 0 10px rgba(240,196,131,.45))}
+.lx-end-m{--k:44;width:clamp(64px,6vw,96px);height:auto;overflow:visible;filter:drop-shadow(0 0 6px rgba(240,196,131,.55))}
+/* the bar's mark, in the same lines, at the live mark's sizes */
+.bar .wm .lx-bar-m{--k:77;width:44px;height:auto;flex:none;overflow:visible}
+.lx-bar-m path{fill:none;stroke:#EBC48B;stroke-width:calc(1 * var(--k));stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:560px){.bar .wm .lx-bar-m{width:38px}}
+@media (max-width:400px){.bar .wm .lx-bar-m{width:36px}}
+@media (max-width:359px){.bar .wm .lx-bar-m{width:32px}}
+.lx-end-m path{fill:none;stroke:#F3D29E;stroke-width:calc(1 * var(--k));stroke-linecap:round;stroke-linejoin:round}
 @media (prefers-reduced-motion:no-preference){.lx-end-m{animation:lx-star 5s ease-in-out infinite}}
-@keyframes lx-star{0%,100%{filter:drop-shadow(0 0 10px rgba(240,196,131,.45))}50%{filter:drop-shadow(0 0 22px rgba(240,196,131,.8))}}
+@keyframes lx-star{0%,100%{filter:drop-shadow(0 0 6px rgba(240,196,131,.55))}50%{filter:drop-shadow(0 0 14px rgba(240,196,131,.9))}}
 .lx-closeurl{display:grid;justify-items:center;margin-top:clamp(14px,2.6svh,28px)}
 .lx-close .lx-url{justify-items:center}
 .lx-close .lx-cap{padding-left:0}
@@ -396,7 +409,7 @@ body{background:transparent}
 @media (min-width:980px) and (max-height:800px){
   .lx-close{padding-top:clamp(64px,9svh,76px)}
   .lx-end{margin-bottom:8px}
-  .lx-end-m{width:50px}
+  .lx-end-m{width:64px}
   .lx-closeurl{margin-top:12px}
   .lx-faq{margin-top:16px}
   .lx-close .ft{margin-top:16px}
