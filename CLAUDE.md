@@ -230,7 +230,7 @@ alone.** Checked against every published page's own tag:
 | `home/` | `noindex, follow` | a stub redirecting `/home/` to `/` |
 | `proposta-motorhome/` | `noindex` | a Portuguese offer page, its own prices |
 | `templates/` | `noindex` | belt and braces: it is also swept by `pages.yml` |
-| `lab/home/` | `noindex, nofollow` | the homepage sandbox of 2 December, rebuilt to the owner's sketches and then to the design assessment on 3 December, built by `_tools/lab/build_home.py` |
+| `lab/home/` | `noindex, nofollow` | the homepage sandbox of 2 December, rebuilt on 3 December to the owner's sketches, then to the design assessment, then as one sky with the offer solved; built by `_tools/lab/build_home.py` |
 
 `reference/` is the near-copy, so without the label it would be a second
 `index.html` bidding against the first for the same terms.
@@ -3932,6 +3932,128 @@ Verified:
   shows.
 
 **The video still cannot play in this container.** Check a real browser.
+
+### `lab/home/` as one sky (3 December, later)
+
+**The owner's ask, after the offer assessment:** solve the offer; go back
+to the original typography and alignment; carry fold two's animation over
+the whole page; and make the scroll a trip downstream from the logo, from
+the sun shining to a structure of smaller stars. One ask everywhere.
+**Where this section and the two above disagree, this one holds.** `/` is
+unchanged.
+
+**The offer, solved in the lab:**
+
+- **One ask, `Free score`.** The hero's field, the bar's action, the
+  button under the tenders and the close's field all open one dialog:
+  website address and email, posted to Basin with `kind=document score`.
+  The bid review (a page upload) and the tender alert are gone, so there
+  is one free step and one deliverable.
+- **The hero says what is sold.** Eyebrow `Public tenders`; headline
+  `Documents` / `that score.`, hand-broken; standfirst `Competence shows
+  in your signature documents.` / `We score one of yours against a live
+  tender, free.`
+- **What comes back is shown.** The tenders fold's right card is a drawn
+  sheet of a review, its lines redacted to bars and labelled `Example ·
+  redacted`, under `What comes back` / `One of your documents, scored
+  against this tender.` **It is a drawing**, not a real review, and it is
+  hidden from screen readers; the card's own line says what it is.
+- **The risky promises are off.** `Reply within 24h` and the tender alert
+  go. Under the button: `No call. No file to send.` The questions are
+  three. The answer to `Do I need to send a file?` is marked `.draft`,
+  because it promises to write back and ask for a page when a site
+  carries no document.
+- **The readout stays**, at the owner's direction.
+
+**The original type and alignment are back**, the sketch build of
+3 December (commit b5b2b7e): centred heads with the ruled eyebrow, the
+pill with a round arrow and its caption, level tier columns, and `How
+does it work` / `Clarity first.` centred over the readout. The
+assessment's eight sizes, left-aligned heads, stepped ladder and credit
+arrows are gone. **Three of its fixes stay, because they are not type**:
+errors sit under their own fields, the pill's grid fix, and the footer
+links and language chips are 24px targets.
+
+**One sky:**
+
+- **Two fixed canvases behind every fold**, and no fold has a ground. The
+  body is clear and the root keeps the ink. Stars on three depths move at
+  their own speeds as the page scrolls, some twinkle, and two glitter
+  bands lie over folds two and four. They are faint near the sun and full
+  once the reader leaves it, and drift with the pointer where there is
+  one.
+- **The sun is the owner's symbol**, `brand/book-arv/img/arvo-symbol-amber-2.svg`,
+  flattened by the build and moved so the point its spokes meet is the
+  origin. Around it: a bloom, rays that carry the spokes on, the crown
+  echoed as a measure with ticks and very small numbers (the way fold
+  two's beauty line is drawn), two waves, a glint and sparks. It recedes
+  as the page leaves it.
+- **It is sized to the space between the words and the rail**: the crown
+  is `min(100vw − inset − 710px, 62svh)` wide, and from 980px up its outer
+  rings fade before the rail. On a phone it sits above the words.
+- **The line.** It leaves the sun's tip, runs down, goes left along the
+  seam between the hero and fold two, and joins the clarity line above
+  purpose along its own tangent. Light runs down it, and purpose flares
+  when the light arrives. Past documents it follows the orbit out of the
+  fold. It is routed left of fold two's centred heading, so it never
+  crosses a word.
+- **The smaller stars.** The tenders carry three stars on the cards' top
+  edges (the past tender, the open one with a ring, what comes back),
+  with a pulse walking across them. The tiers carry three under their
+  columns, growing in size, the credit walking up. The close shows the
+  symbol again at the size of a star, over `It's on`.
+- **The lines' canvas fades out under the fixed bar**, from 60 to 124px.
+  Without that, the line's descent into fold two ran behind the language
+  chips whenever the fold was snapped.
+- The line is off below 900px and the constellations below 980px; the
+  stars stay.
+- **Under reduced motion** the stars hold still and nothing travels; the
+  lines are drawn and the sun is at rest. Every keyframe starts and ends at
+  rest, because the page's reduced-motion rule runs each animation to its
+  last frame at once.
+- **The hero photograph, its video and the close's paper loop are gone
+  from the lab.** So nothing in the lab waits on H.264 any more.
+
+**Three traps, all general:**
+
+- **A custom property written in percent resolves where it is used.**
+  `--pad` is `calc((100% − var(--col)) / 2 + …)`, so inside `top` it
+  resolves against the height. The sun's size uses `--padv`, the same
+  inset in `vw`.
+- **A line that starts on a moving element moves with it.** The sun
+  recedes on scroll, so by the time fold two was snapped the tip, and the
+  line's first bend with it, had dropped about 270px. The line then ran
+  through fold two's eyebrow. The route is anchored to the seam, not to
+  the tip.
+- **A centred head shrinks a form to its button**, and `.close
+  p:not(.eyebrow)` (0,2,1) set the close's caption at paragraph size. The
+  wrapper stretches, and the caption is selected as `p.lx-cap`.
+
+**What waits for the owner:**
+
+- **The session's wording, English in all three languages until he
+  approves it:** the hero's eyebrow, headline and standfirst; `Free
+  score`; the sheet card's two lines; `No call. No file to send.`; the
+  three answers; and the dialog's lines.
+- **The sky on `/brand/` and `/video/`.** He asked for the whole site.
+  Those are live pages, so that waits until he has seen the lab.
+
+Verified:
+
+- five folds at exactly one screen at 1920 × 1080, 1440 × 900,
+  1366 × 768, 1280 × 800, 1280 × 720, 1180 × 720 and 1024 × 768, in three
+  languages, with any one answer open, and no page errors;
+- no sideways scroll at 320, 390 and 820, and the bar's action keeps its
+  20px gutter from 320 up;
+- the rail lands on all five folds with the snap back on `y mandatory`,
+  and 16 of 16 reveals show after a jump to the end;
+- the hero's field carries the address into the dialog; an empty and a bad
+  email are marked on their own field; a full form posts `url`, `email`
+  and `kind=document score`;
+- under reduced motion there is no snap, every reveal shows, and the sky
+  does not change between frames;
+- the container caps even a blank page at 24 frames a second, and the lab
+  runs at that cap.
 
 ## The tender set, promoted on 19 November (it was the annex lab)
 

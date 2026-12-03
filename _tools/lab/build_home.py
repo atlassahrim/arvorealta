@@ -65,48 +65,188 @@ sub('''  <a href="#top"   data-rail><span data-t="_r0">Bids</span><i></i></a>
   <a href="#weigh" data-rail><span data-t="_r3">Scored</span><i></i></a>
   <a href="#price" data-rail><span data-t="_r4">Cost</span><i></i></a>
   <a href="#start" data-rail><span data-t="_r5">Start</span><i></i></a>''',
-'''  <a href="#top"   data-rail><span data-t="lab.r0">Identity</span><i></i></a>
+'''  <a href="#top"   data-rail><span data-t="lab.r0">Score</span><i></i></a>
   <a href="#work"  data-rail><span data-t="lab.rWork">How</span><i></i></a>
   <a href="#open"  data-rail><span data-t="lab.rOpen">Tenders</span><i></i></a>
   <a href="#price" data-rail><span data-t="lab.rTiers">Tiers</span><i></i></a>
-  <a href="#start" data-rail><span data-t="lab.rStart">Questions</span><i></i></a>''')
+  <a href="#start" data-rail><span data-t="lab.rStart">Start</span><i></i></a>''')
 
-# the bar's action is the hero's offer now, the free assessment
+# the bar's action is the page's one ask: the free score
 sub('''<div class="langs" id="langs" role="group" aria-label="Language"></div>
   <button class="act act-grad" data-cta data-t="cta">''',
     '''<div class="langs" id="langs" role="group" aria-label="Language"></div>
   <button class="act act-grad" data-cta="url" data-t="cta">''')
 
-# ── I · the hero: the owner's line, and a field for the address ────────
-#    It stays on the live page's left column rather than the sketch's
-#    centre: centred, the stack lands on the man's white shirt, which is
-#    the one bright object in the photograph.
-#    The field is the one action, written once and used twice: here and at
-#    the close. A visible label sits above it, because a placeholder is not
-#    a label, and the button says what it does in the bar's own words.
+# ── one sky under every fold (3 December) ──────────────────────────────
+#    A fixed canvas behind the whole page, so the folds are transparent
+#    over one field of stars rather than five grounds. Script draws it.
+sub('<div class="grain" aria-hidden="true"></div>',
+    '<div class="grain" aria-hidden="true"></div>\n<canvas class="lx-sky" id="sky" aria-hidden="true"></canvas>\n<canvas class="lx-sky lx-lines" id="skyl" aria-hidden="true"></canvas>')
+
+# ── the owner's symbol, as a sun ───────────────────────────────────────
+#    The symbol is a fan: seven spokes and two arms meeting at one point,
+#    under a crown, with a tip below. Flattened here out of the nested
+#    transforms the file was exported with, and moved so the point the
+#    spokes meet is the origin. That point, C, is the least-squares meeting
+#    point of the eight openings' axes, measured once off the file.
+def _n(v):
+    return f"{v:.1f}".rstrip("0").rstrip(".")
+def _hash(i, s):
+    v = math.sin(i * 12.9898 + s * 78.233) * 43758.5453
+    return v - math.floor(v)
+SYM_C = (1757.935, 1587.421)
+SPOKES = (155.7, 139.5, 117.2, 90.7, 63.9, 41.6, 24.8)     # degrees, anticlockwise from east
+ARMS = (173.4, 6.6)
+def _symbol():
+    s = (ROOT / "brand" / "book-arv" / "img" / "arvo-symbol-amber-2.svg").read_text(encoding="utf-8")
+    d = re.search(r'<path d="([^"]+)"', s).group(1)
+    def m(a, b, c, dd, e, f): return [[a, c, e], [b, dd, f], [0, 0, 1]]
+    def mul(A, B): return [[sum(A[i][k] * B[k][j] for k in range(3)) for j in range(3)] for i in range(3)]
+    M = mul(mul(m(1, 0, 0, 1, -27.0826, 0), m(8.65059e-17, 1.41275, -3.4393, 2.10596e-16, 2063.37, 909.546)),
+            m(7.15705e-16, -4.80118, 9.319, 2.34393e-16, -8009.44, 8729.07))
+    tp = lambda x, y: (M[0][0] * x + M[0][1] * y + M[0][2] - SYM_C[0], M[1][0] * x + M[1][1] * y + M[1][2] - SYM_C[1])
+    tok = re.findall(r"[MCZ]|-?\d*\.?\d+(?:e-?\d+)?", d)
+    assert set(t for t in tok if t.isalpha()) <= set("MCZ"), "the symbol uses a command this flattener does not know"
+    out, i, outer, cur, sub0 = [], 0, [], None, True
+    while i < len(tok):
+        t = tok[i]
+        if t in "MCZ":
+            out.append(t); i += 1
+            if t == "Z": sub0 = False
+            cmd = t; continue
+        n = 2 if cmd == "M" else 6
+        ps = [tp(float(tok[i + k]), float(tok[i + k + 1])) for k in range(0, n, 2)]; i += n
+        out.append(" ".join(f"{x:.1f},{y:.1f}" for x, y in ps) + " ")
+        if sub0:
+            if cmd == "M": cur = ps[0]
+            else: outer.append((cur, *ps)); cur = ps[-1]
+    path = re.sub(r" ([MCZ])", r"\1", "".join(out)).strip()
+    # the crown's outline, sampled, to measure how far each ray must start out
+    poly = []
+    for a, b, c, e in outer:
+        for k in range(40):
+            t = k / 40; u = 1 - t
+            poly.append((u**3*a[0] + 3*u*u*t*b[0] + 3*u*t*t*c[0] + t**3*e[0],
+                         u**3*a[1] + 3*u*u*t*b[1] + 3*u*t*t*c[1] + t**3*e[1]))
+    def edge(adeg):
+        a = math.radians(adeg); dx, dy = math.cos(a), -math.sin(a); best = 0
+        for (x1, y1), (x2, y2) in zip(poly, poly[1:] + poly[:1]):
+            ex, ey = x2 - x1, y2 - y1; den = dx * ey - dy * ex
+            if abs(den) < 1e-9: continue
+            t = (x1 * ey - y1 * ex) / den; u = (x1 * dy - y1 * dx) / den
+            if t > 0 and 0 <= u <= 1: best = max(best, t)
+        return best
+    tip = max((p for p in poly), key=lambda p: p[1])
+    return path, edge, tip
+
+def sun_svg():
+    """the symbol as a sun: a bloom behind it, its spokes carried on out as
+       rays, the crown's own outline echoed outward as a measure and as two
+       waves that leave it, a glint that crosses the metal, and sparks. The
+       origin is the point the spokes meet; every unit is the file's own"""
+    path, edge, tip = _symbol()
+    P = lambda a, r: (r * math.cos(math.radians(a)), -r * math.sin(math.radians(a)))
+    crown = lambda s, a0=7, a1=173, st=1.5: "M" + " L".join(
+        f"{_n(P(a0 + k * st, edge(a0 + k * st) * s)[0])},{_n(P(a0 + k * st, edge(a0 + k * st) * s)[1])}"
+        for k in range(int((a1 - a0) / st) + 1))
+    o = ['<svg class="lx-sun-svg" viewBox="-2400 -2300 4800 2700" aria-hidden="true">', '<defs>',
+         '<radialGradient id="sunBloom" cx="0" cy="-170" r="1650" gradientUnits="userSpaceOnUse">'
+         '<stop offset="0" stop-color="#FFE7BC" stop-opacity=".46"/><stop offset=".22" stop-color="#F0C483" stop-opacity=".22"/>'
+         '<stop offset=".55" stop-color="#BD9059" stop-opacity=".07"/><stop offset="1" stop-color="#BD9059" stop-opacity="0"/></radialGradient>',
+         '<radialGradient id="sunFill" cx="0" cy="-120" r="1750" gradientUnits="userSpaceOnUse">'
+         '<stop offset="0" stop-color="#F8DCAA"/><stop offset=".34" stop-color="#D6A569"/><stop offset="1" stop-color="#A9793F"/></radialGradient>',
+         '<radialGradient id="sunRay" cx="0" cy="0" r="2900" gradientUnits="userSpaceOnUse">'
+         '<stop offset=".3" stop-color="#F3CF95" stop-opacity=".75"/><stop offset=".55" stop-color="#D9A866" stop-opacity=".32"/>'
+         '<stop offset="1" stop-color="#BD9059" stop-opacity="0"/></radialGradient>',
+         '<radialGradient id="sunGlint" cx="0" cy="0" r="1800" gradientUnits="userSpaceOnUse">'
+         '<stop offset="0" stop-color="#FFF6E4" stop-opacity="0"/><stop offset=".45" stop-color="#FFF6E4" stop-opacity=".8"/>'
+         '<stop offset="1" stop-color="#FFF6E4" stop-opacity=".1"/></radialGradient>',
+         f'<clipPath id="sunClip"><path clip-rule="evenodd" d="{path}"/></clipPath>',
+         '<filter id="sunHalo" x="-40%" y="-80%" width="180%" height="260%"><feGaussianBlur stdDeviation="70"/></filter>',
+         '</defs>',
+         '<circle class="sb" cx="0" cy="-170" r="1650" fill="url(#sunBloom)"/>']
+    # the rays: each spoke, and each arm, carried on past the crown and
+    # tapering to nothing; the arms are shorter, and so are the low spokes
+    o.append('<g class="sr">')
+    for i, a in enumerate((ARMS[0],) + SPOKES + (ARMS[1],)):
+        r0 = edge(a) + 60
+        r1 = edge(a) + 1080 * (.42 + .58 * math.sin(math.radians(a)))
+        w0, w1 = 26, 3
+        (x0, y0), (x1, y1) = P(a, r0), P(a, r1)
+        nx, ny = math.sin(math.radians(a)), math.cos(math.radians(a))
+        pts = [(x0 + nx * w0, y0 + ny * w0), (x1 + nx * w1, y1 + ny * w1), (x1 - nx * w1, y1 - ny * w1), (x0 - nx * w0, y0 - ny * w0)]
+        o.append(f'<path style="--i:{i}" d="M{" L".join(f"{_n(x)},{_n(y)}" for x, y in pts)}Z"/>')
+    o.append('</g>')
+    # the measure: the crown's outline at 1.3 times, dotted, with ticks, very
+    # small numbers turned along it and a scatter of dashes, as the readout's
+    # beauty line is drawn; it turns a degree either way
+    tk, nums, ds = [], [], []
+    for k in range(4, 177, 2):
+        r = edge(k) * 1.3
+        ln = 64 if k % 10 == 0 else 26
+        (ax, ay), (bx, by) = P(k, r + 20), P(k, r + 20 + ln)
+        tk.append(f"M{_n(ax)},{_n(ay)} L{_n(bx)},{_n(by)}")
+        if k % 20 == 10 and 18 <= k <= 162:
+            nx, ny = P(k, r + 150)
+            nums.append(f'<text x="{_n(nx)}" y="{_n(ny + 15)}" text-anchor="middle" '
+                        f'transform="rotate({_n(90 - k)} {_n(nx)} {_n(ny)})">{k:03d}</text>')
+    for i in range(30):
+        a = 12 + 156 * _hash(i, 61)
+        rr = edge(a) * (1.4 + .16 * _hash(i, 62))
+        ln, t = 26 + 30 * _hash(i, 63), math.radians(360 * _hash(i, 64))
+        x, y = P(a, rr)
+        ds.append(f"M{_n(x - ln / 2 * math.cos(t))},{_n(y - ln / 2 * math.sin(t))} l{_n(ln * math.cos(t))},{_n(ln * math.sin(t))}")
+    o.append(f'<g class="sm"><path class="sm-d" d="{crown(1.3)}"/><path class="sm-t" d="{" ".join(tk)}"/>'
+             f'<path class="sm-s" d="{" ".join(ds)}"/>' + "".join(nums) + '</g>')
+    o.append(f'<path class="so" d="{crown(1.62, 9, 171)}"/>')
+    # two waves leave the crown, one after the other
+    o.append(f'<path class="sw" d="{crown(1.02)}"/><path class="sw sw2" d="{crown(1.02)}"/>')
+    # the metal: a soft copy behind for the shine, the symbol, and a glint
+    o.append(f'<path class="sh" fill-rule="evenodd" d="{path}"/>')
+    o.append(f'<path class="ss" fill-rule="evenodd" fill="url(#sunFill)" d="{path}"/>')
+    o.append('<g clip-path="url(#sunClip)"><g class="sg">'
+             '<path d="M0,0 L-170,-1900 L170,-1900Z" fill="url(#sunGlint)" opacity=".35"/>'
+             '<path d="M0,0 L-70,-1900 L70,-1900Z" fill="url(#sunGlint)"/></g></g>')
+    # sparks in the light, on the side the light goes
+    o.append('<g class="sp">')
+    for i in range(48):
+        a = 8 + 164 * _hash(i, 71)
+        x, y = P(a, edge(a) * (1.08 + .95 * _hash(i, 72) ** 1.4))
+        r = 5 + 9 * _hash(i, 73) ** 2
+        o.append(f'<circle cx="{_n(x)}" cy="{_n(y)}" r="{_n(r)}"' + (f' class="tw" style="--d:-{_hash(i, 74) * 5:.2f}s"' if i % 3 else '') + '/>')
+    o.append('</g>')
+    o.append(f'<circle class="lx-tip" cx="{_n(tip[0])}" cy="{_n(tip[1])}" r="3"/>')
+    o.append('</svg>')
+    return "".join(o)
+
+def mark_svg(cls):
+    """the symbol alone, small, for the close: the sun again, now a star"""
+    path, edge, tip = _symbol()
+    return (f'<svg class="{cls}" viewBox="-1700 -1000 3400 1300" aria-hidden="true">'
+            f'<path fill-rule="evenodd" fill="url(#sunFill)" d="{path}"/></svg>')
+
+# ── I · the hero: the sun, and the one thing the page asks for ─────────
+#    The photograph and its loop go. The words keep the live page's left
+#    column and the symbol takes the right, shining; the sun's tip is where
+#    the line starts that runs down the page. The field is the one action,
+#    written once and used twice, here and at the close, in the owner's
+#    sketch's form: a pill with a round arrow and the offer under it.
 def url_form(fid):
     return f'''<form class="lx-url" id="{fid}" novalidate>
-      <label class="lx-lbl" for="{fid}In" data-t="lab.urlLbl">Your website</label>
       <div class="lx-pill">
         <input type="url" id="{fid}In" name="url" inputmode="url" autocomplete="url"
-               placeholder="yourcompany.com" spellcheck="false">
-        <button type="submit" data-t="cta">Free assessment</button>
+               placeholder="Your website" aria-label="Your website" aria-describedby="{fid}Cap" spellcheck="false">
+        <button type="submit" aria-label="Get a free score"><span aria-hidden="true">&rarr;</span></button>
       </div>
+      <p class="lx-cap" id="{fid}Cap" data-t="lab.urlCap">Free score</p>
     </form>'''
-between('    <p class="eyebrow" data-t="hero.eyebrow">', '  </div>\n</section>\n\n<!-- ACT III ─', '''    <p class="eyebrow lx-eb" data-t="lab.heroEyebrow">Identity systems</p>
-    <h1><span class="ln"><span data-t="lab.h1">Health shows.</span></span></h1>
-    <p class="sub" data-t="lab.heroSub">Competence shows in your signature documents.<br>Have a higher standard today.</p>
+between('  <div class="bed" aria-hidden="true">\n    <picture>', '  <div class="inner wrap">',
+        '  <div class="bed" aria-hidden="true"></div>\n  <div class="lx-sun" aria-hidden="true">' + sun_svg() + '</div>\n\n')
+between('    <p class="eyebrow" data-t="hero.eyebrow">', '  </div>\n</section>\n\n<!-- ACT III ─', '''    <p class="eyebrow lx-eb" data-t="lab.heroEyebrow">Public tenders</p>
+    <h1><span class="ln"><span data-t="lab.h1">Documents<br>that score.</span></span></h1>
+    <p class="sub" data-t="lab.heroSub">Competence shows in your signature documents.<br>We score one of yours against a live tender, free.</p>
     ''' + url_form("heroUrl") + '''
 ''')
-# the hero's ten-second loop is 3 MB; the photograph is the floor and paints
-# first, and the loop is asked for only once the page has loaded and gone idle.
-# A reader on Save-Data or a 2G or 3G connection never gets it: the photograph
-# is the whole hero for them
-sub('<video id="herov" muted playsinline loop preload="metadata"', '<video id="herov" muted playsinline loop preload="none"')
-sub('mountVideo($("#herov"));', '''{ const later = f => "requestIdleCallback" in window ? requestIdleCallback(f, { timeout: 2500 }) : setTimeout(f, 800);
-  const nc = navigator.connection, slow = nc && (nc.saveData || /(^|-)2g|3g/.test(nc.effectiveType || ""));
-  const go = () => { if (slow) { const v = $("#herov"); if (v) v.remove(); return; } later(() => mountVideo($("#herov"))); };
-  if (document.readyState === "complete") go(); else addEventListener("load", go, { once: true }); }''')
 
 # ── fold II, new: the work, right under the hero ───────────────────────
 # ── the owner's framework, as a readout (3 December, his third pass) ────
@@ -277,7 +417,8 @@ def _scan(g):
     CT = (C[0], C[1], C[2] + g["ct"])     # where the clarity line's title runs
     BT = (B[0], B[1], B[2] - g["bt"])     # where the beauty line's two names run
     ts, bs = g["tspan"], H / 2 - 4
-    o = [f'<svg class="dia hx {g["cls"]}" viewBox="{vb} 0 {W - vb} {H}"{pa} data-speed="{g["speed"]}" aria-hidden="true">',
+    o = [f'<svg class="dia hx {g["cls"]}" viewBox="{vb} 0 {W - vb} {H}"{pa} data-speed="{g["speed"]}" '
+         f'data-orb="{C[0]},{C[1]},{C[2]}" data-oy="{O[0]},{O[-1]}" aria-hidden="true">',
          '<defs>',
          f'<radialGradient id="hxpg-{suf}"><stop offset="0" stop-color="#E9BE80" stop-opacity=".5"/>'
          f'<stop offset=".38" stop-color="#BD9059" stop-opacity=".16"/><stop offset="1" stop-color="#BD9059" stop-opacity="0"/></radialGradient>',
@@ -362,50 +503,42 @@ def _scan(g):
     o.append('</svg>')
     return "".join(o)
 
-#   The full drawing takes the fold: about 1.31 wide to 1 tall, which is the
+#   The full drawing takes the fold: about 1.26 wide to 1 tall, which is the
 #   shape of the space the fold leaves it beside its text at 1440 x 900, and
 #   its orbits run on past the top and bottom (ext) to meet a taller screen.
-FULL = dict(cls="dia-f", id="f", w=1064, h=720, vx=120, par="xMaxYMid meet", ext=90, speed=230,
+FULL = dict(cls="dia-f", id="f", w=1030, h=720, vx=120, par="xMaxYMid meet", ext=90, speed=230,
             orb=(600, 360, 420), beauty=(1230, 360, 620), ct=42, tspan=230, bt=28,
             origins=[130, 245, 360, 475, 590], rows=[86, 245, 396, 475, 636],
             planet=15, ro=7, pb=14,
             bends={"01": 690, "02": 648, "03": 684},
             lxs=(820, 740, 780), lle=392, llx=404, drift=("11s", "13s", "9.5s"),
             le=26, br=22, bw=2.8, bh=22, bo=11, box=9, tx=9, sy=14, gy=11, gg=5.5, hl=48,
-            fn=17, fs=14.4, fln=12.6, fm=10.2, fr=9, fc=10.8, fa=10.2,
+            fn=17, fs=12, fln=10.5, fm=8.5, fr=7.5, fc=9, fa=8.5,
             seg=(15, 33), dg=4.5, dy=9, lw=26, pr=(14, 5), tstep=1.8, tsk=5, rd=10,
             dashes=(34, 5), scan=(150, 700))
-PHONE = dict(cls="dia-p", id="p", w=384, h=446, speed=150,
+PHONE = dict(cls="dia-p", id="p", w=360, h=446, speed=150,
              orb=(430, 230, 360), beauty=(700, 230, 545), ct=28, tspan=210, bt=20,
              origins=[50, 140, 230, 320, 410], rows=[50, 140, 230, 320, 410],
              planet=9.5, ro=4.5, pb=9, bends={},
              lxs=(228, 206, 214), lle=150, llx=196, drift=("11s", "13s", "9.5s"),
              le=18, br=15, bw=2, bh=17, bo=8, box=6, tx=6, sy=11, gy=8, gg=4, hl=28,
-             fn=11.5, fs=8.4, fln=8.4, fm=7.8, fr=7.2, fc=7.2, fa=7.2,
+             fn=11.5, fs=7, fln=7, fm=6.5, fr=6, fc=6, fa=6,
              seg=(6, 14), dg=3.4, dy=6.5, lw=14, pr=(9, 3.4), tstep=1.5, tsk=3.5, rd=7,
              dashes=(12, 5), scan=(16, 176))
 def diagram_full():
     return _scan(FULL)
 def diagram_phone():
     return _scan(PHONE)
-def _sky():
-    """the fold's texture on two depths behind the drawing: far dust that
-       moves most, and the glitter band with a few brighter grains nearer"""
-    far = ('<svg class="lw-sky" data-depth="1" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'
-           + _particles(170, 0, 1600, 0, 1000, 21) + '</svg>')
-    near = ('<svg class="lw-sky lw-near" data-depth=".5" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'
-            '<g transform="rotate(-9 800 500)">' + _band(320, -100, 1700, 610, 34, 9) + '</g>'
-            + _particles(36, 0, 1600, 0, 1000, 33) + '</svg>')
-    return far + near
-
 # ── II · how it works: the readout takes the fold, its text beside it ───
 WORK = '''
 <!-- LAB · fold II: how it works. The owner's framework as a readout that
-     takes the whole fold, the text to its right, on three depths -->
-<section class="work" id="work" data-tone="dark" aria-labelledby="workH2">
-  ''' + _sky() + '''
+     takes the whole fold, the text to its right; the page's sky behind it -->
+<section class="work on-ink" id="work" data-tone="dark" aria-labelledby="workH2">
+  <div class="wrap lx-head lw-head">
+    <p class="eyebrow lx-eb rv" data-t="lab.workEyebrow">How does it work</p>
+    <h2 class="rv" id="workH2" data-t="lab.workH2">Clarity first.</h2>
+  </div>
   <div class="wrap lw-body">
-    <h2 class="lw-h rv" id="workH2" data-t="lab.workH2">Clarity first.</h2>
     <p class="sr" data-t="lab.diaAlt">Purpose, brand and documents, three planets on one orbit, the clarity line.</p>
     <div class="lw-dia">''' + diagram_full() + diagram_phone() + '''</div>
     <div class="lw-say">
@@ -417,11 +550,13 @@ WORK = '''
 '''
 sub("\n<!-- ACT III ─", WORK + "\n<!-- ACT III ─")
 
-# ── III · the tenders on the radar: three cards and the free review ─────
+# ── III · the tenders on the radar, and what comes back ────────────────
 #    The record on the left, the open tender in the middle with its clock,
-#    and an empty card on the right for the next one. Every id the clock
-#    writes to is kept on the middle card.
-OPEN = '''<section class="open lx-open" id="open" data-tone="light" aria-labelledby="openH2">
+#    and on the right what the free score sends back, scored against that
+#    tender: one page, redacted, labelled as an example. Under them the
+#    page's one ask again. The sign-up for the next tender and the second
+#    free step, the bid review, are gone: one free step, one deliverable.
+OPEN = '''<section class="open lx-open on-ink" id="open" data-tone="dark" aria-labelledby="openH2">
   <div class="wrap">
     <div class="lx-head">
       <p class="eyebrow lx-eb rv"><span class="lx-dot" aria-hidden="true"></span><span data-t="lab.openEyebrow">Open now</span></p>
@@ -431,7 +566,12 @@ OPEN = '''<section class="open lx-open" id="open" data-tone="light" aria-labelle
       <article class="lx-card lx-side lx-shut rv" id="openPast"></article>
 
       <article class="tender lx-card lx-main rv">
+        <p class="lx-tag"><span class="lx-dot" aria-hidden="true"></span><span data-t="lab.tag">Open tender</span></p>
         <p class="tt" data-t="open.title">Waste bins, four-year framework</p>
+        <p class="quote">
+          <b data-t="open.official">Named in the competition documents as</b>
+          <span lang="nn">Rammeavtale for fire år på kjøp av avfallsdunkar</span>
+        </p>
         <p class="body" data-t="open.buyer">Søre Sunnmøre Reinhaldsverk IKS, Norway.</p>
         <div class="clock" id="clock">
           <p class="state" id="clockState">&nbsp;</p>
@@ -453,24 +593,25 @@ OPEN = '''<section class="open lx-open" id="open" data-tone="light" aria-labelle
         <div class="files" id="openFiles" data-render="files"></div>
       </article>
 
-      <!-- the next tender: the card is the sign-up, the radar its decoration -->
-      <article class="lx-card lx-side lx-next rv" aria-labelledby="nextT">
-        <div class="lx-radar" aria-hidden="true"><i></i></div>
-        <p class="lx-tag" data-t="lab.nextTag">Next</p>
-        <p class="tt" id="nextT" data-t="lab.nextH">Tell me when the next one opens.</p>
-        <form class="lx-alert" id="alertForm" novalidate>
-          <label class="lx-lbl" for="alertEm" data-t="lab.alertLbl">Your email</label>
-          <div class="lx-mini">
-            <input type="email" id="alertEm" name="email" autocomplete="email" inputmode="email" placeholder="you@firm.com" aria-describedby="alertErr">
-            <button type="submit" data-t="lab.alertBtn">Notify me</button>
-          </div>
-          <p class="lx-err" id="alertErr" role="alert" hidden></p>
-        </form>
+      <!-- what the free score sends back: one page, redacted, an example -->
+      <article class="lx-card lx-side lx-spec rv" aria-labelledby="specT">
+        <div class="lx-page" aria-hidden="true">
+          <p class="pg-k"><span>Document review</span><span>1 / 2</span></p>
+          <i class="pg-r w9"></i><i class="pg-r w6"></i>
+          <div class="pg-n"><span><i class="pg-r"></i>Answered</span><span><i class="pg-r"></i>Partial</span><span><i class="pg-r"></i>Absent</span></div>
+          <p class="pg-f">Finding 01</p><i class="pg-r w8 m"></i><i class="pg-r w5 s"></i>
+          <p class="pg-f">Finding 02</p><i class="pg-r w7 m"></i><i class="pg-r w6 s"></i>
+          <p class="pg-x">Example · redacted</p>
+        </div>
+        <div class="lx-in">
+          <p class="lx-tag" data-t="lab.specTag">What comes back</p>
+          <p class="tt" id="specT" data-t="lab.specH">One of your documents, scored against this tender.</p>
+        </div>
       </article>
     </div>
     <div class="lx-cta rv">
-      <button class="act act-grad" data-cta="page" data-t="lab.bidCta">Free bid review</button>
-      <p class="draft" data-t="lab.bidNote">Reply within 24h.</p>
+      <button class="act act-grad" data-cta="url" data-t="cta">Free score</button>
+      <p data-t="lab.ctaNote">No call. No file to send.</p>
     </div>
   </div>
 </section>
@@ -480,7 +621,10 @@ between('<section class="open" id="open" data-tone="light">', '\n<!-- ACT III-b'
 between('<!-- ACT III-b', '<!-- ACT V ─', '')
 
 # ── IV · the tiers: the owner's heading, three tiers and nothing under them
-cut(r'^    <p class="eyebrow rv" data-t="ladder.eyebrow">What it costs</p>\n')
+#    The level columns of 15 November, as the sketch drew them: the stepped
+#    ladder and its credit arrows of the assessment are gone.
+sub('<p class="eyebrow rv" data-t="ladder.eyebrow">What it costs</p>',
+    '<p class="eyebrow lx-eb rv" data-t="ladder.eyebrow">Tiers</p>')
 cut(r'^    <p class="lede rv" data-t="ladder.lede">.*\n')
 sub('''    <div class="cmp">
       <div class="freeline rv">
@@ -488,34 +632,27 @@ sub('''    <div class="cmp">
         <button class="act act-grad" data-cta data-t="cta">Get your page scored</button>
       </div>
     </div>
-''', '''    <p class="lx-tierfree rv"><button class="act act-grad" data-cta="url" data-t="cta">Free assessment</button></p>
-''')
-# the ladder: each rung after the first carries the arrow that says what
-# walks up into it, drawn in the gutter from the price below to its own
-sub(r'''        <p class="pr">${esc(x.price).replace("€","<span class=\"cur\">€</span>")}</p>''',
-    r'''        <p class="pr">${esc(x.price).replace("€","<span class=\"cur\">€</span>")}${i ? `<span class="lx-cr" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,100 H92 V0 H100"/></svg><em><b>${esc(t.ladder.tiers[i - 1].price)}</b><i>${esc(LAB["lab.credited"])}</i></em></span>` : ""}</p>''')
-sub('  put("#rungs", t.ladder.tiers.map(x => `', '  put("#rungs", t.ladder.tiers.map((x, i) => `')
+''', '')
 
-# ── V · the close: questions, then the footer ──────────────────────────
+# ── V · the close: the sun again, now a small star; the ask; three questions
 sub('<section class="close" id="start" data-tone="light">',
-    '<section class="close lx-close" id="start" data-tone="light" aria-labelledby="closeH2">')
+    '<section class="close lx-close on-ink" id="start" data-tone="dark" aria-labelledby="closeH2">')
+between('  <div class="bed" aria-hidden="true">\n    <img src="/assets/video/ground-paper-2-720.jpg"', '  <div class="wrap">', '')
 #   question, answer, and whether the answer is a promise only the owner can make
 FAQ = [
-    ("What does the free assessment look at?",
-     "Your website, as a buyer or a client meets it: the mark, the type and the order the information comes in. A short written read comes back, of where your look and your competence disagree.", False),
-    ("What does the free bid review cover?",
-     "One page from a tender, read against the criteria it is scored on, with the points located and a note on what the next bid should carry.", False),
-    ("What happens to what I send?",
-     "It is read for your review and for nothing else.", True),
-    ("How fast is the reply?",
-     "Within 24 hours of receiving it.", True),
+    ("What does the free score look at?",
+     "One document from your website, a datasheet, a capability statement or a reference sheet, read against the criteria of a live tender. The page comes back with the points it is missing located.", False),
+    ("Do I need to send a file?",
+     "No. The address of your website and an email to send the score to. If the site carries no document, we write back and ask for one page instead.", True),
     ("What does the next level cost?",
      "Three tiers: €600, €2,400 and €8,000. Each one is credited in full into the one above it, and you pay once you have approved the final files.", False),
 ]
 CLOSE = '''    <div class="lx-mid">
-      <div class="lx-act">
+      <div class="lx-head">
+        <div class="lx-end" aria-hidden="true">''' + mark_svg("lx-end-m") + '''</div>
+        <p class="eyebrow lx-eb rv" data-t="lab.closeEyebrow">It&rsquo;s on</p>
         <h2 class="rv" id="closeH2" data-t="lab.closeH2">Find the next level<br>with zero risk.</h2>
-        <div class="rv">''' + url_form("closeUrl") + '''</div>
+        <div class="rv lx-closeurl">''' + url_form("closeUrl") + '''</div>
       </div>
       <div class="lx-faq rv">
 ''' + "".join(f'''        <details name="faq"><summary data-t="lab.q{i}">{q}</summary><p{' class="draft"' if d else ''} data-t="lab.a{i}">{a}</p></details>
@@ -558,12 +695,13 @@ LAB_JS = r'''
    the owner approves it: translating a line twice is the cost of
    translating it before it is settled. setLang reads this first. */
 const LAB = {
-  "lab.r0": "Identity", "lab.rWork": "How", "lab.rOpen": "Tenders", "lab.rTiers": "Tiers", "lab.rStart": "Questions",
-  "cta": "Free assessment",
-  "lab.heroEyebrow": "Identity systems",
-  "lab.h1": "Health shows.",
-  "lab.heroSub": "Competence shows in your signature documents.<br>Have a higher standard today.",
-  "lab.urlLbl": "Your website",
+  "lab.r0": "Score", "lab.rWork": "How", "lab.rOpen": "Tenders", "lab.rTiers": "Tiers", "lab.rStart": "Start",
+  "cta": "Free score",
+  "lab.heroEyebrow": "Public tenders",
+  "lab.h1": "Documents<br>that score.",
+  "lab.heroSub": "Competence shows in your signature documents.<br>We score one of yours against a live tender, free.",
+  "lab.urlCap": "Free score",
+  "lab.workEyebrow": "How does it work",
   "lab.workH2": "Clarity first.",
   "lab.diaAlt": "Three planets on one orbit named the clarity line: purpose, which is never money; brand, which is never the assets; and documents, which are never just the information. Inside it runs a second orbit, the beauty line, drawn as a round ruler, and every step crosses it on the way to its name; few see this line. Between the steps two weak, broken lines leave the clarity line and die before they reach the beauty line, each named loop: building to sell first can break this link, and having loose intel can break this link.",
   "lab.hP": "Purpose", "lab.hPs": "Never money",
@@ -576,35 +714,32 @@ const LAB = {
   "lab.feed2": "Step off the line and time is lost in loops. Stay on it and the time comes back, with room for beauty. A mentality of lack never sees that part.",
   "lab.openEyebrow": "Open now",
   "lab.openH2": "Tenders on our radar today.",
-  "lab.nextTag": "Next", "lab.nextH": "Tell me when the next one opens.",
-  "lab.alertLbl": "Your email", "lab.alertBtn": "Notify me",
-  "lab.alertBad": "Add an email address, so there is somewhere to send it.",
-  "lab.alertDone": "Noted. You hear from us when the next one opens.",
-  "lab.alertFail": "That did not go through. Try again, or write to atlas@arvorealta.com.",
-  "lab.bidCta": "Free bid review",
-  "lab.bidNote": "Reply within 24h.",
+  "lab.tag": "Open tender",
+  "lab.specTag": "What comes back",
+  "lab.specH": "One of your documents, scored against this tender.",
+  "lab.ctaNote": "No call. No file to send.",
+  "ladder.eyebrow": "Tiers",
   "ladder.h2": "Our systems at<br>different levels.",
-  "lab.credited": "credited",
+  "lab.closeEyebrow": "It’s on",
   "lab.closeH2": "Find the next level<br>with zero risk.",
 ''' + FAQ_JS + r'''
-  "lab.aTitle": "Free assessment",
-  "lab.aIntro": "Send the address of your website. A short written read comes back to your email, of where your look and your competence disagree.",
+  "lab.aTitle": "Free score",
+  "lab.aIntro": "Send the address of your website. We take one document from it, score it against a live tender and send the page back to your email.",
   "lab.aUrl": "Your website",
   "lab.aUrlHint": "The address people find you at.",
-  "lab.aEmailHint": "Where the assessment goes back to. Nothing else is sent there.",
+  "lab.aEmailHint": "Where the score goes back to. Nothing else is sent there.",
   "lab.errUrl": "Add the address of your website.",
-  "lab.errEmail": "An email address is needed, or there is nowhere to send the assessment.",
-  "lab.aDone": "The assessment comes back to the address you gave. No charge and no call."
+  "lab.errEmail": "An email address is needed, or there is nowhere to send the score.",
+  "lab.aDone": "The score comes back to the address you gave. No charge and no call."
 };
-/* the strings that are rendered rather than bound, set in every language */
-for (const l of LANGS) {
-  STR[l].ladder.tiers[2].note = "Can be the first step. Your €2,400 credited if you started with the standard.";
-  STR[l].ladder.tiers[2].draft = true;
-}
 '''
 sub("\nconst $  = s => document.querySelector(s);", LAB_JS + "\nconst $  = s => document.querySelector(s);")
 
 # setLang reads LAB before anything else
+sub('''  if (typeof tick === "function") tick();
+  if (remember)''', '''  if (typeof tick === "function") tick();
+  dispatchEvent(new Event("lx-layout"));
+  if (remember)''')
 sub("    const v = (EXTRA[LANG] && EXTRA[LANG][k] != null) ? EXTRA[LANG][k] : dig(t, k);",
     "    const v = LAB[k] != null ? LAB[k] : (EXTRA[LANG] && EXTRA[LANG][k] != null) ? EXTRA[LANG][k] : dig(t, k);")
 # the identity tier's note is a draft and says so
@@ -621,10 +756,6 @@ between('  put("#openPast", `<p class="lbl">', "\n\n  /* the bar's track widths"
       <p class="lx-buyer">${esc(buyer)}</p>
       <a class="lx-link" href="${d.notice}" target="_blank" rel="noopener">${esc(t.open.notice)}</a>
     </div>`; })());''')
-# the notice link carries the tender's official title, quoted in its own
-# language, which used to be a block of its own on the card
-sub('''       <b>${esc(t.open.notice)}</b><i>${esc(t.open.noticeMeta)}</i></a>`);''',
-    '''       <b>${esc(t.open.notice)}</b><q lang="nn">Rammeavtale for fire år på kjøp av avfallsdunkar</q><i>${esc(t.open.noticeMeta)}</i></a>`);''')
 # the weights fold is gone, so nothing renders its bar or binds it
 between("  /* the bar's track widths come from the data", '\n  put("#rungs"', '')
 sub("  bindSegs();\n  markReveals();", "  markReveals();")
@@ -697,7 +828,7 @@ sub("""  const f = fl.files && fl.files[0];
 sub('''    fd.append("file", fl.files[0]);''', r'''    if (MODE === "url") {
       let u = $("#url").value.trim();
       if (!/^https?:\/\//i.test(u)) u = "https://" + u;
-      fd.append("url", u); fd.append("kind", "assessment");
+      fd.append("url", u); fd.append("kind", "document score");
     } else { fd.append("file", fl.files[0]); fd.append("kind", "bid review"); }''')
 sub('''<p class="intro">${esc(t.doneBody)}</p>''', '''<p class="intro">${esc(MODE === "url" ? LAB["lab.aDone"] : t.doneBody)}</p>''')
 
@@ -800,31 +931,6 @@ ANIM_JS = r'''
     }), { threshold: [0, .5] }).observe(svg);
   });
 })();
-/* ══ LAB · the next tender, by email ═══════════════════════════════════
-   The empty card is the sign-up. One field, the same endpoint as the
-   dialog, marked so it can be told apart from a review. The error sits
-   under the field and the field is marked invalid. */
-(function alerts(){
-  const f = $("#alertForm"), em = $("#alertEm"), err = $("#alertErr");
-  if (!f || !em || !err) return;
-  const say = m => { err.textContent = m; err.hidden = !m; if (m) em.setAttribute("aria-invalid", "true"); else em.removeAttribute("aria-invalid"); };
-  em.addEventListener("input", () => { if (!err.hidden) say(""); });
-  f.addEventListener("submit", async e => {
-    e.preventDefault();
-    const v = em.value.trim();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) { say(LAB["lab.alertBad"]); em.focus(); return; }
-    say("");
-    const btn = f.querySelector("button"); btn.disabled = true;
-    try {
-      const fd = new FormData();
-      fd.append("email", v); fd.append("kind", "tender alert");
-      fd.append("page", location.href); fd.append("language", LANG);
-      const res = await fetch(INTAKE, { method: "POST", body: fd, headers: { Accept: "application/json" } });
-      if (!res.ok) throw new Error("http " + res.status);
-      f.innerHTML = `<p class="lx-done" role="status">${esc(LAB["lab.alertDone"])}</p>`;
-    } catch (x) { say(LAB["lab.alertFail"]); btn.disabled = false; }
-  });
-})();
 /* ══ LAB · fold II on three depths ═══════════════════════════════════════
    The far dust moves most, the glitter band about half as much, the ruler
    a little against the line it measures, and the drawing and its text not
@@ -855,6 +961,267 @@ ANIM_JS = r'''
   }
   new IntersectionObserver(es => { vis = es[0].isIntersecting; if (vis && !raf) raf = requestAnimationFrame(step); })
     .observe(sec);
+})();
+/* ══ LAB · the trip, from the sun to the smaller stars (3 December) ═════
+   One canvas, fixed behind every fold, so the page is one sky. Three
+   depths of stars move at their own speeds as the page scrolls, the near
+   ones fastest, and some twinkle; two glitter bands lie across the second
+   and fourth folds; near the sun the stars are faint, and they come up as
+   the reader leaves it. A line leaves the sun's tip, runs down into the
+   second fold and joins its clarity line above the purpose, with light
+   running down it; past the documents it follows the orbit out of the
+   fold. The tenders carry three stars on their cards and the tiers three
+   under their columns, each with its own pulse: the past tender, the open
+   one and what comes back; the credit walking up. The sun recedes as the
+   page leaves it. Under reduced motion the stars hold still and nothing
+   travels; the lines are drawn and stay. */
+(function trip(){
+  const cv = $("#sky"), cl = $("#skyl");
+  if (!cv || !cl || !cv.getContext) return;
+  /* two canvases: the stars on one, and on the other every line and
+     constellation, which fades out under the fixed bar so no line ever
+     runs behind the chrome. The helpers draw on whichever ctx holds */
+  const cs = cv.getContext("2d"), cx2 = cl.getContext("2d");
+  let ctx = cs;
+  const sun = $(".lx-sun"), tipEl = $(".lx-tip");
+  const hash = (i, s) => { const v = Math.sin(i * 12.9898 + s * 78.233) * 43758.5453; return v - Math.floor(v); };
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const mod = (a, n) => ((a % n) + n) % n;
+  let W = 0, H = 0, DPR = 1, stars = [], bands = [], geo = null, raf = 0;
+  let mx = 0, my = 0, px = 0, py = 0;
+  const t0 = performance.now(), fed = new Map();
+  function sprite(r, stops){
+    const c = document.createElement("canvas"); c.width = c.height = r * 2;
+    const g = c.getContext("2d"), gr = g.createRadialGradient(r, r, 0, r, r, r);
+    stops.forEach(([o, col]) => gr.addColorStop(o, col)); g.fillStyle = gr; g.fillRect(0, 0, r * 2, r * 2); return c;
+  }
+  const GLOW = sprite(64, [[0, "rgba(255,240,214,1)"], [.16, "rgba(243,210,158,.55)"], [.45, "rgba(189,144,89,.14)"], [1, "rgba(189,144,89,0)"]]);
+
+  function build(){
+    DPR = Math.min(devicePixelRatio || 1, 1.5); W = innerWidth; H = innerHeight;
+    cv.width = cl.width = Math.round(W * DPR); cv.height = cl.height = Math.round(H * DPR);
+    const A = W * H; stars = [];
+    [{ n: A / 6500, k: .05, r: [.3, .85], a: [.16, .55], tw: .45 },
+     { n: A / 19000, k: .16, r: [.55, 1.25], a: [.22, .66], tw: .3 },
+     { n: A / 60000, k: .38, r: [.9, 1.7], a: [.3, .8], tw: .2, g: 1 }].forEach((L, li) => {
+      for (let i = 0; i < L.n; i++) {
+        const h = j => hash(i, li * 9 + j);
+        stars.push({ x: h(1) * W, y: h(2), r: L.r[0] + (L.r[1] - L.r[0]) * h(3) ** 2, a: L.a[0] + (L.a[1] - L.a[0]) * h(4),
+          k: L.k, tw: h(5) < L.tw, ph: h(6) * 6.283, sp: .5 + h(7) * 1.3, warm: h(8) < .6, g: !!L.g && h(9) < .5 });
+      }
+    });
+    bands = [];
+    [[1.55, -9, 0], [3.6, 7, 1]].forEach(([f, ang, s]) => {
+      const pts = [];
+      for (let i = 0; i < 300; i++) {
+        const h = j => hash(i, 40 + s * 9 + j), u = h(1), e = Math.min(u, 1 - u) * 2;
+        pts.push({ u, o: (h(2) + h(3) - 1) * 44 * (.4 + .6 * e), r: .3 + .9 * h(4) ** 2,
+          a: (.12 + .6 * e) * (.45 + .55 * h(5)), tw: h(6) < .3, ph: h(7) * 6.283 });
+      }
+      bands.push({ f, tan: Math.tan(ang * Math.PI / 180), pts });
+    });
+  }
+  /* where things are on the page, in page coordinates. Offsets, not
+     rects, for the boxes, because a block still waiting to be revealed is
+     moved by its transform and its offsets are not */
+  const box = el => { let x = 0, y = 0, e = el; while (e) { x += e.offsetLeft; y += e.offsetTop; e = e.offsetParent; }
+    return { x, y, w: el.offsetWidth, h: el.offsetHeight }; };
+  function withLen(p){
+    let s = 0, y0 = Infinity, y1 = -Infinity;
+    p.forEach((q, i) => { if (i) s += Math.hypot(q.x - p[i - 1].x, q.y - p[i - 1].y); q.s = s; y0 = Math.min(y0, q.y); y1 = Math.max(y1, q.y); });
+    p.len = s; p.y0 = y0; p.y1 = y1; return p;
+  }
+  function bows(S, lift){
+    const p = [];
+    for (let i = 0; i < S.length - 1; i++) {
+      const a = S[i], b = S[i + 1], c = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 + lift };
+      for (let k = i ? 1 : 0; k <= 24; k++) { const u = k / 24, v = 1 - u;
+        p.push({ x: v * v * a.x + 2 * v * u * c.x + u * u * b.x, y: v * v * a.y + 2 * v * u * c.y + u * u * b.y }); }
+    }
+    withLen(p);
+    S.forEach(st => { let best = 0, d = Infinity; p.forEach(q => { const e = Math.hypot(q.x - st.x, q.y - st.y); if (e < d) { d = e; best = q.s; } }); st.s = best; });
+    return p;
+  }
+  function measure(){
+    geo = { cons: [] };
+    if (W < 900) return;
+    const svg = $(".dia-f");
+    if (svg && svg.getScreenCTM && svg.dataset.orb && getComputedStyle(svg).display !== "none") {
+      const m = svg.getScreenCTM();
+      const [ocx, ocy, orr] = svg.dataset.orb.split(",").map(Number), [y0, y1] = svg.dataset.oy.split(",").map(Number);
+      const at = f => { const x = ocx - orr * Math.cos(f), y = ocy + orr * Math.sin(f);
+        return { x: m.a * x + m.c * y + m.e + scrollX, y: m.b * x + m.d * y + m.f + scrollY }; };
+      const phi = y => Math.asin(clamp((y - ocy) / orr, -1, 1));
+      const arc = (a, b, n) => { const o = []; for (let i = 0; i <= n; i++) o.push(at(a + (b - a) * i / n)); return o; };
+      const fJ = phi(y0 - 92), fP = phi(y0), fD = phi(y1);
+      const tx = Math.sin(fJ), ty = Math.cos(fJ), dx = m.a * tx + m.c * ty, dy = m.b * tx + m.d * ty, dl = Math.hypot(dx, dy);
+      geo.join = { arc: arc(fJ, fP, 36), t: { x: dx / dl, y: dy / dl } };
+      const w = $("#work"); geo.top = w ? box(w).y : 0;
+      const tail = arc(fD, Math.PI / 2, 36), end = tail[tail.length - 1];
+      for (let i = 1; i <= 14; i++) tail.push({ x: end.x + i * 20, y: end.y - i * i * .35 });
+      geo.tail = withLen(tail);
+      geo.planet = svg.querySelector('[data-pl="1"]');
+    }
+    if (W < 980) return;
+    const cards = [$("#openPast"), $(".lx-main"), $(".lx-spec")];
+    if (cards.every(Boolean)) {
+      const S = cards.map((c, i) => { const b = box(c); return { x: b.x + b.w / 2, y: b.y, r: [1.5, 2.6, 2.1][i], i, f: 0 }; });
+      geo.cons.push({ kind: "tender", S, P: bows(S, -16), per: 4.6, v: 330 });
+    }
+    const rungs = $$("#rungs .rung");
+    if (rungs.length === 3) {
+      const bs = rungs.map(box), bot = Math.max(...bs.map(b => b.y + b.h)) + clamp(H * .05, 26, 48);
+      const S = rungs.map((r, i) => { const st = r.querySelector(".step"), b = st ? box(st) : bs[i];
+        return { x: b.x + 3, y: bot, r: [1.4, 2.3, 3.3][i], i, f: 0 }; });
+      geo.cons.push({ kind: "tiers", S, P: bows(S, 0), per: 5.2, v: 300 });
+    }
+  }
+  function at(P, s){
+    let lo = 0, hi = P.length - 1;
+    while (hi - lo > 1) { const m = (lo + hi) >> 1; if (P[m].s < s) lo = m; else hi = m; }
+    const a = P[lo], b = P[hi], u = b.s > a.s ? (s - a.s) / (b.s - a.s) : 0;
+    return { x: a.x + (b.x - a.x) * u, y: a.y + (b.y - a.y) * u };
+  }
+  function trace(P, Y, s0, s1){
+    ctx.beginPath(); let on = false;
+    for (const q of P) { if (q.s < s0 || q.s > s1) continue;
+      if (on) ctx.lineTo(q.x, q.y - Y); else { ctx.moveTo(q.x, q.y - Y); on = true; } }
+  }
+  function glow(x, y, r, a){ ctx.globalAlpha = a; ctx.drawImage(GLOW, x - r, y - r, r * 2, r * 2); ctx.globalAlpha = 1; }
+  function pulse(P, s, Y, trail, a){
+    const p = at(P, s);
+    ctx.globalCompositeOperation = "lighter";
+    glow(p.x, p.y - Y, 15, .55 * a);
+    trace(P, Y, Math.max(0, s - trail), s);
+    ctx.setLineDash([]); ctx.lineWidth = 1.6; ctx.strokeStyle = `rgba(243,210,158,${.55 * a})`; ctx.stroke();
+    ctx.globalCompositeOperation = "source-over";
+    ctx.fillStyle = `rgba(255,240,214,${a})`; ctx.beginPath(); ctx.arc(p.x, p.y - Y, 2.1, 0, 6.283); ctx.fill();
+  }
+  function line(P, Y, t, fade){
+    ctx.lineCap = "round";
+    if (fade) {
+      for (let i = 1; i < P.length; i++) { const a = 1 - P[i].s / P.len;
+        ctx.beginPath(); ctx.moveTo(P[i - 1].x, P[i - 1].y - Y); ctx.lineTo(P[i].x, P[i].y - Y);
+        ctx.setLineDash([]); ctx.lineWidth = 1; ctx.strokeStyle = `rgba(189,144,89,${.3 * a})`; ctx.stroke(); }
+    } else { trace(P, Y, 0, P.len); ctx.setLineDash([]); ctx.lineWidth = 1; ctx.strokeStyle = "rgba(189,144,89,.3)"; ctx.stroke(); }
+    trace(P, Y, 0, fade ? P.len * .7 : P.len);
+    ctx.setLineDash([0, 6.5]); ctx.lineDashOffset = -t * 16; ctx.lineWidth = 1.9;
+    ctx.strokeStyle = "rgba(222,178,118,.5)"; ctx.stroke(); ctx.setLineDash([]); ctx.lineDashOffset = 0;
+  }
+  function thread(tip, t, Y, moving){
+    /* down from the tip, left along the seam between the hero and fold
+       two, then down into the orbit from above it, left of fold two's
+       centred heading, so the line never crosses a word. Two curves that
+       meet level at W, the second arriving along the orbit's own tangent */
+    const J = geo.join.arc[0], g = geo.join.t, top = geo.top;
+    const W = { x: J.x + .62 * (J.y - top), y: top + 6 };
+    const cub = (a, b, c, e, n, o) => { for (let i = o.length ? 1 : 0; i <= n; i++) { const u = i / n, v = 1 - u;
+      o.push({ x: v*v*v*a.x + 3*v*v*u*b.x + 3*v*u*u*c.x + u*u*u*e.x, y: v*v*v*a.y + 3*v*v*u*b.y + 3*v*u*u*c.y + u*u*u*e.y }); } return o; };
+    const k = .4 * (J.y - W.y), p = [];
+    cub(tip, { x: tip.x, y: Math.min(W.y - 2, Math.max(tip.y + 20, top - H * .05)) }, { x: W.x + .45 * (tip.x - W.x), y: W.y - 3 }, W, 48, p);
+    cub(W, { x: W.x - .32 * (W.x - J.x), y: W.y + 1 }, { x: J.x - g.x * k, y: J.y - g.y * k }, J, 32, p);
+    const P = withLen(p.concat(geo.join.arc.slice(1)));
+    if (P.y1 < Y - 40 || P.y0 > Y + H + 40) return;
+    line(P, Y, t, false);
+    // the light leaving the sun is strongest at its tip
+    ctx.globalCompositeOperation = "lighter"; trace(P, Y, 0, 150);
+    ctx.lineWidth = 3; ctx.strokeStyle = "rgba(240,200,140,.14)"; ctx.stroke(); ctx.globalCompositeOperation = "source-over";
+    if (!moving) return;
+    const v = 250, gap = 2.3, n = Math.ceil(P.len / v / gap) + 1, k0 = Math.floor(t / gap);
+    for (let k = k0; k > k0 - n; k--) { const s = (t - k * gap) * v;
+      if (s < 0 || s > P.len) { if (s > P.len && s < P.len + v / 30 && geo.planet && !fed.has(k)) {
+          fed.set(k, 1); geo.planet.classList.add("fed"); setTimeout(() => geo.planet && geo.planet.classList.remove("fed"), 900);
+          if (fed.size > 20) fed.delete(fed.keys().next().value); }
+        continue; }
+      pulse(P, s, Y, 80, Math.min(1, s / 60, (P.len - s) / 40 + .2)); }
+  }
+  function tail(t, Y, moving){
+    const P = geo.tail; if (P.y1 < Y - 40 || P.y0 > Y + H + 40) return;
+    line(P, Y, t, true);
+    if (!moving) return;
+    const v = 200, gap = 2.3, n = Math.ceil(P.len / v / gap) + 1, k0 = Math.floor(t / gap);
+    for (let k = k0; k > k0 - n; k--) { const s = (t - k * gap) * v; if (s < 0 || s > P.len) continue;
+      pulse(P, s, Y, 60, (1 - s / P.len) * Math.min(1, s / 40)); }
+  }
+  function cons(c, t, Y, moving){
+    const P = c.P; if (P.y1 < Y - 80 || P.y0 > Y + H + 80) return;
+    trace(P, Y, 0, P.len); ctx.lineCap = "round";
+    ctx.setLineDash([]); ctx.lineWidth = 1; ctx.strokeStyle = "rgba(189,144,89,.2)"; ctx.stroke();
+    ctx.setLineDash([0, 5.5]); ctx.lineDashOffset = -t * 10; ctx.lineWidth = 1.7; ctx.strokeStyle = "rgba(222,178,118,.48)"; ctx.stroke();
+    ctx.setLineDash([]); ctx.lineDashOffset = 0;
+    const travel = P.len / c.v, u = moving ? mod(t, c.per) : -1, s = u * c.v;
+    for (const st of c.S) {
+      if (moving && u <= travel && Math.abs(s - st.s) < c.v / 40) st.f = 1;
+      st.f = moving ? st.f * .955 : 0;
+      const y = st.y - Y, dim = c.kind === "tender" && st.i === 0 ? .55 : 1;
+      const tw = moving ? .82 + .18 * Math.sin(t * 1.7 + st.i * 2.1) : 1;
+      ctx.globalCompositeOperation = "lighter";
+      glow(st.x, y, st.r * 9 + st.f * 10, (.5 + .45 * st.f) * dim * tw);
+      if (c.kind === "tender" && st.i === 1 && moving) for (let j = 0; j < 2; j++) {
+        const w = mod(t / 2.6 + j * .5, 1); ctx.beginPath(); ctx.arc(st.x, y, st.r + 5 + w * 30, 0, 6.283);
+        ctx.lineWidth = 1; ctx.strokeStyle = `rgba(240,204,146,${.5 * (1 - w)})`; ctx.stroke(); }
+      ctx.globalCompositeOperation = "source-over";
+      ctx.fillStyle = c.kind === "tender" && st.i === 0 ? "rgba(214,178,128,.7)" : "#F6DDB0";
+      ctx.beginPath(); ctx.arc(st.x, y, st.r, 0, 6.283); ctx.fill();
+      ctx.beginPath(); ctx.arc(st.x, y, st.r + 4.5, 0, 6.283); ctx.lineWidth = 1;
+      ctx.strokeStyle = `rgba(189,144,89,${.45 * dim})`; ctx.stroke();
+    }
+    if (moving && u <= travel) pulse(P, s, Y, 60, Math.min(1, s / 30, (P.len - s) / 30 + .3));
+  }
+  function draw(now, moving){
+    const t = moving ? (now - t0) / 1000 : 0, Y = scrollY;
+    px += (mx - px) * .05; py += (my - py) * .05;
+    if (sun && moving) { const p = clamp(Y / H, 0, 1.4);
+      sun.style.transform = `translate3d(0,${(p * H * .3).toFixed(1)}px,0) scale(${(1 - p * .2).toFixed(4)})`;
+      sun.style.opacity = (1 - clamp(p * .55, 0, .8)).toFixed(3); }
+    ctx = cs; ctx.setTransform(DPR, 0, 0, DPR, 0, 0); ctx.clearRect(0, 0, W, H);
+    // the stars: faint near the sun, up to full as the reader leaves it
+    const lift = .42 + .58 * clamp(Y / H, 0, 1), TH = H * 1.25;
+    for (const s of stars) {
+      const k = moving ? s.k : 0;
+      const x = s.x - px * k * 30, y = mod(s.y * TH - Y * k - py * k * 18, TH) - (TH - H) / 2;
+      if (y < -4 || y > H + 4) continue;
+      let a = s.a * lift; if (s.tw && moving) a *= .55 + .45 * Math.sin(t * s.sp + s.ph);
+      if (s.g) { ctx.globalCompositeOperation = "lighter"; glow(x, y, s.r * 7, a * .5); ctx.globalCompositeOperation = "source-over"; }
+      ctx.fillStyle = s.warm ? `rgba(226,184,124,${a.toFixed(3)})` : `rgba(239,236,231,${(a * .85).toFixed(3)})`;
+      if (s.r < .9) ctx.fillRect(x - s.r, y - s.r, s.r * 2, s.r * 2);
+      else { ctx.beginPath(); ctx.arc(x, y, s.r, 0, 6.283); ctx.fill(); }
+    }
+    // the glitter bands, half way between the stars and the page
+    for (const b of bands) {
+      const yc = H / 2 + (b.f * H - (Y + H / 2)) * (moving ? .5 : 1) - py * 9;
+      if (yc < -H * .4 || yc > H * 1.4) continue;
+      for (const q of b.pts) {
+        const x = -.1 * W + q.u * 1.2 * W - px * 14, y = yc + (x - W / 2) * b.tan + q.o;
+        if (y < -2 || y > H + 2) continue;
+        let a = q.a; if (q.tw && moving) a *= .4 + .6 * Math.sin(t * 1.3 + q.ph);
+        ctx.fillStyle = `rgba(217,168,102,${a.toFixed(3)})`; ctx.fillRect(x - q.r, y - q.r, q.r * 2, q.r * 2);
+      }
+    }
+    ctx = cx2; ctx.setTransform(DPR, 0, 0, DPR, 0, 0); ctx.clearRect(0, 0, W, H);
+    if (geo) {
+      if (geo.join && tipEl) { const r = tipEl.getBoundingClientRect();
+        thread({ x: r.left + r.width / 2 + scrollX, y: r.top + r.height / 2 + Y }, t, Y, moving); }
+      if (geo.tail) tail(t, Y, moving);
+      geo.cons.forEach(c => cons(c, t, Y, moving));
+    }
+  }
+  function loop(now){ draw(now, true); raf = requestAnimationFrame(loop); }
+  let queued = 0;
+  const remeasure = () => { if (queued) return; queued = requestAnimationFrame(() => { queued = 0; measure(); if (reduce) draw(0, false); }); };
+  build(); measure();
+  addEventListener("resize", () => { build(); remeasure(); }, { passive: true });
+  addEventListener("load", remeasure); addEventListener("lx-layout", remeasure);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(remeasure);
+  if ("ResizeObserver" in window) new ResizeObserver(remeasure).observe(document.querySelector("main"));
+  if (reduce) {
+    draw(0, false);
+    addEventListener("scroll", () => requestAnimationFrame(() => draw(0, false)), { passive: true });
+  } else {
+    if (matchMedia("(pointer: fine)").matches) addEventListener("pointermove", e => {
+      mx = e.clientX / innerWidth * 2 - 1; my = e.clientY / innerHeight * 2 - 1; }, { passive: true });
+    raf = requestAnimationFrame(loop);
+  }
 })();
 '''
 sub('\n})();\n</script>\n</body>', '\n' + ANIM_JS + '})();\n</script>\n</body>')

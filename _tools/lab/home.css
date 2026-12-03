@@ -1,146 +1,171 @@
-/* ══ LAB · 3 December, to the owner's two sketches, then the assessment ════
+/* ══ LAB · 3 December, later: one sky, from the sun to the smaller stars ═══════
    A sandbox over the live page: everything above this block is index.html
-   as it stands, and everything below is what the lab changes. Five folds:
-   the hero with a field for a website address, how it works as a readout
-   that takes the whole fold, the tenders on the radar as three cards, the
-   tiers as a ladder, and a close of questions beside the field again.
-   Class names here carry an lx- or lw- prefix, because this page has three
-   silent class collisions on record and .names, .step and .cap are taken.
-   A dotted underline marks a promise only the owner can make.
+   as it stands, and everything below is what the lab changes. Five folds,
+   in the owner's sketch's own type and alignment (3 December): the hero,
+   how it works as a readout, the tenders on the radar, the tiers, and a
+   close of questions. What is new is the ground. The folds are transparent
+   over one fixed canvas of stars, so the page is one sky: the owner's
+   symbol shines as a sun in the hero, a line leaves its tip and joins the
+   readout's clarity line in fold two, and the folds after it carry smaller
+   stars. Class names carry an lx- or lw- prefix, because this page has
+   three silent class collisions on record. A dotted underline marks a
+   promise only the owner can make. */
 
-   The assessment's rules, applied across the page: two eyebrows, the hero
-   and Open now; every label 11px or larger; headings on the hero's left
-   edge; no decorative dots, the one live one sits in Open now; tap targets
-   24px or more; and one set of sizes, listed in CLAUDE.md. */
-
-:root{--railc:196px}
 .draft{text-decoration:underline dotted rgba(189,144,89,.95);text-decoration-thickness:1px;
   text-underline-offset:4px}
 
-/* ── the floor for labels: 11px, wherever one is found ───────────────── */
-.rail a,.langs button,.bar .act,.bar .wm,.clock .state,.units i,.tl .lab,.tl .lab b,.file i,
-.close .ft,.sheet label,.ladder.calm .rung .step,.ladder.calm .rung .when{font-size:11px}
-.rail{gap:12px}
-/* the dots on the buttons were decoration; the one that stays is live */
-.act-grad::after{display:none}
-/* the footer's links were 13px tall; the 24px target is the floor */
-.close .ft a{display:inline-flex;align-items:center;min-height:24px}
-@media (max-width:560px){
-  .bar .act{font-size:11px;padding:9px 12px;letter-spacing:.1em}
-  .langs button{font-size:11px;min-width:24px;padding:9px 5px;letter-spacing:.04em}
-}
-@media (max-width:400px){.bar .act{letter-spacing:.04em;padding:9px 10px}}
-@media (max-width:359px){.bar .act{padding:9px 8px;letter-spacing:0}.langs button{padding:9px 4px}}
+/* ── the sky: one canvas behind every fold ─────────────────────────────
+   The root keeps the ink; the body goes clear so the canvas, at -1 in the
+   root's stacking context, paints over the root's ground and under every
+   fold. No fold carries a ground of its own. */
+body{background:transparent}
+.lx-sky{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;display:block}
+.hero,.work,.open,.ladder,.close{background:transparent}
 
-/* the eyebrow: a label between two rules, each a long dash and a short
-   one, the short one nearer the word. Two on the page, the hero's and the
-   tenders' Open now, and both start on the hero's left edge */
-.lx-eb{display:flex;align-items:center;justify-content:flex-start;gap:14px}
+/* the sketch's eyebrow: a label between two rules, each a long dash and a
+   short one, the short one nearer the word */
+.lx-eb{display:flex;align-items:center;justify-content:center;gap:14px}
 .lx-eb::before,.lx-eb::after{content:"";flex:none;width:clamp(34px,4.4vw,60px);height:1px;opacity:.6;
   background:linear-gradient(to right,currentColor 0 60%,transparent 60% 74%,currentColor 74%)}
 .lx-eb::after{background:linear-gradient(to left,currentColor 0 60%,transparent 60% 74%,currentColor 74%)}
-.lx-head{display:grid;justify-items:start;text-align:left}
-.lx-head h2{margin:12px 0 0;max-width:none;text-wrap:balance}
+.lx-head{display:grid;justify-items:center;text-align:center}
+.lx-head h2{margin:12px auto 0;max-width:none;text-wrap:balance}
 
-/* the fixed rail sits over the right edge from 980px up, so everything
-   stops short of it. Its longest label, Questions at 11px, ends about
-   160px in from the edge; --railc keeps 30px or more clear of it */
+/* the fixed rail sits over the right edge from 980px up, so the grids stop
+   short of it, the way the ladder already does. The readout's row is a
+   .wrap itself, centred by auto margins, so a margin there only slides it
+   sideways: it takes the clearance as padding instead */
 @media (min-width:980px){
-  .lx-cards,.lx-mid,:root[lang] .ladder.calm #rungs{margin-right:max(0px,calc(var(--railc) - max(32px,(100vw - 82rem) / 2 + 32px)))}
-  .lw-body{padding-right:calc(var(--gut) + max(0px,calc(var(--railc) - max(32px,(100vw - 82rem) / 2 + 32px))))}
+  .lx-cards{margin-right:max(0px,calc(160px - max(32px,(100vw - 82rem) / 2 + 32px)))}
+  .lw-body{padding-right:calc(var(--gut) + max(0px,calc(160px - max(32px,(100vw - 82rem) / 2 + 32px))))}
 }
 
-/* ── the address field, written once, in the hero and at the close ──── */
-.lx-url{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;justify-items:start;width:min(100%,480px)}
-.lx-lbl{font:600 11px/1.3 "Geist Mono",monospace;letter-spacing:.2em;text-transform:uppercase}
-.lx-pill{display:flex;align-items:center;width:100%;border-radius:999px;padding:5px 5px 5px 22px;
-  transition:box-shadow .3s var(--ease)}
-.lx-pill input{flex:1;width:0;min-width:0;background:none;border:0;outline:0;color:inherit;
-  font:400 16px/1.2 "Geist",system-ui,sans-serif;letter-spacing:.01em;padding:13px 10px 13px 0}
-.lx-pill button{flex:none;min-height:46px;padding:0 20px;border-radius:999px;cursor:pointer;white-space:nowrap;
-  font:600 11px/1 "Geist Mono",monospace;letter-spacing:.16em;text-transform:uppercase;
-  transition:transform .2s var(--ease),background .2s var(--ease)}
-.lx-pill button:active{transform:scale(.97)}
-.lx-pill button:focus-visible{outline:2px solid currentColor;outline-offset:3px}
-/* on the photograph: a dark glass pill and a bone button */
-.hero .lx-lbl{color:rgba(239,236,231,.82)}
-.hero .lx-pill{color:var(--b-bone);background:rgba(12,10,8,.46);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
-  box-shadow:inset 0 0 0 1px rgba(239,236,231,.34),0 18px 34px -18px rgba(0,0,0,.75)}
-.hero .lx-pill:focus-within{box-shadow:inset 0 0 0 1px rgba(239,236,231,.82),0 18px 34px -18px rgba(0,0,0,.75)}
-.hero .lx-pill input::placeholder{color:rgba(239,236,231,.62)}
-.hero .lx-pill button{background:var(--b-bone);color:var(--b-ink)}
-.hero .lx-pill button:hover{background:#fff}
-/* on paper: a light pill and an ink button */
-.lx-close .lx-lbl{color:var(--ink)}
-.lx-close .lx-pill{color:var(--ink);background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
-  box-shadow:inset 0 0 0 1px rgba(23,20,18,.3)}
-.lx-close .lx-pill:focus-within{box-shadow:inset 0 0 0 1px rgba(23,20,18,.8)}
-.lx-close .lx-pill input::placeholder{color:rgba(23,20,18,.56)}
-.lx-close .lx-pill button{background:var(--b-pink);color:var(--b-paper)}
-.lx-close .lx-pill button:hover{background:#2C2622}
-
-/* ── I · the hero ─────────────────────────────────────────────────────
-   On the live page's left column: centred, the stack would sit on the
-   man's white shirt, the one bright object in the photograph. */
-.hero .lx-eb{justify-self:start}
-.hero h1{max-width:none}
+/* ── I · the hero: the owner's symbol as a sun, the words on the left ───
+   The words keep the live page's left column. The sun takes the right:
+   its centre is the point the symbol's spokes meet, placed at --cx and
+   --cy, and its size is set so the symbol is about a third of the screen
+   wide and never taller than the fold allows. The svg's origin is that
+   point, so the rays, the measure, the waves and the glint all turn and
+   grow about it. */
+/* --padv is the column's inset in viewport units: --pad is written in
+   percent, which would resolve against the height inside top */
+.hero{--padv:max(var(--gut),calc((100vw - var(--col)) / 2 + var(--gut)));--cy:54%;
+  --cw:min(100vw - var(--padv) - 710px,62svh);--sw:calc(var(--cw) * 1.452);
+  --cx:calc((var(--padv) + 100vw + 320px) / 2)}
+/* the rail is hidden below 980px, so the sun may come further right */
+@media (min-width:900px) and (max-width:979px){
+  .hero{--cw:min(100vw - var(--padv) - 560px,62svh);--cx:calc((var(--padv) + 100vw + 460px) / 2)}
+}
+/* where the rail shows, the sun's outer rings fade before they reach it */
+@media (min-width:980px){
+  .lx-sun{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 240px),transparent calc(100% - 150px));
+    mask-image:linear-gradient(to right,#000 calc(100% - 240px),transparent calc(100% - 150px))}
+}
+.hero .bed{display:none}
+.lx-sun{position:absolute;inset:0;z-index:1;pointer-events:none;transform-origin:var(--cx) var(--cy);
+  will-change:transform,opacity}
+.lx-sun-svg{position:absolute;overflow:visible;width:var(--sw);height:auto;
+  left:calc(var(--cx) - var(--sw) / 2);top:calc(var(--cy) - var(--sw) * .47917)}
+.hero .lx-eb{justify-content:flex-start;justify-self:start}
+.hero h1{max-width:12ch}
 .hero .sub{max-width:48ch}
-.hero .lx-url{margin-top:clamp(4px,1.2svh,14px)}
-/* on a phone the headline is larger and the stack sits low, over the
-   dark lower half of the crop, with a soft shadow under the letters where
-   the man's sleeve still reaches; it is not a wash */
-@media (max-width:760px){
-  .hero{align-items:end}
-  .hero .inner{padding-bottom:clamp(28px,7svh,64px)}
-  .hero h1{font-size:clamp(3.1rem,14vw,4.4rem);line-height:.96}
-  .hero .sub,.hero .lx-lbl,.hero h1,.hero .lx-eb{text-shadow:0 1px 2px rgba(10,8,6,.5),0 0 18px rgba(10,8,6,.55)}
+@media (max-width:899px){
+  /* a phone or a tablet in portrait: the sun above, the words on the floor */
+  .hero{--cx:50%;--cy:31%;--sw:min(125vw,72svh);align-items:end}
+  .lx-sun{transform-origin:50% 31%}
+  .hero .inner{padding-bottom:clamp(28px,6svh,64px)}
 }
-@media (max-width:400px){.lx-pill{padding-left:16px}.lx-pill button{padding:0 14px;letter-spacing:.1em}}
+
+/* the sun, drawn: a bloom that breathes, rays that shimmer one after the
+   other, the crown's outline echoed as a measure that turns a degree each
+   way, two waves that leave the crown, a soft copy behind the metal for
+   its shine, a glint that crosses it, and sparks. Every keyframe starts
+   and ends at rest, because under reduced motion the page's own rule runs
+   each animation to its last frame at once. */
+.lx-sun-svg .sb{transform-box:fill-box;transform-origin:center}
+.lx-sun-svg .sr path{fill:url(#sunRay)}
+.lx-sun-svg .sm-d{fill:none;stroke:rgba(217,168,102,.5);stroke-width:7;stroke-linecap:round;stroke-dasharray:0 34}
+.lx-sun-svg .sm-t{fill:none;stroke:rgba(189,144,89,.42);stroke-width:4.5}
+.lx-sun-svg .sm-s{fill:none;stroke:rgba(189,144,89,.4);stroke-width:5;stroke-linecap:round}
+.lx-sun-svg text{font-family:"Geist Mono",monospace;font-size:44px;letter-spacing:.06em;fill:rgba(226,184,124,.7);
+  font-variant-numeric:tabular-nums}
+.lx-sun-svg .so{fill:none;stroke:rgba(189,144,89,.24);stroke-width:4;stroke-dasharray:2 26;stroke-linecap:round}
+.lx-sun-svg .sw{fill:none;stroke:rgba(240,204,146,.6);stroke-width:1.2;vector-effect:non-scaling-stroke;opacity:0}
+.lx-sun-svg .sh{fill:#E9B676;filter:url(#sunHalo);opacity:.5}
+.lx-sun-svg .sg{opacity:0}
+.lx-sun-svg .sp circle{fill:#F3D29E;opacity:.55}
+.lx-sun-svg .lx-tip{fill:#FFF0D6}
+.lx-sun-svg{animation:lx-rise 2.4s var(--ease) .15s both}
+@keyframes lx-rise{from{opacity:0;transform:translate3d(0,26px,0) scale(.97)}}
+@media (prefers-reduced-motion:no-preference){
+  .lx-sun-svg .sb{animation:lx-breathe 8s ease-in-out infinite}
+  .lx-sun-svg .sh{animation:lx-shine 8s ease-in-out infinite}
+  .lx-sun-svg .sr path{animation:lx-ray 5.4s ease-in-out infinite;animation-delay:calc(var(--i) * -.6s)}
+  .lx-sun-svg .sm{animation:lx-turn 22s ease-in-out infinite}
+  .lx-sun-svg .sw{animation:lx-wave 7s cubic-bezier(.2,.6,.3,1) infinite}
+  .lx-sun-svg .sw2{animation-delay:-3.5s}
+  .lx-sun-svg .sg{animation:lx-glint 9s ease-in-out 1.6s infinite}
+  .lx-sun-svg .sp .tw{animation:lx-spark 4.6s ease-in-out infinite;animation-delay:var(--d,0s)}
+}
+@keyframes lx-breathe{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.06);opacity:.82}}
+@keyframes lx-shine{0%,100%{opacity:.5}50%{opacity:.72}}
+@keyframes lx-ray{0%,100%{opacity:1}50%{opacity:.45}}
+@keyframes lx-turn{0%,100%{transform:rotate(0)}25%{transform:rotate(1deg)}75%{transform:rotate(-1deg)}}
+@keyframes lx-wave{0%{transform:scale(1);opacity:0}8%{opacity:.75}100%{transform:scale(2.1);opacity:0}}
+@keyframes lx-glint{0%{transform:rotate(-78deg);opacity:0}6%{opacity:1}38%{opacity:1}
+  44%{transform:rotate(78deg);opacity:0}100%{transform:rotate(78deg);opacity:0}}
+@keyframes lx-spark{0%,100%{opacity:.55}50%{opacity:.08}}
+
+/* the field: the sketch's pill with a round arrow, and the offer under it */
+.lx-url{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;justify-items:start;width:min(100%,460px);
+  margin-top:clamp(4px,1.2svh,14px)}
+.lx-pill{display:flex;align-items:center;width:100%;border-radius:999px;padding:5px 5px 5px 24px;
+  background:rgba(12,10,8,.46);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  box-shadow:inset 0 0 0 1px rgba(239,236,231,.34),0 18px 34px -18px rgba(0,0,0,.75);
+  transition:box-shadow .3s var(--ease)}
+.lx-pill:focus-within{box-shadow:inset 0 0 0 1px rgba(239,236,231,.82),0 18px 34px -18px rgba(0,0,0,.75)}
+.lx-pill input{flex:1;width:0;min-width:0;background:none;border:0;outline:0;color:var(--b-bone);
+  font:400 16px/1.2 "Geist",system-ui,sans-serif;letter-spacing:.01em;padding:13px 10px 13px 0}
+.lx-pill input::placeholder{color:rgba(239,236,231,.62)}
+.lx-pill button{flex:none;width:46px;height:46px;border-radius:999px;display:grid;place-items:center;
+  background:var(--b-bone);color:var(--b-ink);font:500 19px/1 "Geist",system-ui,sans-serif;cursor:pointer;
+  transition:transform .2s var(--ease),background .2s var(--ease)}
+.lx-pill button:hover{background:#fff}
+.lx-pill button:active{transform:scale(.96)}
+.lx-pill button:focus-visible{outline:2px solid var(--b-bone);outline-offset:3px}
+.lx-cap{font:600 10px/1.3 "Geist Mono",monospace;letter-spacing:.24em;text-transform:uppercase;
+  color:rgba(239,236,231,.8);padding-left:24px}
 
 /* ── II · how it works: the readout takes the fold ─────────────────────
-   The drawing fills the fold from the left edge of the screen, and its
-   heading and text sit together in one column on the right. Behind it,
-   the fold's sky on two depths. Below 900px the tall drawing takes over:
-   heading, drawing, text. */
-.work{--ink:var(--b-ink);position:relative;isolation:isolate;overflow:hidden;background:var(--b-ink);
-  color:var(--b-bone);min-height:100svh;padding:clamp(76px,10svh,100px) 0 clamp(18px,3.4svh,34px)}
+   Head, then the drawing and its text side by side. The drawing's cell
+   bleeds to the left edge of the screen, the drawing sits against the
+   text, and its orbits run on past its own height to the top and bottom
+   of the cell. The sky is the page's now, not the fold's. Below 900px the
+   tall drawing takes over and everything stacks. */
+.work{position:relative;isolation:isolate;overflow:hidden;color:var(--b-bone);min-height:100svh;
+  padding:clamp(76px,10svh,100px) 0 clamp(18px,3.4svh,34px)}
+.work .eyebrow{color:rgba(189,144,89,.82);letter-spacing:.26em}
 .work h2{font-family:"EB Garamond",Georgia,serif;font-weight:400;letter-spacing:-.026em;
   font-size:var(--t-head);line-height:1.02}
-.lw-sky{position:absolute;z-index:-1;left:-4%;top:-14%;width:108%;height:128%;pointer-events:none;
-  will-change:transform}
-.lw-sky .hx-pt{fill:#D9A866}
-.lw-sky .p1{fill-opacity:.55}.lw-sky .p2{fill-opacity:.3}.lw-sky .p3{fill-opacity:.16}
-.lw-near .p1{fill-opacity:.7}.lw-near .p2{fill-opacity:.42}
-@media (prefers-reduced-motion:no-preference){
-  .lw-sky .tw{animation:hx-tw 4.5s ease-in-out infinite;animation-delay:var(--d,0s)}
-}
-.lw-h{margin:0 0 clamp(18px,3svh,30px)}
-.lw-say p{font-size:var(--lx-lead);line-height:1.56;color:rgba(239,236,231,.84);max-width:34ch;text-wrap:pretty}
+.lw-body{margin-top:clamp(16px,3svh,34px)}
+.lw-say p{font-size:clamp(16.5px,.82rem + .5vw,21px);line-height:1.56;color:rgba(239,236,231,.84);
+  max-width:34ch;text-wrap:pretty}
 .lw-say p+p{margin-top:1em}
 .dia{display:block;overflow:visible}
 .dia-f{width:100%;height:100%;overflow:hidden}
-.dia-p{display:none;width:100%;height:auto;max-width:540px;margin-inline:auto}
+.dia-p{display:none;width:100%;height:auto;max-width:520px;margin-inline:auto}
 @media (min-width:900px){
-  .work{height:100svh;padding-top:clamp(64px,9svh,92px);display:grid;grid-template-rows:minmax(0,1fr)}
-  .lw-body{display:grid;grid-template-columns:minmax(0,1fr) clamp(260px,25vw,390px);
-    grid-template-rows:minmax(0,1fr) auto auto minmax(0,1fr);column-gap:clamp(24px,3.4vw,60px);min-height:0;height:100%}
-  .lw-dia{grid-column:1;grid-row:1 / -1;min-height:0;height:100%;
-    margin-left:calc(-1 * (max(0px, (100vw - var(--col)) / 2) + var(--gut)))}
-  .lw-h{grid-column:2;grid-row:2}
-  .lw-say{grid-column:2;grid-row:3}
+  .work{height:100svh;display:grid;grid-template-rows:auto minmax(0,1fr)}
+  .lw-body{display:grid;grid-template-columns:minmax(0,1fr) clamp(250px,24vw,380px);
+    column-gap:clamp(24px,3.4vw,60px);min-height:0}
+  .lw-dia{min-height:0;height:100%;margin-left:calc(-1 * (max(0px, (100vw - var(--col)) / 2) + var(--gut)))}
+  .lw-say{align-self:center}
 }
 @media (max-width:899px){
   .dia-f{display:none}
-  .dia-p{display:block;margin-top:clamp(12px,3vw,24px)}
+  .dia-p{display:block}
   .lw-say{margin-top:clamp(18px,4vw,30px)}
 }
-
-/* the lab's text sizes, on top of the live page's six tokens: a lead for
-   the readout's text, a smaller lead for the questions, the body of a
-   card, and the title of a side card. Every size on the page is one of
-   the tokens or one of these, or a label at 11px */
-:root{--lx-sm:13px;--lx-body:15px;--lx-lead:clamp(17px,.9rem + .45vw,20px);
-  --lx-card:clamp(20px,1.65vw,24px);--lx-fig:clamp(26px,2.4vw,34px)}
 .hx .hx-par{will-change:transform}
 /* the readout, in the brand's amber, as two orbits: the clarity line
    faint round its whole circle and full strength from purpose to
@@ -194,13 +219,13 @@
 .hx .hx-ln{font-weight:400;letter-spacing:.04em;text-transform:none;fill:rgba(189,144,89,.7)}
 .hx .hx-jn{fill:#BD9059}
 /* the planets: one size, flat amber in its glow and a ring, flaring as
-   the pulse passes */
+   the pulse passes, and once more when the light from the sun arrives */
 .hx .hx-bo{fill:#BD9059;transition:fill .5s var(--ease)}
-.hx .hx-pl.lit .hx-bo{fill:#E2B577}
+.hx .hx-pl.lit .hx-bo,.hx .hx-pl.fed .hx-bo{fill:#E2B577}
 .hx .hx-rg{fill:none;stroke:rgba(189,144,89,.6);stroke-width:1;transition:stroke .5s var(--ease)}
-.hx .hx-pl.lit .hx-rg{stroke:#F0CC92}
+.hx .hx-pl.lit .hx-rg,.hx .hx-pl.fed .hx-rg{stroke:#F0CC92}
 .hx .hx-gl{transform-box:fill-box;transform-origin:center;opacity:.7;transition:opacity .6s var(--ease),transform .9s var(--ease)}
-.hx .hx-pl.lit .hx-gl{opacity:1;transform:scale(1.35)}
+.hx .hx-pl.lit .hx-gl,.hx .hx-pl.fed .hx-gl{opacity:1;transform:scale(1.35)}
 .hx .hx-r2{fill:none;stroke:rgba(189,144,89,.26);stroke-width:.8;transition:stroke .5s var(--ease)}
 .hx .hx-pl.lit .hx-r2{stroke:rgba(240,204,146,.6)}
 .hx .hx-ring{fill:none;stroke:#F0CC92;stroke-width:1;opacity:0;transform-box:fill-box;transform-origin:center}
@@ -220,164 +245,143 @@
   50%{transform:translate(3.5px,1px)}75%{transform:translate(1px,2.5px)}}
 @media (prefers-reduced-motion:reduce){.hx .hx-pulse,.hx .hx-ldot,.hx .hx-scan{display:none}.hx .hx-fl{animation:none}}
 
-/* ── III · the tenders on the radar: three cards and the free review ────
-   The record on the left, quieter; the open tender in the middle, larger,
-   with its clock; on the right the next one, as a sign-up with the radar
-   for decoration. On a phone the open one comes first. */
-.lx-open{padding:clamp(76px,10svh,100px) 0 clamp(18px,3.4svh,36px)}
+/* ── III · the tenders on the radar, and what comes back ─────────────────
+   On the sky now, so the fold re-states the tokens it reads in bone, the
+   way the live page's ladder does on ink: the live tender's own rules
+   apply, and only the values move. The cards are a dark glass over the
+   stars. The record on the left, quieter; the open tender in the middle,
+   larger, with its clock; on the right the page the free score sends
+   back, one sheet of a review, redacted. On a phone the open one comes
+   first. */
+.lx-open{--ink:var(--b-bone);--ink-soft:rgba(239,236,231,.66);--rule:rgba(239,236,231,.15);
+  --paper-3:rgba(9,17,14,.72);--paper-2:rgba(239,236,231,.06);--brick:#D9A866;color:var(--b-bone);
+  padding:clamp(76px,10svh,100px) 0 clamp(18px,3.4svh,36px)}
 .lx-open .eyebrow{color:var(--brick)}
-.lx-dot{flex:none;width:7px;height:7px;border-radius:50%;background:var(--brick);box-shadow:0 0 0 0 rgba(142,74,69,.4)}
-@media (prefers-reduced-motion:no-preference){.lx-dot{animation:lx-ping 2.4s var(--ease) infinite}}
-@keyframes lx-ping{0%{box-shadow:0 0 0 0 rgba(142,74,69,.45)}70%,100%{box-shadow:0 0 0 9px rgba(142,74,69,0)}}
+.lx-open h2{color:var(--b-bone)}
 .lx-cards{display:grid;gap:clamp(14px,1.8vw,26px);margin-top:clamp(18px,3.6svh,42px);align-items:center}
 @media (min-width:980px){.lx-cards{grid-template-columns:minmax(0,1fr) minmax(0,1.8fr) minmax(0,1fr)}}
-.lx-card{position:relative;border-radius:16px;border:1px solid var(--rule)}
-.lx-tag{display:flex;align-items:center;gap:8px;font:600 11px/1.3 "Geist Mono",monospace;letter-spacing:.2em;
+.lx-card{position:relative;border-radius:16px;border:1px solid var(--rule);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.lx-tag{display:flex;align-items:center;gap:8px;font:600 9.5px/1.3 "Geist Mono",monospace;letter-spacing:.2em;
   text-transform:uppercase;color:var(--ink-soft)}
-.open .lx-main{padding:clamp(20px,2.2vw,32px);gap:clamp(12px,2svh,20px);
-  box-shadow:0 30px 60px -36px rgba(23,20,18,.35)}
+.lx-dot{width:7px;height:7px;border-radius:50%;background:var(--brick);box-shadow:0 0 0 0 rgba(217,168,102,.4)}
+@media (prefers-reduced-motion:no-preference){.lx-dot{animation:lx-ping 2.4s var(--ease) infinite}}
+@keyframes lx-ping{0%{box-shadow:0 0 0 0 rgba(217,168,102,.45)}70%,100%{box-shadow:0 0 0 9px rgba(217,168,102,0)}}
+.open .lx-main{padding:clamp(20px,2.2vw,32px);gap:clamp(10px,1.7svh,18px);
+  box-shadow:0 30px 60px -36px rgba(0,0,0,.7)}
 .lx-main .tt{font-size:var(--t-sub)}
-.lx-main .body{line-height:1.55;font-size:var(--lx-body)}
-.lx-main .tl{margin:2px 0 30px}
+.lx-main .body{line-height:1.55}
+.lx-main .tl{margin:2px 0 28px}
 .lx-main .files{margin-top:2px}
-.lx-main .file{gap:4px}
-.lx-main .file q{font:400 13px/1.45 "Geist Mono",monospace;color:var(--ink-soft)}
-.lx-side{min-height:clamp(260px,42svh,400px);padding:clamp(18px,2vw,26px);overflow:hidden;background:none}
-.lx-side .tt{font-family:"EB Garamond",Georgia,serif;font-weight:400;letter-spacing:-.018em;
-  font-size:var(--lx-card);line-height:1.12;color:var(--ink)}
+.lx-side{min-height:clamp(240px,40svh,400px);padding:clamp(18px,2vw,26px);overflow:hidden;background:rgba(9,17,14,.42)}
 .lx-shut{display:grid;align-content:end;color:var(--ink-soft)}
 .lx-shut .lx-in{display:grid;gap:8px;position:relative}
-.lx-buyer{font-size:13px;line-height:1.45}
-.lx-link{justify-self:start;display:inline-flex;align-items:center;min-height:24px;font:600 11px/1.3 "Geist Mono",monospace;
-  letter-spacing:.16em;text-transform:uppercase;color:var(--ink);text-decoration:underline;
+.lx-shut .tt,.lx-spec .tt{font-family:"EB Garamond",Georgia,serif;font-weight:400;letter-spacing:-.018em;
+  font-size:clamp(19px,1.45vw,23px);line-height:1.12;color:var(--ink)}
+.lx-buyer{font-size:13.5px;line-height:1.45}
+.lx-link{justify-self:start;display:inline-flex;align-items:center;min-height:24px;font:600 9.5px/1.3 "Geist Mono",monospace;
+  letter-spacing:.18em;text-transform:uppercase;color:var(--ink);text-decoration:underline;
   text-decoration-color:var(--rule);text-underline-offset:4px}
 .lx-link:hover{text-decoration-color:currentColor}
-/* the stamp is the sketch's word set across the card, at full strength */
+/* the stamp is the sketch's word set across the card */
 .lx-stamp{position:absolute;left:50%;top:36%;translate:-50% -50%;rotate:-32deg;white-space:nowrap;
-  font:600 13px/1 "Geist Mono",monospace;letter-spacing:.34em;text-transform:uppercase;color:#7A3D38;
-  border:1.5px solid currentColor;border-radius:6px;padding:9px 12px 9px 17px}
-/* the next one: a sign-up, the radar small in its corner */
-.lx-next{border-style:dashed;display:grid;grid-template-columns:minmax(0,1fr);align-content:end;gap:10px}
-.lx-next .lx-radar{position:absolute;top:clamp(16px,2vw,24px);right:clamp(16px,2vw,24px);width:clamp(64px,6vw,88px)}
-.lx-alert{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin-top:6px}
-.lx-alert .lx-lbl{color:var(--ink-soft)}
-.lx-mini{display:flex;align-items:center;border-radius:999px;padding:4px 4px 4px 14px;background:rgba(255,255,255,.5);
-  box-shadow:inset 0 0 0 1px var(--rule);transition:box-shadow .25s var(--ease)}
-.lx-mini:focus-within{box-shadow:inset 0 0 0 1px var(--ink)}
-.lx-mini input{flex:1;width:0;min-width:0;background:none;border:0;outline:0;color:var(--ink);
-  font:400 16px/1.2 "Geist",system-ui,sans-serif;padding:9px 8px 9px 0}
-.lx-mini input::placeholder{color:rgba(23,20,18,.5)}
-.lx-mini input[aria-invalid="true"]{color:#7A3D38}
-.lx-mini button{flex:none;min-height:36px;padding:0 14px;border-radius:999px;background:var(--b-pink);color:var(--b-paper);
-  font:600 11px/1 "Geist Mono",monospace;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;white-space:nowrap}
-.lx-mini button:hover{background:#2C2622}
-.lx-mini button:disabled{opacity:.6;cursor:progress}
-.lx-err{font-size:13px;line-height:1.45;color:#7A3D38}
-.lx-done{font-size:15px;line-height:1.5;color:var(--ink)}
-@media (min-width:980px){.lx-mini input{font-size:15px}}
-.lx-radar{position:relative;aspect-ratio:1;border-radius:50%;
-  background:radial-gradient(circle,rgba(23,20,18,.5) 0 2px,transparent 2.5px 32%,rgba(23,20,18,.13) 32.4% 33%,
-    transparent 33.4% 65.6%,rgba(23,20,18,.13) 66% 66.6%,transparent 67%);
-  box-shadow:inset 0 0 0 1px rgba(23,20,18,.18)}
-.lx-radar::before{content:"";position:absolute;inset:0;border-radius:50%;
-  background:conic-gradient(from 0deg,transparent 0 290deg,rgba(142,74,69,.32) 360deg)}
-.lx-radar::after{content:"";position:absolute;inset:0;border-radius:50%;
-  background:linear-gradient(rgba(23,20,18,.1),rgba(23,20,18,.1)) center/1px 100% no-repeat,
-    linear-gradient(rgba(23,20,18,.1),rgba(23,20,18,.1)) center/100% 1px no-repeat}
-.lx-radar i{position:absolute;left:68%;top:30%;width:6px;height:6px;border-radius:50%;background:var(--brick);opacity:.2}
-@media (prefers-reduced-motion:no-preference){
-  .lx-radar::before{animation:lx-sweep 4.8s linear infinite}
-  .lx-radar i{animation:lx-blip 4.8s linear infinite}
+  font:600 13px/1 "Geist Mono",monospace;letter-spacing:.34em;text-transform:uppercase;color:var(--brick);
+  border:1.5px solid currentColor;border-radius:6px;padding:9px 12px 9px 17px;opacity:.88}
+/* what comes back: one sheet, on the white stock the tender set prints
+   on, held a little off square, its lines redacted to bars. It is a
+   picture of a page, so every word on it is hidden from a screen reader;
+   the card's own line says what it is */
+.lx-spec{display:grid;grid-template-rows:minmax(0,1fr) auto;gap:clamp(12px,2svh,20px)}
+.lx-page{justify-self:center;align-self:center;width:min(66%,190px);aspect-ratio:1/1.414;
+  background:#F7F5F0;color:#1A1A1A;border-radius:2px;padding:9% 10%;display:flex;flex-direction:column;gap:5.5%;
+  rotate:-3deg;box-shadow:0 1px 0 rgba(255,255,255,.4) inset,0 24px 40px -18px rgba(0,0,0,.8),0 0 0 1px rgba(0,0,0,.2);
+  font-family:"Geist Mono",monospace;font-size:clamp(5px,.42vw,6.5px);letter-spacing:.12em;text-transform:uppercase;
+  transition:rotate .6s var(--ease),translate .6s var(--ease)}
+.lx-spec:hover .lx-page{rotate:-1deg;translate:0 -4px}
+.lx-page p{margin:0;line-height:1.2}
+.pg-k{display:flex;justify-content:space-between;border-bottom:1px solid rgba(0,0,0,.7);padding-bottom:4%}
+.pg-r{display:block;height:5px;border-radius:1px;background:#1A1A1A;width:100%}
+.pg-r.w9{width:90%;height:9px}.pg-r.w8{width:80%}.pg-r.w7{width:70%}.pg-r.w6{width:60%}.pg-r.w5{width:50%}
+.pg-r.m{background:rgba(26,26,26,.55)}.pg-r.s{background:rgba(26,26,26,.25);height:4px}
+.pg-n{display:grid;grid-template-columns:repeat(3,1fr);gap:6%;margin:2% 0}
+.pg-n span{display:grid;gap:3px;color:rgba(26,26,26,.6)}
+.pg-n .pg-r{height:12px;width:60%}
+.pg-n span:nth-child(2) .pg-r{background:rgba(26,26,26,.55)}
+.pg-n span:nth-child(3) .pg-r{background:#C7392F}
+.pg-f{color:rgba(26,26,26,.6);border-top:1px solid rgba(0,0,0,.18);padding-top:4%}
+.pg-x{margin-top:auto !important;color:rgba(26,26,26,.5)}
+.lx-spec .lx-in{display:grid;gap:8px}
+.lx-cta{display:grid;justify-items:center;gap:12px;text-align:center;margin-top:clamp(18px,3.4svh,40px)}
+.lx-cta .act-grad{background:var(--b-bone);color:var(--b-ink);border-color:var(--b-bone);padding:15px 28px;
+  box-shadow:0 16px 30px -16px rgba(0,0,0,.7)}
+.lx-cta .act-grad:hover{background:#fff;border-color:#fff}
+.lx-cta p{font:600 9.5px/1.7 "Geist Mono",monospace;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft)}
+/* a narrow card: the stamp goes smaller and higher, clear of the date */
+@media (min-width:980px) and (max-width:1179px){
+  .lx-stamp{top:27%;font-size:11px;padding:7px 9px 7px 13px}
 }
-@keyframes lx-sweep{to{rotate:1turn}}
-@keyframes lx-blip{0%,10%{opacity:.15}14%{opacity:1}40%,100%{opacity:.15}}
-.lx-cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:clamp(18px,3.4svh,40px)}
-.lx-cta .act-grad{background:var(--b-pink);color:var(--b-paper);border-color:var(--b-pink);padding:15px 28px;font-size:11px;
-  box-shadow:0 16px 30px -16px rgba(23,20,18,.6)}
-.lx-cta .act-grad:hover{background:#2C2622;border-color:#2C2622}
-.lx-cta p{font:600 11px/1.5 "Geist Mono",monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft)}
 @media (max-width:979px){
   .lx-main{order:-1}
-  .lx-side{min-height:0}
+  .lx-side{min-height:200px}
   /* stacked, the record's card is short, so its stamp moves to the top
      right where the text cannot run under it */
-  .lx-shut{padding-top:104px}
+  .lx-shut{min-height:0;padding-top:104px}
   .lx-stamp{top:54px;left:auto;right:30px;translate:0 -50%;rotate:-14deg}
-  .lx-next{padding-top:clamp(18px,2vw,26px)}
-  .lx-next .tt{padding-right:96px}
+  .lx-spec{grid-template-columns:auto minmax(0,1fr);grid-template-rows:none;align-items:center;min-height:0}
+  .lx-page{width:96px;font-size:4px}
 }
-/* a short laptop: the air comes in, which is what keeps the fold at one
-   screen at 1280 x 720 and 1024 x 768 */
+/* a short laptop: the air comes in, and the quotation and the buyer come
+   in a little, which keeps the fold at one screen at 1280 x 720 and the
+   Finnish at 1024 x 768 */
 @media (min-width:980px) and (max-height:800px){
   .lx-open{padding-top:clamp(64px,9svh,76px)}
   .lx-cards{margin-top:14px}
-  .lx-cta{margin-top:14px}
-  .open .lx-main{padding:18px 22px;gap:10px}
+  .lx-cta{margin-top:14px;gap:8px}
+  .open .lx-main{padding:18px 22px;gap:8px}
+  .lx-main .quote{font-size:11.5px}
+  .lx-main .body{font-size:14.5px}
+  .lx-main .units b{font-size:clamp(1.5rem,1rem + 1.4vw,2.2rem)}
   .lx-main .file{padding:10px 16px}
-  .lx-side{min-height:clamp(240px,40svh,320px)}
+  .lx-side{min-height:clamp(220px,38svh,320px)}
 }
 
-/* ── IV · the tiers as a ladder ─────────────────────────────────────────
-   Three columns that step up from left to right, each one a step of
-   --step higher than the last, so the shape says that the tiers are
-   climbed rather than picked. The heading sits on the low left step's air,
-   level with the top of the third. Between two columns an arrow climbs
-   from the price below to the price above and says what is credited. The
-   faint panel behind the lead column stays. Below 980px the three stack
-   and the arrows go; the credit lines say it in words. */
-.ladder.calm{--b-q:rgba(239,236,231,.74);--b-qq:rgba(239,236,231,.72);--hg:clamp(18px,3svh,30px)}
-.ladder.calm .rung .step,.ladder.calm .rung[data-lead] .step{color:var(--b-amber)}
-.ladder.calm .wrap>h2{text-align:left;margin:0 0 var(--hg);width:fit-content}
-.calm .act-grad{font-size:11px}
-.lx-tierfree{margin-top:clamp(20px,3.6svh,40px)}
-.lx-cr{display:none}
+/* ── IV · the tiers: the lead tier is argued again ────────────────────
+   Three equal columns say "pick one". A faint panel behind the lead
+   column, and nothing else, says which; the stars under the columns are
+   the sky's, drawn by script. */
 @media (min-width:980px){
-  .ladder.calm{--step:calc((2.04 * var(--t-head) + var(--hg)) / 2);
-    --pad:clamp(28px,3.4vw,56px);--inset:clamp(14px,1.6vw,22px)}
-  .ladder.calm #rungs{isolation:isolate;margin-top:0}
-  .ladder.calm .rung:nth-child(2){transform:translateY(calc(-1 * var(--step)))}
-  .ladder.calm .rung:nth-child(3){transform:translateY(calc(-2 * var(--step)))}
+  .ladder.calm #rungs{isolation:isolate;margin-top:clamp(18px,3svh,36px)}
   .ladder.calm .rung[data-lead]{position:relative}
   .ladder.calm .rung[data-lead]::after{content:"";position:absolute;z-index:-1;pointer-events:none;
-    inset:clamp(-26px,-2.6svh,-14px) calc(var(--pad) / 2);border-radius:16px;
+    inset:clamp(-26px,-2.6svh,-14px) calc(clamp(28px,3.4vw,56px) / 2);border-radius:16px;
     background:rgba(239,236,231,.035);box-shadow:inset 0 0 0 1px rgba(239,236,231,.15)}
-  /* the arrow: from the gutter's foot at the price below, up, and into
-     this column's price */
-  .ladder.calm .rung .pr{position:static}
-  .lx-cr{display:block;position:absolute;top:.5em;right:calc(100% - var(--inset) + 8px);
-    width:calc(2 * var(--pad) + var(--inset) - 14px);height:var(--step);color:rgba(189,144,89,.85);pointer-events:none}
-  .lx-cr svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-  .lx-cr path{fill:none;stroke:currentColor;stroke-width:1;vector-effect:non-scaling-stroke}
-  .lx-cr::after{content:"";position:absolute;right:-1px;top:-4px;border:solid transparent;
-    border-width:4px 0 4px 7px;border-left-color:currentColor}
-  /* the second arrow starts past the lead column's panel */
-  .ladder.calm .rung:nth-child(3) .lx-cr{width:calc(1.5 * var(--pad) + var(--inset) - 14px)}
-  /* what is credited, over the arrow's foot, the amount over the word */
-  .lx-cr em{position:absolute;left:0;bottom:7px;display:grid;gap:1px;font:600 11px/1.3 "Geist Mono",monospace;
-    font-style:normal;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;
-    color:rgba(239,236,231,.72);-webkit-text-fill-color:rgba(239,236,231,.72)}
-  .lx-cr em i{font-style:normal}
-  .lx-cr em b{font-weight:600;color:var(--b-bone);-webkit-text-fill-color:var(--b-bone)}
 }
-@media (min-width:980px) and (max-width:1180px){.lx-cr em i{display:none}}
-@media (max-width:979px){.ladder.calm .wrap>h2{margin-bottom:clamp(28px,7vw,48px)}}
-
-/* ── V · the close: the heading and the field, then the questions ─────
-   Left, the heading and the address field again, so the page ends on its
-   one action; right, the questions. Stacked below 980px. */
-.lx-close{min-height:100svh;align-items:stretch;padding:clamp(76px,10svh,100px) 0 clamp(16px,3svh,30px)}
-.lx-close .wrap{display:flex;flex-direction:column}
-.lx-mid{flex:1;display:grid;align-content:center;gap:clamp(28px,5svh,48px)}
-.lx-act{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(20px,3.4svh,34px);justify-items:start}
-.lx-act>.rv{justify-self:stretch}
-:root[lang] .lx-close h2{font-size:var(--t-head);line-height:1.02;letter-spacing:-.026em;max-width:none;margin:0}
+.ladder.calm h2{margin-top:12px}
 @media (min-width:980px){
-  .lx-mid{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);column-gap:clamp(40px,6vw,110px);align-items:center}
+  :root[lang] .ladder.calm #rungs{margin-right:max(0px,calc(170px - max(32px,(100vw - 82rem) / 2 + 32px)))}
 }
-.lx-faq{width:100%;border-bottom:1px solid var(--rule)}
+
+/* ── V · the close: the sun again, now a small star; the ask; questions ─
+   On the sky, in bone. The symbol comes back at the size of a star over
+   the eyebrow, the field the hero opened on sits under the headline, and
+   the questions follow. */
+.lx-close{--ink:var(--b-bone);--ink-soft:rgba(239,236,231,.66);--rule:rgba(239,236,231,.15);--paper-3:transparent;
+  color:var(--b-bone);min-height:100svh;align-items:stretch;padding:clamp(76px,10svh,100px) 0 clamp(16px,3svh,30px)}
+.lx-close .wrap{display:flex;flex-direction:column}
+.lx-mid{flex:1;display:flex;flex-direction:column;justify-content:center}
+:root[lang] .lx-close h2{font-size:var(--t-head);line-height:1.02;letter-spacing:-.026em;max-width:none;margin:12px auto 0}
+.lx-close .eyebrow{color:rgba(189,144,89,.82)}
+.lx-end{display:grid;place-items:center;margin-bottom:clamp(10px,2svh,22px)}
+.lx-end-m{width:clamp(54px,5vw,76px);height:auto;overflow:visible;filter:drop-shadow(0 0 10px rgba(240,196,131,.45))}
+@media (prefers-reduced-motion:no-preference){.lx-end-m{animation:lx-star 5s ease-in-out infinite}}
+@keyframes lx-star{0%,100%{filter:drop-shadow(0 0 10px rgba(240,196,131,.45))}50%{filter:drop-shadow(0 0 22px rgba(240,196,131,.8))}}
+.lx-closeurl{display:grid;justify-items:center;margin-top:clamp(14px,2.6svh,28px)}
+.lx-close .lx-url{justify-items:center}
+.lx-close .lx-cap{padding-left:0}
+.lx-faq{width:min(100%,760px);margin:clamp(18px,3.8svh,44px) auto 0;border-bottom:1px solid var(--rule)}
 .lx-faq details{border-top:1px solid var(--rule)}
 .lx-faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;
-  gap:20px;min-height:44px;padding:clamp(11px,1.8svh,17px) 0;font-size:var(--lx-lead);
+  gap:20px;min-height:44px;padding:clamp(9px,1.6svh,16px) 0;font-size:clamp(15.5px,.9rem + .25vw,18px);
   font-weight:500;letter-spacing:-.005em;color:var(--ink)}
 .lx-faq summary::-webkit-details-marker{display:none}
 .lx-faq summary::after{content:"";flex:none;width:13px;height:13px;
@@ -386,9 +390,17 @@
   transition:transform .35s var(--ease)}
 .lx-faq details[open] summary::after{transform:rotate(45deg)}
 .lx-faq summary:focus-visible{outline:1px solid currentColor;outline-offset:4px}
-.lx-close .lx-faq p:not(.eyebrow){max-width:62ch;margin:0;padding:0 0 clamp(14px,2.2svh,20px);
-  font-size:15px;line-height:1.6;color:var(--ink)}
-.lx-close .ft{margin-top:clamp(20px,4svh,44px)}
+.lx-close .lx-faq p:not(.eyebrow){max-width:62ch;margin:0;padding:0 0 clamp(12px,2svh,20px);
+  font-size:15px;line-height:1.6;color:rgba(239,236,231,.84)}
+.lx-close .ft{margin-top:clamp(18px,3.4svh,40px)}
+@media (min-width:980px) and (max-height:800px){
+  .lx-close{padding-top:clamp(64px,9svh,76px)}
+  .lx-end{margin-bottom:8px}
+  .lx-end-m{width:50px}
+  .lx-closeurl{margin-top:12px}
+  .lx-faq{margin-top:16px}
+  .lx-close .ft{margin-top:16px}
+}
 
 /* the dialog's address field takes the email field's dress */
 .sheet input[type=url]{width:100%;padding:13px 15px;border-radius:11px;border:1px solid var(--rule);
@@ -396,14 +408,17 @@
 .sheet input[type=url]:focus{border-color:var(--ink)}
 .sheet [aria-invalid="true"]{border-color:#7A3D38}
 .sheet .err{margin-top:8px}
-
-/* One type scale, eight sizes, spent by role (assessment of 3 December):
-   11 labels · 13 small · 15 body · 20 lead · 24 card titles ·
-   34 figures · 52 headings · 96 display, at 1440. Appended last so it
-   beats the live page's own ladder sizes, which step down at 920px tall */
-.hero .sub{font-size:var(--lx-lead)}
-.lx-main .tt,.lx-side .tt,.ladder.calm .rung .nm{font-size:var(--lx-card)}
-.lx-main .units b,.ladder.calm .rung .pr{font-size:var(--lx-fig)}
-.ladder.calm .rung .pr .cur{font-size:var(--lx-body)}
-.ladder.calm .rung .terms,.ladder.calm .rung li,.ladder.calm .rung .note,.lx-buyer,.lx-err{font-size:var(--lx-sm)}
-.lx-main .body,.lx-done,.lx-close .lx-faq p:not(.eyebrow){font-size:var(--lx-body)}
+/* the close's field: its wrapper stretches, or the form shrinks to the
+   button, and its caption is the label it is in the hero, not one of the
+   close's paragraphs (`.close p:not(.eyebrow)` is 0,2,1) */
+.lx-closeurl{width:100%}
+.lx-close .lx-url{width:min(100%,460px)}
+.lx-close p.lx-cap{font:600 10px/1.3 "Geist Mono",monospace;letter-spacing:.24em;max-width:none;margin:0;
+  color:rgba(239,236,231,.8)}
+/* the lines' canvas fades out under the fixed bar */
+.lx-lines{-webkit-mask-image:linear-gradient(to bottom,transparent 60px,#000 124px);
+  mask-image:linear-gradient(to bottom,transparent 60px,#000 124px)}
+/* kept from the assessment, because they are targets and not type: the
+   footer's links and the language chips clear 24px */
+.close .ft a{display:inline-flex;align-items:center;min-height:24px}
+@media (max-width:560px){.langs button{min-width:24px}}
