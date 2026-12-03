@@ -3656,10 +3656,40 @@ corrections changed:
   `.62em` of tracking, paper at 50 per cent, so it is a quiet thing.
   `Beauty` keeps its own setting, which he has not asked to change.
 
-**The motion is a readout.** A pulse runs down the clarity line with a
+**His third pass, the same day: both lines are orbits**, closer to the
+amber reference. Several bullets above describe the straight version and
+are history where they say otherwise.
+
+- **The clarity line is an orbit.** It is the left side of a circle whose
+  centre sits off to the right (wide 500, 215, radius 260; phone 430,
+  230, radius 360), faint round the whole drawing and full strength from
+  purpose to documents. The three planets sit on it, so they no longer
+  share one column. Its ticks run outside it and stop where the planets
+  sit and at the drawing's own edges. `Clarity line` is set along it, on
+  the outside, centred.
+- **The beauty line is the round ruler, as an orbit inside the first**
+  (wide 1040, 215, radius 420; phone 700, 230, radius 545). It is drawn
+  the way the reference draws its ruler: a band of round dots, a faint
+  rule inside it, ticks outside it, very small numbers turned along the
+  arc between the crossings, and a scatter of short dashes. There is no
+  separate ruler any more. Every step's leader crosses it, with a short
+  bright bar at the crossing, and then bends to its name.
+- **`Beauty` reads `Beauty line`**, matching `Clarity line`, both set
+  along their orbits at 7.5 units with `.62em` of tracking. `Few see this
+  line` runs along the same orbit, between brand and documents. **The
+  rename is a session's** and waits for his word.
+- **The shapeless background is gone**: the fog, the two dotted contours
+  and the plus marks. What is left of the texture is the particles and
+  one glitter band across the drawing, as in the reference.
+- **The loops sit between the two orbits.** Each still leaves the
+  clarity line as a weak line and dies before the beauty line, with its
+  sentence on two lines in the gap.
+
+**The motion is a readout.** A pulse runs down the clarity orbit with a
 scan line beside it; each planet it passes flares and its leader carries
-a bright bar to the label. At documents it climbs the beauty line, which
-fills behind it, and arrives at purpose with a ring. A cycle is about 6 s. **The loops never arrive**: their broken
+a bright bar to the label. At documents it crosses to the beauty orbit,
+climbs it, which fills behind it, and comes back to purpose with a ring.
+Each step fires at its own distance along the orbit, `data-at`. A cycle is about 6 s. **The loops never arrive**: their broken
 lines waver in place and a dot goes out along each and comes back. The
 ruler turns about a degree each way. It runs only while the drawing is
 half in view, stops and resets when it leaves, and never runs under
@@ -3667,12 +3697,14 @@ reduced motion. **Nothing is hidden at rest.**
 
 It is one function, `_scan()` in `_tools/lab/build_home.py`, drawing two
 SVGs from two geometries: wide (viewBox 40 0 960 430, left-aligned and
-capped at 47svh) and tall below 900px (360 × 446). The names are Geist
+capped at 47svh) and tall below 900px (360 × 446). The two orbits are
+`orb` and `beauty` in each geometry. The names are Geist
 Mono capitals at 500, the heaviest weight the site ships. The ruler's
 numbers and the step numbers are not translated. Verified: seven folds at
 one screen at 1920 × 1080, 1440 × 900, 1280 × 720, 1180 × 720 and
-1024 × 768 in three languages, the rail clear, no page errors. **`Few see
-this line`, the sub-lines and the paragraph under the drawing are a
+1024 × 768 in three languages, the rail clear, no page errors, the
+drift running and still under reduced motion. **`Few see this line`,
+`Beauty line`, the sub-lines and the paragraph under the drawing are a
 session's wording** and wait for his approval.
 
 **A dotted amber underline (`.draft`) marks a promise only the owner can
