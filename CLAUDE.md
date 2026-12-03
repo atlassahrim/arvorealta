@@ -3608,45 +3608,51 @@ layer. His answers, which the drawing and the copy now follow:
   decisions. It is not `lost intel`, which this file and the first
   drawing said for a day.
 
-**It is drawn in the language of his reference, an x-ray readout with
-callouts, since the same day.** The two-road drawing that came before it
-put loops and clarity side by side; this one reads the company as a
-**spine**:
+**It is drawn in the language of his amber reference, after his red-ink
+pass on the x-ray version, since the same day.** He marked up a still of
+that version and sent a second reference: amber planets on a line, a big
+ruler arc with tiny numbers, dotted contours, particles and fog. What his
+corrections changed:
 
-- **Purpose, brand and documents are the spine, and the straight line
-  through them is the clarity.**
-- **The two loops hang off the line between the layers**: dotted, a step
-  quieter.
-- **The line runs on past `Time back` to `Beauty`**, in amber.
-- **A faint amber arc on the left takes beauty back to the purpose**,
-  with a measure of ticks, and is labelled `Few see this line`.
-- **Each layer has a callout**, the leaders fanning out from the spine
-  the way the reference's do, saying what the layer is never (`Never
-  money`, `Never the assets`, `Never just the information`) and lettered
-  A to D at the right edge, as the reference letters its readings.
-  Beauty is D. Each loop's callout ends in what it costs, `Time lost` and
-  `Exposure to error`, instead of a letter.
+- **Three steps, not four.** Purpose, brand and documents are planets on
+  one straight line. `Beauty` as a fourth row, `Time back`, the letters
+  A to D and the whole right-hand column (`Time lost`, `Exposure to
+  error`, the lap counters) are gone.
+- **The two vertical lines are named.** The straight line is `Clarity`,
+  set on its side beside it. The arc on the left is `Beauty`, set along
+  its outside, with `Few see this line` along its inside, which he kept.
+- **The loops are weak lines, not circles.** Each leaves the clarity line
+  between two steps as a dashed line that breaks up and fades along its
+  length, named `Loop` on the line, and dies before its label (`Built to
+  sell`, `Loose intel`, each with its sub-line).
+- **Everything is the brand's amber**, with the names in paper.
+- **The quiet data he asked for, none of it read**: a big round ruler
+  whose arc crosses the leaders, its very small numbers set between the
+  label rows so none sits on a line; planets lit as spheres in chamfered
+  brackets; square brackets around the beauty line; a scale beside the
+  clarity line; beside each step its number, a short bright bar and a row
+  of dots; under each label a row of dots and a hairline; particles, fog
+  and two dotted contours.
 
-**The motion is a readout.** A pulse leaves Purpose and runs down the
-spine with a scan line beside it. Each layer it passes sends a bright bar
-out along its callout, the reference's own highlight. At Beauty it turns
-amber, climbs the arc, which fills behind it, and lights the reticle on
-Purpose, and then the cycle repeats. **The two loops run the whole time
-at the same speed and count their laps**, so the line closes a cycle in
-about 4.2 s while each loop goes round two and a half times and gets
-nowhere. It runs only while the drawing is half in view, stops and resets
-when it leaves, and never runs under reduced motion. **Nothing is hidden
-at rest.**
+**The motion is a readout.** A pulse runs down the clarity line with a
+scan line beside it; each planet it passes flares and its leader carries
+a bright bar to the label. At documents it climbs the beauty line, which
+fills behind it and lights its brackets, and arrives at purpose with a
+ring. A cycle is about 6 s. **The loops never arrive**: their broken
+lines waver in place and a dot goes out along each and comes back. The
+ruler turns about a degree each way. It runs only while the drawing is
+half in view, stops and resets when it leaves, and never runs under
+reduced motion. **Nothing is hidden at rest.**
 
 It is one function, `_scan()` in `_tools/lab/build_home.py`, drawing two
-SVGs from two geometries: wide (viewBox 80 0 1120 430, left-aligned and
-capped at 47svh) and tall below 900px (360 × 520, no fan, the loop's cost
-on its own line). The names are Geist Mono capitals. `LAP 00` is not
-translated. Verified: seven folds at one screen at 1920 × 1080,
-1440 × 900, 1280 × 720, 1180 × 720 and 1024 × 768 in three languages, the
-rail clear, no page errors. **`Few see this line`, the callout lines and
-the paragraph under the drawing are a session's wording** and wait for
-his approval.
+SVGs from two geometries: wide (viewBox 40 0 960 430, left-aligned and
+capped at 47svh) and tall below 900px (360 × 446). The names are Geist
+Mono capitals at 500, the heaviest weight the site ships. The ruler's
+numbers and the step numbers are not translated. Verified: seven folds at
+one screen at 1920 × 1080, 1440 × 900, 1280 × 720, 1180 × 720 and
+1024 × 768 in three languages, the rail clear, no page errors. **`Few see
+this line`, the sub-lines and the paragraph under the drawing are a
+session's wording** and wait for his approval.
 
 **A dotted amber underline (`.draft`) marks a promise only the owner can
 make**: who reads the page, that the file is deleted within 30 days, and

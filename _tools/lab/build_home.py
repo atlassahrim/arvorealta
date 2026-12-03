@@ -62,154 +62,280 @@ sub('<a class="act act-line" href="#open" data-t="hero.second">See the open tend
     '<a class="act act-line" href="#work" data-t="hero.second">See the big picture</a>')
 
 # ── fold II, new: the work, right under the hero ───────────────────────
-# ── the owner's framework, as a scan (3 December) ──────────────────────
-#    Drawn in the language of his reference, an x-ray readout with
-#    callouts. The company is a spine of three layers, purpose, brand and
-#    documents, and the straight line through them is the clarity. Two
-#    loops hang off it between the layers, where the time goes round. The
-#    line runs on, gives the time back and makes room for beauty, and the
-#    faint arc on the left takes beauty back to the purpose. Each layer has
-#    a callout saying what it is never, lettered A to D at the right edge
-#    the way the reference letters its readings; each loop has one saying
-#    what it costs. One wide drawing from 900px, one tall one below it,
-#    because the wide one at phone width sets its labels at four pixels.
+# ── the owner's framework, as a readout (3 December, his red-ink pass) ──
+#    Three steps on one straight line: purpose, brand and documents. The
+#    line is named Clarity. Between the steps two loops leave it as weak,
+#    broken lines that fade before they reach their label, named Loop. The
+#    faint arc on the left is named Beauty: it takes the time that comes
+#    back down the line round to the purpose again, and few see it, so it
+#    carries brackets rather than strength. Everything is the brand's
+#    amber, and the readout carries the reference's quiet data: a big
+#    round ruler with very small numbers, planets on the line, dots and
+#    short bars beside each step, particles and two dotted contours. None
+#    of that data is read; it is the drawing's texture. One wide drawing
+#    from 900px, one tall one below it.
 def _n(v):
     return f"{v:.1f}".rstrip("0").rstrip(".")
-#   kind, letter, name key, name, sub key, sub, [outcome key, outcome]
+def _hash(i, s):
+    v = math.sin(i * 12.9898 + s * 78.233) * 43758.5453
+    return v - math.floor(v)
+#   kind, number, name key, name, sub key, sub
 _ROWS = [
-    ("s", "A", "lab.hP",  "Purpose",       "lab.hPs",  "Never money"),
-    ("l", "1", "lab.hL1", "Built to sell", "lab.hL1s", "Money · sales · prestige", "lab.hO1", "Time lost"),
-    ("s", "B", "lab.hB",  "Brand",         "lab.hBs",  "Never the assets"),
-    ("l", "2", "lab.hL2", "Loose intel",   "lab.hL2s", "Rework · a loose pipeline", "lab.hO2", "Exposure to error"),
-    ("s", "C", "lab.hD",  "Documents",     "lab.hDs",  "Never just the information"),
-    ("s", "D", "lab.hY",  "Beauty",        "lab.hYs",  "Feeds the purpose"),
+    ("s", "01", "lab.hP",  "Purpose",       "lab.hPs",  "Never money"),
+    ("l", "1",  "lab.hL1", "Built to sell", "lab.hL1s", "Money · sales · prestige"),
+    ("s", "02", "lab.hB",  "Brand",         "lab.hBs",  "Never the assets"),
+    ("l", "2",  "lab.hL2", "Loose intel",   "lab.hL2s", "Rework · a loose pipeline"),
+    ("s", "03", "lab.hD",  "Documents",     "lab.hDs",  "Never just the information"),
 ]
 def _lead(x0, y0, bx, y1, x1, r=7):
-    """a callout leader: across from the spine, one 45 degree bend, across to the label"""
+    """a leader: across from the line, one 45 degree bend, across to the label"""
     dy = y1 - y0
-    if abs(dy) < .5:
+    if bx is None or abs(dy) < .5:
         return f"M{_n(x0)},{_n(y0)} H{_n(x1)}"
     s = 1 if dy > 0 else -1
     k = r / 2 ** .5
     ex = bx + abs(dy)
     return (f"M{_n(x0)},{_n(y0)} H{_n(bx - r)} Q{_n(bx)},{_n(y0)} {_n(bx + k)},{_n(y0 + s * k)} "
             f"L{_n(ex - k)},{_n(y1 - s * k)} Q{_n(ex)},{_n(y1)} {_n(ex + r)},{_n(y1)} H{_n(x1)}")
-def _diamond(x, y, s):
-    return (f'<path class="hx-dm" d="M{_n(x)},{_n(y - s)} L{_n(x + s)},{_n(y)} L{_n(x)},{_n(y + s)} L{_n(x - s)},{_n(y)} Z"/>'
-            f'<circle class="hx-dc" cx="{_n(x)}" cy="{_n(y)}" r="{_n(s * .34)}"/>')
-def _lasso(x, y, rx, ry):
-    """a loop that leaves the spine at (x, y) and comes back to it"""
-    return f"M{_n(x)},{_n(y)} a{rx},{ry} 0 0 0 {2 * rx},0 a{rx},{ry} 0 0 0 {-2 * rx},0"
+def _lead_len(x0, y0, bx, y1, x1):
+    dy = abs(y1 - y0)
+    return (x1 - x0) - dy + dy * 2 ** .5 if bx is not None and dy > .5 else x1 - x0
+def _weak(L, a=(7, 2.4), b=(1.2, 9)):
+    """a dash pattern that breaks up along its length: long dashes and short
+       gaps at the line, short dashes and long gaps at the far end"""
+    o, p = [], 0.0
+    while p < L + 30:
+        f = min(1, p / L)
+        d, g = a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f
+        o += [d, g]; p += d + g
+    return " ".join(_n(v) for v in o)
 def _plus(x, y, s=4):
     return f'<path class="hx-px" d="M{_n(x - s)},{_n(y)} H{_n(x + s)} M{_n(x)},{_n(y - s)} V{_n(y + s)}"/>'
-def _ticks(sx, cy, rx, ry, step=5, every=6, short=4, long=9):
+def _ell(sx, cy, rx, ry, phi):
+    """a point on the left half-ellipse, phi in degrees from 90 (bottom) to 270 (top)"""
+    f = math.radians(phi)
+    px, py = sx + rx * math.cos(f), cy + ry * math.sin(f)
+    nx, ny = math.cos(f) / rx, math.sin(f) / ry
+    m = math.hypot(nx, ny)
+    return px, py, nx / m, ny / m
+def _arc_frac(rx, ry, phi):
+    """the fraction of the arc's length from the bottom to phi"""
+    def length(a1):
+        n, s, px, py = 400, 0.0, 0.0, ry
+        for i in range(1, n + 1):
+            f = math.radians(90 + (a1 - 90) * i / n)
+            x, y = rx * math.cos(f), ry * math.sin(f)
+            s += math.hypot(x - px, y - py); px, py = x, y
+        return s
+    return length(phi) / length(270)
+def _ticks(sx, cy, rx, ry, skip, step=5, every=6, short=4, long=9):
     o = []
     for i in range(1, int(180 / step)):
-        f = math.radians(90 + i * step)
-        px, py = sx + rx * math.cos(f), cy + ry * math.sin(f)
-        nx, ny = math.cos(f) / rx, math.sin(f) / ry
-        m = math.hypot(nx, ny); nx, ny = nx / m, ny / m
+        phi = 90 + i * step
+        if any(abs(phi - s) < 5 for s in skip):
+            continue
+        px, py, nx, ny = _ell(sx, cy, rx, ry, phi)
         ln = long if i % every == 0 else short
         o.append(f"M{_n(px + nx * 3)},{_n(py + ny * 3)} L{_n(px + nx * (3 + ln))},{_n(py + ny * (3 + ln))}")
     return f'<path class="hx-tk" d="{" ".join(o)}"/>'
+def _arc_brackets(sx, cy, rx, ry, phis, a=7, w=6, f=3):
+    """a pair of square brackets around the beauty line at each angle"""
+    o = []
+    for phi in phis:
+        px, py, nx, ny = _ell(sx, cy, rx, ry, phi)
+        tx, ty = -ny, nx
+        d = []
+        for s in (-1, 1):
+            bx, by = px + s * a * tx, py + s * a * ty
+            pts = [(bx + w * nx - s * f * tx, by + w * ny - s * f * ty), (bx + w * nx, by + w * ny),
+                   (bx - w * nx, by - w * ny), (bx - w * nx - s * f * tx, by - w * ny - s * f * ty)]
+            d.append("M" + " L".join(f"{_n(x)},{_n(y)}" for x, y in pts))
+        o.append(f'<path class="hx-ab" data-k="{_arc_frac(rx, ry, phi):.3f}" d="{" ".join(d)}"/>')
+    return "".join(o)
+def _planet(cx, cy, r, suf, n, ring=False):
+    """a planet on the line, lit from the upper left, in a pair of chamfered brackets"""
+    g, h, c = r + 6, r + 4, 4
+    br = []
+    for s in (-1, 1):
+        x0, x1 = cx + s * (g - c), cx + s * g
+        br.append(f"M{_n(x0)},{_n(cy - h)} L{_n(x1)},{_n(cy - h + c)} L{_n(x1)},{_n(cy + h - c)} L{_n(x0)},{_n(cy + h)}")
+    o = [f'<g class="hx-pl" data-pl="{n}">',
+         f'<circle class="hx-gl" cx="{cx}" cy="{cy}" r="{_n(r * 2.7)}" fill="url(#hxpg-{suf})"/>',
+         f'<circle class="hx-bo" cx="{cx}" cy="{cy}" r="{r}" fill="url(#hxpb-{suf})"/>',
+         f'<circle class="hx-rm" cx="{cx}" cy="{cy}" r="{_n(r - .5)}"/>',
+         f'<path class="hx-pb" d="{" ".join(br)}"/>',
+         f'<path class="hx-pc" d="M{cx},{_n(cy - h - 7)} V{_n(cy - h - 3)} M{cx},{_n(cy + h + 3)} V{_n(cy + h + 7)}"/>']
+    if ring:
+        o.append(f'<circle class="hx-ring" cx="{cx}" cy="{cy}" r="{r + 2}"/>')
+    o.append('</g>')
+    return "".join(o)
+def _ruler(cx, cy, r, rows, H, fr):
+    """a big round ruler: its arc crosses the leaders, with very small numbers
+       set between the label rows so no number sits on a line"""
+    th = lambda y: math.degrees(math.asin(max(-1, min(1, (cy - y) / r))))
+    mids = [(a + b) / 2 for a, b in zip(rows, rows[1:])]
+    majors = [th(m) for m in mids]
+    sp = (majors[0] - majors[-1]) / (len(majors) - 1)
+    top, bot = th(-6), th(H + 6)
+    while majors[0] + sp < top: majors.insert(0, majors[0] + sp)
+    while majors[-1] - sp > bot: majors.append(majors[-1] - sp)
+    pt = lambda a, rr: (cx - rr * math.cos(math.radians(a)), cy - rr * math.sin(math.radians(a)))
+    tk, nums = [], []
+    for i, m in enumerate(majors):
+        for j in range(8):
+            a = m - j * sp / 8
+            if a < bot: break
+            ln = 10 if j == 0 else 6 if j == 4 else 3.5
+            (x0, y0), (x1, y1) = pt(a, r), pt(a, r + ln)
+            tk.append(f"M{_n(x0)},{_n(y0)} L{_n(x1)},{_n(y1)}")
+        x, y = pt(m, r + 14)
+        nums.append(f'<text class="hx-rn" x="{_n(x)}" y="{_n(y + fr * .36)}" font-size="{fr}" text-anchor="end">{120 + 15 * i:03d}</text>')
+    (ax, ay), (bx, by) = pt(top, r), pt(bot, r)
+    (ix, iy), (jx, jy) = pt(top, r - 11), pt(bot, r - 11)
+    return (f'<g class="hx-ruler" data-cx="{cx}" data-cy="{cy}">'
+            f'<path class="hx-rl" d="M{_n(ax)},{_n(ay)} A{r},{r} 0 0 0 {_n(bx)},{_n(by)}"/>'
+            f'<path class="hx-rd" d="M{_n(ix)},{_n(iy)} A{r - 11},{r - 11} 0 0 0 {_n(jx)},{_n(jy)}"/>'
+            f'<path class="hx-rt" d="{" ".join(tk)}"/>' + "".join(nums) + '</g>')
+def _contour(cx, cy, rx, ry, a0, a1, seed):
+    pts = []
+    for i in range(0, int((a1 - a0) / 4) + 1):
+        a = math.radians(a0 + i * 4)
+        k = 1 + .045 * math.sin(3 * a + seed) + .03 * math.sin(5 * a + 2 * seed)
+        pts.append(f"{_n(cx + rx * k * math.cos(a))},{_n(cy + ry * k * math.sin(a))}")
+    return f'<path class="hx-ct" d="M{" L".join(pts)}"/>'
+def _particles(n, x0, x1, y0, y1, seed):
+    o = []
+    for i in range(n):
+        x = x0 + (x1 - x0) * _hash(i, seed)
+        y = y0 + (y1 - y0) * _hash(i, seed + 1)
+        r = .5 + 1.1 * _hash(i, seed + 2) ** 2
+        c = "p1" if i % 7 == 0 else "p2" if i % 3 == 0 else "p3"
+        tw = f' tw" style="--d:-{_hash(i, seed + 3) * 4:.2f}s' if i % 4 == 0 else ""
+        o.append(f'<circle class="hx-pt {c}{tw}" cx="{_n(x)}" cy="{_n(y)}" r="{_n(r)}"/>')
+    return "".join(o)
 
 def _scan(g):
     """one drawing from a geometry: g holds every measure that differs"""
     SX, RX, RY, CY = g["sx"], g["rx"], g["ry"], g["cy"]
     W, H, LX, suf = g["w"], g["h"], g["lx"], g["id"]
-    O, R = g["origins"], g["rows"]
+    O, R, PR = g["origins"], g["rows"], g["planets"]
     y0, yD = O[0], O[-1]
     vb = g.get("vx", 0)
     pa = ' preserveAspectRatio="xMinYMid meet"' if vb else ""
+    lx0, lx1 = SX + 4, LX - g["lend"]
     o = [f'<svg class="dia hx {g["cls"]}" viewBox="{vb} 0 {W - vb} {H}"{pa} data-speed="{g["speed"]}" aria-hidden="true">',
-         f'<defs><radialGradient id="hxg-{suf}"><stop offset="0" stop-color="#C9D6D2" stop-opacity=".11"/>'
-         f'<stop offset=".55" stop-color="#C9D6D2" stop-opacity=".04"/><stop offset="1" stop-color="#C9D6D2" stop-opacity="0"/></radialGradient>'
-         f'<path id="hxa-{suf}" d="M{SX},{_n(CY + RY - g["ti"])} A{RX - g["ti"]},{RY - g["ti"]} 0 0 1 {SX},{_n(CY - RY + g["ti"])}"/></defs>',
-         f'<ellipse cx="{SX}" cy="{CY}" rx="{g["glow"][0]}" ry="{g["glow"][1]}" fill="url(#hxg-{suf})"/>']
+         '<defs>',
+         f'<radialGradient id="hxf-{suf}"><stop offset="0" stop-color="#C9965A" stop-opacity=".13"/>'
+         f'<stop offset=".5" stop-color="#C9965A" stop-opacity=".05"/><stop offset="1" stop-color="#C9965A" stop-opacity="0"/></radialGradient>',
+         f'<radialGradient id="hxpb-{suf}" cx=".38" cy=".34" r=".78"><stop offset="0" stop-color="#FFF0D2"/>'
+         f'<stop offset=".3" stop-color="#EBC28A"/><stop offset=".66" stop-color="#BD9059"/><stop offset="1" stop-color="#5A3D20"/></radialGradient>',
+         f'<radialGradient id="hxpg-{suf}"><stop offset="0" stop-color="#E9BE80" stop-opacity=".5"/>'
+         f'<stop offset=".38" stop-color="#BD9059" stop-opacity=".16"/><stop offset="1" stop-color="#BD9059" stop-opacity="0"/></radialGradient>',
+         f'<linearGradient id="hxlf-{suf}" gradientUnits="userSpaceOnUse" x1="{lx0}" y1="0" x2="{lx1}" y2="0">'
+         f'<stop offset="0" stop-color="#BD9059" stop-opacity=".72"/><stop offset="1" stop-color="#BD9059" stop-opacity=".1"/></linearGradient>',
+         f'<path id="hxa-{suf}" d="M{SX},{_n(CY + RY - g["ti"])} A{RX - g["ti"]},{RY - g["ti"]} 0 0 1 {SX},{_n(CY - RY + g["ti"])}"/>',
+         f'<path id="hxb-{suf}" d="M{SX},{_n(CY + RY + g["to"])} A{RX + g["to"]},{RY + g["to"]} 0 0 1 {SX},{_n(CY - RY - g["to"])}"/>',
+         '</defs>']
+    # fog, contours and particles: the texture, under everything
+    fx, fy = g["fog"]
+    o.append(f'<ellipse cx="{SX}" cy="{CY}" rx="{fx}" ry="{fy}" fill="url(#hxf-{suf})"/>')
+    o.append(f'<ellipse cx="{SX}" cy="{y0}" rx="{_n(fx * .45)}" ry="{_n(fy * .4)}" fill="url(#hxf-{suf})"/>')
+    for c in g["contours"]:
+        o.append(_contour(*c))
+    o.append(_particles(*g["dust"]))
     o += [_plus(x, y) for x, y in g["plus"]]
-    # the way back: beauty to purpose, faint, with its own measure
+    o.append(_ruler(*g["ruler"], R, H, g["fr"]))
+    # the beauty line: from documents round to purpose, with its measure,
+    # its brackets and its two names, the one outside and the one inside
     arc = f"M{SX},{yD} A{RX},{RY} 0 0 1 {SX},{y0}"
-    o.append(_ticks(SX, CY, RX, RY))
+    phis = g["brk"]
+    o.append(_ticks(SX, CY, RX, RY, phis))
     o.append(f'<path class="hx-arc" d="{arc}"/><path class="hx-arc-hot" d="{arc}"/><path class="hx-run" data-run="arc" d="{arc}"/>')
+    o.append(_arc_brackets(SX, CY, RX, RY, phis, *g["ab"]))
+    o.append(f'<text class="hx-vl hx-vb" font-size="{g["fv"]}"><textPath href="#hxb-{suf}" startOffset="50%" text-anchor="middle" data-t="lab.hBeauty">Beauty</textPath></text>')
     o.append(f'<text class="hx-at" font-size="{g["fa"]}"><textPath href="#hxa-{suf}" startOffset="50%" text-anchor="middle" data-t="lab.hArc">Few see this line</textPath></text>')
-    # the scan line rides with the pulse down the spine
     o.append(f'<line class="hx-scan" x1="{g["scan"][0]}" x2="{g["scan"][1]}" y1="0" y2="0"/>')
-    for (kind, *row), oy, ry in zip(_ROWS, O, R):
-        lt, k, t, ks, ts = row[:5]
-        bx = g["bends"].get(lt)
+    # a scale beside the clarity line, broken where the planets sit
+    sc = []
+    for i, y in enumerate(range(int(y0) + 6, int(yD) - 5, 8)):
+        if any(abs(y - O[j]) < PR[k] + 9 for k, j in enumerate((0, 2, 4))):
+            continue
+        sc.append(f"M{SX - 4},{y} H{SX - (11 if i % 5 == 0 else 7)}")
+    o.append(f'<path class="hx-sc" d="{" ".join(sc)}"/>')
+    vx_, vy_ = g["vc"]
+    o.append(f'<text class="hx-vl hx-vc" x="{_n(SX - vx_)}" y="{vy_}" font-size="{g["fv"]}" text-anchor="middle" '
+             f'transform="rotate(-90 {_n(SX - vx_)} {vy_})" data-t="lab.hClarity">Clarity</text>')
+    si = 0
+    for (kind, num, k, t, ks, ts), oy, ry in zip(_ROWS, O, R):
+        bx = g["bends"].get(num)
         if kind == "s":
-            x0 = SX + (g["ret"] + 5 if lt == "A" else 9)
-            d = _lead(x0, oy, bx, ry, LX - g["le"]) if bx else f"M{_n(x0)},{oy} H{LX - g['le']}"
-            beauty = " hx-beauty" if lt == "D" else ""
-            o.append(f'<g class="hx-row{beauty}" data-row="{lt}" data-y="{oy}">')
+            pr = PR[si]; si += 1
+            x0 = SX + pr + 11
+            d = _lead(x0, oy, bx, ry, LX - g["le"])
+            o.append(f'<g class="hx-step" data-step="{si}" data-y="{oy}">')
             o.append(f'<path class="hx-ld" d="{d}"/><path class="hx-hot" d="{d}"/>')
-            o.append(f'<rect class="hx-br" x="{LX - g["br"]}" y="{ry - g["bh"] / 2}" width="{g["bw"]}" height="{g["bh"]}"/>')
+            # beside the planet: its number, a short bright bar on the leader, a row of dots
+            o.append(f'<text class="hx-mi" x="{_n(x0 + 2)}" y="{_n(oy - 5)}" font-size="{g["fm"]}">{num}</text>')
+            sb = g["seg"]
+            o.append(f'<path class="hx-seg" d="M{_n(x0 + sb[0])},{oy} H{_n(x0 + sb[0] + sb[1])}"/>')
+            o.append("".join(f'<circle class="hx-dt" cx="{_n(x0 + 3 + i * g["dg"])}" cy="{_n(oy + g["dy"])}" r=".9"/>' for i in range(6)))
+            # the label: a bar, a box, the name, what it is never, and its readout rows
+            o.append(f'<rect class="hx-br" x="{LX - g["br"]}" y="{_n(ry - g["bh"] / 2)}" width="{g["bw"]}" height="{g["bh"]}"/>')
             b = g["box"]
             o.append(f'<rect class="hx-bx" x="{_n(LX - g["bo"])}" y="{_n(ry - b / 2)}" width="{b}" height="{b}"/>'
-                     f'<rect class="hx-bd" x="{_n(LX - g["bo"] + b / 2 - 1.5)}" y="{_n(ry - 1.5)}" width="3" height="3"/>')
-            o.append(f'<text class="hx-nm" x="{LX + g["tx"]}" y="{ry - 3}" font-size="{g["fn"]}" data-t="{k}">{t}</text>')
+                     f'<rect class="hx-bd" x="{_n(LX - g["bo"] + b / 2 - 1.25)}" y="{_n(ry - 1.25)}" width="2.5" height="2.5"/>')
+            o.append(f'<text class="hx-nm" x="{LX + g["tx"]}" y="{_n(ry - 3)}" font-size="{g["fn"]}" data-t="{k}">{t}</text>')
             o.append(f'<text class="hx-sb" x="{LX + g["tx"]}" y="{_n(ry + g["sy"])}" font-size="{g["fs"]}" data-t="{ks}">{ts}</text>')
-            if g.get("cont"):
-                c0, c1 = g["cont"]
-                o.append(f'<path class="hx-ct" d="M{c0},{ry} H{c1}"/><rect class="hx-bd" x="{c1}" y="{ry - 2}" width="4" height="4"/>')
-                o.append("".join(f'<circle class="hx-gd" cx="{c0 + 20 + i * 14}" cy="{ry + 11}" r="1.1"/>' for i in range(9)))
-            o.append(f'<text class="hx-let" x="{g["lx2"]}" y="{_n(ry + g["fl"] * .36)}" font-size="{g["fl"]}" text-anchor="{g["la"]}">{lt}</text>')
-            o.append(_diamond(SX, oy, g["dm"]))
+            gy = ry + g["sy"] + g["gy"]
+            o.append("".join(f'<circle class="hx-gd" cx="{_n(LX + g["tx"] + 1 + i * g["gg"])}" cy="{_n(gy)}" r=".8"/>' for i in range(14)))
+            hx0 = LX + g["tx"] + 14 * g["gg"] + 6
+            o.append(f'<path class="hx-hl" d="M{_n(hx0)},{_n(gy)} H{_n(hx0 + g["hl"])}"/>'
+                     f'<path class="hx-hb" d="M{_n(hx0)},{_n(gy)} H{_n(hx0 + g["hl"] * .3)}"/>')
             o.append('</g>')
         else:
-            ko, to = row[5], row[6]
-            lr = g["lasso"]
-            x0 = SX + 2 * lr[0]
-            d = _lead(x0, oy, bx, ry, LX - g["le"]) if bx else f"M{x0},{oy} H{LX - g['le']}"
-            o.append(f'<g class="hx-loop" data-loop="{lt}">')
-            o.append(f'<path class="hx-ll" d="{d}"/>')
-            o.append(f'<path class="hx-orbit" d="{_lasso(SX, oy, lr[0], lr[1])}"/>')
-            o.append(f'<circle class="hx-lo" cx="{LX - g["bo"] + g["box"] / 2}" cy="{ry}" r="3"/>')
-            if g.get("cont"):
-                o.append(f'<text class="hx-ln" x="{LX + g["tx"]}" y="{ry - 3}" font-size="{g["fln"]}" data-t="{k}">{t}</text>')
-                o.append(f'<text class="hx-ls" x="{LX + g["tx"]}" y="{_n(ry + g["sy"])}" font-size="{g["fs"]}" data-t="{ks}">{ts}</text>')
-                o.append(f'<path class="hx-lc" d="M{g["cont"][0]},{ry} H{g["ce"]}"/>')
-                o.append(f'<text class="hx-out" x="{W - 10}" y="{ry + 4}" font-size="{g["fo"]}" text-anchor="end" data-t="{ko}">{to}</text>')
-                o.append(f'<text class="hx-lap" x="{W - 10}" y="{ry + 20}" font-size="{g["fp"]}" text-anchor="end">LAP 00</text>')
-            else:
-                o.append(f'<text class="hx-ln" x="{LX + g["tx"]}" y="{ry - 9}" font-size="{g["fln"]}" data-t="{k}">{t}</text>')
-                o.append(f'<text class="hx-ls" x="{LX + g["tx"]}" y="{ry + 5}" font-size="{g["fs"]}" data-t="{ks}">{ts}</text>')
-                o.append(f'<rect class="hx-bd" x="{LX + g["tx"]}" y="{ry + 15}" width="5" height="5"/>')
-                o.append(f'<text class="hx-out" x="{LX + g["tx"] + 10}" y="{ry + 20.5}" font-size="{g["fo"]}" data-t="{ko}">{to}</text>')
-                o.append(f'<text class="hx-lap" x="{W - 6}" y="{ry + 20.5}" font-size="{g["fp"]}" text-anchor="end">LAP 00</text>')
-            o.append(f'<g class="hx-ldot"><circle r="{g["pr"][0] * .7}" class="halo"/><circle r="{g["pr"][1] * .8}" class="core"/></g>')
-            o.append(f'<circle class="hx-jn" cx="{SX}" cy="{oy}" r="2.6"/>')
+            x0 = lx0
+            d = _lead(x0, oy, bx, ry, lx1)
+            L = _lead_len(x0, oy, bx, ry, lx1)
+            o.append(f'<g class="hx-loop" data-loop="{num}">')
+            o.append(f'<path class="hx-ll" d="{d}" stroke="url(#hxlf-{suf})" stroke-dasharray="{_weak(L)}"/>')
+            o.append(f'<text class="hx-lw" x="{_n(x0 + g["lw"])}" y="{_n(oy - 5)}" font-size="{g["fm"]}" data-t="lab.hLoop">Loop</text>')
+            o.append(f'<text class="hx-ln" x="{LX + g["tx"]}" y="{_n(ry - 3)}" font-size="{g["fln"]}" data-t="{k}">{t}</text>')
+            o.append(f'<text class="hx-ls" x="{LX + g["tx"]}" y="{_n(ry + g["sy"])}" font-size="{g["fls"]}" data-t="{ks}">{ts}</text>')
+            o.append(f'<circle class="hx-ldot" r="{g["pr"][1] * .7}"/>')
+            o.append(f'<rect class="hx-jn" x="{SX - 1.75}" y="{oy - 1.75}" width="3.5" height="3.5"/>')
             o.append('</g>')
-    # the spine itself, drawn last so it sits over its own leaders
+    # the clarity line itself, then the planets on it
     o.append(f'<path class="hx-sp" d="M{SX},{y0} V{yD}"/><path class="hx-run" data-run="spine" data-y0="{y0}" d="M{SX},{y0} V{yD}"/>')
-    tb = g["tb"]
-    o.append(f'<text class="hx-tb" x="{SX + 12}" y="{tb}" font-size="{g["ft"]}" data-t="lab.hBack">Time back</text>')
-    r = g["ret"]
-    o.append(f'<g class="hx-ret"><circle cx="{SX}" cy="{y0}" r="{r}"/>'
-             f'<path d="M{SX - r - 6},{y0} H{SX - r - 2} M{SX + r + 2},{y0} H{SX + r + 6} M{SX},{y0 - r - 6} V{y0 - r - 2} M{SX},{y0 + r + 2} V{y0 + r + 6}"/></g>')
-    # redraw the diamonds of A and D over the spine
+    for i, (j, pr) in enumerate(zip((0, 2, 4), PR)):
+        o.append(_planet(SX, O[j], pr, suf, i + 1, ring=(i == 0)))
     o.append(f'<g class="hx-pulse"><circle r="{g["pr"][0]}" class="halo"/><circle r="{g["pr"][1]}" class="core"/></g>')
     o.append('</svg>')
     return "".join(o)
 
-WIDE = dict(cls="dia-w", id="w", w=1200, h=430, vx=80, speed=170,
-            sx=250, rx=150, ry=135, cy=225, ti=16, glow=(240, 215),
-            origins=[90, 138, 186, 234, 282, 360], rows=[42, 114, 186, 258, 330, 402],
-            bends={"A": 448, "1": 472, "2": 472, "C": 448, "D": 424},
-            lx=620, le=26, br=20, bw=3, bh=22, bo=10, box=9, tx=8, sy=13,
-            fn=16, fs=11.5, fln=14, fo=11.5, fp=10, fl=36, fa=10.5, ft=10.5,
-            cont=(888, 1146), ce=1030, lx2=1180, la="middle",
-            lasso=(66, 17), dm=6, ret=15, tb=326, pr=(12, 4.2),
-            scan=(70, 420), plus=[(118, 52), (126, 398), (560, 150), (560, 294), (980, 150)])
-PHONE = dict(cls="dia-p", id="p", w=360, h=520, speed=150,
-             sx=66, rx=40, ry=216, cy=260, ti=14, glow=(120, 260),
-             origins=[44, 128, 212, 296, 380, 476], rows=[44, 128, 212, 296, 380, 476],
+WIDE = dict(cls="dia-w", id="w", w=1000, h=430, vx=40, speed=180,
+            sx=250, rx=150, ry=119, cy=215, ti=16, to=24, fog=(250, 215),
+            origins=[96, 156, 215, 274, 334], rows=[44, 130, 215, 300, 386], planets=(21, 13, 16),
+            bends={"01": 470, "1": 490, "2": 490, "03": 470},
+            lx=740, le=24, lend=10, br=20, bw=2.5, bh=20, bo=10, box=8, tx=8, sy=13, gy=10, gg=5, hl=44,
+            fn=14, fs=10.5, fln=12.5, fls=10, fm=7.5, fr=6.5, fv=10.5, fa=9,
+            seg=(26, 14), dg=4, dy=8, lw=24, vc=(28, 275), pr=(12, 4.2),
+            brk=(108, 132, 228, 252), ab=(7, 6, 3),
+            ruler=(1180, 215, 560), scan=(60, 430),
+            contours=[(236, 222, 196, 186, 120, 395, .7), (318, 352, 96, 58, 200, 345, 2.1)],
+            dust=(74, 52, 700, 8, 422, 3),
+            plus=[(110, 40), (118, 404), (560, 172), (560, 258), (430, 20)])
+PHONE = dict(cls="dia-p", id="p", w=360, h=446, speed=150,
+             sx=108, rx=58, ry=180, cy=230, ti=12, to=20, fog=(140, 230),
+             origins=[50, 140, 230, 320, 410], rows=[50, 140, 230, 320, 410], planets=(15, 10, 12),
              bends={},
-             lx=150, le=20, br=15, bw=2.5, bh=20, bo=8, box=7, tx=6, sy=11,
-             fn=12.5, fs=8.6, fln=11.5, fo=9, fp=8.5, fl=22, fa=8.5, ft=8.5,
-             cont=None, lx2=354, la="end",
-             lasso=(26, 15), dm=5, ret=12, tb=432, pr=(9, 3.4),
-             scan=(18, 140), plus=[(30, 20), (130, 500)])
+             lx=196, le=18, lend=8, br=15, bw=2, bh=17, bo=8, box=6, tx=6, sy=11, gy=8, gg=4, hl=28,
+             fn=11.5, fs=8.2, fln=10.5, fls=8, fm=6.5, fr=6, fv=8.5, fa=7.5,
+             seg=(18, 9), dg=3.4, dy=6.5, lw=14, vc=(22, 275), pr=(9, 3.4),
+             brk=(110, 134, 226, 250), ab=(5, 4.5, 2.4),
+             ruler=(990, 230, 840), scan=(16, 176),
+             contours=[(100, 236, 86, 214, 120, 380, .7)],
+             dust=(40, 14, 176, 6, 440, 3),
+             plus=[(24, 22), (30, 428)])
 def diagram_wide():
     return _scan(WIDE)
 def diagram_phone():
@@ -272,14 +398,13 @@ const LAB = {
   "hero.second": "See the big picture",
   "lab.workEyebrow": "The big picture",
   "lab.workH2": "Clarity gives you your time back.",
-  "lab.diaAlt": "A company read as a spine of three layers, joined by one straight line. Purpose is never money, a brand is never its assets, and documents are never just the information. Between the layers two loops hang off the line: a brand built to sell, which costs time, and information that is not tied to one line of decisions, which leaves you exposed to error. The line runs on, gives the time back and makes room for beauty, and a faint line few see takes beauty back to the purpose.",
+  "lab.diaAlt": "Three steps on one straight line named clarity: purpose, which is never money; brand, which is never the assets; and documents, which are never just the information. Between the steps two weak, broken lines leave the line and fade out, each named loop: a brand built to sell, and loose intel, information that is not tied to one line of decisions. A faint line named beauty runs from documents back round to purpose, and few see it.",
   "lab.hP": "Purpose", "lab.hPs": "Never money",
-  "lab.hL1": "Built to sell", "lab.hL1s": "Money · sales · prestige", "lab.hO1": "Time lost",
+  "lab.hL1": "Built to sell", "lab.hL1s": "Money · sales · prestige",
   "lab.hB": "Brand", "lab.hBs": "Never the assets",
-  "lab.hL2": "Loose intel", "lab.hL2s": "Rework · a loose pipeline", "lab.hO2": "Exposure to error",
+  "lab.hL2": "Loose intel", "lab.hL2s": "Rework · a loose pipeline",
   "lab.hD": "Documents", "lab.hDs": "Never just the information",
-  "lab.hY": "Beauty", "lab.hYs": "Feeds the purpose",
-  "lab.hBack": "Time back", "lab.hArc": "Few see this line",
+  "lab.hClarity": "Clarity", "lab.hBeauty": "Beauty", "lab.hLoop": "Loop", "lab.hArc": "Few see this line",
   "lab.feed": "A brand built to sell puts money above the purpose. Documents carry hierarchy, sequence, taste and alignment, not just information. Off the line, both become loops. On it the time comes back, and the time makes room for beauty, which a mentality of lack keeps out of sight.",
   "lab.rowL": "Marks drawn for",
   "lab.howEyebrow": "How it works",
@@ -319,57 +444,60 @@ sub('        <p class="note">${esc(x.note)}</p>',
 # ── styles, appended last so they win at equal specificity ─────────────
 ANIM_JS = r'''
 /* ══ LAB · the big picture, in motion ══════════════════════════════════
-   A readout, as in the owner's reference. A pulse leaves Purpose and runs
-   down the spine with a scan line beside it, and each layer it passes
-   lights its callout. At Documents the time comes back, at Beauty the
-   pulse turns amber and climbs the faint line to Purpose, and the cycle
-   starts again. The two loops run at the same speed the whole time and go
-   nowhere, counting their laps. It runs while the drawing is half in view
-   and never under reduced motion: nothing is hidden at rest, so the
+   A readout, as in the owner's reference. A pulse runs down the clarity
+   line; each planet it passes flares and its leader carries a bright bar
+   to its label. At documents it turns and climbs the beauty line, which
+   fills behind it and lights its brackets, and it arrives back at the
+   purpose with a ring. The two loops never arrive: their broken lines
+   waver in place and a dot goes out along each and comes back. The ruler
+   turns a degree or so either way. It runs while the drawing is half in
+   view and never under reduced motion: nothing is hidden at rest, so the
    drawing is complete without it. */
 (function bigPicture(){
   if (reduce || !("IntersectionObserver" in window)) return;
   document.querySelectorAll(".hx").forEach(svg => {
     const q = s => svg.querySelector(s), qa = s => [...svg.querySelectorAll(s)];
     const spine = q('[data-run="spine"]'), arc = q('[data-run="arc"]');
-    const pulse = q(".hx-pulse"), scan = q(".hx-scan"), arcHot = q(".hx-arc-hot");
+    const pulse = q(".hx-pulse"), scan = q(".hx-scan"), arcHot = q(".hx-arc-hot"), ruler = q(".hx-ruler");
     if (!spine || !arc || !pulse || !scan || !arcHot) return;
-    const SPEED = +svg.dataset.speed || 160, HOLD = 1.2, REST = 1.4, BAR = 70;
+    const SPEED = +svg.dataset.speed || 170, HOLD = 1.3, REST = 1.3, BAR = 60;
     const y0 = +spine.dataset.y0;
-    const rows = qa("[data-row]").map(g => ({ g, y: +g.dataset.y, hot: g.querySelector(".hx-hot"), lit: 0 }));
-    const last = rows[rows.length - 1];
-    const loops = qa("[data-loop]").map(g => ({ path: g.querySelector(".hx-orbit"), dot: g.querySelector(".hx-ldot"),
-      lap: g.querySelector(".hx-lap"), out: g.querySelector(".hx-out"), n: 0, len: 0 }));
+    const steps = qa("[data-step]").map(g => ({ g, y: +g.dataset.y, hot: g.querySelector(".hx-hot"),
+      pl: q(`[data-pl="${g.dataset.step}"]`), lit: 0 }));
+    const brs = qa(".hx-ab").map(b => ({ b, k: +b.dataset.k }));
+    const loops = qa("[data-loop]").map((g, i) => ({ line: g.querySelector(".hx-ll"), dot: g.querySelector(".hx-ldot"), len: 0, ph: i * 1.9 }));
+    const rc = ruler ? `${ruler.dataset.cx} ${ruler.dataset.cy}` : "";
     let LS = 0, LA = 0, raf = 0, on = false, t0 = 0, c0 = 0;
     const fired = new Set();
     const has = c => svg.classList.contains(c);
     const put = (el, path, d) => { const p = path.getPointAtLength(d);
       el.setAttribute("transform", `translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})`); return p; };
-    const pad = n => String(n % 100).padStart(2, "0");
-    function fire(r, amber, now){
-      r.g.classList.add("lit"); r.lit = now;
-      if (!r.hot || !r.hot.animate) return;
-      const L = r.hot.getTotalLength();
-      r.hot.classList.toggle("amb", amber);
-      r.hot.style.strokeDasharray = `${BAR} ${L + BAR}`;
-      r.hot.style.strokeDashoffset = BAR;
-      r.hot.animate([{ strokeDashoffset: BAR }, { strokeDashoffset: -L }],
-        { duration: 700 + L * 1.4, easing: "cubic-bezier(.3,.55,.25,1)" });
+    function fire(s, now){
+      fired.add(s); s.g.classList.add("lit"); if (s.pl) s.pl.classList.add("lit"); s.lit = now;
+      if (!s.hot || !s.hot.animate) return;
+      const L = s.hot.getTotalLength();
+      s.hot.style.strokeDasharray = `${BAR} ${L + BAR}`;
+      s.hot.style.strokeDashoffset = BAR;
+      s.hot.animate([{ strokeDashoffset: BAR }, { strokeDashoffset: -L }],
+        { duration: 700 + L * 1.3, easing: "cubic-bezier(.3,.55,.25,1)" });
     }
+    function unlit(s){ s.g.classList.remove("lit"); if (s.pl) s.pl.classList.remove("lit"); s.lit = 0; }
     function clearCycle(){
       svg.classList.remove("going", "scanning", "beauty", "arrived");
       fired.clear(); arcHot.style.strokeDashoffset = LA;
+      brs.forEach(x => x.b.classList.remove("on"));
     }
     function stop(){
       on = false; cancelAnimationFrame(raf); clearCycle();
-      rows.forEach(r => { r.g.classList.remove("lit"); r.lit = 0; });
-      loops.forEach(l => { l.n = 0; if (l.lap) l.lap.textContent = "LAP 00"; });
+      steps.forEach(unlit);
+      loops.forEach(l => { l.line.style.strokeDashoffset = ""; l.dot.style.opacity = ""; l.dot.removeAttribute("transform"); });
+      if (ruler) ruler.removeAttribute("transform");
       svg.classList.remove("live");
     }
     function start(){
       LS = spine.getTotalLength(); LA = arc.getTotalLength();
       arcHot.style.strokeDasharray = `${LA} ${LA}`; arcHot.style.strokeDashoffset = LA;
-      loops.forEach(l => { l.len = l.path.getTotalLength(); l.n = 0; });
+      loops.forEach(l => { l.len = l.line.getTotalLength(); });
       on = true; t0 = c0 = performance.now(); svg.classList.add("live");
       raf = requestAnimationFrame(frame);
     }
@@ -377,33 +505,39 @@ ANIM_JS = r'''
       if (!on) return;
       const t = (now - t0) / 1000;
       for (const l of loops) {
-        const d = t * SPEED; put(l.dot, l.path, d % l.len);
-        const n = Math.floor(d / l.len);
-        if (n !== l.n) {
-          l.n = n; if (l.lap) l.lap.textContent = "LAP " + pad(n);
-          if (l.out && l.out.animate) l.out.animate([{ fillOpacity: 1 }, { fillOpacity: .55 }], { duration: 650, easing: "ease-out" });
-        }
+        l.line.style.strokeDashoffset = (Math.sin(t * 2.2 + l.ph) * 14).toFixed(1);
+        const u = (1 - Math.cos(t * 1.5 + l.ph)) / 2;
+        put(l.dot, l.line, u * l.len * .55);
+        l.dot.style.opacity = (.95 - u * .8).toFixed(2);
       }
+      if (ruler) ruler.setAttribute("transform", `rotate(${(Math.sin(t * .38) * 1.4).toFixed(3)} ${rc})`);
       const c = (now - c0) / 1000 * SPEED;
       if (c < LS) {
         if (!has("going")) svg.classList.add("going", "scanning");
         const p = put(pulse, spine, c);
         scan.setAttribute("transform", `translate(0 ${p.y.toFixed(1)})`);
-        for (const r of rows) if (r !== last && !fired.has(r) && r.y - y0 <= c + .5) { fired.add(r); fire(r, false, now); }
+        for (const s of steps) if (!fired.has(s) && s.y - y0 <= c + .5) fire(s, now);
       } else if (c < LS + LA) {
-        if (!has("beauty")) { svg.classList.add("beauty"); svg.classList.remove("scanning"); fired.add(last); fire(last, true, now); }
-        put(pulse, arc, c - LS);
-        arcHot.style.strokeDashoffset = (LA - (c - LS)).toFixed(1);
+        if (!has("beauty")) {
+          svg.classList.add("beauty"); svg.classList.remove("scanning");
+          for (const s of steps) if (!fired.has(s)) fire(s, now);
+        }
+        const a = c - LS;
+        put(pulse, arc, a);
+        arcHot.style.strokeDashoffset = (LA - a).toFixed(1);
+        for (const x of brs) if (a / LA >= x.k) x.b.classList.add("on");
       } else if (!has("arrived")) {
         svg.classList.add("arrived"); svg.classList.remove("going");
         arcHot.style.strokeDashoffset = 0;
-        fire(rows[0], true, now);
+        brs.forEach(x => x.b.classList.add("on"));
+        fire(steps[0], now);
       } else if (c > LS + LA + SPEED * (HOLD + REST)) {
         clearCycle(); c0 = now;
       } else if (c > LS + LA + SPEED * HOLD && has("beauty")) {
         svg.classList.remove("beauty", "arrived");
+        brs.forEach(x => x.b.classList.remove("on"));
       }
-      for (const r of rows) if (r.lit && now - r.lit > 1300) { r.g.classList.remove("lit"); r.lit = 0; }
+      for (const s of steps) if (s.lit && now - s.lit > 1400) unlit(s);
       raf = requestAnimationFrame(frame);
     }
     new IntersectionObserver(es => es.forEach(e => {
