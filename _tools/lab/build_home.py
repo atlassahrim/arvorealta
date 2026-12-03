@@ -81,18 +81,32 @@ sub('''<div class="langs" id="langs" role="group" aria-label="Language"></div>
 #    It stays on the live page's left column rather than the sketch's
 #    centre: centred, the stack lands on the man's white shirt, which is
 #    the one bright object in the photograph.
-between('    <p class="eyebrow" data-t="hero.eyebrow">', '  </div>\n</section>\n\n<!-- ACT III ─', '''    <p class="eyebrow lx-eb" data-t="lab.heroEyebrow">Identity systems</p>
-    <h1><span class="ln"><span data-t="lab.h1">Health is looks.</span></span></h1>
-    <p class="sub" data-t="lab.heroSub">Competence shows in your signature documents.<br>Have a higher standard today.</p>
-    <form class="lx-url" id="heroUrl" novalidate>
+#    The field is the one action, written once and used twice: here and at
+#    the close. A visible label sits above it, because a placeholder is not
+#    a label, and the button says what it does in the bar's own words.
+def url_form(fid):
+    return f'''<form class="lx-url" id="{fid}" novalidate>
+      <label class="lx-lbl" for="{fid}In" data-t="lab.urlLbl">Your website</label>
       <div class="lx-pill">
-        <input type="url" id="heroUrlIn" name="url" inputmode="url" autocomplete="url"
-               placeholder="Your URL" aria-labelledby="heroUrlCap" spellcheck="false">
-        <button type="submit" aria-label="Get a free assessment"><span aria-hidden="true">&rarr;</span></button>
+        <input type="url" id="{fid}In" name="url" inputmode="url" autocomplete="url"
+               placeholder="yourcompany.com" spellcheck="false">
+        <button type="submit" data-t="cta">Free assessment</button>
       </div>
-      <p class="lx-cap" id="heroUrlCap" data-t="lab.urlCap">Free assessment</p>
-    </form>
+    </form>'''
+between('    <p class="eyebrow" data-t="hero.eyebrow">', '  </div>\n</section>\n\n<!-- ACT III ─', '''    <p class="eyebrow lx-eb" data-t="lab.heroEyebrow">Identity systems</p>
+    <h1><span class="ln"><span data-t="lab.h1">Health shows.</span></span></h1>
+    <p class="sub" data-t="lab.heroSub">Competence shows in your signature documents.<br>Have a higher standard today.</p>
+    ''' + url_form("heroUrl") + '''
 ''')
+# the hero's ten-second loop is 3 MB; the photograph is the floor and paints
+# first, and the loop is asked for only once the page has loaded and gone idle.
+# A reader on Save-Data or a 2G or 3G connection never gets it: the photograph
+# is the whole hero for them
+sub('<video id="herov" muted playsinline loop preload="metadata"', '<video id="herov" muted playsinline loop preload="none"')
+sub('mountVideo($("#herov"));', '''{ const later = f => "requestIdleCallback" in window ? requestIdleCallback(f, { timeout: 2500 }) : setTimeout(f, 800);
+  const nc = navigator.connection, slow = nc && (nc.saveData || /(^|-)2g|3g/.test(nc.effectiveType || ""));
+  const go = () => { if (slow) { const v = $("#herov"); if (v) v.remove(); return; } later(() => mountVideo($("#herov"))); };
+  if (document.readyState === "complete") go(); else addEventListener("load", go, { once: true }); }''')
 
 # ── fold II, new: the work, right under the hero ───────────────────────
 # ── the owner's framework, as a readout (3 December, his third pass) ────
@@ -348,26 +362,26 @@ def _scan(g):
     o.append('</svg>')
     return "".join(o)
 
-#   The full drawing takes the fold: about 1.26 wide to 1 tall, which is the
+#   The full drawing takes the fold: about 1.31 wide to 1 tall, which is the
 #   shape of the space the fold leaves it beside its text at 1440 x 900, and
 #   its orbits run on past the top and bottom (ext) to meet a taller screen.
-FULL = dict(cls="dia-f", id="f", w=1030, h=720, vx=120, par="xMaxYMid meet", ext=90, speed=230,
+FULL = dict(cls="dia-f", id="f", w=1064, h=720, vx=120, par="xMaxYMid meet", ext=90, speed=230,
             orb=(600, 360, 420), beauty=(1230, 360, 620), ct=42, tspan=230, bt=28,
             origins=[130, 245, 360, 475, 590], rows=[86, 245, 396, 475, 636],
             planet=15, ro=7, pb=14,
             bends={"01": 690, "02": 648, "03": 684},
             lxs=(820, 740, 780), lle=392, llx=404, drift=("11s", "13s", "9.5s"),
             le=26, br=22, bw=2.8, bh=22, bo=11, box=9, tx=9, sy=14, gy=11, gg=5.5, hl=48,
-            fn=17, fs=12, fln=10.5, fm=8.5, fr=7.5, fc=9, fa=8.5,
+            fn=17, fs=14.4, fln=12.6, fm=10.2, fr=9, fc=10.8, fa=10.2,
             seg=(15, 33), dg=4.5, dy=9, lw=26, pr=(14, 5), tstep=1.8, tsk=5, rd=10,
             dashes=(34, 5), scan=(150, 700))
-PHONE = dict(cls="dia-p", id="p", w=360, h=446, speed=150,
+PHONE = dict(cls="dia-p", id="p", w=384, h=446, speed=150,
              orb=(430, 230, 360), beauty=(700, 230, 545), ct=28, tspan=210, bt=20,
              origins=[50, 140, 230, 320, 410], rows=[50, 140, 230, 320, 410],
              planet=9.5, ro=4.5, pb=9, bends={},
              lxs=(228, 206, 214), lle=150, llx=196, drift=("11s", "13s", "9.5s"),
              le=18, br=15, bw=2, bh=17, bo=8, box=6, tx=6, sy=11, gy=8, gg=4, hl=28,
-             fn=11.5, fs=7, fln=7, fm=6.5, fr=6, fc=6, fa=6,
+             fn=11.5, fs=8.4, fln=8.4, fm=7.8, fr=7.2, fc=7.2, fa=7.2,
              seg=(6, 14), dg=3.4, dy=6.5, lw=14, pr=(9, 3.4), tstep=1.5, tsk=3.5, rd=7,
              dashes=(12, 5), scan=(16, 176))
 def diagram_full():
@@ -390,11 +404,8 @@ WORK = '''
      takes the whole fold, the text to its right, on three depths -->
 <section class="work" id="work" data-tone="dark" aria-labelledby="workH2">
   ''' + _sky() + '''
-  <div class="wrap lx-head lw-head">
-    <p class="eyebrow lx-eb rv" data-t="lab.workEyebrow">How does it work</p>
-    <h2 class="rv" id="workH2" data-t="lab.workH2">Clarity first.</h2>
-  </div>
   <div class="wrap lw-body">
+    <h2 class="lw-h rv" id="workH2" data-t="lab.workH2">Clarity first.</h2>
     <p class="sr" data-t="lab.diaAlt">Purpose, brand and documents, three planets on one orbit, the clarity line.</p>
     <div class="lw-dia">''' + diagram_full() + diagram_phone() + '''</div>
     <div class="lw-say">
@@ -413,19 +424,14 @@ sub("\n<!-- ACT III ─", WORK + "\n<!-- ACT III ─")
 OPEN = '''<section class="open lx-open" id="open" data-tone="light" aria-labelledby="openH2">
   <div class="wrap">
     <div class="lx-head">
-      <p class="eyebrow lx-eb rv" data-t="lab.openEyebrow">Open now</p>
+      <p class="eyebrow lx-eb rv"><span class="lx-dot" aria-hidden="true"></span><span data-t="lab.openEyebrow">Open now</span></p>
       <h2 class="rv" id="openH2" data-t="lab.openH2">Tenders on our radar today.</h2>
     </div>
     <div class="lx-cards">
       <article class="lx-card lx-side lx-shut rv" id="openPast"></article>
 
       <article class="tender lx-card lx-main rv">
-        <p class="lx-tag"><span class="lx-dot" aria-hidden="true"></span><span data-t="lab.tag">Open tender</span></p>
         <p class="tt" data-t="open.title">Waste bins, four-year framework</p>
-        <p class="quote">
-          <b data-t="open.official">Named in the competition documents as</b>
-          <span lang="nn">Rammeavtale for fire år på kjøp av avfallsdunkar</span>
-        </p>
         <p class="body" data-t="open.buyer">Søre Sunnmøre Reinhaldsverk IKS, Norway.</p>
         <div class="clock" id="clock">
           <p class="state" id="clockState">&nbsp;</p>
@@ -447,15 +453,24 @@ OPEN = '''<section class="open lx-open" id="open" data-tone="light" aria-labelle
         <div class="files" id="openFiles" data-render="files"></div>
       </article>
 
+      <!-- the next tender: the card is the sign-up, the radar its decoration -->
       <article class="lx-card lx-side lx-next rv" aria-labelledby="nextT">
-        <p class="lx-tag" id="nextT" data-t="lab.nextTag">Next</p>
         <div class="lx-radar" aria-hidden="true"><i></i></div>
-        <p class="lx-q" data-t="lab.nextP">On the radar</p>
+        <p class="lx-tag" data-t="lab.nextTag">Next</p>
+        <p class="tt" id="nextT" data-t="lab.nextH">Tell me when the next one opens.</p>
+        <form class="lx-alert" id="alertForm" novalidate>
+          <label class="lx-lbl" for="alertEm" data-t="lab.alertLbl">Your email</label>
+          <div class="lx-mini">
+            <input type="email" id="alertEm" name="email" autocomplete="email" inputmode="email" placeholder="you@firm.com" aria-describedby="alertErr">
+            <button type="submit" data-t="lab.alertBtn">Notify me</button>
+          </div>
+          <p class="lx-err" id="alertErr" role="alert" hidden></p>
+        </form>
       </article>
     </div>
     <div class="lx-cta rv">
       <button class="act act-grad" data-cta="page" data-t="lab.bidCta">Free bid review</button>
-      <p class="draft" data-t="lab.bidNote">No records kept.<br>Reply within 24h.</p>
+      <p class="draft" data-t="lab.bidNote">Reply within 24h.</p>
     </div>
   </div>
 </section>
@@ -465,8 +480,7 @@ between('<section class="open" id="open" data-tone="light">', '\n<!-- ACT III-b'
 between('<!-- ACT III-b', '<!-- ACT V ─', '')
 
 # ── IV · the tiers: the owner's heading, three tiers and nothing under them
-sub('<p class="eyebrow rv" data-t="ladder.eyebrow">What it costs</p>',
-    '<p class="eyebrow lx-eb rv" data-t="ladder.eyebrow">Tiers</p>')
+cut(r'^    <p class="eyebrow rv" data-t="ladder.eyebrow">What it costs</p>\n')
 cut(r'^    <p class="lede rv" data-t="ladder.lede">.*\n')
 sub('''    <div class="cmp">
       <div class="freeline rv">
@@ -474,7 +488,13 @@ sub('''    <div class="cmp">
         <button class="act act-grad" data-cta data-t="cta">Get your page scored</button>
       </div>
     </div>
-''', '')
+''', '''    <p class="lx-tierfree rv"><button class="act act-grad" data-cta="url" data-t="cta">Free assessment</button></p>
+''')
+# the ladder: each rung after the first carries the arrow that says what
+# walks up into it, drawn in the gutter from the price below to its own
+sub(r'''        <p class="pr">${esc(x.price).replace("€","<span class=\"cur\">€</span>")}</p>''',
+    r'''        <p class="pr">${esc(x.price).replace("€","<span class=\"cur\">€</span>")}${i ? `<span class="lx-cr" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,100 H92 V0 H100"/></svg><em><b>${esc(t.ladder.tiers[i - 1].price)}</b><i>${esc(LAB["lab.credited"])}</i></em></span>` : ""}</p>''')
+sub('  put("#rungs", t.ladder.tiers.map(x => `', '  put("#rungs", t.ladder.tiers.map((x, i) => `')
 
 # ── V · the close: questions, then the footer ──────────────────────────
 sub('<section class="close" id="start" data-tone="light">',
@@ -486,16 +506,16 @@ FAQ = [
     ("What does the free bid review cover?",
      "One page from a tender, read against the criteria it is scored on, with the points located and a note on what the next bid should carry.", False),
     ("What happens to what I send?",
-     "It is read for your review and for nothing else. No records are kept.", True),
+     "It is read for your review and for nothing else.", True),
     ("How fast is the reply?",
      "Within 24 hours of receiving it.", True),
     ("What does the next level cost?",
      "Three tiers: €600, €2,400 and €8,000. Each one is credited in full into the one above it, and you pay once you have approved the final files.", False),
 ]
 CLOSE = '''    <div class="lx-mid">
-      <div class="lx-head">
-        <p class="eyebrow lx-eb rv" data-t="lab.closeEyebrow">It&rsquo;s on</p>
+      <div class="lx-act">
         <h2 class="rv" id="closeH2" data-t="lab.closeH2">Find the next level<br>with zero risk.</h2>
+        <div class="rv">''' + url_form("closeUrl") + '''</div>
       </div>
       <div class="lx-faq rv">
 ''' + "".join(f'''        <details name="faq"><summary data-t="lab.q{i}">{q}</summary><p{' class="draft"' if d else ''} data-t="lab.a{i}">{a}</p></details>
@@ -511,10 +531,14 @@ sub('''    <div id="dlgBody">
       <div id="urlBox" hidden style="margin-bottom:18px">
         <label for="url" data-t="lab.aUrl">Your website</label>
         <input type="url" id="url" name="url" autocomplete="url" inputmode="url" spellcheck="false" placeholder="yourcompany.com">
-        <p class="hint" data-t="lab.aUrlHint">The address people find you at.</p>
+        <p class="hint" id="urlHint" data-t="lab.aUrlHint">The address people find you at.</p>
       </div>
       <div style="margin-bottom:18px">''')
 sub('<p class="hint" data-t="form.emailHint">', '<p class="hint" id="emHint" data-t="form.emailHint">')
+sub('''      <div style="margin-bottom:18px">
+        <label for="em" data-t="form.email">''', '''      <div id="emBox" style="margin-bottom:18px">
+        <label for="em" data-t="form.email">''')
+sub('<p class="hint" data-t="form.fileHint">', '<p class="hint" id="flHint" data-t="form.fileHint">')
 sub('''      <div>
         <label data-t="form.file">The page</label>''', '''      <div id="fileBox">
         <label data-t="form.file">The page</label>''')
@@ -537,10 +561,9 @@ const LAB = {
   "lab.r0": "Identity", "lab.rWork": "How", "lab.rOpen": "Tenders", "lab.rTiers": "Tiers", "lab.rStart": "Questions",
   "cta": "Free assessment",
   "lab.heroEyebrow": "Identity systems",
-  "lab.h1": "Health is looks.",
+  "lab.h1": "Health shows.",
   "lab.heroSub": "Competence shows in your signature documents.<br>Have a higher standard today.",
-  "lab.urlCap": "Free assessment",
-  "lab.workEyebrow": "How does it work",
+  "lab.urlLbl": "Your website",
   "lab.workH2": "Clarity first.",
   "lab.diaAlt": "Three planets on one orbit named the clarity line: purpose, which is never money; brand, which is never the assets; and documents, which are never just the information. Inside it runs a second orbit, the beauty line, drawn as a round ruler, and every step crosses it on the way to its name; few see this line. Between the steps two weak, broken lines leave the clarity line and die before they reach the beauty line, each named loop: building to sell first can break this link, and having loose intel can break this link.",
   "lab.hP": "Purpose", "lab.hPs": "Never money",
@@ -550,15 +573,18 @@ const LAB = {
   "lab.hD": "Documents", "lab.hDs": "Never just the information",
   "lab.hClarity": "Clarity line", "lab.hBeauty": "Beauty line", "lab.hLoop": "Loop", "lab.hArc": "Few see this line",
   "lab.feed1": "A brand built to sell puts money above the purpose. Documents carry hierarchy, sequence, taste and alignment, not just information.",
-  "lab.feed2": "Off the line, both become loops. On it the time comes back, and the time makes room for beauty, which a mentality of lack keeps out of sight.",
+  "lab.feed2": "Step off the line and time is lost in loops. Stay on it and the time comes back, with room for beauty. A mentality of lack never sees that part.",
   "lab.openEyebrow": "Open now",
   "lab.openH2": "Tenders on our radar today.",
-  "lab.tag": "Open tender", "lab.nextTag": "Next", "lab.nextP": "On the radar",
+  "lab.nextTag": "Next", "lab.nextH": "Tell me when the next one opens.",
+  "lab.alertLbl": "Your email", "lab.alertBtn": "Notify me",
+  "lab.alertBad": "Add an email address, so there is somewhere to send it.",
+  "lab.alertDone": "Noted. You hear from us when the next one opens.",
+  "lab.alertFail": "That did not go through. Try again, or write to atlas@arvorealta.com.",
   "lab.bidCta": "Free bid review",
-  "lab.bidNote": "No records kept.<br> Reply within 24h.",
-  "ladder.eyebrow": "Tiers",
-  "ladder.h2": "Our systems in<br>different levels.",
-  "lab.closeEyebrow": "It’s on",
+  "lab.bidNote": "Reply within 24h.",
+  "ladder.h2": "Our systems at<br>different levels.",
+  "lab.credited": "credited",
   "lab.closeH2": "Find the next level<br>with zero risk.",
 ''' + FAQ_JS + r'''
   "lab.aTitle": "Free assessment",
@@ -595,6 +621,10 @@ between('  put("#openPast", `<p class="lbl">', "\n\n  /* the bar's track widths"
       <p class="lx-buyer">${esc(buyer)}</p>
       <a class="lx-link" href="${d.notice}" target="_blank" rel="noopener">${esc(t.open.notice)}</a>
     </div>`; })());''')
+# the notice link carries the tender's official title, quoted in its own
+# language, which used to be a block of its own on the card
+sub('''       <b>${esc(t.open.notice)}</b><i>${esc(t.open.noticeMeta)}</i></a>`);''',
+    '''       <b>${esc(t.open.notice)}</b><q lang="nn">Rammeavtale for fire år på kjøp av avfallsdunkar</q><i>${esc(t.open.noticeMeta)}</i></a>`);''')
 # the weights fold is gone, so nothing renders its bar or binds it
 between("  /* the bar's track widths come from the data", '\n  put("#rungs"', '')
 sub("  bindSegs();\n  markReveals();", "  markReveals();")
@@ -632,8 +662,26 @@ function openDlg(mode, url){
     if (el) el.focus(); });
 }
 $$("[data-cta]").forEach(b => b.addEventListener("click", () => openDlg(b.dataset.cta)));
-const heroUrl = $("#heroUrl");
-if (heroUrl) heroUrl.addEventListener("submit", e => { e.preventDefault(); openDlg("url", $("#heroUrlIn").value.trim()); });''')
+$$(".lx-url").forEach(f => f.addEventListener("submit", e => { e.preventDefault();
+  openDlg("url", f.querySelector("input").value.trim()); }));''')
+sub('''function fail(msg){ errEl.textContent = msg; errEl.hidden = false; }
+function clearErr(){ errEl.hidden = true; errEl.textContent = ""; }''', r'''/* LAB: the error sits under the field it is about. That field is marked
+   invalid, points at the message, and takes the focus */
+function fail(msg){
+  const t = T().form, L = (k) => LAB[k];
+  const at = [[L("lab.errUrl"), "url", "urlBox", "urlHint"],
+              [t.errEmail, "em", "emBox", "emHint"], [t.errEmailBad, "em", "emBox", "emHint"], [L("lab.errEmail"), "em", "emBox", "emHint"],
+              [t.errFile, "flBtn", "fileBox", "flHint"], [t.errType, "flBtn", "fileBox", "flHint"], [t.errSize, "flBtn", "fileBox", "flHint"]]
+             .find(r => r[0] === msg);
+  errEl.textContent = msg; errEl.hidden = false;
+  if (at) { const f = $("#" + at[1]), box = $("#" + at[2]);
+    if (box) box.appendChild(errEl);
+    if (f) { f.setAttribute("aria-invalid", "true"); f.setAttribute("aria-describedby", at[3] + " dlgErr"); f.focus(); } }
+  else { const b = $("#dlgBody"); if (b && !b.contains(errEl)) b.appendChild(errEl); }
+}
+function clearErr(){ errEl.hidden = true; errEl.textContent = "";
+  ["url", "em", "flBtn"].forEach(id => { const f = $("#" + id); if (f) { f.removeAttribute("aria-invalid");
+    const h = { url: "urlHint", em: "emHint", flBtn: "flHint" }[id]; f.setAttribute("aria-describedby", h); } }); }''')
 sub("""function validate(){
   const t = T().form;""", r"""function validate(){
   const t = T().form;
@@ -750,6 +798,31 @@ ANIM_JS = r'''
       if (e.intersectionRatio >= .5 && !on) start();
       else if (!e.isIntersecting && on) stop();
     }), { threshold: [0, .5] }).observe(svg);
+  });
+})();
+/* ══ LAB · the next tender, by email ═══════════════════════════════════
+   The empty card is the sign-up. One field, the same endpoint as the
+   dialog, marked so it can be told apart from a review. The error sits
+   under the field and the field is marked invalid. */
+(function alerts(){
+  const f = $("#alertForm"), em = $("#alertEm"), err = $("#alertErr");
+  if (!f || !em || !err) return;
+  const say = m => { err.textContent = m; err.hidden = !m; if (m) em.setAttribute("aria-invalid", "true"); else em.removeAttribute("aria-invalid"); };
+  em.addEventListener("input", () => { if (!err.hidden) say(""); });
+  f.addEventListener("submit", async e => {
+    e.preventDefault();
+    const v = em.value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) { say(LAB["lab.alertBad"]); em.focus(); return; }
+    say("");
+    const btn = f.querySelector("button"); btn.disabled = true;
+    try {
+      const fd = new FormData();
+      fd.append("email", v); fd.append("kind", "tender alert");
+      fd.append("page", location.href); fd.append("language", LANG);
+      const res = await fetch(INTAKE, { method: "POST", body: fd, headers: { Accept: "application/json" } });
+      if (!res.ok) throw new Error("http " + res.status);
+      f.innerHTML = `<p class="lx-done" role="status">${esc(LAB["lab.alertDone"])}</p>`;
+    } catch (x) { say(LAB["lab.alertFail"]); btn.disabled = false; }
   });
 })();
 /* ══ LAB · fold II on three depths ═══════════════════════════════════════

@@ -230,7 +230,7 @@ alone.** Checked against every published page's own tag:
 | `home/` | `noindex, follow` | a stub redirecting `/home/` to `/` |
 | `proposta-motorhome/` | `noindex` | a Portuguese offer page, its own prices |
 | `templates/` | `noindex` | belt and braces: it is also swept by `pages.yml` |
-| `lab/home/` | `noindex, nofollow` | the homepage sandbox of 2 December, rebuilt to the owner's sketches on 3 December, built by `_tools/lab/build_home.py` |
+| `lab/home/` | `noindex, nofollow` | the homepage sandbox of 2 December, rebuilt to the owner's sketches and then to the design assessment on 3 December, built by `_tools/lab/build_home.py` |
 
 `reference/` is the near-copy, so without the label it would be a second
 `index.html` bidding against the first for the same terms.
@@ -3817,6 +3817,121 @@ languages; nothing under the rail; no sideways scroll down to 320; the rail
 lands on all five with the snap back on `y mandatory`; 15 of 15 reveals;
 both dialog modes validate and post the right fields; one FAQ answer open
 keeps the close at one screen at 1280 × 720; no page errors.
+
+### `lab/home/` after the design assessment (3 December)
+
+**The owner asked for the sketch build assessed with every design skill,
+then said do it all.** `taste-skill`, `ui-ux-pro-max`, `design-critique`,
+`accessibility-review` and `ux-copy` were run against it, and every item on
+the list they produced is built. The section above says what the sketches
+asked for. **Where the two disagree, this one holds.**
+
+Fold by fold:
+
+1. **Hero.**
+   - **The headline is `Health shows.`**, a session's line, in place of
+     the owner's `Health is looks.`. It waits for his word; restoring his
+     is one string, `lab.h1`.
+   - **The field has a visible label above it**, `Your website`, and no
+     caption under it. The placeholder was the only label before, and it
+     vanishes once a reader types.
+   - **On a phone the headline is larger** (55px at 390) and the stack
+     sits on the floor of the frame rather than in its middle.
+   - **The video waits for the page.** It is `preload="none"` and mounts
+     only after `load` and an idle callback, so the page weighs **427 KB
+     when it loads, against 3.6 MB**. The 3.1 MB loop follows. On
+     Save-Data or a 2G or 3G connection it is never asked for, and the
+     photograph is the hero.
+2. **How it works.** `Clarity first.` sits over the text column on the
+   right, not over the drawing, and the eyebrow is gone. The second
+   paragraph is plain: `Step off the line and time is lost in loops. Stay
+   on it and the time comes back, with room for beauty. A mentality of
+   lack never sees that part.` The drawing's labels are about 20 per cent
+   larger in both geometries.
+3. **Tenders.**
+   - The `Open tender` tag and its dot are gone from the main card.
+   - The Norwegian title moved into the notice link, as its quoted second
+     line.
+   - **The empty card is a sign-up**: `Tell me when the next one opens.`,
+     an email field and `Notify me`, posted to Basin with `kind=tender
+     alert`. **That is a new draw on the 50 a month, and a promise**:
+     someone has to write to every address when the next tender opens.
+   - **`No records kept.` is off the page**, because Basin keeps every
+     submission for 30 days. `Reply within 24h.` stays, marked as a draft.
+   - The `Closed` stamp is `#7A3D38` at full strength, 6.2:1 on its card.
+4. **Tiers, as a ladder.** **This crosses the owner's 15 November
+   decision** that the tiers stand as level columns. From 980px up each
+   column steps up from the one before by half the headline's height, so
+   €8,000 sits highest, and a thin amber arrow runs from each price to the
+   next with the credit on it: `€600 credited`, `€2,400 credited`. Below
+   1180px the word drops and the figure stays; below 980px the tiers stack
+   and the arrows go. Restoring the columns is deleting the `--step`
+   translations and `.lx-cr`.
+   - The headline reads `Our systems at different levels.`
+   - The quiet lines are bone at 72 and 74 per cent, **8.5:1 and 8.9:1** on
+     ink-2. The eyebrow is gone, and one `Free assessment` sits under the
+     row in place of the free-step line.
+5. **Close.** The `It's on` eyebrow is gone. **The URL field is back under
+   the headline**, so the page ends on the action it opens on, and the
+   questions stand beside it from 980px up. The third answer no longer
+   promises that nothing is kept.
+
+Across the page:
+
+- **Two eyebrows, not five**: `Identity systems` on the hero and `Open now`
+  on the tenders.
+- **Headings on folds three to five are left-aligned**, against the
+  sketch's centred ones, because a centred head over left-aligned cards
+  reads as two systems.
+- **No label under 11px.** The rail, the chips, the bar's action, the
+  clock's units, the timeline labels, the footer and the dialog's labels
+  all came up from 9.5 or 10.
+- **Eight sizes, spent by role**, from fifteen: 11 labels, 13 small, 15
+  body, 20 lead, 24 card titles, 34 figures, 52 headings, 96 display, at
+  1440. They are appended last in `home.css`, because the live page's
+  ladder steps its own sizes down at 920px tall and would otherwise win.
+- **One pulsing dot**, the eyebrow's. The dots on the gradient buttons are
+  off.
+- **Each form error sits under its own field**, with `aria-invalid` and
+  `aria-describedby` on the field and focus moved to it. An error with no
+  field falls back to the foot of the dialog. The tender alert does the
+  same.
+- **Language chips and footer links are 24px targets** on a phone.
+- **The rail's clearance is one token, `--railc:196px`**, the room its
+  widest label needs, used by every block that has to stop short of it.
+
+**New and changed copy is English in all three languages**, as before,
+until he approves it.
+
+**One fault worth keeping, because it recurs: a pill field in an auto grid
+track takes the input's intrinsic width.** On a phone the hero's pill ran
+past the screen and pushed the standfirst with it, while `scrollWidth`
+reported no sideways scroll, because the hero clips. `grid-template-columns:
+minmax(0,1fr)` on the form and `width:0` on the input fix it. The close's
+copy also needed its wrapper stretched, or it shrank to the button.
+
+**Not done:** the bar is transparent on phones on all three live pages, so
+text scrolls under it. That is the site's chrome rather than this lab's.
+
+Verified:
+
+- five folds at exactly one screen at 1920 × 1080, 1440 × 900, 1366 × 768,
+  1280 × 800, 1280 × 720, 1180 × 720 and 1024 × 768 in three languages,
+  the rail clear, no page errors;
+- no sideways scroll at 390 and 320, the bar's action keeps its gutter, the
+  chips are 24px;
+- the assessment dialog marks an empty address, an empty email and a bad
+  email on their own fields and focuses each; a full form posts `url`,
+  `email` and `kind=assessment`; the bid review marks the email, then the
+  file;
+- the alert marks an empty email, posts `kind=tender alert` and shows its
+  thanks;
+- with any one answer open, the close is one screen at 1280 × 720,
+  1180 × 720 and 1024 × 768;
+- under reduced motion there is no video and no snap, and every reveal
+  shows.
+
+**The video still cannot play in this container.** Check a real browser.
 
 ## The tender set, promoted on 19 November (it was the annex lab)
 
