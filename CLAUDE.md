@@ -72,6 +72,101 @@ grounds, one-screen folds locked by scroll snap from 980px up, its bar and
 actions, and the paper loop with the signature at the close. See *The site
 on one interface* below.
 
+## The core design reference: explee.com (4 December)
+
+**At the owner's word, explee.com's homepage is the core reference for
+website design.** He sent a screenshot of it, now stored as
+`_references/explee-home-1.jpg` (580 × 2576, taken 4 December 2026).
+What it carries, fold by fold, is in `_references/explee.md`.
+- **Off the site, not off GitHub.** The folder is behind the underscore,
+  so it never reaches the website, but like everything else here it can
+  be read on GitHub.
+- **The smallest text is a best reading.** The screenshot is small.
+
+**What a core reference means here.** When a design choice is open, look
+at this page first. That covers structure, length, what a fold holds and
+how the offer is stated. Two things outrank it:
+- **The owner.**
+- **This file's rules on proof.** Explee carries a wall of named
+  customers. A page that has no customers to name does not imitate one.
+
+It outranks any skill's defaults.
+
+**What the page does, in eight moves:**
+
+1. **One promise with a number, a time and a price:** `Get 1 to 3 hot
+   leads in 24 hours free`. The quantity is set in the page's one accent
+   colour.
+2. **The action is the product starting.** It is one field, `Paste your
+   website`, with an arrow inside it. There is no form and no dialog
+   before the work begins. A line under the field, `I don't have a
+   website`, catches the reader the field doesn't fit.
+3. **Two pills in the hero say what is not needed**: `No SDRs or email
+   infra needed` and `$30 in free credits`. The objections are answered
+   before the reader raises them.
+4. **Proof is numbers with a name on them.** Four customer cards each
+   carry a photo, a name, a company, one quote and two figures, such as
+   `409 hot leads` and `$2.62 cost/lead`. A wall of more quotes follows.
+5. **The work is shown, not described.** `We run the entire pipeline` is
+   six rows. Each row is a short verb phrase on the left and a fragment
+   of the real interface on the right: the website it read, the
+   segments it scored, the people it found, the email it wrote, the
+   reply that booked a meeting, and the campaigns it scaled.
+6. **Three differentiators, each one a figure**: `80M+ decision makers`,
+   `97% inbox rate`, `From $1 per warm lead`.
+7. **The price is a calculator.** A slider set at $30 drives four
+   outputs: emails, warm leads, meetings and cost per lead, under `Pay as
+   you go with no subscription`.
+8. **The end is plain.**
+   - Eight questions, each one an objection, such as `Why do you need my
+     card?` and `Will they land in spam?`.
+   - `You've heard it all before` over the same action.
+   - A footer that works as a letterhead: company number, VAT number and
+     street address.
+
+**The look is part of the method:**
+- **Layout:** one centred column, about 60 per cent of the frame, on a
+  warm off-white.
+- **Cards:** white, with a hairline, a soft shadow and corners of about
+  12px.
+- **Type:** one sans at a few sizes, black for headings and grey for
+  everything secondary.
+- **Colour:** one accent, a green, spent on the headline's number, the
+  slider and the chat button.
+- **Buttons:** black pills.
+- **Decoration:** one only, faint dotted lines radiating from the hero.
+  They are grey with a few green dots, far quieter than the lab's sky,
+  and nothing on them is seen moving.
+- **Rhythm:** every section is a centred heading over one block.
+
+**What not to take:**
+- **The customer cards and the quote wall, until they are real.** They
+  are the strongest thing on the page, and they are strong only because
+  they are true. Arvorealta has no client quotes on file, and invented
+  proof is the error this file says cannot be recalled.
+- **The chat button.** It promises an answer that nobody may be there to
+  give.
+- **`Three things nobody else has`.** It is a superlative the reader
+  cannot check.
+- **The register.** `Hot leads` and `doubles down` are American sales
+  talk, and a Nordic engineer reads them as exactly that.
+- **The grey small text.** The secondary lines look close to 3:1. A JPEG
+  this small cannot be measured, so check it against the real page
+  before copying the value.
+
+**How it maps to Arvorealta:**
+- **The hero:** one promise with a number, a time and a price, and the
+  free step starting from one field on the page itself.
+- **The pipeline rows:** the free score shown as rows of real fragments.
+  The page that came in, the criteria it was judged on, the findings
+  marked on it, the fixed price that went back.
+- **The calculator:** a slider with outputs is the precedent for an
+  interactive price fold, whether that is the credit ladder worked as a
+  sum or the tender criteria as faders.
+- **The footer:** organisation number, VAT number and address.
+- **The proof folds:** they stay empty until a client says yes. One real
+  scored page is worth more than twelve quotes.
+
 ## What is open, and what this file would still get wrong
 
 Swept on 31 October 2026 by reading the repo rather than the file. Eleven
@@ -3539,8 +3634,9 @@ evidence that `/` should change until he promotes it. The assessment was
 also meant to draw on a reference page, explee.com, and **that page could
 not be read from this container**: Cloudflare and two 403s refused it, and
 reading it through the Wayback Machine was refused by the session's
-permission system as a way round the block. The reference items wait for
-screenshots or pasted text from the owner.
+permission system as a way round the block. The reference items waited
+for screenshots or pasted text from the owner. **The screenshot came on 4
+December**: see *The core design reference* near the top of this file.
 
 **It is written by `_tools/lab/build_home.py`, never edited by hand.** The
 script copies `index.html` and applies every change as a literal
@@ -4767,6 +4863,8 @@ assets/
   annex-2.css           tender annexes, self-contained, since 19 November
   annex.css             the old A4 system, annex/proposta-motorhome/ only
   site.js               live clocks, scroll reveal — reference/ only
+_references/            design references, private: explee-home-1.jpg, the
+                        core reference, and explee.md, read fold by fold
 CNAME                   custom domain
 ```
 
