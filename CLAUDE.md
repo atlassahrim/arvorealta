@@ -6195,12 +6195,24 @@ it is the part worth having checked before the page is used in an approach.
 
 ## Skills, and which one wins
 
-`.claude/skills/` holds seven of ours and seven vendored from one upstream
+`.claude/skills/` holds eight of ours and seven vendored from one upstream
 bundle. `.claude/skills/VENDORED.md` carries the source, the commit, the
 licence and what was checked before installing.
 
-Ours: `audit`, `brand-book`, `eu-tender-documents`, `plan`, `profile`,
-`research`, `taste-skill`.
+Ours: `audit`, `brand-book`, `eu-tender-documents`, `midjourney`, `plan`,
+`profile`, `research`, `taste-skill`.
+
+**`midjourney` is also in the owner's claude.ai account, since
+5 December**, so sessions outside this repository have it. He installs
+it from a `.skill` file. **The repository copy is the source.** After
+editing it, repackage it with skill-creator's `package_skill.py` and
+send him the new file; until he saves it, his account keeps the old
+copy. Inside this repository both copies may be listed, and they match
+until one changes. Its parameter notes were checked on 5 December from
+search results, because docs.midjourney.com refuses automated readers;
+the entries marked **check** in `references/parameters.md` are the ones
+to confirm against his account. Its first worked example is his own
+RAFMASTER prompt and what Midjourney made of it.
 
 Vendored from `ui-ux-pro-max-skill`: `banner-design`, `brand`, `design`,
 `design-system`, `slides`, `ui-styling`, `ui-ux-pro-max`.
