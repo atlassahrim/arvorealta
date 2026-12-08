@@ -218,7 +218,7 @@ runtime at `assets/vendor/runtime.js`, the three synthetic
 `ground-*-1-1080` loops with their posters (3.9 MB), and five Turvatikas
 crops from the lab builds. Each was checked against every published page
 first. **`assets/land/` looks unreferenced to a plain grep and is not**:
-`/brand/` builds all 102 paths in script from slug, ground and width. The
+`/brand/` builds all 108 paths in script from slug, ground and width. The
 document plates `assets/img/doc-*` stay, kept on purpose for the paused
 fold. The history still carries all of it, so the pack is about 25 MB.
 
@@ -1732,6 +1732,47 @@ Three names took the fuller form the list gives: `Venner` is `Venner
 Advice`, `Demillion` is `Demillion Landscapes`, `Archy` is `Archy/Atlas`.
 Sectors are normalised to sentence case, which is typography rather than
 voice — the caption renders in tracked capitals either way.
+
+### Eliria joins the gallery, 8 December
+
+**At the owner's word, Eliria is the gallery's first project**, with his
+sector and year, `Jewellery` and `2025`. He wrote `Jewelry`; the page
+carries the site's British spelling, and his word changes it. It is the
+first project whose frames did not come from the numbered source set.
+
+- **The grounds are his own `base` frames.** `base (1)`, `(2)` and `(3)`,
+  in the portfolio's source folder in Drive, are water, light and paper at
+  2400 × 1350. Every frame in `assets/land/` is one of them scaled to 1400
+  with no crop: registered at a scale of 1.714 and an offset under 2px, at
+  1 to 3 of 255 mean difference outside the mark. So a project can join
+  without the original render file, and nothing is generated.
+- **What sits on each ground is his call.** Water carries the gold mark
+  with the name, set as on Eliria's book cover and centred on the name.
+  Warm light carries the gold mark alone. Paper carries the flat symbol in
+  ardósia alone, at the gold mark's drawn width. There is no shadow or
+  glow, which Eliria's book lists as misuse. The paper symbol's finest
+  lines are about 1px at 1400.
+- **`_tools/portfolio/eliria.py` builds the six files** from the three
+  Drive files and the book's own logo files, and reproduces the shipped
+  frames to the pixel. A new project on the same grounds copies it.
+- **The thumbnail rail is 16 columns.** It was `repeat(15,1fr)`, so a
+  sixteenth thumbnail wrapped onto a second row and the fold outgrew its
+  screen. **The column count has to move with the gallery.** On a phone it
+  is two rows of 8.
+- **The viewer's count was typed**, `of 51`, and is `FRAMES.length` now.
+  The first id tried for it was `vt`, which is already the viewer's title:
+  a fourth case on this page of one name used for two things, caught in
+  the preview before it shipped.
+- **The meta and Open Graph descriptions read `Eighteen identities`**, from
+  `Seventeen`. The number is the only word that moved. The social card
+  image still says twelve.
+
+Verified on the real paths: six folds at one screen at 1440 × 900,
+1280 × 720, 1180 × 720, 820 × 1180, 768 × 1024, 390 × 844, 390 × 664,
+375 × 548 and 360 × 640, with the close at 320 × 568 on its recorded
+1.06; sixteen thumbnails on one row at 1440; Eliria lit on arrival; the
+viewer reads 4, 5 and 6 of 54 on Eliria and 54 of 54 on the last frame;
+no page errors.
 
 ### The rail's numbers and marker lines have never once rendered
 
@@ -4846,8 +4887,9 @@ assets/
                         actually holds — the name carries a version:
                         after-1-<width>.<ext>; and the primary mark,
                         arvo-mark-1-{132,600,1200}.webp, 132 for the bar
-  land/                 the brand page's 51 landscape frames, 17 marks on
-                        three grounds — <slug>-<ground>-<ver>-<width>.webp
+  land/                 the brand page's 54 landscape frames, 18 marks on
+                        three grounds — <slug>-<ground>-<ver>-<width>.webp.
+                        Eliria's three are built by _tools/portfolio/eliria.py
   video/                the hero clip; the owner's own footage,
                         ground-{water,paper}-2-720.{mp4,jpg}; and
                         ground-dew-1-720.{mp4,jpg}, the direction fold's

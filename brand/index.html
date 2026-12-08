@@ -8,12 +8,12 @@
      `Every light it meets` names neither the craft nor the person. The
      description is the sandbox's own and it is the accurate one: the page the
      old description described showed twelve marks and this one shows
-     seventeen. -->
+     eighteen, since Eliria joined on 8 December. -->
 <title>Brand and identity — Atlas Sahrim</title>
-<meta name="description" content="Seventeen identities, shown the way they were made: one mark, carried through three grounds.">
+<meta name="description" content="Eighteen identities, shown the way they were made: one mark, carried through three grounds.">
 <link rel="canonical" href="https://arvorealta.com/brand/">
 <meta property="og:title" content="Brand and identity — Atlas Sahrim">
-<meta property="og:description" content="Seventeen identities, shown the way they were made: one mark, carried through three grounds.">
+<meta property="og:description" content="Eighteen identities, shown the way they were made: one mark, carried through three grounds.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://arvorealta.com/brand/">
 <meta property="og:image" content="https://arvorealta.com/assets/og-brand.png">
@@ -532,7 +532,7 @@ html.rv [data-rv].in{opacity:1;transform:none}
   text-transform:uppercase;color:var(--bone-dim)}
 .shotcap b{font-weight:600;color:var(--bone)}
 .shotcap span+span::before{content:"/";margin-right:18px;color:var(--rule)}
-.thumbs{display:grid;grid-template-columns:repeat(15,1fr);gap:clamp(3px,.45vw,7px)}
+.thumbs{display:grid;grid-template-columns:repeat(16,1fr);gap:clamp(3px,.45vw,7px)}
 .thumbs button{position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:1px;padding:0;
   background:var(--ink-3);opacity:.4;outline:1px solid transparent;outline-offset:1px;
   transition:opacity .35s var(--ease),outline-color .35s var(--ease)}
@@ -1010,7 +1010,7 @@ html.rv [data-rv].in{opacity:1;transform:none}
 <div class="view" id="view" role="dialog" aria-modal="false" aria-label="Frame viewer">
   <div class="vh">
     <div>
-      <p class="mono" style="font-size:10px;color:var(--bone-faint)"><span id="vn">1</span> of 51</p>
+      <p class="mono" style="font-size:10px;color:var(--bone-faint)"><span id="vn">1</span> of <span id="vtot">54</span></p>
       <h3 id="vt">&nbsp;</h3>
       <p class="mono" style="font-size:9.5px;color:var(--bone-dim)" id="vr">&nbsp;</p>
     </div>
@@ -1063,11 +1063,19 @@ html.rv [data-rv].in{opacity:1;transform:none}
    The slug stays `autotrack` because that is what 51 files on disk are
    called; only the name a reader sees has moved. A client's name spelled
    wrong on a portfolio is still the one error that client is certain to
-   see, which is why this was asked rather than guessed. */
+   see, which is why this was asked rather than guessed.
+
+   ELIRIA JOINED ON 8 DECEMBER, FIRST, at the owner's word, with his
+   sector and year. Its three frames are not from the numbered source set:
+   they are the owner's own base grounds with the supplied mark laid on
+   them by _tools/portfolio/eliria.py. Name on water only, the gold mark
+   alone on warm light, the flat symbol in ardosia on paper -- his call.
+   The thumbnail rail is 16 columns for it; 15 wraps the sixteenth. */
 const FEATURED = [
   ["turvatikas","Turvatikas","Industrial manufacturers","2018"]
 ];
 const GALLERY = [
+  ["eliria","Eliria","Jewellery","2025"],
   ["remedios","Ilha dos Remédios","Healthcare","2023"],
   ["venner","Venner Advice","Accounting","2016"],
   ["lobo","Leonardo Lobo","Real estate","2015"],
@@ -1095,6 +1103,10 @@ for (const [s,n,r,y] of FEATURED.concat(GALLERY))
                   full:src(s,g,1400), thumb:src(s,g,480),
                   alt:n + ", the mark on " + gn.toLowerCase() });
 const firstOf = s => FRAMES.findIndex(f => f.slug === s);
+/* The viewer's count is the list, never a typed figure: "of 51" was typed
+   and went stale the day a project was added. Not #vt, which is the
+   viewer's title -- that id was taken. */
+document.getElementById("vtot").textContent = FRAMES.length;
 
 const $  = s => document.querySelector(s);
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;

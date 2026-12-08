@@ -4,6 +4,8 @@
 54 source frames at 1920 x 1080: seventeen projects, three to a project, on
 the presentation's three grounds — dark water, warm light, pale paper, in
 that order — plus three `base` frames that carry no mark and are dropped.
+Those base frames are what _tools/portfolio/eliria.py lays a new mark on,
+for a project that has no numbered frames of its own.
 
 These are 16:9, which the portrait set was not, and that is the whole reason
 this layout is possible: a landscape frame fills a landscape screen, so a
