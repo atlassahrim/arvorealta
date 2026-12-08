@@ -6404,3 +6404,16 @@ annexes so a wrong page size cannot ship quietly.
 
 Push to `main`. GitHub Actions (`.github/workflows/pages.yml`) builds and
 deploys. Nothing to run locally.
+
+**A deploy can fail on GitHub's side with nothing wrong in the repo.**
+Twice so far, on 5 and 8 December, `deploy-pages` failed with `Fetching
+artifact metadata failed`, and the live site stayed on the previous
+version. **Check the run after every push, and check the live page for a
+string the change added.** A green push is not a deployed page.
+
+- **Do not re-run the failed job.** The re-run uploads a second
+  `github-pages` artifact into the same run, and `deploy-pages` then
+  refuses with `Multiple artifacts named "github-pages"`.
+- **Start a fresh run instead**, which the workflow allows:
+  `gh api -X POST repos/atlassahrim/arvorealta/actions/workflows/pages.yml/dispatches -f ref=main`.
+  That deployed on 8 December. Never push an empty commit to kick it.
