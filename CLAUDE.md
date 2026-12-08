@@ -1762,10 +1762,10 @@ first project whose frames did not come from the numbered source set.
 - **`_tools/portfolio/eliria.py` builds the six files** from the three
   Drive files and the book's own logo files, and reproduces the shipped
   frames to the pixel. A new project on the same grounds copies it.
-- **The thumbnail rail is 16 columns.** It was `repeat(15,1fr)`, so a
-  sixteenth thumbnail wrapped onto a second row and the fold outgrew its
-  screen. **The column count has to move with the gallery.** On a phone it
-  is two rows of 8.
+- **The thumbnail rail was 16 columns for it.** It was `repeat(15,1fr)`,
+  so a sixteenth thumbnail wrapped onto a second row and the fold outgrew
+  its screen. Since Turvatikas joined, the count comes from the script;
+  see the next section.
 - **The viewer's count was typed**, `of 51`, and is `FRAMES.length` now.
   The first id tried for it was `vt`, which is already the viewer's title:
   a fourth case on this page of one name used for two things, caught in
@@ -1780,6 +1780,35 @@ Verified on the real paths: six folds at one screen at 1440 × 900,
 1.06; sixteen thumbnails on one row at 1440; Eliria lit on arrival; the
 viewer reads 4, 5 and 6 of 54 on Eliria and 54 of 54 on the last frame;
 no page errors.
+
+### Turvatikas joins the gallery, 8 December
+
+**At the owner's word, Turvatikas is in the gallery, second**, after
+Eliria. He found it missing and asked for it fixed. It had been held out
+on purpose. As `FEATURED`, it was the one project the page takes apart:
+its two lockups are the alignment test, and its frames are in the system
+fold's grid. Showing it in the gallery as well was the repetition that
+rule avoided. It is now in all three places, and the reasoning is kept
+here in case he wants it out again.
+
+- **It moved, it was not added twice.** `FEATURED` is gone, and the
+  viewer builds from `GALLERY` alone. Listed in both, the viewer would
+  have carried its three frames twice. The viewer is still 54 frames:
+  Eliria 1 to 3, Turvatikas 4 to 6.
+- **The rail's column count comes from the script now**, `--n` for one
+  row from 761px up and `--nh`, half rounded up, for two rows below. It
+  was a typed 15, then 16, and each project past it wraps onto a row the
+  fold has no height for. Seventeen thumbnails: 62px wide at 1440, 28px
+  at 320.
+- **That leaves seventeen in the field**, every project but Arvorealta,
+  which signs the close.
+
+Verified: one row of seventeen from 761px up and two below, from 320 to
+1920; every fold at one screen where it was before. The system fold
+measures 1.01 to 1.04 at 761 × 1000, 760 × 1000 and 600 × 900, the same
+before this change. The viewer reads 4 to 6 of 54 for Turvatikas, with
+its caption `2018 · Industrial manufacturers`, and there are no page
+errors.
 
 ### The rail's numbers and marker lines have never once rendered
 
