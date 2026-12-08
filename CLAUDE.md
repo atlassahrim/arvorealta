@@ -988,6 +988,13 @@ same reason it is out of the gallery: a signature shown twice is not a
 signature. That leaves fifteen in the field, since Turvatikas has its own
 two folds above.
 
+**Since 8 December the bar carries a 44px copy as well**, at the owner's
+word, the way the offer page has since 2 December. So the mark is no
+longer shown once on `/brand/`. The reasoning above still keeps it out of
+the gallery. For the bar the answer is the offer page's: small against
+large reads as a header logo and a signature. That is a judgement, not a
+measurement.
+
 **Measured, the mark reads 1.35:1 against the paper at its median.** A
 logotype is exempt from the contrast floor and the render carries its own
 internal range, which is what makes it legible, but it is a soft presence
@@ -3637,8 +3644,20 @@ under the card.
 way the brand book's index does: the gold fan, 44px wide, 10px before the
 spaced name. It is `assets/img/arvo-mark-1-132.webp`, a 4 KB copy cut from
 the 1200px file, because the bar is above the fold on every visit and the
-600px file is 39 KB. `/brand/` and `/video/` do not carry it yet, so the
-three bars no longer match.
+600px file is 39 KB. **`/brand/` carries it too since 8 December**, at
+the owner's word, at the same sizes and steps. `/video/` does not yet, so
+its bar is the one that differs.
+
+- **On `/brand/` the mark gives the bar room.** The name there ran 68px at
+  9px, and the mark that replaces it at 600px and under is 32 to 38px. At
+  320 the gap before the action went from its 7px floor to 16px at the
+  tightest, which is Norwegian. The mark takes 10px of margin at 600px and
+  under, because the bar's 7px gap left it touching the EN chip. Measured
+  at twenty widths from 320 to 1920 in three languages: the action keeps
+  its full gutter at every one, with no sideways scroll.
+- **`/brand/`'s language chips are 22px wide at 620px and under**, under
+  the 24px target, and were before the mark. The offer page's chips clear
+  it. Not changed here, because it was not asked.
 
 - **At 600px and under the mark stands alone.** The name stays in the link
   for screen readers. Mark, name, languages and action measured 409px

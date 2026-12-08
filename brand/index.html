@@ -176,7 +176,26 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   color:var(--chrome,var(--bone));transition:color .5s var(--ease)}
 .bar>*{pointer-events:auto}
 .bar .wm{font-family:"Geist Mono",ui-monospace,monospace;font-size:10.5px;font-weight:500;
-  letter-spacing:.3em;text-transform:uppercase;text-decoration:none;color:inherit}
+  letter-spacing:.3em;text-transform:uppercase;text-decoration:none;color:inherit;
+  display:inline-flex;align-items:center;gap:10px;min-height:24px}
+/* the mark in the bar, as the offer page carries it since 2 December and
+   at the owner's word here on 8 December: the gold fan, 44px wide, 10px
+   before the spaced name. The render, not a colour that follows the
+   chrome, so it stays gold over the ink folds and the paper ones alike.
+   The 4 KB 132px copy, because it is above the fold on every visit.
+   At 600px and under the mark stands alone and the name stays for screen
+   readers, at the offer page's own steps. Here that GIVES the bar room:
+   the name ran 68px at 9px and the mark is 32 to 38, and at 320 the gap
+   before the action had been at its 7px floor in all three languages. */
+.bar .wm img{width:44px;height:auto;flex:none}
+@media (max-width:600px){
+  .bar .wm span{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;
+    clip:rect(0 0 0 0);white-space:nowrap}
+  .bar .wm{margin-right:10px}   /* 7px of gap left the mark on the EN chip */
+}
+@media (max-width:560px){.bar .wm img{width:38px}}
+@media (max-width:400px){.bar .wm img{width:36px}}
+@media (max-width:359px){.bar .wm img{width:32px}}
 .langs{display:flex;gap:1px;margin-right:auto}
 .langs button{font-family:"Geist Mono",ui-monospace,monospace;font-size:10px;font-weight:600;
   letter-spacing:.16em;text-transform:uppercase;padding:8px 9px;border-radius:2px;
@@ -542,9 +561,11 @@ html.rv [data-rv].in{opacity:1;transform:none}
 @media (max-width:760px){.thumbs{grid-template-columns:repeat(8,1fr)}}
 
 /* ══ ACT VI — CLOSE ════════════════════════════════════════════════════
-   The mark appears once, at size, with no ground of its own, and the
-   fold's content sits beneath it. A signature shown twice is not a
-   signature, which is why it is out of the gallery. Bottom aligned: a
+   The mark appears at size, with no ground of its own, and the fold's
+   content sits beneath it. A signature shown twice is not a signature,
+   which is why it is out of the gallery. The bar has carried a 44px copy
+   since 8 December, at the owner's word: small against large reads as a
+   header logo and a signature, which is a judgement. Bottom aligned: a
    close in the middle of its own band reads as another section.        */
 .close{position:relative;isolation:isolate;min-height:100svh;display:grid;align-items:end;
   background:var(--paper);color:var(--paper-ink);overflow:hidden}
@@ -794,7 +815,7 @@ html.rv [data-rv].in{opacity:1;transform:none}
 <a class="skip" href="#open">Skip to content</a>
 
 <header class="bar">
-  <a class="wm" href="#open">Arvorealta</a>
+  <a class="wm" href="#open"><img src="/assets/img/arvo-mark-1-132.webp" alt="" width="132" height="49"><span>Arvorealta</span></a>
   <div class="langs" id="langs" role="group" aria-label="Language"></div>
   <button type="button" class="act" data-cta data-t="cta">Start a project</button>
 </header>
@@ -947,7 +968,7 @@ html.rv [data-rv].in{opacity:1;transform:none}
   </div>
 </section>
 
-<!-- ACT VI ─ CLOSE. the mark signs it, once ───────────────────────────── -->
+<!-- ACT VI ─ CLOSE. the mark signs it at size; the bar carries a small copy -->
 <section class="close" id="start">
   <div class="bed" aria-hidden="true">
     <img src="/assets/video/ground-paper-2-720.jpg" alt="" width="1280" height="720" loading="lazy">
