@@ -55,8 +55,9 @@ So the remembered moment is at the stones, a calm station, and not at the
 water, the loud one. Energy peaks at the water and the moment people tell is
 the stones.
 
-Draft tell-someone sentence, the session's wording: *It's the site where a
-stone garden told me which tenders are open right now.*
+The tell-someone sentence is the owner's, and it replaced the session's
+draft: *It's the site where a garden showed me my documents can bring my
+core offer before it's read.*
 
 **Constraint for the build:** live data on a static page is either derived in
 the browser from stored facts (a clock counting to a real deadline) or fetched
@@ -117,8 +118,17 @@ What he adds to it: **each stop has lots of white space and one focus.** The
 reference is full. The page is not. Each station is one object in quiet
 space, reached along one long warm walk.
 
-The current assets are not needed. The garden is generated, which CLAUDE.md
-allows for an abstract ground that claims no client's work.
+The current assets are not needed.
+
+**Then, the same day, the medium:**
+
+> Drawn in code pixelated style. When we have the structure ready, we can
+> upgrade it with Kie or midjourney.
+
+So nothing is generated yet. The whole garden is drawn by the page's own
+script on a small canvas and scaled up with hard pixel edges. Generation
+comes after the structure is approved, and CLAUDE.md allows it for an
+abstract ground that claims no client's work.
 
 ---
 
@@ -144,10 +154,126 @@ station is the water. The two are kept apart on purpose.
 
 ### Tell-someone sentence
 
-*It's the site where a stone garden told me which tenders are open right now.*
-The session's wording.
+> It's the site where a garden showed me my documents can bring my core offer
+> before it's read.
+
+The owner's sentence, 12 December. It moves the weight from the stones to the
+whole walk: the garden is the argument that form carries an offer before a
+word is read, which is what the firm sells.
 
 ### Authored silence
 
 The tree. One headline, no figures, no action for the length of the first leg.
 It is wonder, not dead scroll.
+
+---
+
+## The build, 12 December
+
+The sandbox is `lab/premium/index.html`, `noindex, nofollow`, no canonical.
+It is written by `build.py` from `page.html`, which inlines the two engine
+files copied unedited from the skill. **Edit `page.html` and rerun the
+build; never edit the lab file.** The build also checks that every `<style>`
+block balances its comments and braces and that the page has no em dash.
+
+### Grammar: continuous world
+
+Answer 7 was one unbroken walk, so this is §2.4, worldflight: one fixed
+stage, five weighted legs, copy windows written from the same holds the
+camera uses. Why the other seven lost:
+
+- **Scrubbed film, scene cuts, the pinned specimen:** each is scenes or one
+  object, and the owner asked for one world with no cuts.
+- **The editorial longread:** reading leads there and the world is a
+  margin. Here the walk is the argument.
+- **The range grid, the energy cut, the single-screen hero:** a range is
+  products, energy is the opposite of calm, and one screen cannot be a
+  walk.
+
+### How the garden is drawn
+
+- **A canvas about 180 pixels tall** on a wide screen and 210 on a tall
+  one, scaled up by a whole number with `image-rendering: pixelated`. The
+  palette is the reference image's: pine greens, honey wood, cream stone,
+  dark water carrying a low sun.
+- **One pass per frame** for sky, sun, mist, ground and water, then the
+  sprites (tree, stones, table, sand) and a few small moving dots. Seeded
+  noise and a 4 × 4 dither, so the garden is the same on every load.
+- **Each stop is one object in empty space**, which is answer 8: the tree,
+  the three stones, the table with one page on it, the raked sand, the
+  water. The copy sits in the space the object leaves.
+- **The camera holds for the middle 44 per cent of each leg and drifts a
+  little across it**, 5 per cent of the width on a wide screen and 2 on a
+  phone, so the picture never stands dead while the copy holds. The travel
+  between stops eases from where the drift ends.
+- **The horizon tilts per stop.** On a wide screen it rises at the water so
+  the water fills the lower frame; on a phone it rises at the sand so the
+  ladder has room under it.
+- **The energy curve is the water.** It is still and dark through the
+  calm stops, and at the last one the ripples quicken, the sparkle column
+  thickens and the sun sets into it.
+- **Under reduced motion** nothing drifts or ripples, and the stops
+  crossfade as still frames.
+
+### The signature move: the stones are weighed
+
+The three stones are the live tender's award criteria, and **each stone's
+area is its share of the points**: price 50, climate and environment 30,
+quality 20. Under the climate stone sit four pebbles, the four answers its
+30 points are scored on, named on hover, focus or tap, and lit one by one
+as the second stones block holds. It is the remembered moment from answer
+4: live data, told by the garden rather than by a table.
+
+- **The figures are the tender's own**, off the live page. The four
+  pebble names are the live sentence split into its four items. No pebble
+  carries a share of the 30, because the tender does not give one.
+- **The clock and the timeline are derived** from the two timestamps, as
+  on the live page, so the page turns itself to the closed state after
+  18 December 2026, 12:00.
+
+### Copy
+
+**Every string is the live page's English**, so nothing here waits for
+approval. Four things differ from the live page, all by omission:
+
+- **English only.** No language control.
+- **The ladder's lists are not on the tiers.** Each tier keeps its name,
+  price, term and credit line.
+- **The tender's official Norwegian title is not shown.**
+- **The bar's map labels are taken from the live page's headings and
+  eyebrows**: `Written once`, `Open now`, `Send one page`, `What it
+  costs`, `Where to start`.
+
+The intake is the live page's, ported whole: the same Basin endpoint, the
+same checks and the same dialog.
+
+### Verified
+
+- `shoot.mjs` at 1440 × 900, 390 × 844 and 390 × 844 under reduced motion:
+  all five legs reach full opacity; every line clears 4.5:1 at its worst
+  frame.
+- **The phone footer first failed, at 1.52:1**: the sun's sparkle column
+  ran behind it. The water under the footer is now held dark, the sparkle
+  fades out above it, and the footer waits for the water. Its top edge is
+  measured again when the webfont rewraps it, which is what the second
+  failure, 3.25:1, came from.
+- **The harness reports dead scroll at the holds**, 0 to 9 per cent and
+  each stop's middle. It reads legs and copy, not the canvas. The holds
+  are authored dwell, and the camera drifts through them.
+- Each stop shot at the start and end of its hold at 1440 × 900,
+  1280 × 720, 820 × 1180, 390 × 844 and 390 × 664: nothing clipped, no
+  sideways scroll, no page errors.
+- The map lands on all five stops; the pebbles press; the dialog opens
+  with focus in the email field, shows both errors and closes on Escape;
+  focusing a block off screen walks the garden to it.
+
+### Waiting for the owner
+
+- **The furniture and sand feelings**, trust and clarity, are the
+  session's.
+- **The upgrade.** Kie or Midjourney once he approves the structure. A
+  generated frame per stop would replace the sprites. The drawing code
+  stays as the floor for reduced motion and for a failed load.
+- **The tree's sprite is drawn, not traced**, so a generated tree can take
+  any shape; the copy only needs the space it leaves.
+

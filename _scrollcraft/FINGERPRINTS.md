@@ -28,9 +28,10 @@ changes only grammar and world will fail it.
 
 | Build | Grammar | Nav treatment | Hero device | Act-sequence shape | Close pattern | Signature move | World | Port |
 |---|---|---|---|---|---|---|---|---|
+| premium-home, `lab/premium/`, 12 Dec 2026 | continuous world (§2.4, worldflight) | a map of five square stops in the bar, a walker diamond on it and the stop's name beside it; tap to walk | one object in empty warm space: a pixel pine at full height, headline in the space it leaves; no motion but the drift | 5 stations, tree · stones · furniture · sand · water, weights 1.4 / 3.2 / 1.6 / 1.8 / 1.8, about 10.8 vh; the long leg is the second, the peak is calm | the horizon rises, the water fills the lower frame and the sun sets into it; one action in the sky, the footer over the dark water | the stones are weighed: each stone's area is its share of the live tender's points, with four pebbles for the answers the 30 points sit on | a pixel garden drawn in code: ground, stone, wood, raked sand, water | the offer page's English copy, tender clock and Basin intake, whole |
 
-*(empty: your first build has nothing to clear, so build whatever the interview
-points at. From the second onwards, this table is the constraint.)*
+*(The first row had nothing to clear. From here, every build has to differ
+from it on four of the six.)*
 
 ---
 
@@ -41,7 +42,15 @@ reusing: a grammar, a nav treatment, a close pattern, a signature move, an
 act-count-and-length band. The shared columns are what the next build inherits
 as a constraint, so writing them down is the whole point.
 
-Nothing is taken yet.
+- **The continuous world grammar** with weighted legs and holds that drift,
+  premium-home.
+- **A map of stops in the bar as the nav**, premium-home.
+- **A close where the horizon rises into water under a setting sun**,
+  premium-home.
+- **Data drawn as the sizes of objects in the world** (stones weighed by
+  points), premium-home.
+- **A pixel world drawn in code on a scaled canvas**, premium-home. A
+  second pixel build would be a re-skin.
 
 ---
 
