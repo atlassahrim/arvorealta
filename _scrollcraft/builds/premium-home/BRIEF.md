@@ -27,7 +27,11 @@ the page opens on the firm's own name.
 
 ## 3. Energy curve
 
-_pending_
+> Calm through tree and stones, intense at moving water
+
+Not stated: old furniture and sand. Read as the rise between the calm and the
+intense, so the energy climbs from furniture through sand into water. Session's
+reading, to confirm.
 
 ## 4. Feeling curve and the one moment
 
