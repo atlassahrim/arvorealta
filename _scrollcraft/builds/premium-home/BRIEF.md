@@ -17,7 +17,13 @@ garden leads.
 
 ## 2. Journey
 
-_pending_
+> The journey in the garden. Starting at a big tree, moving into stones, old
+> furniture, sand then moving water. Each section finding supporting text and
+> intel, with graphics and animations when useful.
+
+The sequence, as stations: tree, stones, old furniture, sand, moving water.
+Session's note, not his words: `árvore alta` is Portuguese for a tall tree, so
+the page opens on the firm's own name.
 
 ## 3. Energy curve
 
