@@ -79,7 +79,11 @@ deliver live tender data in a pleasant way.
 
 ## 6. Range
 
-_pending_
+> Premium-minimal with editorial type
+
+Premium-minimal governs the space and the objects: few, quiet, generous air.
+Editorial governs the type: EB Garamond leads, set large and with care, so
+reading is the pleasure answer 5 asks for.
 
 ## 7. One world or distinct scenes
 
