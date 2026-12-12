@@ -35,7 +35,19 @@ reading, to confirm.
 
 ## 4. Feeling curve and the one moment
 
-_pending_
+> Wonder at the tree, decision at the stones, certainty or acceptance at the
+> water.
+
+| station | feeling | energy |
+|---|---|---|
+| tree | wonder | calm |
+| stones | decision | calm |
+| old furniture | not stated | rising |
+| sand | not stated | rising |
+| moving water | certainty or acceptance | intense |
+
+The peak sits at the water by both answers. The one moment itself is asked
+next.
 
 ## 5. The thing no other site does
 
