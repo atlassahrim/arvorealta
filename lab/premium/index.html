@@ -2248,7 +2248,11 @@ const SAND = [237,227,206], SAND_DK = [210,194,163], SAND_LT = [247,241,228], SA
 const W_FAR = [96,100,82], W_NEAR = [31,43,39], W_GLINT = [243,216,162], W_WARM = [196,150,88];
 const AMBER = [189,144,89], AMBER_HI = [226,184,118];
 
-/* ══ sprites ════════════════════════════════════════════════════════════ */
+/* ══ sprites ════════════════════════════════════════════════════════════
+   The same pixel drawings as the side-on garden. They stand in the world
+   as billboards now, drawn at the size they are seen from their own stop
+   and scaled by distance from there, so each one is pixel for pixel at the
+   moment it is looked at. */
 function Spr(w, h){
   w = Math.max(1, w | 0); h = Math.max(1, h | 0);
   const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
@@ -2259,13 +2263,9 @@ function Spr(w, h){
     has(x, y){ x |= 0; y |= 0; if (x < 0 || y < 0 || x >= w || y >= h) return false; return d[(y * w + x) * 4 + 3] > 0; },
     done(){ ctx.putImageData(im, 0, 0); return this; } };
 }
-function shadowOn(s, cx, cy, rx, ry, dens){
-  for (let y = Math.floor(cy - ry - 1); y <= cy + ry + 1; y++)
-    for (let x = Math.floor(cx - rx - 1); x <= cx + rx + 1; x++) {
-      const dx = (x - cx) / rx, dy = (y - cy) / ry, q = dx * dx + dy * dy;
-      if (q < 1 && (q < 0.45 || bay(x, y) < dens * (1 - q)) && !s.has(x, y)) s.set(x, y, SHADOW);
-    }
-}
+/* Shadows are painted on the ground now, where they stay put as the walk
+   goes round an object; a shadow drawn into a billboard would turn with it. */
+function shadowOn(){}
 function stoneInto(s, cx, base, rx, ry, seed, light){
   const cy = base - ry * 0.94;
   for (let y = Math.floor(cy - ry - 2); y <= base; y++)
@@ -2281,13 +2281,20 @@ function stoneInto(s, cx, base, rx, ry, seed, light){
       s.set(x, y, c);
     }
 }
+function makeStone(rx, ry, seed, light){
+  const s = Spr(Math.ceil(rx * 2 + 6), Math.ceil(ry * 1.94 + 6));
+  stoneInto(s, s.w / 2, s.h - 2, rx, ry, seed, light || 0);
+  s.ax = Math.round(s.w / 2); s.ay = s.h - 2;
+  return s.done();
+}
 
-/* The tree: an old pine, cloud-pruned, lit from the right. */
-function makeTree(H){
+/* The tree: an old pine, cloud-pruned, lit from the right. The seed bends
+   the trunk and swaps the pads for the pines behind it; seed 0 is the one
+   the walk starts under. */
+function makeTree(H, seed = 0){
   const U = H * 1.02, Wd = Math.round(H * 1.36), extra = Math.round(H * 0.07) + 3, s = Spr(Wd, H + extra);
-  const base = H - 1, cxT = Math.round(Wd * 0.5), topY = Math.round(H * 0.15);
-  const tx = y => { const u = (base - y) / (base - topY); return cxT + Math.sin(u * 2.7 + 0.35) * U * 0.07 - u * U * 0.06; };
-  shadowOn(s, cxT - U * 0.24, base + 2, U * 0.3, Math.max(1.6, H * 0.022), 0.7);
+  const base = H - 1, cxT = Math.round(Wd * 0.5), topY = Math.round(H * 0.15), flip = seed % 2 ? -1 : 1;
+  const tx = y => { const u = (base - y) / (base - topY); return cxT + Math.sin(u * 2.7 + 0.35 + seed * 1.3) * U * 0.07 - u * U * 0.06 * flip; };
   for (let y = base; y >= topY; y--) {
     const u = (base - y) / (base - topY);
     let th = lerp(H * 0.062, H * 0.014, Math.pow(u, 0.8));
@@ -2308,6 +2315,8 @@ function makeTree(H){
     [0.64,1,0.24,0.155,0.06],[0.75,-1,0.17,0.13,0.056],[0.85,1,0.12,0.11,0.05],[0.95,0,0.0,0.12,0.066]];
   const P = [];
   pads.forEach(([t, side, len, rx, ry], k) => {
+    if (seed && k === 2 + (seed % 3)) return;
+    side *= flip;
     const yb = Math.round(base - (base - topY) * t), xb = tx(yb);
     const px = xb + side * len * U, py = yb - ry * H * 0.45, rxp = rx * U, ryp = ry * H;
     const n = Math.max(2, Math.round(Math.abs(px - xb) + Math.abs(py - yb)));
@@ -2321,7 +2330,7 @@ function makeTree(H){
     for (let y = Math.floor(py - ryp - 3); y <= py + ryp + 3; y++)
       for (let x = Math.floor(px - rxp - 3); x <= px + rxp + 3; x++) {
         const dx = (x - px) / rxp; let dy = (y - py) / ryp; if (dy > 0) dy *= 1.45;
-        const e = 0.8 + noise2(x * 0.3 + k * 11, y * 0.42) * 0.42;
+        const e = 0.8 + noise2(x * 0.3 + k * 11 + seed * 5, y * 0.42) * 0.42;
         if (dx * dx + dy * dy >= e * e) continue;
         const v = -dy * 0.92 + dx * 0.24 + (bay(x, y) - 0.5) * 0.36;
         let c = v > 0.62 ? 0 : v > 0.15 ? 1 : v > -0.35 ? 2 : v > -0.72 ? 3 : 4;
@@ -2333,30 +2342,32 @@ function makeTree(H){
   return s.done();
 }
 
-/* The stones: one per award criterion, each drawn with an area in
-   proportion to the points it carries, and the carried criterion's
-   requirements as pebbles in front of it. */
-function makeStones(H){
-  const shape = [[1.2, 0.9], [0.82, 1.32], [1.0, 0.84]];
-  const st = TENDER.weights.map(([name, pts], i) => {
-    const r = H * 0.17 * Math.sqrt(pts / 50), sh = shape[i % 3];
-    return { name, pts, rx: r * sh[0], ry: r * sh[1], r };
-  });
-  const gap = H * 0.07, tallest = Math.max(...st.map(o => o.ry * 2));
-  let x = 6;
-  st.forEach((o, i) => { x += (i ? gap : 0) + o.rx; o.x = x; x += o.rx; });
-  const pr = Math.max(2, H * 0.022), Wd = Math.ceil(x + H * 0.06 + 8);
-  const base = Math.ceil(tallest + 5), s = Spr(Wd, base + Math.ceil(pr * 2 + 8));
-  st.forEach((o, i) => shadowOn(s, o.x - o.rx * 0.85, base + 1, o.rx * 1.5, Math.max(1.3, o.r * 0.11), 0.75));
-  st.forEach((o, i) => stoneInto(s, o.x, base, o.rx, o.ry, i * 3 + 1, 0));
-  const carry = st[TENDER.carried] || st[0], next = st[TENDER.carried + 1];
-  const x0 = carry.x - carry.rx * 0.6, span = next ? (next.x + next.rx * 0.6) - x0 : carry.rx * 2;
-  s.pebbles = TENDER.answers.map((a, k) => ({
-    x: x0 + span * (k + 0.5) / TENDER.answers.length,
-    y: base + 3 + (k % 2) * Math.max(1, Math.round(pr * 0.7)), r: pr, label: a }));
-  s.stones = st.map(o => ({ x: o.x, top: base - o.ry * 2, base, name: o.name, pts: o.pts }));
-  s.ax = Math.round(Wd / 2); s.ay = base;
+/* A cloud-pruned shrub: one of the tree's pads, standing on the ground. */
+function makeShrub(W, H, seed){
+  W = Math.max(4, Math.round(W)); H = Math.max(3, Math.round(H));
+  const s = Spr(W + 4, H + 2), cxS = (W + 4) / 2, cyS = H * 0.56, rx = W / 2, ry = H * 0.56;
+  for (let y = 0; y <= H; y++) for (let x = 0; x < W + 4; x++) {
+    const dx = (x - cxS) / rx; let dy = (y - cyS) / ry; if (dy > 0) dy *= 1.2;
+    const e = 0.86 + noise2(x * 0.35 + seed * 13, y * 0.5 + seed) * 0.26;
+    if (dx * dx + dy * dy >= e * e) continue;
+    const v = -dy * 0.92 + dx * 0.3 + (bay(x, y) - 0.5) * 0.36;
+    s.set(x, y, PINE[v > 0.62 ? 0 : v > 0.15 ? 1 : v > -0.35 ? 2 : v > -0.72 ? 3 : 4]);
+  }
+  s.ax = Math.round(cxS); s.ay = H;
   return s.done();
+}
+/* A tuft of grass, and a flat pebble: the small things that pass underfoot
+   and tell the eye it is moving. */
+function makeTuft(h){
+  h = Math.max(2, Math.round(h)); const s = Spr(5, h + 1);
+  for (let b = -1; b <= 1; b++) for (let k = 0; k < h - Math.abs(b); k++)
+    s.set(2 + b + (k > h * 0.6 ? b : 0), h - k, k > h - 3 ? MOSS[0] : MOSS[1]);
+  s.ax = 2; s.ay = h; return s.done();
+}
+function makeFlat(w){
+  w = Math.max(2, Math.round(w)); const s = Spr(w + 1, 2);
+  for (let x = 0; x <= w; x++) { s.set(x, 1, [200,190,170]); if (x > 0 && x < w) s.set(x, 0, [226,218,200]); }
+  s.ax = Math.round(w / 2); s.ay = 1; return s.done();
 }
 
 /* The old furniture: the round table from the reference, worn, with one
@@ -2364,7 +2375,6 @@ function makeStones(H){
 function makeTable(H){
   const Wd = Math.round(H * 0.82), hT = Math.round(H * 0.26), s = Spr(Wd, hT + 10);
   const base = hT + 3, cx = Wd / 2, rx = Wd * 0.45, ry = Math.max(3, H * 0.05), topY = base - hT + ry;
-  shadowOn(s, cx - rx * 0.12, base + 2, rx * 1.12, Math.max(1.5, ry * 0.55), 0.8);
   const lw = Math.max(2, Math.round(H * 0.026));
   const leg = (lx, yb, back) => { for (let y = Math.round(topY + ry * 0.4); y <= yb; y++)
     for (let x = Math.round(lx - lw / 2); x < Math.round(lx - lw / 2) + lw; x++)
@@ -2379,8 +2389,7 @@ function makeTable(H){
   for (let y = Math.round(topY); y <= topY + apron; y++)
     for (let x = Math.round(cx - rx); x <= cx + rx; x++) {
       const dx = (x - cx) / rx; if (Math.abs(dx) > 1) continue;
-      const yy = y + Math.round(ry * Math.sqrt(1 - dx * dx) * 0.0);
-      s.set(x, yy, dx > 0.45 ? WOOD[2] : WOOD[3]);
+      s.set(x, y, dx > 0.45 ? WOOD[2] : WOOD[3]);
     }
   for (let y = Math.floor(topY - ry - 1); y <= topY + 1; y++)
     for (let x = Math.floor(cx - rx - 1); x <= cx + rx + 1; x++) {
@@ -2402,38 +2411,136 @@ function makeTable(H){
   return s.done();
 }
 
-/* The sand: a raked field in three bands, the waves deepening from one band
-   to the next and the lines running on across each join. Two copies: plain,
-   and raked, so the raking can be revealed with the scroll. */
-function makeSand(Wd, Hs){
-  const plain = Spr(Wd, Hs), raked = Spr(Wd, Hs), inset = Math.round(Wd * 0.05);
-  const amp = x => { const b = Wd / 3, k = 8;
-    const s1 = smooth((x - b + k) / (2 * k)), s2 = smooth((x - 2 * b + k) / (2 * k));
-    return 0.5 + s1 * 0.8 + s2 * 1.0; };
-  for (let y = 0; y < Hs; y++) {
-    const d = y / Math.max(1, Hs - 1), x0 = Math.round(inset * (1 - d)), x1 = Wd - 1 - x0;
-    const sp = lerp(2.2, 4.2, d);
-    for (let x = x0; x <= x1; x++) {
-      const edge = y === 0 || x === x0 || x === x1;
-      let c = edge ? SAND_EDGE : SAND;
-      if (!edge && hash2(x, y + 50) > 0.9) c = [229, 217, 194];
-      plain.set(x, y, c);
-      if (!edge) {
-        const yy = y + amp(x) * (0.55 + d) * Math.sin(x * 0.16) ;
-        const ph = ((yy / sp) % 1 + 1) % 1;
-        if (ph < 0.3) c = SAND_DK; else if (ph < 0.48) c = SAND_LT;
-      }
-      raked.set(x, y, c);
-    }
+/* ══ the garden, from above ═════════════════════════════════════════════
+   A unit is about a metre: x runs east, z runs north, and the eye is 1.6
+   up. The path winds north from the pine to the lake, and at every stop it
+   turns, so the next thing stays hidden until the walk turns to it. That
+   is the stroll garden's own device, hide and reveal. Nothing here depends
+   on the screen: the screen only decides which way to look. */
+const EYE = 1.6, TAU = Math.PI * 2, SUN_AZ = 28 * Math.PI / 180, SHADE = SUN_AZ + Math.PI;
+const wrapA = a => a - TAU * Math.round(a / TAU);
+const WAY = [[1.6,-0.9],[0,0],[-3.4,5.2],[-7,9],[-9.8,14.6],[-15,20],[-10,28.4],[-3,33],[1.2,40.2],[6,45],[9.6,45.3]];
+const STOP = [1, 3, 5, 7, 9];
+const PX = [], PZ = [], PL = [];
+{ const n = WAY.length, S = 24;
+  const cr = (a, b, c, d, t) => 0.5 * (2 * b + (c - a) * t + (2 * a - 5 * b + 4 * c - d) * t * t + (3 * b - a - 3 * c + d) * t * t * t);
+  for (let k = 0; k < n - 1; k++) {
+    const p0 = WAY[Math.max(k - 1, 0)], p1 = WAY[k], p2 = WAY[k + 1], p3 = WAY[Math.min(k + 2, n - 1)];
+    for (let s = 0; s < S; s++) { PX.push(cr(p0[0], p1[0], p2[0], p3[0], s / S)); PZ.push(cr(p0[1], p1[1], p2[1], p3[1], s / S)); }
   }
-  plain.done(); raked.done();
-  return { plain, raked, w: Wd, h: Hs };
+  PX.push(WAY[n - 1][0]); PZ.push(WAY[n - 1][1]); PL.push(0);
+  for (let i = 1; i < PX.length; i++) PL.push(PL[i - 1] + Math.hypot(PX[i] - PX[i - 1], PZ[i] - PZ[i - 1]));
+}
+const PATH_END = PL[PL.length - 1], HL = STOP.map(k => PL[k * 24]);
+function pathAt(L){
+  L = clamp(L, 0, PATH_END); let lo = 0, hi = PL.length - 1;
+  while (hi - lo > 1) { const m = (lo + hi) >> 1; if (PL[m] <= L) lo = m; else hi = m; }
+  const u = (L - PL[lo]) / Math.max(PL[hi] - PL[lo], 1e-6);
+  return { x: lerp(PX[lo], PX[hi], u), z: lerp(PZ[lo], PZ[hi], u) };
+}
+const dirOf = a => ({ x: Math.sin(a), z: Math.cos(a) });
+
+const TREE = { x: 3.42, z: 9.4 };
+const STONES = { x: -16.78, z: 11.08 };
+const TABLE = { x: -20.17, z: 21.88 };
+const BED = { x: 5.0, z: 32.72, w: 11, d: 5.6 };
+{ const a = 92 * Math.PI / 180; BED.fx = Math.sin(a); BED.fz = Math.cos(a); BED.rx = Math.cos(a); BED.rz = -Math.sin(a);
+  BED.r2 = (BED.w * BED.w + BED.d * BED.d) / 4 + 1; }
+const OBJ = [TREE, STONES, TABLE, BED, null];
+const shoreZ = x => 45.6 + 0.012 * (x - 6) * (x - 6) + Math.sin(x * 0.37) * 0.35;
+
+/* The stones, laid out across the view from their own stop: area in
+   proportion to the points, the carried criterion in the middle with its
+   four answers as pebbles in an arc in front of it. */
+const STN = [], PEB = [];
+{ const c = WAY[STOP[1]], a = Math.atan2(STONES.x - c[0], STONES.z - c[1]);
+  const R = { x: Math.cos(a), z: -Math.sin(a) }, F = { x: Math.sin(a), z: Math.cos(a) };
+  const shape = [[1.2, 0.9], [0.82, 1.32], [1.0, 0.84]], back = [0.3, -0.35, 0.15];
+  const st = TENDER.weights.map(([name, pts], i) => { const r = 1.1 * Math.sqrt(pts / 50), sh = shape[i % 3];
+    return { name, pts, rx: r * sh[0], ry: r * sh[1] }; });
+  const wsum = st.reduce((s, o) => s + o.rx * 2, 0) + 0.35 * (st.length - 1);
+  let u = -wsum / 2;
+  st.forEach((o, i) => { u += o.rx; o.a = u; u += o.rx + 0.35;
+    o.x = STONES.x + R.x * o.a + F.x * back[i]; o.z = STONES.z + R.z * o.a + F.z * back[i]; STN.push(o); });
+  const carry = st[TENDER.carried] || st[0], n = TENDER.answers.length;
+  TENDER.answers.forEach((label, k) => { const la = carry.a + (k - (n - 1) / 2) * 1.33, lb = -1.5 + Math.abs(k - (n - 1) / 2) * 0.25;
+    PEB.push({ label, x: STONES.x + R.x * la + F.x * lb, z: STONES.z + R.z * la + F.z * lb }); });
+}
+
+/* What else grows here, placed by hand so that from each stop it frames
+   the thing being looked at and not the words beside it. */
+const PINES = [[9.2,17.5,5.6],[13.5,12.5,4.8],[6.5,23.5,6.2],[16,20.5,5.2],[-24.5,31,4.6],
+  [-25,16,5.0],[-27.5,24.5,5.6],[-6,45,6.0],[18,46.5,5.5],[-33,8,6.4]];
+const SHRUBS = [[-21.5,9.5,2.6,1.3],[-21,13.8,2.2,1.1],[-22.6,11.6,1.8,0.9],[6.2,11.2,1.8,0.9],[1,12.2,1.4,0.7],
+  [-5.5,18.5,1.6,0.8],[-5.5,15,2.0,1.0],[-22.5,19,1.6,0.8],[-23.5,22.5,2.2,1.0],[11.8,30.5,2.4,1.0],
+  [12.4,35.5,2.0,0.9],[-1.5,41.5,2.2,1.0],[11.5,41,1.8,0.9],[-9,36.5,1.8,0.9],[4.5,-3,1.6,0.8]];
+const ROCKS = [[2.6,4.6,0.35],[-11.2,18.6,0.45],[-6.2,24.8,0.3],[9.2,39.2,0.4],[-25,20.5,0.5],[14.5,33.8,0.35],[-3.5,-1.5,0.3]];
+const LAKE_ST = [[-24,9,0.7],[10,15,0.9],[-6,19,0.5]].map(([b, d, r]) => { const c = WAY[STOP[4]], a = b * Math.PI / 180;
+  return [c[0] + Math.sin(a) * d, c[1] + Math.cos(a) * d, r]; });
+
+/* ══ the ground ═════════════════════════════════════════════════════════
+   One map, eight cells to the unit, written once: the path and its stepping
+   stones, moss at the foot of the pine and the stones, and the shadows of
+   the three things the walk stops for, which fall away from the low sun in
+   the north-north-east. The rest cast none: they step aside for the words,
+   and a shadow left behind would give them away. The sand and
+   the lake are worked out per pixel, because they move. */
+const MX0 = -42, MZ0 = -12, MRES = 8, MW = 76 * MRES, MH = 64 * MRES, NK = 4 / MRES;
+const MT = new Uint8Array(MW * MH), MS = new Uint8Array(MW * MH);
+const T_PATH = 1, T_STEP = 2, T_STEPM = 3, T_STEPE = 4, T_MOSS = 5, T_MOSS2 = 6;
+function stamp(x0, z0, r, fn){
+  const i0 = Math.max(0, Math.floor((x0 - r - MX0) * MRES)), i1 = Math.min(MW - 1, Math.ceil((x0 + r - MX0) * MRES));
+  const j0 = Math.max(0, Math.floor((z0 - r - MZ0) * MRES)), j1 = Math.min(MH - 1, Math.ceil((z0 + r - MZ0) * MRES));
+  for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++)
+    fn(j * MW + i, MX0 + (i + 0.5) / MRES - x0, MZ0 + (j + 0.5) / MRES - z0, i, j);
+}
+function moss(x0, z0, r0){ stamp(x0, z0, r0 * 1.4, (k, dx, dz, i, j) => {
+  const r = Math.hypot(dx, dz) / (r0 * (0.8 + noise2(i * 0.11 * NK + x0, j * 0.11 * NK) * 0.45));
+  if (r < 1 && !MT[k]) MT[k] = r < 0.7 || bay(i, j) > (r - 0.7) / 0.3 ? T_MOSS : T_MOSS2; }); }
+function shadow(x0, z0, off, along, across){
+  const s = dirOf(SHADE), ox = x0 + s.x * off, oz = z0 + s.z * off;
+  stamp(ox, oz, along + 0.5, (k, dx, dz, i, j) => {
+    const al = dx * s.x + dz * s.z, ac = dx * s.z - dz * s.x, q = (al / along) ** 2 + (ac / across) ** 2;
+    if (q < 1 && (q < 0.55 || bay(i, j) < (1 - q) * 1.8)) MS[k] = 1; });
+}
+{ moss(TREE.x, TREE.z, 2.8); STN.forEach(o => moss(o.x, o.z, o.rx + 1.0));
+  for (let L = 0; L <= PATH_END; L += 0.12) { const p = pathAt(L);
+    stamp(p.x, p.z, 0.9, (k, dx, dz, i, j) => { if (Math.hypot(dx, dz) < 0.62 + (noise2(i * 0.21 * NK, j * 0.21 * NK) - 0.5) * 0.3) MT[k] = T_PATH; }); }
+  for (let n = 0, L = 0.8; L < PATH_END - 0.4; L += 1.15, n++) {
+    const p = pathAt(L), q = pathAt(L + 0.25), tl = Math.hypot(q.x - p.x, q.z - p.z) || 1;
+    const t = { x: (q.x - p.x) / tl, z: (q.z - p.z) / tl }, nn = { x: t.z, z: -t.x }, side = (n & 1 ? 1 : -1) * 0.13;
+    stamp(p.x + nn.x * side, p.z + nn.z * side, 0.55, (k, dx, dz, i, j) => {
+      const al = dx * t.x + dz * t.z, ac = dx * nn.x + dz * nn.z, e = 1 + (noise2(i * 0.5 * NK + n * 7, j * 0.5 * NK) - 0.5) * 0.3;
+      const q2 = (al / 0.27) ** 2 + (ac / 0.38) ** 2;
+      if (q2 < e * e) MT[k] = q2 < 0.45 * e * e ? T_STEP : (dx * 0.47 + dz * 0.88) < 0 ? T_STEPE : T_STEPM; });
+  }
+  shadow(TREE.x, TREE.z, 2.6, 3.0, 2.0);
+  STN.forEach(o => shadow(o.x, o.z, o.ry * 0.8, o.ry * 1.1 + 0.3, o.rx));
+  shadow(TABLE.x, TABLE.z, 0.7, 1.8, 1.6);
+}
+const cellAt = (x, z) => { const i = Math.floor((x - MX0) * MRES), j = Math.floor((z - MZ0) * MRES);
+  return i >= 0 && j >= 0 && i < MW && j < MH ? j * MW + i : -1; };
+const TUFTS = [];
+{ const near = (x, z, list, pad) => list.some(o => Math.hypot(x - o[0], z - o[1]) < pad(o));
+  for (let n = 0; n < 1600 && TUFTS.length < 170; n++) {
+    const x = -32 + hash2(n, 11) * 54, z = -5 + hash2(n, 12) * 49, k = cellAt(x, z);
+    if (k < 0 || MT[k] || z > shoreZ(x) - 1.2) continue;
+    const bx = x - BED.x, bz = z - BED.z;
+    if (Math.abs(bx * BED.rx + bz * BED.rz) < BED.w / 2 + 0.8 && Math.abs(bx * BED.fx + bz * BED.fz) < BED.d / 2 + 0.8) continue;
+    if (Math.hypot(x - TREE.x, z - TREE.z) < 2.4 || Math.hypot(x - TABLE.x, z - TABLE.z) < 2.6) continue;
+    if (STN.some(o => Math.hypot(x - o.x, z - o.z) < o.rx + 1.3)) continue;
+    if (near(x, z, SHRUBS, o => o[2] * 0.7) || near(x, z, PINES, () => 1.4) || near(x, z, STOP.map(i => WAY[i]), () => 1.6)) continue;
+    TUFTS.push([x, z, hash2(n, 13) > 0.3 ? 0 : 1]);
+  }
 }
 
 /* ══ the scene ══════════════════════════════════════════════════════════ */
 const cv = $('#garden'), cx = cv.getContext('2d', { alpha: false });
 const off = document.createElement('canvas'), ox = off.getContext('2d');
-let P = 4, AW = 0, AH = 0, gy = 0, GY = [], portrait = false, img = null, buf = null, sc = null, lastW = 0, maxH = 0;
+let P = 4, AW = 0, AH = 0, FOC = 180, portrait = false, img = null, buf = null, sc = null, lastW = 0, maxH = 0;
+let ALPHA = [], HOR = [], BACK = [], DRIFT = 1, DIP = 0.1;
+const colG = new Float32Array(2048), ridgeH = new Float32Array(2048), mistH = new Float32Array(2048);
+const hzR = new Float32Array(2048), hzG = new Float32Array(2048), hzB = new Float32Array(2048);
 
 function layout(force){
   const w = innerWidth, h = Math.max(innerHeight, 1);
@@ -2442,51 +2549,98 @@ function layout(force){
   lastW = w; maxH = h; portrait = port;
   P = Math.max(2, Math.round(h / (port ? 210 : 180)));
   AW = Math.ceil(w / P); AH = Math.ceil(h / P);
-  GY = (port ? [0.5, 0.5, 0.5, 0.36, 0.5] : [0.75, 0.75, 0.75, 0.75, 0.62]).map(f => Math.round(AH * f));
-  gy = GY[0];
+  /* The lens: as tall as the screen on a wide one; on a tall one, as wide as
+     the screen allows, so a phone sees a narrower slice rather than a smaller
+     garden. Each stop then turns until its object sits where the words leave
+     room for it, and looks down as far as the words below need. */
+  FOC = port ? AW * 1.25 : AH;
+  ALPHA = (port ? [0.5, 0.5, 0.5, 0.5, 0.74] : [0.72, 0.71, 0.29, 0.5, 0.8]).map(a => Math.atan((a - 0.5) * AW / FOC));
+  HOR = (port ? [0.45, 0.46, 0.38, 0.24, 0.5] : [0.66, 0.6, 0.55, 0.66, 0.62]).map(f => f * AH);
+  BACK = port ? [0, 3.5, 0, -1.2, 0] : [0, 0, 0, 0, 0];
+  DRIFT = port ? 0.5 : 1.1; DIP = port ? 0.04 : 0.1;
   cv.width = AW; cv.height = AH; off.width = AW; off.height = AH;
   cv.style.width = (AW * P) + 'px'; cv.style.height = (AH * P) + 'px';
   cx.imageSmoothingEnabled = false; ox.imageSmoothingEnabled = false;
   img = cx.createImageData(AW, AH); buf = img.data;
   footAt();
   build();
+  computeVis();
 }
 
+function silOf(s){
+  const c = document.createElement('canvas'); c.width = s.w; c.height = s.h;
+  const x = c.getContext('2d'); x.drawImage(s.cv, 0, 0);
+  x.globalCompositeOperation = 'source-in'; x.fillStyle = 'rgb(233,223,203)'; x.fillRect(0, 0, s.w, s.h);
+  return c;
+}
 function build(){
-  const A = (portrait ? [0.5, 0.5, 0.5, 0.5, 0.5] : [0.72, 0.72, 0.29, 0.5, 0.5]).map(a => a * AW);
-  const o = {};
-  o.tree = makeTree(Math.round(AH * (portrait ? 0.36 : 0.7)));
-  o.stones = makeStones(Math.round(AH * (portrait ? 0.44 : 0.72)));
-  o.table = makeTable(Math.round(AH * (portrait ? 0.42 : 0.8)));
-  const sw = Math.round(AW * (portrait ? 0.92 : 0.88));
-  const sh = portrait ? Math.round(AH * 0.1) : AH - GY[3] - Math.round(AH * 0.05);
-  o.sand = makeSand(sw, sh);
-  const D = Math.round(AW * 1.3 + 40);
-  o.X = []; for (let i = 0; i < N; i++) o.X.push(i * D);
-  o.cam = o.X.map((x, i) => x - A[i]);
-  o.water = o.X[4] - Math.round(AW * 0.62);
-  o.shore = [];
-  const sr = Math.max(3, AH * (portrait ? 0.025 : 0.035));
-  [[0.15, 1.0], [0.42, 0.7], [0.7, 1.3]].forEach(([fy, k], i) => {
-    const f = fy * (portrait ? 0.5 : 0.9);
-    const s = Spr(Math.ceil(sr * k * 3), Math.ceil(sr * k * 2.4) + 4);
-    stoneInto(s, s.w / 2, s.h - 3, sr * k * 1.2, sr * k * 0.9, 40 + i * 5, 0.1); s.done();
-    s.ax = Math.round(s.w / 2); s.ay = s.h - 3;
-    o.shore.push({ s, f });
-  });
-  const excl = [o.tree.w * 0.6 + 24, o.stones.w * 0.6 + 24, o.table.w * 0.6 + 24, sw * 0.55 + 12];
-  o.tufts = [];
-  let x = -AW, seed = 7;
-  const end = o.water - 8;
-  while (x < end) {
-    seed++; x += 10 + Math.floor(hash2(seed, 3) * 30);
-    if (o.X.some((sx, i) => i < 4 && Math.abs(x - sx) < excl[i]) || x >= end) continue;
-    o.tufts.push({ x, kind: hash2(seed, 9) > 0.35 ? 0 : 1, h: 2 + Math.floor(hash2(seed, 5) * 4), seed });
-  }
-  o.mist = []; const ML = Math.ceil(o.X[4] * 0.25 + AW * 3);
-  for (let i = 0; i < ML; i++) o.mist.push(Math.max(0, Math.round(AH * 0.075 * Math.pow(noise2(i * 0.018, 3.3), 1.8) - AH * 0.01)));
+  const o = { items: [] }, pf = r => FOC / r;
+  const add = (s, x, z, ref, own) => { if (!s.sil) s.sil = silOf(s); o.items.push({ s, x, z, ref, own, vis: [1, 1, 1, 1, 1] }); return s; };
+  o.treeRef = 9.4; o.tree = add(makeTree(Math.round(6.6 * pf(9.4))), TREE.x, TREE.z, 9.4, 0);
+  STN.forEach((st, i) => add(makeStone(st.rx * pf(9), st.ry * pf(9), i * 3 + 1, 0), st.x, st.z, 9, 1));
+  add(makeTable(Math.round(4.0 * pf(5.2))), TABLE.x, TABLE.z, 5.2, 2);
+  PINES.forEach(([x, z, h], i) => add(makeTree(Math.round(h * pf(10)), i + 1), x, z, 10, -1));
+  SHRUBS.forEach(([x, z, w, h], i) => add(makeShrub(w * pf(10), h * pf(10), i + 3), x, z, 10, -1));
+  ROCKS.forEach(([x, z, r], i) => add(makeStone(r * pf(10), r * 0.7 * pf(10), 30 + i * 3, 0.1), x, z, 10, -1));
+  LAKE_ST.forEach(([x, z, r], i) => add(makeStone(r * pf(10), r * 0.62 * pf(10), 40 + i * 5, 0.1), x, z, 10, -1));
+  const tuft = makeTuft(0.3 * pf(6)), flat = makeFlat(0.32 * pf(6));
+  TUFTS.forEach(([x, z, kind]) => add(kind ? flat : tuft, x, z, 6, -1));
   o.motes = Array.from({ length: 14 }, (_, i) => ({ fx: hash2(i, 21) - 0.5, fy: 0.25 + hash2(i, 22) * 0.6, ph: hash2(i, 23) * 6.28 }));
   sc = o;
+}
+
+/* ══ the camera ═════════════════════════════════════════════════════════
+   At a stop the walk drifts a step along the path while turning to keep
+   its object where the words left room for it, so what is near stays put
+   and what is far slides behind it. Between stops it walks the path,
+   looking where it is going and lowering its eyes a little, then turns to
+   the next thing and looks up. */
+function cam(p){ p.fx = Math.sin(p.yaw); p.fz = Math.cos(p.yaw); p.rx = p.fz; p.rz = -p.fx; return p; }
+function holdPose(i, u){
+  const p = pathAt(HL[i] + DRIFT * (u - 0.5)), o = OBJ[i];
+  const b = o ? Math.atan2(o.x - p.x, o.z - p.z) : SUN_AZ;
+  if (BACK[i] && o) { p.x -= Math.sin(b) * BACK[i]; p.z -= Math.cos(b) * BACK[i]; }
+  return cam({ x: p.x, z: p.z, yaw: b - ALPHA[i], hor: HOR[i] });
+}
+function travelPose(i, j, f){
+  const A = holdPose(i, 1), B = holdPose(j, 0);
+  const La = HL[i] + DRIFT / 2, Lb = HL[j] - DRIFT / 2, L = lerp(La, Lb, f);
+  const pa = pathAt(La), pb = pathAt(Lb), p = pathAt(L), q = pathAt(L + 3.2);
+  const x = p.x + (A.x - pa.x) * (1 - f) + (B.x - pb.x) * f, z = p.z + (A.z - pa.z) * (1 - f) + (B.z - pb.z) * f;
+  const yt = Math.atan2(q.x - p.x, q.z - p.z), y1 = A.yaw, ytu = y1 + wrapA(yt - y1), y2 = ytu + wrapA(B.yaw - ytu);
+  const wi = (1 - f) * (1 - f), wj = f * f, wt = Math.pow(Math.sin(Math.PI * f), 1.5) * 1.4;
+  return cam({ x, z, yaw: (wi * y1 + wt * ytu + wj * y2) / (wi + wt + wj),
+    hor: lerp(A.hor, B.hor, f) - Math.sin(Math.PI * f) * DIP * AH });
+}
+function project(p, x, z){
+  const dx = x - p.x, dz = z - p.z, d = dx * p.fx + dz * p.fz;
+  if (d < 0.4) return null;
+  return { sx: AW / 2 + (dx * p.rx + dz * p.rz) / d * FOC, by: p.hor + EYE * FOC / d, d };
+}
+const fogAt = d => 0.9 * Math.pow(c01((d - 9) / 34), 0.8);
+
+/* The garden keeps clear of the words. For each stop, anything that would
+   stand behind its text from that stop is faded out as the walk arrives
+   and back in as it leaves; the stop's own object never is. Worked out
+   from the real boxes of the copy, so it holds at every screen size. */
+function boxOf(it, p){
+  const q = project(p, it.x, it.z); if (!q) return null;
+  const k = it.ref / q.d;
+  return { x0: q.sx - it.s.ax * k, x1: q.sx + (it.s.w - it.s.ax) * k, y0: q.by - it.s.ay * k, y1: q.by + (it.s.h - it.s.ay) * k, fog: fogAt(q.d) };
+}
+function computeVis(){
+  if (!sc) return;
+  const R = [[], [], [], [], []];
+  $$('[data-station]').forEach(el => { const r = el.getBoundingClientRect();
+    if (r.width) R[+el.dataset.station].push([r.left / P - 2, r.top / P - 2, r.right / P + 2, r.bottom / P + 2]); });
+  const poses = R.map((_, i) => [0, 0.5, 1].map(u => holdPose(i, u)));
+  sc.items.forEach(it => {
+    for (let i = 0; i < N; i++) {
+      if (it.own === i) { it.vis[i] = 1; continue; }
+      it.vis[i] = poses[i].some(p => { const b = boxOf(it, p);
+        return b && b.fog < 0.78 && R[i].some(r => b.x0 < r[2] && b.x1 > r[0] && b.y0 < r[3] && b.y1 > r[1]); }) ? 0 : 1;
+    }
+  });
 }
 
 /* ══ the render ═════════════════════════════════════════════════════════ */
@@ -2494,127 +2648,185 @@ let lit = -1, pebLit = 0, waterI = 0, footRow = 1e9;
 /* The footer is bone type over the water, so the water under it has to stay
    dark: the sparkle column stops above it and the dark band starts at it.
    Measured again whenever the footer changes size, because it rewraps when
-   the webfont arrives and that moves its top edge. */
+   the webfont arrives and that moves its top edge. It is read from layout,
+   not from the screen: while the footer fades in the engine nudges it down,
+   and a top edge read mid-nudge let the sparkle run into its first line. */
 const footEl = $('.blk.foot');
 function footAt(){
-  const ft = footEl.getBoundingClientRect().top;
-  footRow = ft > 0 && P ? Math.floor(ft / P) - 3 : 1e9;
+  const par = footEl.offsetParent, ft = (par ? par.getBoundingClientRect().top : 0) + footEl.offsetTop;
+  footRow = ft > 0 && P ? Math.floor(ft / P) - 4 : 1e9;
 }
 if ('ResizeObserver' in window) new ResizeObserver(footAt).observe(footEl);
-document.fonts && document.fonts.ready.then(footAt);
+document.fonts && document.fonts.ready.then(() => { footAt(); computeVis(); });
 
-function pixels(cl, g, time){
+const GROUND2 = [231,221,201], PATHC = [222,208,182], MOSSF = [[160,160,106],[186,181,130]], BEACH = [224,212,189];
+function pixels(p, g, time, rakeU){
+  const hor = p.hor;
   const glowAmt = lerp(0.1, 0.55, g), glow = mix([246,228,196], [238,186,120], g);
   const set = smooth((g * (N - 1) - (N - 2)) * 1.1);
-  const sunX = Math.round(lerp(AW * (portrait ? 0.8 : 0.9), AW * (portrait ? 0.74 : 0.8), set));
-  const sunY = Math.round(lerp(AH * (portrait ? 0.17 : 0.15), gy - AH * 0.045, set));
+  const rel = wrapA(SUN_AZ - p.yaw);
+  const sunX = Math.abs(rel) < 1.2 ? Math.round(AW / 2 + Math.tan(rel) * FOC) : -1e5;
+  const sunY = Math.round(hor - Math.tan(lerp(0.42, 0.045, set)) * FOC);
   const sunR = Math.max(4, Math.round(AH * (0.04 + set * 0.018))), sunC = mix([250,241,218], [240,176,102], Math.max(set, g * 0.3));
-  const R4 = sunR * 4, spd = 0.5 + waterI * 1.6, tq = Math.floor(time * 7);
-  const mOff = Math.floor(cl * 0.25), mist = sc.mist, ML = mist.length;
+  const R4 = sunR * 4, spd = 0.5 + waterI * 1.6, tq = Math.floor(time * 7), yawPx = p.yaw * FOC;
   const bottom = Math.min(AH - Math.round(AH * (portrait ? 0.12 : 0.14)), footRow);
+  for (let x = 0; x < AW; x++) {
+    const a = p.yaw + Math.atan((x + 0.5 - AW / 2) / FOC), ca = Math.cos(a), sa = Math.sin(a);
+    const sw = 0.5 + 0.5 * Math.cos(a - SUN_AZ), v = glowAmt * (0.5 + 0.5 * sw * sw);
+    colG[x] = v;
+    ridgeH[x] = FOC * (0.006 + 0.03 * Math.pow(noise2(ca * 2.2 + 9, sa * 2.2 + 9), 1.7) + 0.006 * noise2(ca * 9 + 2, sa * 9 + 2));
+    mistH[x] = FOC * 0.07 * Math.pow(noise2(ca * 3.4 + 3, sa * 3.4 + 3), 1.8) - FOC * 0.01;
+    hzR[x] = (PAPER[0] + (glow[0] - PAPER[0]) * v + MIST[0]) / 2;
+    hzG[x] = (PAPER[1] + (glow[1] - PAPER[1]) * v + MIST[1]) / 2;
+    hzB[x] = (PAPER[2] + (glow[2] - PAPER[2]) * v + MIST[2]) / 2;
+  }
+  const hy = clamp(Math.ceil(hor - 0.5), 0, AH);
   let o = 0;
-  for (let y = 0; y < AH; y++) {
-    const sky = Math.pow(y / gy, 2.2) * glowAmt;
+  /* the sky, the far hills and the mist, all turning with the eye */
+  for (let y = 0; y < hy; y++) {
+    const q22 = Math.pow(c01(1 - (hor - y) / (AH * 0.8)), 2.2), up = hor - y;
     for (let x = 0; x < AW; x++, o += 4) {
-      const bz = bay(x, y);
-      let r, g2, b;
-      if (y < gy) {
-        const v = sky + (bz - 0.5) * 0.025;
-        r = PAPER[0] + (glow[0] - PAPER[0]) * v; g2 = PAPER[1] + (glow[1] - PAPER[1]) * v; b = PAPER[2] + (glow[2] - PAPER[2]) * v;
-        const dx = x - sunX, dy = y - sunY, d2 = dx * dx + dy * dy;
-        if (d2 < R4 * R4) {
-          const d = Math.sqrt(d2);
-          if (d <= sunR) { r = sunC[0]; g2 = sunC[1]; b = sunC[2]; }
-          else { const q = (d - sunR) / sunR, edge = (q % 0.7) > 0.55 && bz > 0.5;
-            let k = q < 0.7 ? 0.42 : q < 1.4 ? 0.22 : q < 2.2 ? 0.1 : 0;
-            if (edge) k *= 0.6; k *= 0.45 + set * 0.55;
-            r += (sunC[0] - r) * k; g2 += (sunC[1] - g2) * k; b += (sunC[2] - b) * k; }
-        }
-        const mi = x + mOff, mh = mi >= 0 && mi < ML ? mist[mi] : 0;
-        if (mh && y >= gy - mh && !(gy - y >= mh - 1 && bz > 0.5)) {
-          r += (MIST[0] - r) * 0.55; g2 += (MIST[1] - g2) * 0.55; b += (MIST[2] - b) * 0.55; }
-      } else if (y === gy) { r = HORIZON[0]; g2 = HORIZON[1]; b = HORIZON[2]; }
-      else {
-        const wx = x + cl;
-        const shoreX = sc.water - (y - gy) / (AH - gy) * AW * 0.22 + (noise2(y * 0.3, 2) - 0.5) * 4;
-        if (wx >= shoreX) {
-          const d = (y - gy) / (AH - gy);
-          if (wx - shoreX < 1.5) { r = 110; g2 = 96; b = 74; }
-          else {
-            const k = Math.pow(d, 0.55);
-            r = lerp(W_FAR[0], W_NEAR[0], k); g2 = lerp(W_FAR[1], W_NEAR[1], k); b = lerp(W_FAR[2], W_NEAR[2], k);
-            const n = noise2(wx * 0.05 - time * spd * (0.5 + d), y * 0.7);
-            if (n > 0.7 - d * 0.05) { const m = 0.32 * (1 - d * 0.6); r += (150 - r) * m; g2 += (150 - g2) * m; b += (122 - b) * m; }
-            const col = sunR * (1.1 + d * 2.6), dxs = Math.abs(x - sunX);
-            if (dxs < col && y < bottom) {
-              const kk = (1 - dxs / col) * c01((bottom - y) / 10);
-              if (hash2(x * 7 + tq, y) > 1 - kk * kk * (0.14 + waterI * 0.16)) { r = W_GLINT[0]; g2 = W_GLINT[1]; b = W_GLINT[2]; }
-              else if (n > 0.55) { const m = kk * 0.55; r += (W_WARM[0] - r) * m; g2 += (W_WARM[1] - g2) * m; b += (W_WARM[2] - b) * m; }
-            }
-            if (y >= bottom) { r *= 0.82; g2 *= 0.82; b *= 0.82; }
+      const bz = bay(x, y), v = q22 * colG[x] + (bz - 0.5) * 0.025;
+      let r = PAPER[0] + (glow[0] - PAPER[0]) * v, g2 = PAPER[1] + (glow[1] - PAPER[1]) * v, b = PAPER[2] + (glow[2] - PAPER[2]) * v;
+      const dx = x - sunX, dy = y - sunY, d2 = dx * dx + dy * dy;
+      if (d2 < R4 * R4) {
+        const d = Math.sqrt(d2);
+        if (d <= sunR) { r = sunC[0]; g2 = sunC[1]; b = sunC[2]; }
+        else { const q = (d - sunR) / sunR, edge = (q % 0.7) > 0.55 && bz > 0.5;
+          let k = q < 0.7 ? 0.42 : q < 1.4 ? 0.22 : q < 2.2 ? 0.1 : 0;
+          if (edge) k *= 0.6; k *= 0.45 + set * 0.55;
+          r += (sunC[0] - r) * k; g2 += (sunC[1] - g2) * k; b += (sunC[2] - b) * k; }
+      }
+      if (up <= ridgeH[x]) { r = (HORIZON[0] + hzR[x] * 1.4) / 2.4; g2 = (HORIZON[1] + hzG[x] * 1.4) / 2.4; b = (HORIZON[2] + hzB[x] * 1.4) / 2.4; }
+      const mh = mistH[x];
+      if (mh > 0 && up <= mh && !(mh - up < 1 && bz > 0.5)) { r += (MIST[0] - r) * 0.55; g2 += (MIST[1] - g2) * 0.55; b += (MIST[2] - b) * 0.55; }
+      buf[o] = r; buf[o + 1] = g2; buf[o + 2] = b; buf[o + 3] = 255;
+    }
+  }
+  /* the ground, cast row by row: each row is one distance away */
+  for (let y = hy; y < AH; y++) {
+    const dyr = Math.max(y + 0.5 - hor, 0.25), d = EYE * FOC / dyr, fo = fogAt(d), dn = c01(dyr / Math.max(AH - hor, 1));
+    const st = d / FOC, sx = p.rx * st, sz = p.rz * st, l0 = (0.5 - AW / 2) * st;
+    let wx = p.x + p.fx * d + p.rx * l0, wz = p.z + p.fz * d + p.rz * l0;
+    /* specks only where one is a pixel or three across: nearer, a speck
+       would be a square tile; further, it would only shimmer */
+    const rk = c01((0.6 * EYE * FOC / (d * d) - 1.3) / 1.6), pxc = 0.125 * FOC / d, near = pxc >= 1 && pxc <= 3;
+    const col = sunR * (1.1 + dn * 2.6), wk = Math.pow(dn, 0.55);
+    const wr = lerp(W_FAR[0], W_NEAR[0], wk), wg = lerp(W_FAR[1], W_NEAR[1], wk), wb = lerp(W_FAR[2], W_NEAR[2], wk);
+    for (let x = 0; x < AW; x++, o += 4, wx += sx, wz += sz) {
+      const bz = bay(x, y), sh = shoreZ(wx);
+      let r, g2, b, fog = fo;
+      if (wz > sh) {
+        fog = fo * lerp(0.5, 1, c01((d - 14) / 24));
+        if (wz - sh < 0.3) { r = 110; g2 = 96; b = 74; }
+        else {
+          r = wr; g2 = wg; b = wb;
+          const n = noise2((x + yawPx) * 0.05 - time * spd * (0.5 + dn), y * 0.7);
+          if (n > 0.7 - dn * 0.05) { const m = 0.32 * (1 - dn * 0.6); r += (150 - r) * m; g2 += (150 - g2) * m; b += (122 - b) * m; }
+          const dxs = Math.abs(x - sunX);
+          if (dxs < col && y < bottom) {
+            const kk = (1 - dxs / col) * c01((bottom - y) / 10);
+            if (hash2(x * 7 + tq, y) > 1 - kk * kk * (0.14 + waterI * 0.16)) { r = W_GLINT[0]; g2 = W_GLINT[1]; b = W_GLINT[2]; }
+            else if (n > 0.55) { const m = kk * 0.55; r += (W_WARM[0] - r) * m; g2 += (W_WARM[1] - g2) * m; b += (W_WARM[2] - b) * m; }
           }
+          if (y >= bottom) { r *= 0.82; g2 *= 0.82; b *= 0.82; }
+        }
+      } else {
+        const bx = wx - BED.x, bw = wz - BED.z;
+        let la = 99, lb = 99;
+        if (bx * bx + bw * bw < BED.r2) { la = bx * BED.rx + bw * BED.rz; lb = bx * BED.fx + bw * BED.fz; }
+        if (Math.abs(la) < BED.w / 2 && Math.abs(lb) < BED.d / 2) {
+          /* the raked sand, its three bands deepening left to right */
+          if (Math.abs(la) > BED.w / 2 - 0.24 || Math.abs(lb) > BED.d / 2 - 0.24) {
+            const j = hash2(Math.floor(wx * 2.5), Math.floor(wz * 2.5)) > 0.5; r = j ? SAND_EDGE[0] : 203; g2 = j ? SAND_EDGE[1] : 188; b = j ? SAND_EDGE[2] : 160;
+          } else {
+            r = SAND[0]; g2 = SAND[1]; b = SAND[2];
+            const t = (la + BED.w / 2) / BED.w;
+            if (t < rakeU) {
+              const amp = 0.5 + smooth((t - 0.303) / 0.06) * 0.8 + smooth((t - 0.636) / 0.06);
+              const yy = lb + amp * 0.16 * (0.7 + 0.6 * c01(0.5 - lb / BED.d)) * Math.sin(la * 3.4);
+              const ph = ((yy / 0.6) % 1 + 1) % 1, C = ph < 0.3 ? SAND_DK : ph < 0.48 ? SAND_LT : null;
+              if (C) { r += (C[0] - r) * rk; g2 += (C[1] - g2) * rk; b += (C[2] - b) * rk; }
+            } else if (near && hash2(Math.floor(wx * 8), Math.floor(wz * 8) + 50) > 0.92) { r = 229; g2 = 217; b = 194; }
+          }
+        } else if (sh - wz < 0.9) {
+          r = BEACH[0]; g2 = BEACH[1]; b = BEACH[2];
+          if (hash2(Math.floor(wx * 6), Math.floor(wz * 6)) > 0.8) { r = 200; g2 = 188; b = 164; }
         } else {
-          r = GROUND[0]; g2 = GROUND[1]; b = GROUND[2];
-          if (y === gy + 3 && ((wx >> 1) & 3) === 0) { r = SPECK[0]; g2 = SPECK[1]; b = SPECK[2]; }
-          else if (hash2(wx, y) > 0.995) { r = SPECK[0]; g2 = SPECK[1]; b = SPECK[2]; }
+          /* sampled through the dither, so a near cell breaks into pixels
+             at its edge rather than showing as a square */
+          const k = cellAt(wx + (bz - 0.5) * 0.18, wz + (bay(x + 2, y + 1) - 0.5) * 0.18), t = k < 0 ? 0 : MT[k];
+          if (t === T_PATH) { r = PATHC[0]; g2 = PATHC[1]; b = PATHC[2];
+            if (near && hash2(Math.floor(wx * 8), Math.floor(wz * 8)) > 0.93) { r = 212; g2 = 198; b = 172; } }
+          else if (t === T_STEP) { r = STONE[0][0]; g2 = STONE[0][1]; b = STONE[0][2]; }
+          else if (t === T_STEPM) { r = STONE[1][0]; g2 = STONE[1][1]; b = STONE[1][2]; }
+          else if (t === T_STEPE) { r = STONE[2][0]; g2 = STONE[2][1]; b = STONE[2][2]; }
+          else if (t === T_MOSS || t === T_MOSS2) { const c = MOSSF[t === T_MOSS ? 0 : 1]; r = c[0]; g2 = c[1]; b = c[2]; }
+          else {
+            const mv = noise2(wx * 0.55, wz * 0.55) + (bz - 0.5) * 0.3, c = mv > 0.62 ? GROUND2 : GROUND;
+            r = c[0]; g2 = c[1]; b = c[2];
+            if (near && hash2(Math.floor(wx * 8), Math.floor(wz * 8)) > 0.965) { r = SPECK[0]; g2 = SPECK[1]; b = SPECK[2]; }
+          }
+          if (k >= 0 && MS[k]) { r *= 0.91; g2 *= 0.9; b *= 0.88; }
         }
       }
+      const fq = Math.floor(fog * 12 + bz) / 12;
+      if (fq > 0) { r += (hzR[x] - r) * fq; g2 += (hzG[x] - g2) * fq; b += (hzB[x] - b) * fq; }
       buf[o] = r; buf[o + 1] = g2; buf[o + 2] = b; buf[o + 3] = 255;
     }
   }
   cx.putImageData(img, 0, 0);
-  return { sunX, sunY };
 }
 
-function blit(s, wx, wy, cl){
-  const x = Math.round(wx - cl - s.ax), y = Math.round(wy - s.ay);
-  if (x > AW || x + s.w < 0) return;
-  cx.drawImage(s.cv, x, y);
-}
 function dot(x, y, c, w = 1, h = 1){ cx.fillStyle = 'rgb(' + (c[0] | 0) + ',' + (c[1] | 0) + ',' + (c[2] | 0) + ')'; cx.fillRect(x | 0, y | 0, w, h); }
 
-function draw(cl, s, time, t){
-  const g = s / (N - 1);
-  pixels(cl, g, time);
-  const sway = reduce ? 0 : 1;
-  sc.tufts.forEach(tf => {
-    const x = Math.round(tf.x - cl); if (x < -3 || x > AW + 3) return;
-    if (tf.kind === 1) { dot(x, gy + 1, [200,190,170], 2, 1); dot(x, gy + 1, [226,218,200]); return; }
-    for (let b = -1; b <= 1; b++) for (let k = 0; k < tf.h - Math.abs(b); k++) {
-      const lean = Math.round(Math.sin(time * 1.4 + tf.seed + b) * 0.9 * sway * (k / tf.h));
-      dot(x + b * 1 + lean, gy - k, k > tf.h - 3 ? MOSS[0] : MOSS[1]);
-    }
-  });
-  blit(sc.tree, sc.X[0], gy, cl);
-  blit(sc.stones, sc.X[1], gy, cl);
-  blit(sc.table, sc.X[2], gy, cl);
-  const sx = Math.round(sc.X[3] - cl - sc.sand.w / 2), sy = gy + 2;
-  if (sx < AW && sx + sc.sand.w > 0) {
-    cx.drawImage(sc.sand.plain.cv, sx, sy);
-    const h = HOLD[3], u = reduce ? (t >= h.a - h.tin * 0.5 ? 1 : 0) : c01((t - (h.a - h.tin * 0.5)) / (h.l - h.a + h.tin * 0.5));
-    const rw = Math.round(sc.sand.w * u);
-    if (rw > 0) cx.drawImage(sc.sand.raked.cv, 0, 0, rw, sc.sand.h, sx, sy, rw, sc.sand.h);
+function draw(p, s, time, t, w){
+  const h3 = HOLD[3];
+  const rakeU = reduce ? (t >= h3.a - h3.tin * 0.5 ? 1 : 0) : c01((t - (h3.a - h3.tin * 0.5)) / (h3.l - h3.a + h3.tin * 0.5));
+  pixels(p, s / (N - 1), time, rakeU);
+  /* everything that stands, far to near */
+  const L = [];
+  for (const it of sc.items) {
+    const a = w.f > 0 ? lerp(it.vis[w.i], it.vis[w.j], w.f) : it.vis[w.i];
+    if (a < 0.02) continue;
+    const q = project(p, it.x, it.z); if (!q) continue;
+    const k = it.ref / q.d; if (k > 7) continue;
+    const x0 = Math.round(q.sx - it.s.ax * k), x1 = Math.round(q.sx + (it.s.w - it.s.ax) * k);
+    const y0 = Math.round(q.by - it.s.ay * k), y1 = Math.round(q.by + (it.s.h - it.s.ay) * k);
+    if (x1 < 0 || x0 > AW || y0 > AH || x1 - x0 < 1 || y1 - y0 < 1) continue;
+    L.push({ d: q.d, it, x0, y0, w: x1 - x0, h: y1 - y0, a });
   }
-  sc.shore.forEach(o => { const dy = o.f * (AH - gy - 4) + 2; blit(o.s, sc.water - dy / (AH - gy) * AW * 0.22 + 2, gy + dy, cl); });
-  /* the pebbles: the four answers, lit as the second stones block holds */
-  const st = sc.stones, ox0 = Math.round(sc.X[1] - cl - st.ax), oy0 = Math.round(gy - st.ay);
-  st.pebbles.forEach((p, k) => {
-    const on = k < pebLit || k === lit;
-    const c = k === lit ? AMBER_HI : on ? AMBER : [198,188,168], hi = k === lit ? [250,226,170] : on ? AMBER_HI : [228,220,202];
-    const x = ox0 + Math.round(p.x), y = oy0 + Math.round(p.y), w = Math.max(3, Math.round(p.r * 2.2)), hh = Math.max(2, Math.round(p.r * 1.3));
-    dot(x - (w >> 1) - 1, y + hh, SHADOW, w + 1, 1);
-    dot(x - (w >> 1), y + 1, c, w, hh - 1);
-    dot(x - (w >> 1) + 1, y, c, w - 2, hh + 1);
-    dot(x - (w >> 1) + 1, y, hi, Math.max(1, w - 3), 1);
-  });
+  PEB.forEach((o, n) => { const q = project(p, o.x, o.z); if (q && q.sx > -6 && q.sx < AW + 6) L.push({ d: q.d, peb: n, q }); });
+  L.sort((m, n) => n.d - m.d);
+  for (const e of L) {
+    if (e.peb !== undefined) {
+      /* the pebbles: the four answers, lit as the second stones block holds */
+      const k = e.peb, on = k < pebLit || k === lit, r = 0.14 * FOC / e.q.d;
+      const c = k === lit ? AMBER_HI : on ? AMBER : [198,188,168], hi = k === lit ? [250,226,170] : on ? AMBER_HI : [228,220,202];
+      const pw = Math.max(3, Math.round(r * 2.2)), hh = Math.max(2, Math.round(r * 1.3)), x = Math.round(e.q.sx), y = Math.round(e.q.by) - hh;
+      dot(x - (pw >> 1) - 1, y + hh, SHADOW, pw + 1, 1);
+      dot(x - (pw >> 1), y + 1, c, pw, hh - 1);
+      dot(x - (pw >> 1) + 1, y, c, pw - 2, hh + 1);
+      dot(x - (pw >> 1) + 1, y, hi, Math.max(1, pw - 3), 1);
+      continue;
+    }
+    /* stepping aside is going into the mist, not turning to glass */
+    const fo = Math.round((1 - (1 - fogAt(e.d)) * e.a) * 8) / 8, al = c01(e.a * 3);
+    cx.globalAlpha = al; cx.drawImage(e.it.s.cv, e.x0, e.y0, e.w, e.h);
+    if (fo > 0) { cx.globalAlpha = al * fo; cx.drawImage(e.it.s.sil, e.x0, e.y0, e.w, e.h); }
+  }
+  cx.globalAlpha = 1;
   /* motes in the light around the tree */
   if (!reduce) {
-    const tr = sc.tree, tx0 = sc.X[0] - cl;
-    sc.motes.forEach(m => {
-      const x = tx0 + m.fx * tr.w * 1.3 + Math.sin(time * 0.35 + m.ph) * 5;
-      const y = gy - tr.h * m.fy - ((time * 1.6 + m.ph * 9) % 22);
-      if (Math.sin(time * 1.7 + m.ph * 3) > 0.1 && x > 0 && x < AW) dot(x, y, [252,244,222]);
-    });
+    const q = project(p, TREE.x, TREE.z);
+    if (q) {
+      const k = sc.treeRef / q.d, tw = sc.tree.w * k, th = sc.tree.h * k;
+      sc.motes.forEach(m => {
+        const x = q.sx + m.fx * tw * 1.3 + Math.sin(time * 0.35 + m.ph) * 5 * k;
+        const y = q.by - th * m.fy - ((time * 1.6 + m.ph * 9) % 22) * k;
+        if (Math.sin(time * 1.7 + m.ph * 3) > 0.1 && x > 0 && x < AW) dot(x, y, [252,244,222]);
+      });
+    }
   }
 }
 
@@ -2623,10 +2835,10 @@ const marks = $('#marks'), blockB = $('[data-part="b"]');
 let markEls = [], pebEls = [];
 function buildMarks(){
   marks.innerHTML = '';
-  markEls = sc.stones.stones.map(o => {
+  markEls = STN.map(o => {
     const el = document.createElement('div'); el.className = 'mark'; el.setAttribute('aria-hidden', 'true');
     el.innerHTML = '<b>' + o.pts + '</b>' + (portrait ? '' : o.name); marks.appendChild(el); return el; });
-  pebEls = sc.stones.pebbles.map((p, k) => {
+  pebEls = PEB.map((p, k) => {
     const b = document.createElement('button'); b.type = 'button'; b.className = 'peb';
     b.setAttribute('aria-label', p.label); b.setAttribute('aria-pressed', 'false');
     b.innerHTML = '<span>' + p.label + '</span>';
@@ -2638,21 +2850,21 @@ function buildMarks(){
     b.addEventListener('blur', () => pick(false));
     marks.appendChild(b); return b; });
 }
-function placeMarks(cl){
+function placeMarks(p){
   const vis = parseFloat(blockB.style.opacity || '0');
   marks.style.opacity = vis.toFixed(3);
   const on = vis > 0.5;
   pebEls.forEach(e => { e.style.pointerEvents = on ? 'auto' : 'none'; e.tabIndex = on ? 0 : -1; });
   if (vis <= 0.001) return;
-  const st = sc.stones, ox0 = sc.X[1] - cl - st.ax, oy0 = gy - st.ay;
-  st.stones.forEach((o, i) => {
-    const el = markEls[i];
-    el.style.left = ((ox0 + o.x) * P) + 'px';
-    el.style.top = ((oy0 + o.base + 6) * P) + 'px';
-  });
-  st.pebbles.forEach((p, k) => {
-    pebEls[k].style.left = ((ox0 + p.x) * P) + 'px';
-    pebEls[k].style.top = ((oy0 + p.y + 0.5) * P) + 'px';
+  /* the labels share one line, under the stones and the pebbles both */
+  const qs = STN.map(o => project(p, o.x, o.z)), qp = PEB.map(o => project(p, o.x, o.z));
+  const line = Math.max(...qs.concat(qp).map(q => q ? q.by : 0)) + 4;
+  qs.forEach((q, i) => { markEls[i].style.left = q ? (q.sx * P) + 'px' : '-999px'; markEls[i].style.top = (line * P) + 'px'; });
+  qp.forEach((q, k) => {
+    if (!q) { pebEls[k].style.left = '-999px'; return; }
+    const hh = Math.max(2, Math.round(0.14 * FOC / q.d * 1.3));
+    pebEls[k].style.left = (q.sx * P) + 'px';
+    pebEls[k].style.top = ((Math.round(q.by) - hh / 2) * P) + 'px';
   });
 }
 
@@ -2687,22 +2899,19 @@ function frame(now){
   const h1 = HOLD[1], mb = (h1.a + h1.l) / 2;
   pebLit = Math.floor(c01((ts - mb) / ((h1.l - mb) * 0.85)) * (TENDER.answers.length + 0.99));
   const h4 = HOLD[4]; waterI = smooth((ts - (h4.a - h4.tin)) / (h4.tin + 0.4));
-  gy = Math.round(lerp(GY[w.i], GY[w.j], w.f));
-  let cl;
+  let pose;
   if (reduce && w.f > 0 && w.f < 1) {
-    draw(sc.cam[w.i], w.i, time, ts); ox.drawImage(cv, 0, 0);
-    draw(sc.cam[w.j], w.j, time, ts);
+    /* reduced motion: no walking, the garden cuts softly from stop to stop */
+    const A = holdPose(w.i, 0.5), B = holdPose(w.j, 0.5);
+    draw(A, w.i, time, ts, { i: w.i, j: w.i, f: 0 }); ox.drawImage(cv, 0, 0);
+    draw(B, w.j, time, ts, { i: w.j, j: w.j, f: 0 });
     cx.globalAlpha = 1 - w.f; cx.drawImage(off, 0, 0); cx.globalAlpha = 1;
-    cl = w.f < 0.5 ? sc.cam[w.i] : sc.cam[w.j];
+    pose = w.f < 0.5 ? A : B;
   } else {
-    /* The camera never stands still: it drifts across each stop and the
-       travel picks up where the drift ends. Narrow on a phone, where the tree
-       and the stones already fill the width. */
-    const dr = AW * (portrait ? 0.02 : 0.05);
-    cl = Math.round(w.f > 0 ? lerp(sc.cam[w.i] + dr / 2, sc.cam[w.j] - dr / 2, w.f) : sc.cam[w.i] + dr * (w.u - 0.5));
-    draw(cl, w.s, time, ts);
+    pose = w.f > 0 ? travelPose(w.i, w.j, w.f) : holdPose(w.i, reduce ? 0.5 : w.u);
+    draw(pose, w.s, time, ts, w);
   }
-  placeMarks(cl);
+  placeMarks(pose);
   mapAt(w.s);
   requestAnimationFrame(frame);
 }

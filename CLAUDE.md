@@ -326,7 +326,7 @@ alone.** Checked against every published page's own tag:
 | `proposta-motorhome/` | `noindex` | a Portuguese offer page, its own prices |
 | `templates/` | `noindex` | belt and braces: it is also swept by `pages.yml` |
 | `lab/home/` | `noindex, nofollow` | the homepage sandbox of 2 December, rebuilt on 3 December to the owner's sketches, then to the design assessment, then as one sky with the offer solved; built by `_tools/lab/build_home.py` |
-| `lab/premium/` | `noindex, nofollow` | the garden sandbox of 12 December, a premium homepage drawn in code in pixels; built by `_scrollcraft/builds/premium-home/build.py` |
+| `lab/premium/` | `noindex, nofollow` | the garden sandbox of 12 December, a premium homepage drawn in code in pixels and walked in first person; built by `_scrollcraft/builds/premium-home/build.py` |
 
 `reference/` is the near-copy, so without the label it would be a second
 `index.html` bidding against the first for the same terms.
@@ -4331,6 +4331,13 @@ that `/` should change until he promotes it.
   their lists, no Norwegian title. The intake is `/`'s, ported whole.
 - **His sentence for it**: *It's the site where a garden showed me my
   documents can bring my core offer before it's read.*
+- **A walk in first person, the same day, at his word**: *a walk in the
+  garden, not linear horizontal or vertical*, with the same pixel
+  drawings. The garden has a ground plan in metres now, and a path that
+  turns at every stop so the next one stays hidden until the walk turns
+  to it. The ground is cast row by row and the drawings stand in it as
+  billboards. The plan, and every pine, shrub and stone in the lake, are
+  the session's. BRIEF.md has the method.
 
 **It is written by `build.py` from `page.html`, never edited by hand.**
 The build inlines the skill's engine, unedited, and checks comments,
@@ -4342,14 +4349,34 @@ phone: 1.52:1 at the worst frame. The water under the footer is held dark,
 measured from the footer's own top edge. That edge moved when the webfont
 arrived and rewrapped the footer, which left one frame at 3.25:1, so it is
 measured again on every resize of the footer. **A position read once at
-load is a position before the fonts.**
+load is a position before the fonts.** The walk found the same trap from
+the other side. The engine nudges a block down while it fades in, so a top
+edge read off the screen mid-fade was 3.05:1 on a 390 × 664 phone. The
+edge is read from layout now (`offsetTop`), which ignores the nudge.
+**Read a fixed element's position from layout, not from the screen, when
+something else animates its transform.**
 
-Verified at 1440 × 900, 1280 × 720, 820 × 1180, 390 × 844 and 390 × 664:
-every line clears 4.5:1 at its worst frame, nothing clips at either end of
-a stop, the map lands on all five, the dialog validates and closes, no
-sideways scroll and no page errors. The skill's harness reports dead
-scroll at the holds; they are authored dwell, and the camera drifts
-through them.
+**One rule, general to anything drawn behind copy: the scene steps aside
+for the words, computed, not placed.** In a walk, everything is behind
+some block from some stop. For each stop the page projects every drawn
+object from that stop's poses. It checks each one against the real boxes
+of that stop's copy, and anything that would stand behind them goes into
+the mist as the walk arrives. That holds at every screen size, the 21:9
+one that sees 100 degrees included. Placing things by hand held at the
+sizes that were tried and at no others.
+
+Verified on the walk at 1440 × 900, 1280 × 720, 820 × 1180, 390 × 844
+and 390 × 664, and under reduced motion:
+
+- every line clears 4.5:1 at its worst frame;
+- every stop composes at both ends of its hold;
+- the map lands on all five stops;
+- the pebbles press and sit at least 52px apart on a phone;
+- the dialog validates and closes;
+- there is no sideways scroll and there are no page errors.
+
+The skill's harness reports dead scroll at the holds. They are authored
+dwell, and the camera drifts through them.
 
 ## The tender set, promoted on 19 November (it was the annex lab)
 

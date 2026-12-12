@@ -29,6 +29,7 @@ changes only grammar and world will fail it.
 | Build | Grammar | Nav treatment | Hero device | Act-sequence shape | Close pattern | Signature move | World | Port |
 |---|---|---|---|---|---|---|---|---|
 | premium-home, `lab/premium/`, 12 Dec 2026 | continuous world (§2.4, worldflight) | a map of five square stops in the bar, a walker diamond on it and the stop's name beside it; tap to walk | one object in empty warm space: a pixel pine at full height, headline in the space it leaves; no motion but the drift | 5 stations, tree · stones · furniture · sand · water, weights 1.4 / 3.2 / 1.6 / 1.8 / 1.8, about 10.8 vh; the long leg is the second, the peak is calm | the horizon rises, the water fills the lower frame and the sun sets into it; one action in the sky, the footer over the dark water | the stones are weighed: each stone's area is its share of the live tender's points, with four pebbles for the answers the 30 points sit on | a pixel garden drawn in code: ground, stone, wood, raked sand, water | the offer page's English copy, tender clock and Basin intake, whole |
+| premium-home, revised the same day: the walk | continuous world (§2.4, worldflight), walked in first person | the same map of stops | the same pine, now seen from where the walk starts, the next stop hidden round the turn | the same 5 stations and weights; the path turns at each stop (hide and reveal), and between stops the camera walks, looks down, then turns and looks up | the walk comes out of the pines onto the shore, stands at the water's edge and turns to the setting sun | the same weighed stones, now three objects standing in the plan with the pebbles in an arc in front | the same pixel garden, cast as a ground plan: a path with stepping stones, pines and cloud-pruned shrubs, a lake with stones in it | unchanged |
 
 *(The first row had nothing to clear. From here, every build has to differ
 from it on four of the six.)*
@@ -51,6 +52,10 @@ as a constraint, so writing them down is the whole point.
   points), premium-home.
 - **A pixel world drawn in code on a scaled canvas**, premium-home. A
   second pixel build would be a re-skin.
+- **A first-person walk through a drawn world**: ground cast row by row,
+  drawings standing as billboards, a path that turns at each stop to hide
+  the next. premium-home. The next build that walks a camera through a
+  world collides here.
 
 ---
 

@@ -192,28 +192,64 @@ camera uses. Why the other seven lost:
 
 ### How the garden is drawn
 
-- **A canvas about 180 pixels tall** on a wide screen and 210 on a tall
-  one, scaled up by a whole number with `image-rendering: pixelated`. The
-  palette is the reference image's: pine greens, honey wood, cream stone,
-  dark water carrying a low sun.
-- **One pass per frame** for sky, sun, mist, ground and water, then the
-  sprites (tree, stones, table, sand) and a few small moving dots. Seeded
-  noise and a 4 × 4 dither, so the garden is the same on every load.
-- **Each stop is one object in empty space**, which is answer 8: the tree,
-  the three stones, the table with one page on it, the raked sand, the
-  water. The copy sits in the space the object leaves.
-- **The camera holds for the middle 44 per cent of each leg and drifts a
-  little across it**, 5 per cent of the width on a wide screen and 2 on a
-  phone, so the picture never stands dead while the copy holds. The travel
-  between stops eases from where the drift ends.
-- **The horizon tilts per stop.** On a wide screen it rises at the water so
-  the water fills the lower frame; on a phone it rises at the sand so the
-  ladder has room under it.
-- **The energy curve is the water.** It is still and dark through the
-  calm stops, and at the last one the ripples quicken, the sparkle column
+**The first build was a side-on scroll; the owner asked for a walk.** His
+words: *a walk in the garden, not linear horizontal or vertical*, with the
+same pixel drawings. So the garden now has a ground plan and the camera
+walks through it at eye height.
+
+- **A ground plan in metres.** x runs east and z north, and the eye is
+  1.6 up. The path is a spline through eleven points, from the pine in
+  the south to the lake in the north. The five stops are points on it.
+- **Hide and reveal.** The stroll garden's own device. At every stop the
+  path turns, so the next object is outside the view until the walk turns
+  to it. Measured from each stop at 1440, 1280, 820 and 390 wide: the
+  stones and the table are out of the view from the tree. Only a 21:9
+  screen, which sees 100 degrees, sees the stones from there, and the
+  rule below fades them.
+- **The same canvas.** It is about 180 pixels tall on a wide screen and
+  210 on a tall one, scaled up by a whole number, in the same palette.
+- **The ground is cast row by row.** Each row is one distance away. The
+  path, its stepping stones, moss and shadows come from one map, eight
+  cells to the metre, sampled through the dither. The sand and the lake
+  are worked out per pixel, because they move. Specks appear only where a
+  speck is one to three pixels across.
+- **The sky turns with the eye.** Far hills, the mist band and the sun's
+  glow are set by compass direction. The sun stands at a fixed bearing,
+  28 degrees east of north, and sinks as the walk goes on.
+- **The drawings stand in the world as billboards.** These are the tree,
+  the three stones, the table, nine pines, fifteen cloud-pruned shrubs,
+  rocks, stones in the lake, and 170 tufts and pebbles that pass
+  underfoot.
+  - Each main object is drawn at the size it is seen from its own stop,
+    so it is pixel for pixel when looked at, and scaled by distance from
+    there.
+  - Far things go into the haze.
+  - Shadows are painted on the ground, so they stay put as the walk goes
+    round.
+- **The lens and the turn come from the screen; the garden does not.**
+  On a wide screen the lens is as tall as the screen. On a tall one it is
+  as wide as the screen allows, so a phone sees a narrower slice rather
+  than a smaller garden. At each stop the camera turns until its object
+  sits where the words leave room for it, at the same screen positions as
+  the first build. It also looks down as far as the words below need.
+  - On a phone it steps 3.5 back from the stones, so all three fit.
+  - It steps 1.2 nearer the sand, so the raking reads.
+- **At a stop the walk drifts a step along the path** while turning to
+  keep its object in place. What is near stays put and what is far slides
+  behind it: 1.1 m on a wide screen, 0.5 on a phone.
+- **Between stops it walks the path.** It looks where it is going, lowers
+  its eyes a little, then turns to the next thing and looks up.
+- **The garden keeps clear of the words.** For each stop, anything that
+  would stand behind its text from that stop goes into the mist as the
+  walk arrives and comes back as it leaves. The stop's own object never
+  does. This is worked out from the real boxes of the copy, so it holds
+  at every screen size. Objects that step aside cast no shadow, or the
+  shadow would give them away.
+- **The energy curve is still the water.** It is still and dark through
+  the calm stops. At the last one the ripples quicken, the sparkle column
   thickens and the sun sets into it.
-- **Under reduced motion** nothing drifts or ripples, and the stops
-  crossfade as still frames.
+- **Under reduced motion** nothing walks, drifts or ripples. The stops
+  crossfade as still frames, as before.
 
 ### The signature move: the stones are weighed
 
@@ -249,9 +285,17 @@ same checks and the same dialog.
 
 ### Verified
 
-- `shoot.mjs` at 1440 × 900, 390 × 844 and 390 × 844 under reduced motion:
-  all five legs reach full opacity; every line clears 4.5:1 at its worst
-  frame.
+- **The walk, re-run after the rebuild.** `shoot.mjs` ran at 1440 × 900,
+  1280 × 720, 820 × 1180, 390 × 844 and 390 × 664, and under reduced
+  motion. All five legs reach full opacity, and every line clears 4.5:1
+  at its worst frame.
+- **The footer failed again on the short phone, at 3.05:1.** Its top edge
+  had been read off the screen while the engine was nudging it down
+  mid-fade, so the sparkle ran into its first line. It is now read from
+  layout, which ignores the nudge.
+- Earlier, before the walk: `shoot.mjs` at 1440 × 900, 390 × 844 and
+  390 × 844 under reduced motion. All five legs reached full opacity, and
+  every line cleared 4.5:1 at its worst frame.
 - **The phone footer first failed, at 1.52:1**: the sun's sparkle column
   ran behind it. The water under the footer is now held dark, the sparkle
   fades out above it, and the footer waits for the water. Its top edge is
@@ -276,4 +320,12 @@ same checks and the same dialog.
   stays as the floor for reduced motion and for a failed load.
 - **The tree's sprite is drawn, not traced**, so a generated tree can take
   any shape; the copy only needs the space it leaves.
+- **The walk changes what the upgrade is.** A generated frame per stop no
+  longer fits a camera that moves between stops. The upgrade would
+  generate the sprites themselves, each object on a clear ground, and
+  keep the drawn ground and sky. The other way is a generated video of
+  the walk, scrubbed, which is a different grammar.
+- **The plan is the session's.** That covers the order of turns, which
+  way each stop faces, the pines and shrubs, and the stones standing in
+  the lake. Only the five stops and their order are the owner's.
 
