@@ -46,8 +46,22 @@ reading, to confirm.
 | sand | not stated | rising |
 | moving water | certainty or acceptance | intense |
 
-The peak sits at the water by both answers. The one moment itself is asked
-next.
+**The one moment:**
+
+> I feel like the stones would deliver useful live data for industrial
+> manufacturers in a pleasant way, so that would be told.
+
+So the remembered moment is at the stones, a calm station, and not at the
+water, the loud one. Energy peaks at the water and the moment people tell is
+the stones.
+
+Draft tell-someone sentence, the session's wording: *It's the site where a
+stone garden told me which tenders are open right now.*
+
+**Constraint for the build:** live data on a static page is either derived in
+the browser from stored facts (a clock counting to a real deadline) or fetched
+from a public source. Nothing on it is invented, and every figure is a factual
+claim about a live procurement, read by the people running it.
 
 ## 5. The thing no other site does
 
