@@ -76,5 +76,12 @@ node, a full ffmpeg and Chrome are present. `playwright-core` is not
 installed (the container's own Playwright is), and `KIE_AI_API_KEY` is
 not set, which is intended. Both are optional.
 
+**One local change, 12 December, at the owner's word.** Upstream asks the
+eight Step 0 questions in one pass. This copy asks them one at a time and
+waits for each answer, offers questions 6 and 7 as choices, and authors
+whatever is left if the owner delegates partway through. It is one
+paragraph in `SKILL.md`, under *Step 0*.
+
 **To update**: clone the repo at a new commit, read the diff of
-`scripts/` and `engine/`, and copy the skill folder over this one.
+`scripts/` and `engine/`, and copy the skill folder over this one. Then
+put the one-at-a-time paragraph back, because the copy overwrites it.

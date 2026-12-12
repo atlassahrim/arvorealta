@@ -96,7 +96,11 @@ whatever assets they own; the interview is where that turns into the right kind
 of page: one unbroken world, distinct scenes, printed chapters, a live surface.
 The skill can do any of them. The interview decides which.
 
-Keep it short. Eight questions, asked in one pass:
+Keep it short. Eight questions, asked one at a time: send one, wait for the
+answer, then send the next. Skip any question already answered. Questions 6
+and 7 have a fixed range, so offer them as choices. If the user delegates
+partway through ("use your judgment"), author the rest and label them as
+authored in BRIEF.md.
 
 1. **Vibe in three to five words**, plus up to three references from any medium.
    A film, an album cover, a shop, a magazine, a game. Not "sites you like":
