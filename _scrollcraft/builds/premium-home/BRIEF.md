@@ -65,7 +65,17 @@ claim about a live procurement, read by the people running it.
 
 ## 5. The thing no other site does
 
-_pending_
+> The one thing the website needs done is presenting a version of branding and
+> design of industrial manufacturers that feels simple, brief and beautiful.
+> Easy to understand and beautiful to read about. That is not exclusive to a
+> section. That is the whole page feel
+
+This is a standard for the whole page, not a device. What follows from it:
+short copy at every station, nothing that needs explaining, and reading that
+is a pleasure in itself.
+
+The signature move is still to find. Its seed is the answer to 4b: the stones
+deliver live tender data in a pleasant way.
 
 ## 6. Range
 
