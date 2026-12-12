@@ -6285,12 +6285,21 @@ it is the part worth having checked before the page is used in an approach.
 
 ## Skills, and which one wins
 
-`.claude/skills/` holds eight of ours and seven vendored from one upstream
-bundle. `.claude/skills/VENDORED.md` carries the source, the commit, the
+`.claude/skills/` holds eight of ours, seven vendored from one upstream
+bundle and `scroll-craft` from another. `.claude/skills/VENDORED.md` carries the source, the commit, the
 licence and what was checked before installing.
 
 Ours: `audit`, `brand-book`, `eu-tender-documents`, `midjourney`, `plan`,
 `profile`, `research`, `taste-skill`.
+
+**`scroll-craft` is vendored too, since 12 December, at the owner's
+word**: Nate Herk's skill for premium scroll-driven pages, MIT, pinned in
+`VENDORED.md`. **Its workspace is `_scrollcraft/`**, set by
+`.scrollcraft.json`, because its default `scrollcraft/` has no underscore
+and would publish. It ranks with the vendored seven: this file and
+`taste-skill` outrank it. Its interview, fingerprint gate and contact-sheet
+harness are worth using. Its kie.ai generation is not, for anything that
+would read as a client's delivered work.
 
 **`midjourney` is also in the owner's claude.ai account, since
 5 December**, so sessions outside this repository have it. He installs
