@@ -87,7 +87,10 @@ reading is the pleasure answer 5 asks for.
 
 ## 7. One world or distinct scenes
 
-_pending_
+> One unbroken world, a walk through the garden
+
+Worldflight: one continuous garden, and the scroll is the walk along its path.
+The stations hand over to each other with no cuts.
 
 ## 8. Assets
 
