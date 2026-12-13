@@ -4518,7 +4518,9 @@ and `rebuild it into` over the session's suggestions.
 - **Eyebrow**: `01 · FOR PROPOSALS, REPORTS & PUBLIC TENDERS`. The `01 ·`
   is the page's numbered spine, kept.
 - **Headline**: `Turn dense pages into diagrams` / `buyers understand in
-  seconds.`, broken by hand.
+  seconds.`, broken by hand. The second line is italic, full stop
+  included, at his word: EB Garamond's own italic, checked loaded, not a
+  slanted upright.
 - **His four terms are the stats strip under the form**, at his word,
   in place of `48H fixed turnaround`, `0% public AI exposure`,
   `170×90MM exact A4 fit` and `15 MIN pre-upload tweak pass`. Each term
