@@ -4739,9 +4739,17 @@ did not. In the hero only the strip moved (above).
     the rows say all of it.
   - **Each row is a mono tag, a serif title and the step's paragraph**:
     `01 · 00H`, `02 · 48H`, `03 · .pptx`, `04 · +15 min`. The tags are
-    the only new words, built from figures the page carries. The titles
-    are the steps' old mono labels in sentence case. Three columns from
-    1024px, the tag over the title below that, one column on a phone.
+    the only new words, built from figures the page carries. Three
+    columns from 1024px, the tag over the title below that, one column
+    on a phone.
+  - **The titles are his, the same evening**: `Drop your rough notes`,
+    `We engineer for speed`, `Studio graphics + editable text` and
+    `Paste, tweak, and send on time`. For an hour they were the steps'
+    old mono labels in sentence case, the first three longer (`Drop
+    rough notes or an old page`, `We engineer the visual for fast
+    reading`, `Studio vector graphics + native PowerPoint text`). Each
+    sets on one line, except the last two at 1180 and 320, which take
+    two.
   - **The fragment boxes beside the steps are gone, and their words
     with them**: `draft-section-3.docx`, `#102F27 brand palette`, the
     `NDA SAFE` chip, `170MM × 90MM` and `9PT MIN`, `Verbatim check OK ✓`,
