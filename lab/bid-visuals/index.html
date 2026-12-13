@@ -270,6 +270,8 @@
     #main > #start { min-height: calc(100svh - var(--foot, 0px)); }
     /* the hero keeps the bar's height clear above its words */
     #top { padding-top: 96px; }
+    #breeze { opacity: 0; transition: opacity 1.6s ease; }
+    #breeze.on { opacity: 1; }
     @media (min-width: 640px) { #top { padding-top: 112px; } }
 
     /* The rail never pushes the page off centre. Where the widest column
@@ -342,8 +344,12 @@
     <!-- =====================================================================
          2. HERO SECTION (Centered, Airy, Above-the-Fold Fast Conversion)
          ===================================================================== -->
-    <section id="top" class="pb-16 sm:pb-24 px-4 sm:px-6">
-      <div class="max-w-4xl mx-auto text-center">
+    <section id="top" class="relative pb-16 sm:pb-24 px-4 sm:px-6">
+      <!-- The breeze: hairlines from the left converge on the form, where the
+           button is, and leave its right end as one line, with very small
+           dots riding them. Drawn by the last script, from 1024px up. -->
+      <canvas id="breeze" class="hidden lg:block absolute inset-0 w-full h-full pointer-events-none" aria-hidden="true"></canvas>
+      <div class="relative max-w-4xl mx-auto text-center" data-hero-body>
         <!-- Eyebrow in Geist Mono Bronze -->
         <p class="font-mono text-[11px] tracking-[0.14em] uppercase text-bronze mb-6">
           01 &middot; FOR PROPOSALS, REPORTS &amp; PUBLIC TENDERS
@@ -1612,6 +1618,230 @@
         el.setAttribute('tabindex', '-1');
         el.focus({ preventScroll: true });
       });
+    })();
+  </script>
+  <script>
+    /* The breeze. Hairlines come in from the left like wind, a slow ripple
+       travelling along each, converge on the left tip of the hero's form
+       and pass behind it, and the flow leaves the button's end as one line.
+       Very small dots ride every line: they arrive at their own pace and
+       leave in an even file, keeping the colour they came in with. Every
+       path is worked out from where the form and the words actually sit,
+       and each incoming line is drawn closer to the form until it clears
+       every line of text, so no width puts a line behind a word. From 1024px
+       up; held still under reduced motion; drawn only while the hero is on
+       screen. */
+    (() => {
+      const cv = document.getElementById('breeze');
+      const sec = document.getElementById('top');
+      const body = sec && sec.querySelector('[data-hero-body]');
+      const cap = document.querySelector('#hero-email-form > div');
+      if (!cv || !body || !cap || !cv.getContext) return;
+      const ctx = cv.getContext('2d');
+      const rail = document.querySelector('.rail');
+      const wide = matchMedia('(min-width: 1024px)');
+      const still = matchMedia('(prefers-reduced-motion: reduce)');
+      const FOREST = '16,47,39', AMBER = '189,144,89';
+      const TAU = Math.PI * 2, N = 72;
+
+      /* A fixed seed, so the breeze is the same on every visit. */
+      let seed = 11;
+      const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+      const SPREAD = [-1, -0.78, -0.58, -0.4, -0.25, -0.11, 0.04, 0.19, 0.36, 0.57, 0.82];
+      const LINES = SPREAD.map(f => {
+        const l = { f, q: 1.3 + rnd() * 0.8, amp: 5 + rnd() * 9, lam: 240 + rnd() * 240, ph: rnd() * TAU,
+          sx: -20 - rnd() * 160, alpha: 0.1 + rnd() * 0.1, speed: 50 + rnd() * 32, k: 1, T: null, dots: [] };
+        const n = 2 + Math.floor(rnd() * 3);
+        for (let i = 0; i < n; i++) l.dots.push({ s: (i + rnd() * 0.7) / n, amber: rnd() < 0.22 });
+        return l;
+      });
+      const WIND = 34, OUT_SPEED = 88, OUT_GAP = 0.24;
+      let W = 0, H = 0, dpr = 1, G = null, outT = null;
+      let outs = [], ambers = 0, lastEmit = 0;
+
+      const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+      const ease = x => x * x * x * (x * (x * 6 - 15) + 10);
+      /* Cumulative length along a polyline, so a dot keeps one speed. */
+      const lut = pts => {
+        const len = [0];
+        for (let i = 1; i < pts.length; i++) len.push(len[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
+        return { pts, len, total: len[len.length - 1] };
+      };
+      const at = (T, s) => {
+        const d = s * T.total, n = T.len.length;
+        let i = 1;
+        while (i < n - 1 && T.len[i] < d) i++;
+        const f = clamp((d - T.len[i - 1]) / ((T.len[i] - T.len[i - 1]) || 1), 0, 1);
+        const a = T.pts[i - 1], b = T.pts[i];
+        return [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f];
+      };
+
+      /* An incoming line: level at the left edge, eased into the tip so it
+         arrives flat. Its ripple travels with the wind and dies out as the
+         line converges, so the lines always meet in one point. */
+      function inPts(l, k, t) {
+        const { tx, ty, A } = G;
+        const off = l.f * A * k, pts = [];
+        for (let i = 0; i <= N; i++) {
+          const u = i / N, x = l.sx + (tx - l.sx) * u;
+          const e = 1 - ease(Math.pow(u, l.q));
+          const w = t === null ? 0 : l.amp * Math.sin(TAU * (x - WIND * t) / l.lam + l.ph) * Math.pow(e, 0.7);
+          pts.push([x, clamp(ty + off * e, 12, H - 12) + w]);
+        }
+        return pts;
+      }
+      /* The way out: straight from the button, then a slow rise and a
+         ripple that grows as it leaves. */
+      function outPts(t) {
+        const { rx, ty } = G, end = W + 40, pts = [];
+        for (let i = 0; i <= N; i++) {
+          const v = i / N, x = rx + (end - rx) * v, g = ease(v);
+          const w = t === null ? 0 : 4 * Math.sin(TAU * (x - WIND * t) / 380 + 1.1) * g;
+          pts.push([x, ty - 12 * g + w]);
+        }
+        return pts;
+      }
+
+      function measure() {
+        const s = sec.getBoundingClientRect(), c = cap.getBoundingClientRect();
+        W = s.width; H = s.height;
+        dpr = Math.min(2, window.devicePixelRatio || 1);
+        cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+        G = { tx: c.left - s.left + 8, rx: c.right - s.left - 8, ty: c.top - s.top + c.height / 2,
+              A: Math.min(H * 0.26, 210), fade: W };
+        if (rail && getComputedStyle(rail).display !== 'none') G.fade = rail.getBoundingClientRect().left - s.left - 24;
+        G.fade = Math.max(G.rx + 80, G.fade);
+        /* Every line of text in the hero, but the form's own. */
+        const rects = [], rg = document.createRange();
+        const walk = document.createTreeWalker(body, NodeFilter.SHOW_TEXT);
+        for (let n; (n = walk.nextNode());) {
+          if (!n.nodeValue.trim() || cap.contains(n)) continue;
+          rg.selectNodeContents(n);
+          for (const r of rg.getClientRects()) {
+            if (r.width && r.height) rects.push([r.left - s.left, r.top - s.top, r.right - s.left, r.bottom - s.top]);
+          }
+        }
+        for (const l of LINES) {
+          const pad = l.amp + 8;
+          const clear = k => inPts(l, k, null).every(q => rects.every(r =>
+            !(q[0] > r[0] - pad && q[0] < r[2] + pad && q[1] > r[1] - pad && q[1] < r[3] + pad)));
+          if (clear(1)) { l.k = 1; continue; }
+          let lo = 0, hi = 1;
+          for (let i = 0; i < 12; i++) { const m = (lo + hi) / 2; if (clear(m)) lo = m; else hi = m; }
+          l.k = lo;
+        }
+        outT = lut(outPts(null));
+        /* The way out starts full, in its even file. */
+        const gap = OUT_SPEED * OUT_GAP / outT.total;
+        outs = [];
+        for (let v = 1 - gap / 2, i = 0; v > 0; v -= gap, i++) outs.push({ s: v, amber: i % 5 === 3 });
+      }
+
+      function dot(q, amber, a, r) {
+        if (a <= 0.01) return;
+        ctx.globalAlpha = a;
+        ctx.fillStyle = 'rgb(' + (amber ? AMBER : FOREST) + ')';
+        ctx.beginPath(); ctx.arc(q[0], q[1], r, 0, TAU); ctx.fill();
+      }
+      function stroke(pts) {
+        ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]);
+        for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]);
+        ctx.stroke();
+      }
+
+      function draw(t) {
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, W, H);
+        const { tx, rx, fade } = G;
+        const gin = ctx.createLinearGradient(0, 0, tx, 0);
+        gin.addColorStop(0, 'rgba(' + FOREST + ',0)');
+        gin.addColorStop(Math.min(0.6, 110 / tx), 'rgba(' + FOREST + ',1)');
+        gin.addColorStop(1, 'rgba(' + FOREST + ',1)');
+        ctx.lineWidth = 1; ctx.lineJoin = 'round'; ctx.strokeStyle = gin;
+        for (const l of LINES) {
+          const pts = inPts(l, l.k, t);
+          l.T = lut(pts);
+          ctx.globalAlpha = l.alpha;
+          stroke(pts);
+        }
+        const po = outPts(t);
+        outT = lut(po);
+        const gout = ctx.createLinearGradient(rx, 0, fade, 0);
+        gout.addColorStop(0, 'rgba(' + FOREST + ',1)');
+        gout.addColorStop(0.55, 'rgba(' + FOREST + ',1)');
+        gout.addColorStop(1, 'rgba(' + FOREST + ',0)');
+        ctx.globalAlpha = 0.3; ctx.lineWidth = 1.1; ctx.strokeStyle = gout;
+        stroke(po);
+        for (const l of LINES) for (const d of l.dots) {
+          const q = at(l.T, d.s);
+          const a = clamp(d.s / 0.1, 0, 1) * clamp(q[0] / 90, 0, 1);
+          dot(q, d.amber, a * (d.amber ? 0.9 : 0.5), 1.05);
+        }
+        for (const d of outs) {
+          const q = at(outT, d.s);
+          const f = (q[0] - rx) / (fade - rx);
+          const a = f < 0.55 ? 1 : clamp(1 - (f - 0.55) / 0.45, 0, 1);
+          dot(q, d.amber, a * (d.amber ? 0.95 : 0.7), 1.2);
+        }
+      }
+
+      function step(t, dt) {
+        for (const l of LINES) {
+          const len = l.T ? l.T.total : 400;
+          for (const d of l.dots) {
+            d.s += l.speed * dt / len;
+            if (d.s >= 1) { d.s -= 1; if (d.amber) ambers = Math.min(3, ambers + 1); }
+          }
+        }
+        if (t - lastEmit >= OUT_GAP) {
+          outs.push({ s: 0, amber: ambers > 0 });
+          if (ambers > 0) ambers--;
+          lastEmit = t;
+        }
+        for (const d of outs) d.s += OUT_SPEED * dt / outT.total;
+        while (outs.length && outs[0].s >= 1) outs.shift();
+      }
+
+      let raf = 0, last = 0, live = true;
+      const t0 = performance.now();
+      const moving = () => wide.matches && !still.matches && live && !document.hidden;
+      function loop(now) {
+        raf = 0;
+        const dt = Math.min(0.05, last ? (now - last) / 1000 : 0);
+        last = now;
+        const t = (now - t0) / 1000;
+        draw(t);
+        step(t, dt);
+        schedule();
+      }
+      function schedule() {
+        if (!raf && moving()) raf = requestAnimationFrame(loop);
+        if (!moving()) last = 0;
+      }
+      function setup() {
+        if (!wide.matches) { cv.classList.remove('on'); return; }
+        measure();
+        lastEmit = (performance.now() - t0) / 1000;
+        if (still.matches) {
+          for (const l of LINES) l.dots.forEach((d, i, a) => { d.s = (i + 0.5) / a.length; });
+          draw(null);
+        } else {
+          draw(lastEmit);
+        }
+        cv.classList.add('on');
+        schedule();
+      }
+
+      if (window.ResizeObserver) new ResizeObserver(setup).observe(sec);
+      else addEventListener('resize', setup);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(setup);
+      if (window.IntersectionObserver) {
+        new IntersectionObserver(es => { live = es[es.length - 1].isIntersecting; schedule(); }).observe(sec);
+      }
+      document.addEventListener('visibilitychange', schedule);
+      if (wide.addEventListener) wide.addEventListener('change', setup);
+      if (still.addEventListener) still.addEventListener('change', setup);
+      setup();
     })();
   </script>
 </body>

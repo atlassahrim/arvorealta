@@ -4641,6 +4641,34 @@ and `rebuild it into` over the session's suggestions.
   Safari zooms the page into any field set smaller. Tailwind trap: in a
   `flex-col`, `flex-1` sets a basis of 0, which beats the field's own
   height and measured it at 21px. The fix is `flex-none sm:flex-1`.
+- **A breeze runs into the form, since the evening of 13 December, at
+  his word**: curved hairlines come in from the left, converge on the
+  capsule's left tip, and one line leaves its right end. Very small dots
+  ride every line. It is a canvas, `#breeze`, drawn by the page's last
+  script, with nothing generated.
+  - **Eleven lines in forest**, at 10 to 20 per cent, each with a slow
+    ripple that travels with the wind and dies out as the line
+    converges, so they meet in one point. The lines stay level at the
+    left and curve in late, which is what makes it read as wind rather
+    than a fan. A fixed seed keeps the breeze the same on every visit.
+  - **The dots arrive at their own pace and leave in an even file**,
+    one every 0.24 s, keeping the colour they came in with: about one
+    dot in five is amber. The line out fades before the rail, or 40px
+    past the screen's edge where there is no rail.
+  - **The words decide where the lines go, computed, not placed.** On
+    every resize and once the fonts load, the script reads every line
+    of text in the hero, the form's own excepted, and draws each
+    incoming line closer to the form until it clears all of them by its
+    ripple plus 8px. Measured from the canvas's own pixels at 1920,
+    1440, 1280 × 720, 1180, 1024 × 768 and 1024 × 600, moving and still:
+    zero alpha on any line of text, inside the capsule or past the rail.
+  - **From 1024px up only.** Below that the run from the screen's edge
+    to the form is 70 to 220px, and the lines drew as a short spiky
+    tuft. It was tried from 768px first.
+  - **Still under reduced motion**: drawn once, dots evenly spaced. It
+    runs only while the hero is on screen and the tab is visible.
+  - `pointer-events: none` and `aria-hidden`, so the form works as before
+    and a screen reader skips it. Every fold measures what it did.
 - **His four terms are the stats strip under the form**, at his word,
   in place of `48H fixed turnaround`, `0% public AI exposure`,
   `170×90MM exact A4 fit` and `15 MIN pre-upload tweak pass`. Since the
