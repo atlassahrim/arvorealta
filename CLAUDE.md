@@ -4748,8 +4748,8 @@ did not. In the hero only the strip moved (above).
   from 820px, where it clears the action by 56px.
 - **Where his copy had a line the layout had no slot for, the line was
   added in the layout's own type**: a sentence under each sample's
-  title, a figure over a label in each sample's two cells (meters under
-  the cards since the evening of 13 December, below), the pricing
+  title, a figure over a label in each sample's two cells (a data tab
+  under the cards since the evening of 13 December, below), the pricing
   lede, `No card required…` under the pricing button, a sixth question,
   the close's paragraph, `SAMPLE RECEIVED · 24H TIMER READY` in the
   thanks, and a third layer row in the pipeline. Where there was a slot,
@@ -4779,37 +4779,45 @@ did not. In the hero only the strip moved (above).
   arrow`. The line over the cards, `Click any card to inspect before &
   after`, is unchanged, so the cards still say what a click does. The
   arrow is 10px mono, the size the label was.
-- **The six figures left the cards and are meters under them, the same
-  evening, at his word**, drawn after an example he sent: a thick forest
-  bar, the rest of the track dotted, an axis of ticks under both, and a
-  leader from the bar's end up to the figure. Each card's two cells are
-  gone, and the words did not change.
-  - **One figure to a line.** From 768px each card's two meters sit
-    under it at the card's width, because the gaps match. Below that
-    the six run in one column. Six to one row was tried first: at
-    150px a column, three labels had no room for a leader.
-  - **Each bar draws what its figure measures**, never a made-up share:
-    - `−60%`: the 40 per cent left, with the 60 saved dotted, as in
-      his example;
-    - `0.4 PG`: 0.4 of one page, in tenths;
-    - `18 → 1`: one row of eighteen;
-    - `100%`: the whole track;
-    - `3 TIERS`: three blocks;
-    - `9PT`: 9 of a 0 to 12pt scale, in steps of 3.
-
-    `data-v`, `data-ticks` and `data-seg` on each `.dv-meter` hold this.
-  - **The script measures each label and puts it where it fits.** It
-    goes right of the bar's end, else left, else to the edge that leaves
-    the leader room. Measured from 320 to 1440: every label inside its
-    column, and every one with a leader.
-  - The figures are real text in the page's mono, forest over bronze.
-    The drawing is an SVG hidden from screen readers. Without script
-    the labels show at the top left and the drawing does not.
-  - **It costs height on phones.** The Proof fold is 1.84 screens at
-    390 × 844, from 1.43, and 2.78 at 320 × 568, from 2.17, because
-    six lines replace three rows of cells. At 1440 it is 1.11 and at
-    1920 still 1.00. Folds may run past a screen here, because there is
-    no snap.
+- **Fold two ends on a data tab, the owner's own drawing, since later
+  on the evening of 13 December.** It is one strip under the cards, of
+  three figures, each a small mark, a figure and a word: `−60% SPACE`,
+  `8s SCAN` and `100% EDITABLE`. The cells in the cards were gone by
+  then (history below).
+  - **The marks are inline SVG, drawn once, with no script.** The
+    space mark is a bar for the 40 per cent left, then dots for the 60
+    saved. The scan mark is dots growing to one, a gaze settling. The
+    editable mark is three lines of text. They are hidden from screen
+    readers; the words are real text.
+  - **Three across from 640px**: the outer two sit 32px from the
+    strip's ends, the middle one on its centre, with hairline
+    separators. The strip lines up with the cards to the pixel, since
+    it shares their column. Below 640px the three stack, one to a row.
+    Every label is on one line, from 320 to 1440.
+  - **Ink, by its job**: figures in forest at 90 per cent and words at
+    70, which reads about 5.2:1 on the strip. His drawing has the words
+    in a paler grey, near 3:1, and small text needs 4.5. The fill is
+    paperlight at 90 per cent: at 60 the page's guide line showed
+    through the middle of it.
+  - **Two figures differ from his drawing, and the third is new:**
+    - **`−60%`, not his `−62%`.** The sample inspector says `−60% space
+      saved`, and the page should not say two things. One string
+      changes it if he wants 62.
+    - **`8s SCAN` is his, and new.** The page has not claimed a time to
+      read before. Nothing here backs it.
+    - **`0.4 PG`, `18 → 1`, `3 TIERS` and `9PT` left the fold** with
+      the meters. `0.4 page` and `9pt` still stand in the inspector's
+      subtitles.
+  - **The fold is back to its old height**: Proof is 1.00 at 1440 (it
+    was 1.11 with the meters), 1.46 at 390 × 844 (1.84) and 2.22 at
+    320 × 568 (2.78).
+- **History: for an hour the six figures were meters under the cards**,
+  drawn after an earlier example of his. Each was a thick forest bar, the
+  rest of the track dotted, an axis of ticks and a leader up to the
+  figure. Each card's two meters stood under it, and a script placed
+  each label where it fit. Six to one row was tried first; at 150px a
+  column, three labels had no room for a leader. The data tab replaced
+  them, and the meter styles and script went with them.
 - **The pipeline and the price card take his layout, on the evening of
   13 December, with the page's words kept.** He sent two screenshots of
   the structure and asked for the layout only; their copy (pounds,
