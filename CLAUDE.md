@@ -4607,9 +4607,19 @@ and `rebuild it into` over the session's suggestions.
 - **Eyebrow**: `01 · FOR PROPOSALS, REPORTS & PUBLIC TENDERS`. The `01 ·`
   is the page's numbered spine, kept.
 - **Headline**: `Turn dense pages into diagrams` / `buyers understand in
-  seconds.`, broken by hand. The second line is italic, full stop
-  included, at his word: EB Garamond's own italic, checked loaded, not a
+  seconds.`, broken by hand. **The one italic is the word `seconds`**,
+  at his word on the evening of 13 December, and the full stop after it
+  is upright. Until then the whole second line was italic, full stop
+  included. It is EB Garamond's own italic, checked loaded, not a
   slanted upright.
+- **Below 640px the field and the button are two pills**, at his word
+  on the same evening: the field over the button, each 52px tall with
+  10px between them. Before, they were one rounded capsule with the
+  button inside it, which drew as a tall box on a phone. From 640px it
+  is still the capsule. **The phone field is set at 16px**, because iOS
+  Safari zooms the page into any field set smaller. Tailwind trap: in a
+  `flex-col`, `flex-1` sets a basis of 0, which beats the field's own
+  height and measured it at 21px. The fix is `flex-none sm:flex-1`.
 - **His four terms are the stats strip under the form**, at his word,
   in place of `48H fixed turnaround`, `0% public AI exposure`,
   `170×90MM exact A4 fit` and `15 MIN pre-upload tweak pass`. Since the
@@ -4619,16 +4629,20 @@ and `rebuild it into` over the session's suggestions.
   until his second page brought the A4 figure back. For a few hours
   before that the session split his terms itself (`24H` / `FREE PROOF`,
   `NDA` / `SAFE`).
-  - **Every figure stays on one line** (`whitespace-nowrap`). `NO AI
-    UPLOADS` set on three lines in four equal columns, so from 1024px
-    the strip is a flex row in which each cell takes its own width plus
-    an equal share of the rest: 27px spare in every cell at 1440.
-  - **Below 640px the sparklines drop and the figure scales with the
-    screen**, `clamp(13px, 4.2vw, 18px)`: 16.4px at 390 and 13.4px at
-    320, where `NO AI UPLOADS` keeps 14px spare and `170×90MM` 33px.
-    With the sparklines it
-    could not fit two to a row on any phone. From 640px they are back
-    at the old 20px.
+  - **The strip is set small and quiet, since the evening of 13
+    December, at his word**: he found it too big and too bold. It takes
+    the type the terms had when they were a line under the standfirst:
+    Geist Mono at 10px, 11px from 640px, tracked capitals at regular
+    weight. The figure is forest at 85 per cent and the label bronze.
+    There is no box and there are no sparklines. It is two to a row
+    below 1024px, and one row of four from there, with hairlines
+    between the four. The pairs did not change.
+  - **Every figure stays on one line** (`whitespace-nowrap`).
+  - **History.** Until then the strip was a glass panel with the
+    figures in 20px medium mono beside sparklines. Below 640px the
+    sparklines dropped and the figure scaled to `clamp(13px, 4.2vw,
+    18px)`. From 1024px each cell took its own width plus an equal
+    share of the rest.
   - **For half a day the terms were a line under the standfirst**, set
     as two pairs that never break inside. Set as four loose terms, a dot
     was left alone at the edge of a line on phones.
@@ -4641,7 +4655,8 @@ and `rebuild it into` over the session's suggestions.
 - **The hero's height barely moved**: 1.03 screens at 1280 × 720
   against 1.06 before, 1.04 at 390 × 844 as before, and 1.56 at
   320 × 568 against 1.76. Folds may be taller than a screen here,
-  because there is no snap.
+  because there is no snap. Since the quiet strip and the two pills of
+  13 December it is 1.00 at 390 × 844 and 1.45 at 320 × 568.
 
 **His second page, the same day: every word outside the hero is his.**
 He sent the whole page again with new copy and asked for the copy only.

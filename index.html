@@ -344,10 +344,11 @@
           01 &middot; FOR PROPOSALS, REPORTS &amp; PUBLIC TENDERS
         </p>
 
-        <!-- Hand-Broken EB Garamond H1 (Forest, Italic Emphasis Only) -->
+        <!-- Hand-broken EB Garamond H1. The one italic is the word
+             "seconds", at the owner's word; the full stop stays upright. -->
         <h1 class="font-serif text-4xl sm:text-6xl font-normal tracking-[-0.02em] text-forest leading-[1.08] mb-6">
           Turn dense pages into diagrams<br />
-          <em class="italic">buyers understand in seconds.</em>
+          buyers understand in <em class="italic">seconds</em>.
         </h1>
 
         <!-- Short Montserrat Subheadline -->
@@ -355,19 +356,22 @@
           When a contract depends on a written document, walls of text hide your best work. Send us one rough page. We rebuild it into a clear, editable diagram in 24 hours, free.
         </p>
 
-        <!-- Single-Bar Conversion Input Capsule -->
+        <!-- From 640px: one capsule, the field with the button inside it.
+             Below 640px, at the owner's word: two separate pills, the field
+             over the button. The field is 16px there, because iOS Safari
+             zooms the page into any field set smaller. -->
         <form id="hero-email-form" class="max-w-xl mx-auto mb-4" novalidate>
-          <div class="flex flex-col sm:flex-row items-stretch bg-paperlight border border-forest/25 rounded-full p-1.5 shadow-hud focus-within:border-forest transition-colors gap-2 sm:gap-0">
+          <div class="flex flex-col sm:flex-row items-stretch gap-2.5 sm:gap-0 sm:bg-paperlight sm:border sm:border-forest/25 sm:rounded-full sm:p-1.5 sm:shadow-hud sm:focus-within:border-forest transition-colors">
             <label for="hero-email-input" class="sr-only">Work email</label>
             <input
               type="email"
               id="hero-email-input"
               placeholder="Enter your work email..."
-              class="flex-1 bg-transparent px-4 py-2.5 text-sm font-sans text-forest placeholder:text-bronze/75 focus:outline-none"
+              class="flex-none sm:flex-1 min-w-0 bg-paperlight border border-forest/25 rounded-full shadow-hud h-[52px] sm:h-auto px-5 py-0 text-base font-sans text-forest placeholder:text-bronze/75 focus:outline-none focus:border-forest transition-colors sm:bg-transparent sm:border-0 sm:shadow-none sm:px-4 sm:py-2.5 sm:text-sm"
             />
             <button
               type="submit"
-              class="px-6 py-2.5 bg-forest hover:bg-forest/90 text-paper font-sans text-xs font-medium tracking-wide rounded-full transition-colors shrink-0"
+              class="h-[52px] sm:h-auto px-6 py-0 sm:py-2.5 bg-forest hover:bg-forest/90 text-paper font-sans text-sm sm:text-xs font-medium tracking-wide rounded-full transition-colors shrink-0"
             >
               Send 1 test page &rarr;
             </button>
@@ -379,60 +383,27 @@
           Or inspect 3 before &amp; after samples &darr;
         </a>
 
-        <!-- The owner's four terms, each a figure over its label:
-             24H PROOF / FREE, 170×90MM / EXACT A4 FIT, NDA-SAFE / SECURITY,
-             NO AI UPLOADS / COMPLIANCE.
-             Each figure stays on one line. From 1024px the four cells share
-             the row by their own width, because NO AI UPLOADS is the longest;
-             below 640px the little lines drop and the figure scales with the
-             screen, so the longest still fits two to a row at 320. -->
-        <div class="hud-paper-glass rounded-md px-4 py-6 sm:px-6 grid grid-cols-2 lg:flex gap-y-6 lg:gap-y-0 lg:divide-x divide-forest/12 text-left">
-          <!-- Telemetry 1 -->
-          <div class="flex items-center gap-3.5 px-2 lg:px-4 lg:flex-auto">
-            <svg class="w-10 h-5 shrink-0 hidden sm:block" viewBox="0 0 44 20" fill="none" aria-hidden="true">
-              <path d="M2 15 L12 13 L22 14 L32 8 L42 4" stroke="#7A5530" stroke-width="1.3" stroke-dasharray="2 3" stroke-linecap="round" />
-              <circle cx="42" cy="4" r="2" fill="#7A5530" />
-            </svg>
-            <div>
-              <div class="font-mono text-[clamp(13px,4.2vw,18px)] sm:text-xl font-medium text-forest leading-none mb-1 whitespace-nowrap">24H PROOF</div>
-              <div class="font-mono text-[10px] tracking-[0.12em] uppercase text-bronze">FREE</div>
-            </div>
+        <!-- The owner's four terms, each a figure over its label, in the
+             subtle style the terms first had under the standfirst: Geist
+             Mono at 10px (11px from 640px), tracked capitals, regular
+             weight, no box and no sparklines. The figure is forest, the
+             label bronze. Two to a row below 1024px, four from there. -->
+        <div class="font-mono text-[10px] sm:text-[11px] tracking-[0.14em] uppercase font-normal leading-none grid grid-cols-2 lg:flex lg:justify-center gap-y-5 lg:gap-y-0 lg:divide-x divide-forest/12 max-w-2xl lg:max-w-none mx-auto">
+          <div class="px-3 lg:px-6">
+            <div class="text-forest/85 whitespace-nowrap">24H PROOF</div>
+            <div class="text-bronze mt-1.5 whitespace-nowrap">FREE</div>
           </div>
-
-          <!-- Telemetry 2 -->
-          <div class="flex items-center gap-3.5 px-2 lg:px-4 lg:flex-auto">
-            <svg class="w-10 h-5 shrink-0 hidden sm:block" viewBox="0 0 44 20" fill="none" aria-hidden="true">
-              <path d="M2 16 L15 16 L28 16 L42 16" stroke="#7A5530" stroke-width="1.3" stroke-dasharray="2 3" stroke-linecap="round" />
-              <circle cx="42" cy="16" r="2" fill="#7A5530" />
-            </svg>
-            <div>
-              <div class="font-mono text-[clamp(13px,4.2vw,18px)] sm:text-xl font-medium text-forest leading-none mb-1 whitespace-nowrap">170&times;90MM</div>
-              <div class="font-mono text-[10px] tracking-[0.12em] uppercase text-bronze">EXACT A4 FIT</div>
-            </div>
+          <div class="px-3 lg:px-6">
+            <div class="text-forest/85 whitespace-nowrap">170&times;90MM</div>
+            <div class="text-bronze mt-1.5 whitespace-nowrap">EXACT A4 FIT</div>
           </div>
-
-          <!-- Telemetry 3 -->
-          <div class="flex items-center gap-3.5 px-2 lg:px-4 lg:flex-auto">
-            <svg class="w-10 h-5 shrink-0 hidden sm:block" viewBox="0 0 44 20" fill="none" aria-hidden="true">
-              <path d="M2 6 L14 8 L26 12 L42 15" stroke="#7A5530" stroke-width="1.3" stroke-dasharray="2 3" stroke-linecap="round" />
-              <circle cx="42" cy="15" r="2" fill="#7A5530" />
-            </svg>
-            <div>
-              <div class="font-mono text-[clamp(13px,4.2vw,18px)] sm:text-xl font-medium text-forest leading-none mb-1 whitespace-nowrap">NDA-SAFE</div>
-              <div class="font-mono text-[10px] tracking-[0.12em] uppercase text-bronze">SECURITY</div>
-            </div>
+          <div class="px-3 lg:px-6">
+            <div class="text-forest/85 whitespace-nowrap">NDA-SAFE</div>
+            <div class="text-bronze mt-1.5 whitespace-nowrap">SECURITY</div>
           </div>
-
-          <!-- Telemetry 4 -->
-          <div class="flex items-center gap-3.5 px-2 lg:px-4 lg:flex-auto">
-            <svg class="w-10 h-5 shrink-0 hidden sm:block" viewBox="0 0 44 20" fill="none" aria-hidden="true">
-              <path d="M2 11 L14 11 L24 6 L34 11 L42 11" stroke="#7A5530" stroke-width="1.3" stroke-dasharray="2 3" stroke-linecap="round" />
-              <circle cx="42" cy="11" r="2" fill="#7A5530" />
-            </svg>
-            <div>
-              <div class="font-mono text-[clamp(13px,4.2vw,18px)] sm:text-xl font-medium text-forest leading-none mb-1 whitespace-nowrap">NO AI UPLOADS</div>
-              <div class="font-mono text-[10px] tracking-[0.12em] uppercase text-bronze">COMPLIANCE</div>
-            </div>
+          <div class="px-3 lg:px-6">
+            <div class="text-forest/85 whitespace-nowrap">NO AI UPLOADS</div>
+            <div class="text-bronze mt-1.5 whitespace-nowrap">COMPLIANCE</div>
           </div>
         </div>
       </div>
