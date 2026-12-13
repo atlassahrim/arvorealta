@@ -4414,11 +4414,13 @@ changed:
   `DAYS 01-30`), the site's own rule for ranges.
 - **The home page's navigation.** His sticky paper header is gone. In
   its place is `/`'s bar: transparent, fixed, the mark and the spaced
-  name, his CET clock where `/` carries its languages, and `24H TEST` as
-  `/`'s outline pill with a dot. It uses `/`'s sizes and steps down to
-  320px. His three section links became `/`'s rail from 980px up (from
-  1180px since the third day), with seven rows: `Tenders`, `Samples`, `Workflow`, `Why not AI`, `Pricing`,
-  `FAQ` and `Start`.
+  name, his CET clock where `/` carries its languages, and his action
+  (`24H TEST`, `Test 1 page free` since his second page, below) as `/`'s
+  outline pill with a dot. It uses `/`'s sizes and steps down to 320px.
+  His three section links became `/`'s rail from 980px up (from 1180px
+  since the third day), with seven rows: `Tenders`, `Proof`, `Process`,
+  `Why not AI`, `Pricing`, `FAQ` and `Start`. `Proof` and `Process` read
+  `Samples` and `Workflow` until his second page.
   - **Each control takes its own colour**, sampled at its centre against
     the two forest panels. On a phone a panel covers the mark and the
     action; on a desktop it passes between them.
@@ -4491,7 +4493,9 @@ changed:
   inspector. It is in git at `a8abf37` if a detailed version is ever
   wanted for the inspector alone. **A sample tile is read in a second;
   detail belongs behind the click, if anywhere.**
-- **EU and Switzerland, not the UK.** The short form follows the place:
+- **EU and Switzerland, not the UK.** Since his second page the footer
+  line, the FAQ answer and the samples below are history; where that
+  page says UK, the lab says Swiss or CH. The short form follows the place:
   `CH` in the mono capitals of the footer (`EU & CH PUBLIC TENDER
   VISUALS`), where codes like `CET` and `CHF` already sit, and `Swiss`
   in the title and the FAQ, which are read as sentences.
@@ -4525,24 +4529,28 @@ and `rebuild it into` over the session's suggestions.
   in place of `48H fixed turnaround`, `0% public AI exposure`,
   `170×90MM exact A4 fit` and `15 MIN pre-upload tweak pass`. Since the
   same evening each pair is his own, figure over label: `24H PROOF` /
-  `FREE`, `EDITABLE` / `IN POWERPOINT`, `NDA-SAFE` / `SECURITY`, `NO AI
-  UPLOADS` / `COMPLIANCE`. For a few hours before that the session split
-  his terms itself (`24H` / `FREE PROOF`, `NDA` / `SAFE`).
+  `FREE`, `170×90MM` / `EXACT A4 FIT`, `NDA-SAFE` / `SECURITY`, `NO AI
+  UPLOADS` / `COMPLIANCE`. The second was `EDITABLE` / `IN POWERPOINT`
+  until his second page brought the A4 figure back. For a few hours
+  before that the session split his terms itself (`24H` / `FREE PROOF`,
+  `NDA` / `SAFE`).
   - **Every figure stays on one line** (`whitespace-nowrap`). `NO AI
     UPLOADS` set on three lines in four equal columns, so from 1024px
     the strip is a flex row in which each cell takes its own width plus
     an equal share of the rest: 27px spare in every cell at 1440.
   - **Below 640px the sparklines drop and the figure scales with the
     screen**, `clamp(13px, 4.2vw, 18px)`: 16.4px at 390 and 13.4px at
-    320, where `NO AI UPLOADS` keeps 14px spare. With the sparklines it
+    320, where `NO AI UPLOADS` keeps 14px spare and `170×90MM` 33px.
+    With the sparklines it
     could not fit two to a row on any phone. From 640px they are back
     at the old 20px.
   - **For half a day the terms were a line under the standfirst**, set
     as two pairs that never break inside. Set as four loose terms, a dot
     was left alone at the edge of a line on phones.
-- **`PROOF` here, `test` everywhere else.** The bar says `24H TEST` and
-  the button says `Send 1 test page`. That is his choice; one word for
-  the free step would be the tidier page.
+- **`PROOF` in the strip, `test` and `sample` elsewhere.** The bar says
+  `Test 1 page free`, the hero's button `Send 1 test page` and the form's
+  `Send my sample page`. That is his choice; one word for the free step
+  would be the tidier page.
 - **The meta description still carries the old hero** (ITT, mémoire
   technique). It is for search, so it was left.
 - **The hero's height barely moved**: 1.03 screens at 1280 × 720
@@ -4550,32 +4558,89 @@ and `rebuild it into` over the session's suggestions.
   320 × 568 against 1.76. Folds may be taller than a screen here,
   because there is no snap.
 
+**His second page, the same day: every word outside the hero is his.**
+He sent the whole page again with new copy and asked for the copy only.
+His words went into the lab's own layout; his layout, header and head
+did not. In the hero only the strip moved (above).
+
+- **The sections take his names**: `Proof`, `The pipeline`, `Why not
+  AI`, `Pricing` and `Questions`, numbered `02` to `06` because the hero
+  is `01`. His file numbers them from `01`. The ids `#samples` and
+  `#workflow` stay, so no link breaks. `Tenders` still names the hero in
+  the rail; that word is ours, not his.
+- **The bar reads `LIVE STUDIO QUEUE · 48H SLA`** and drops the date, as
+  his header does. The longer line wrapped at 768px, so the clock shows
+  from 820px, where it clears the action by 56px.
+- **Where his copy had a line the layout had no slot for, the line was
+  added in the layout's own type**: a sentence under each sample's
+  title, a figure over a label in each sample's two cells, the pricing
+  lede, `No card required…` under the pricing button, a sixth question,
+  the close's paragraph, `SAMPLE RECEIVED · 24H TIMER READY` in the
+  thanks, and a third layer row in the pipeline. Where there was a slot,
+  his words took it: each pipeline step's title is that step's mono
+  label.
+- **Not carried, because it is not copy**: his header, the sparklines
+  beside his card titles, the swatch beside `#102F27`, the `Send another`
+  button in the thanks, which needs a script, and the `EDITABLE TEXT` /
+  `EXCEL LINKED` tags his inspector shows when the layers are lit, which
+  need new styles. The samples keep their keys.
+- **Kept against his file, because each was settled here**: euros and
+  francs (his file has pounds), `atlas@arvorealta.com` and the LinkedIn
+  profile (his has `hello@` and a bare `linkedin.com`), the footer's
+  links, the head, and Switzerland where he wrote the UK: `European and
+  Swiss public tenders`, `EU/CH COMPLIANT`, and `encrypted EU storage`
+  for his `EU/UK`.
+- **Two edits to his words**: `Clear at glance` became `Clear at a
+  glance`, and every em dash became a comma or a colon. The pack buttons
+  hold `(3 Diagrams)` together with a no-break space.
+- **The footer** carries his line, `INFORMATION & DIAGRAM DESIGN FOR
+  PROPOSALS, REPORTS & PUBLIC TENDERS`, with `NDA-READY · EU/CH COMPLIANT
+  · EDITABLE OFFICE FORMATS` under it, so the three groups still share
+  one row from 1024px.
+- **`ISO 27001` is off the page.** His copy dropped all four mentions,
+  the made-up bidder's draft included.
+- Measured from 320 to 1920: each strip figure on one line; every fold
+  at least one screen; the last fold with its footer at 1.00, except
+  1.01 at 320 × 568, where the close's new paragraph runs 7px past; rail
+  jumps within 1px; nothing overlaps in the bar; the form posts; no page
+  errors; no dashes.
+
 **It is the one page on the site that loads Tailwind at runtime.** The
 CDN says it is not for production. Promoting it means hand-written CSS,
 which is the pattern above. The fonts are already done.
 
 **What waits for the owner before it is shown to anyone:**
 
-- **`ISO 27001`** appears three times (`NDA · ISO 27001 SAFE`, `NDA &
-  ISO 27001 clean room`, and in the FAQ). ISO/IEC 27001 is a standard a
-  company is certified against, so a procurement reader takes it as a
-  claim of certification and asks for the certificate. A bid that
-  passes on a subcontractor's claim that cannot be backed is the
-  bidder's problem as well as ours. The standard also says nothing about
-  AI tools. Still open; nothing is changed until he decides. The
-  `ISO 27001 CAFM platform` inside sample 1's draft is the made-up
-  bidder's own text, and stays.
-- **The FAQ says live EU and Swiss tenders regularly forbid putting
-  confidential material into consumer AI tools.** It said the same of
-  the UK before. Nobody here has checked it against Swiss tenders.
+- **`100% Human` against the settled promise below.** He meets the
+  no-AI promises partly with a local model, which is AI. `100% Human`
+  and `Human information designers` say no AI at all, and a buyer can
+  hold him to that.
+- **`store all material in encrypted EU storage`.** The test page posts
+  to Basin, and nobody here has checked where Basin keeps files. His
+  draft said `EU/UK`.
+- **`EU/CH COMPLIANT`** in the footer names no law or standard, so a
+  procurement reader asks: compliant with what?
+- **Two frame sizes**: `170×90MM` in the strip, `170MM × 92MM` in the
+  pipeline's second step. Both are his.
+- **The FAQ says confidential proposals and public contracts frequently
+  ban uploading pricing, named staff or briefs into third-party AI
+  apps.** It names no country now. It was about EU and Swiss tenders,
+  and before that the UK. Nobody here has checked it.
+- **`ISO 27001` was the first item here until his second page removed
+  it.** If it comes back, the reason stands: ISO/IEC 27001 is a standard
+  a company is certified against, so a procurement reader takes it as a
+  claim of certification and asks for the certificate.
 - **A third price ladder on the domain**: €550 and €850, CHF 500 and
   CHF 775, 48 hours. It shares nothing with the euro ladder or the BRL
   one.
 
 **Settled by the owner on the third day:**
 
-- **The no-AI promises** (`Zero third-party AI exposure`, `NO AI
-  UPLOADS`, `We work strictly offline`, `Zero cloud AI training`) are
+- **The no-AI promises** (`Zero third-party AI exposure` in the meta
+  description, `NO AI UPLOADS`, `ZERO AI UPLOADS`, `never touch
+  third-party AI apps`, `never upload client content to AI tools`; until
+  his second page also `We work strictly offline` and `Zero cloud AI
+  training`) are
   met by never putting a client's file into a public AI tool: he edits
   it by hand before any upload, uses a local model, or works by hand
   from a template.
