@@ -4383,11 +4383,13 @@ dwell, and the camera drifts through them.
 
 **The owner supplied a finished landing page and asked for it at a lab
 URL with the logo and links made to work.** It is his page, not a copy
-of a live one, so nothing here was redesigned and no copy moved. It is a
-sandbox and the rules above do not bind it. What changed:
+of a live one, so nothing here was redesigned and no copy moved on the
+first day. It is a sandbox and the rules above do not bind it. What
+changed:
 
 - **The head**: `noindex, nofollow`, no canonical, the site favicon. His
-  title and description are kept.
+  title and description are kept; the title's em dash is a colon since
+  the second day.
 - **The logo is the real mark**: the gold fan, `arvo-mark-1-132.webp` at
   44px, beside the spaced name, as in the bar on `/` and `/brand/` and
   the brand book's index. It links to `/`. His drawn canopy SVG is gone.
@@ -4405,9 +4407,54 @@ sandbox and the rules above do not bind it. What changed:
   drew Tailwind's default grey, and `backdrop-blur-xs` does not exist.
   Both are added to the page's config.
 
-**It is the one page on the site that loads Tailwind and Google Fonts at
-runtime.** The CDN says it is not for production. Promoting it means
-hand-written CSS and the self-hosted fonts, which is the pattern above.
+**The second day, at the owner's word, five more changes:**
+
+- **No dashes.** Every em dash in the copy became a comma, a full stop
+  or a colon, and every en dash in a range became a hyphen (`Weeks 1-2`,
+  `DAYS 01-30`), the site's own rule for ranges.
+- **The home page's navigation.** His sticky paper header is gone. In
+  its place is `/`'s bar: transparent, fixed, the mark and the spaced
+  name, his CET clock where `/` carries its languages, and `24H TEST` as
+  `/`'s outline pill with a dot. It uses `/`'s sizes and steps down to
+  320px. His three section links became `/`'s rail from 980px up, with
+  seven rows: `Tenders`, `Samples`, `Workflow`, `Why not AI`, `Pricing`,
+  `FAQ` and `Start`.
+  - **Each control takes its own colour**, sampled at its centre against
+    the two forest panels. On a phone a panel covers the mark and the
+    action; on a desktop it passes between them.
+  - **The rail marks the section that has reached the middle of the
+    screen**, and the last one at the scroll floor, which the short
+    closing band never reaches otherwise.
+  - **An in-page link scrolls by script**, instant under reduced motion,
+    and focus moves with it.
+  - **The hero gives back the old header's 65px**, so it starts on the
+    pixel it did.
+  - **From 980px up the sections give the rail room on the right only:**
+    `max(1.5rem, 1048px + 2 × --railc − 100vw)`, with `--railc` at 168px.
+    Measured at fifteen sizes from 320 to 1920, nothing in `main` reaches
+    the rail.
+  - **The bar is transparent, so on a phone the page's text passes under
+    the mark and the action as it scrolls**, as on the three live pages.
+- **Euros and Swiss francs.** The pound prices are gone. The francs are
+  CHF 500 and CHF 775, from about 0.915 CHF to the euro in December 2026,
+  rounded to the nearest 25 as the pounds were. `CHF` is set at half
+  size beside the figure, because at full size `CHF 775` broke onto two
+  lines in the card on a phone. **The title, a FAQ answer, a FAQ
+  question and the footer still say `EU & UK`.**
+- **The fonts are self-hosted, with the same output.** The page loads
+  the same files Google Fonts served, and full-page screenshots before
+  and after differ by zero pixels at 1440 and 390. Six of the eight files
+  are byte-identical to the site's own in `/assets/fonts/`. Google's EB
+  Garamond italic is not the site's, so it sits in `lab/bid-visuals/fonts/`.
+  The rules are Google's own, latin and latin-ext; nothing on the page
+  falls in another subset. Geist Mono also gets a 600 face from the same
+  variable file, for the bar and the rail; no older text asks for it.
+- **`FLAT FEE` no longer breaks onto two lines** beside the price on a
+  phone.
+
+**It is the one page on the site that loads Tailwind at runtime.** The
+CDN says it is not for production. Promoting it means hand-written CSS,
+which is the pattern above. The fonts are already done.
 
 **What waits for the owner before it is shown to anyone:**
 
@@ -4416,8 +4463,9 @@ hand-written CSS and the self-hosted fonts, which is the pattern above.
   as a certification, and checks.
 - **The no-AI promises**: `Zero third-party AI exposure`, `0% public AI
   exposure`, `We work strictly offline`, `Zero cloud AI training`.
-- **A third price ladder on the domain**: €550 and €850, £475 and £725,
-  48 hours. It shares nothing with the euro ladder or the BRL one.
+- **A third price ladder on the domain**: €550 and €850, CHF 500 and
+  CHF 775, 48 hours. It shares nothing with the euro ladder or the BRL
+  one.
 - **The three before-and-after samples are invented**, with figures such
   as `14 municipal sites` and `99.2% target`, and nothing on the page
   says they are illustrations.
