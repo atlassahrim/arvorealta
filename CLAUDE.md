@@ -4760,9 +4760,15 @@ did not. In the hero only the strip moved (above).
   - **The price card** keeps every word and price. The packs are in the
     sans, sentence case, the currencies in mono, on one row from 640px.
     The price is 72px from 640px and 48px on a phone, the scope is four
-    outlined boxes two by two, and the button is a tall full-width pill.
+    boxes two by two, and the button is a tall full-width pill.
     The card is 672px wide, from 576, so the two toggles fit on one row.
     On a phone the spec line sits under the price rather than wrapping.
+  - **The four scope boxes have no stroke and a deeper green ground**,
+    at his word the same evening. They were outlined in paper at 80 per
+    cent over a 4 per cent paper wash. Now they are `forestdeep`,
+    `#0C241E`, a token added to the page's Tailwind config, inset in a
+    card that renders about `#223E36`. The labels read 5.7:1 in amber,
+    and the sentences 11.2:1 in paper at 90 per cent.
   - **A selected pill kept its hover colour**, so hovering it drew paper
     on paper. The script now drops `hover:text-paper` from the chosen
     pill and sets `aria-pressed` on all four.
@@ -4795,8 +4801,8 @@ did not. In the hero only the strip moved (above).
     white on `neutral-900` (17.9:1). The layer highlight paints every
     editable box pale amber, where white would read 1.26:1, so
     `.pptx-light-type` turns that label black while the layer is on.
-    These are the page's only greys; the rest of it is the four brand
-    colours.
+    These are the page's only greys. The rest of it is the four brand
+    colours and `forestdeep`, the scope boxes' deeper green.
 - **The inspector's after panel has no key under it**, at his word the
   same evening. The two chips `LOCKED VECTOR BASE` and `EDITABLE PPTX
   TEXT / EXCEL` sat at the foot of the panel in all three samples, and
