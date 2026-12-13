@@ -68,9 +68,12 @@ the file and everything the page is, is in it. **Since 6 November that is
 true of `video/index.html` too**, so no page on the site uses Tailwind any
 more. `_tw.src.css`, `_build-css.sh` and `assets/tw-430c50f5.css` are
 deleted with the last page that needed them; git has all three.
-**The home page is the exception since 13 December**: `/` and its lab,
-`lab/bid-visuals/`, load the Tailwind Play CDN at runtime. See the
-`lab/bid-visuals/` section.
+**The home page is the exception since 13 December**: it is written in
+Tailwind classes. Its lab, `lab/bid-visuals/`, loads the Tailwind Play
+CDN at runtime, pinned to 3.4.17. `/` does not, since the evening of
+13 December: the promote script compiles the same classes with the same
+version and writes the CSS into the page. See *The home page compiles
+its Tailwind* in the `lab/bid-visuals/` section.
 
 ### The home page and `/bid-visuals/` exchanged places, 13 December
 
@@ -111,10 +114,10 @@ What moved:
 
 What it costs, stated rather than buried:
 
-- **The front door loads its styles from a third party.** If
-  `cdn.tailwindcss.com` is slow or down, `/` shows unstyled. The rule that
-  a promoted page gets hand-written CSS first waits for the owner's word.
-  Converting it is the next job.
+- **The front door loaded its styles from a third party, for a few
+  hours.** If `cdn.tailwindcss.com` was slow or down, `/` showed
+  unstyled. Fixed the same evening by compiling the CSS into the page,
+  at the owner's word; see *The home page compiles its Tailwind*.
 - **The search surface changed at `/`.** It was indexed as document
   standards for Nordic manufacturers. It now carries the bid visuals title
   and a description that still names the old hero (`ITT or mémoire
@@ -506,8 +509,9 @@ promotion with `/video/` alone: 62,553 bytes to 52,359.
 
 The offer page needed React for the language switcher and the intake dialog
 until it was rebuilt; it does neither with a runtime now, and **no page on
-the site loads one**, except the Tailwind Play CDN on the home page and
-its lab since 13 December. The bundle that used to sit at
+the site loads one**, except the Tailwind Play CDN on the home page's
+lab, `lab/bid-visuals/`, since 13 December. `/` had it for a few hours
+and carries compiled CSS instead. The bundle that used to sit at
 `assets/vendor/runtime.js` is deleted.
 The reveal is about thirty lines of vanilla JS and the header state is one
 sentinel, on every page that has them.
@@ -4462,8 +4466,8 @@ it replaced is at `/bid-visuals/`; see *The home page and `/bid-visuals/`
 exchanged places* near the top. Where this section says `/bid-visuals/`
 or *the live page*, read `/`. The procedure is the same: edit the lab,
 then run `python3 -I _tools/lab/promote_bid_visuals.py`, which now writes
-the root `index.html` and puts the italic files in `assets/fonts/` as
-`ebgaramond-italic-google-*`. **It never touches `bid-visuals/index.html`,
+the root `index.html`, compiles the page's Tailwind into it, and puts the
+italic files in `assets/fonts/` as `ebgaramond-italic-google-*`. **It never touches `bid-visuals/index.html`,
 which is the hand-written offer page now.**
 
 **The owner supplied a finished landing page and asked for it at a lab
@@ -4762,15 +4766,77 @@ lab stays for further edits.** He asked for it live with the lab kept.
   the bar; the three card titles on one line at every width; the form
   posts; the italic loads from `bid-visuals/fonts/`; no page errors.
 
-**It is the one page on the site that loads Tailwind at runtime, it
-went live with it, and since the exchange it is the home page.** The CDN says it is not for production. The script
+**It went live loading Tailwind at runtime, and kept it for a few hours
+as the home page.** The CDN says it is not for production. The script
 is 407 KB, 123 KB gzipped, from a third party, and it writes the styles
-in the browser, so if `cdn.tailwindcss.com` is slow or down the page
-shows unstyled. This file's rule was that promoting it means
+in the browser, so if `cdn.tailwindcss.com` was slow or down the page
+showed unstyled. This file's rule was that promoting it means
 hand-written CSS first. The owner asked for it live, so it went live
-with the CDN, and the rule waits for his word. **Converting it is the
-next job if it stays**: hand-written CSS in the lab, then rerun the
-script. The fonts are already done.
+with the CDN, and the rule waited for his word. That paragraph is
+history: the next one says what replaced it.
+
+**The home page compiles its Tailwind, since the evening of 13 December,
+at the owner's word.** He asked whether leaving the CDN was worth it, and
+the measured answer was yes, for four reasons:
+
+- **Speed.** On a simulated phone on slow 4G (150ms, 1.6 Mbps, CPU x4)
+  the page first paints at **2.7 s with the CDN and 0.8 s compiled**; on
+  a fast desktop line, 0.34 s and 0.08 s. The local server sends files
+  uncompressed, so the figures are this container's; the gap is the
+  finding. The CDN script must download and run before anything is
+  drawn, on every visit, and the CSS it writes is 20 KB.
+- **Reliability.** With the CDN blocked, the page renders in browser
+  defaults wherever Tailwind styles it.
+- **A third party sees every visitor.** Each visit sent the reader's IP
+  address to Cloudflare and Vercel, on a page that sells NDA-safe work.
+  It is the reason the site already self-hosts its fonts.
+- **The version moved on its own.** `cdn.tailwindcss.com` redirects to
+  the latest v3, so the look could change without a commit.
+
+**Compiled, not hand-written, and that is the owner's choice over the
+rule above.** He writes pages in Tailwind classes and pastes sections in,
+and hand-written CSS would turn every paste into a conversion. What the
+rule protected was a third party at runtime and the old compiled
+stylesheet's traps: a hashed file name, and a page list that rendered a
+page bare when it was missed. Compiled CSS inside the page keeps the
+first and has neither trap, because there is no separate file and the
+compiler reads the page itself. **What it adds is one compile step, in
+the promote script only.** The lab keeps the CDN, so a pasted section
+works there at once.
+
+How it works:
+
+- **The lab pins the CDN**, `cdn.tailwindcss.com/3.4.17`. The script
+  reads that version and the lab's own `tailwind.config` from the lab,
+  so changing the version there moves the home page with it.
+- **`promote_bid_visuals.py` runs `npx tailwindcss@<version>`** with that
+  config over the lab file, and writes the CSS in one `<style>` at the
+  end of the head, which is where the CDN puts its own. So the cascade is
+  the same. npx needs the npm registry the first time it fetches a
+  version, about 5 s.
+- **Not minified.** The minifier merged rules and rewrote `rgb(... / .25)`
+  as 8-digit hex, which moved a pill's edge by 2 levels of 255 against
+  the lab. The script compacts instead: every comment but the licence
+  out, and each line break with its indent made one space. 26 KB, 4.9 KB
+  gzipped, against the minifier's 4.7 KB.
+- **The compiler reads the file's text, not the page's DOM.** It writes
+  rules for every class it finds, including the ones the script adds
+  only after a click, because each is written out in full there. **A
+  class built from parts in script would be missed**, so write classes
+  whole.
+
+Verified against the lab, which still runs the CDN:
+
+- every rule the CDN writes, after every state (both price toggles, an
+  open FAQ, the sample inspector with its layers on, and the test
+  dialog), is in the compiled CSS. One declaration is short:
+  `transition-colors` lacks `-webkit-text-decoration-color`, a prefix
+  only Safari before 12.1, in 2019, needed;
+- full-page screenshots at 1920, 1440, 1180, 820, 390 and 320, and the
+  four states at 1440 and 390, match to the pixel;
+- the home page makes no request to `cdn.tailwindcss.com`, and every
+  home test passes: folds, rail, bar, form, fonts, the hero field and the
+  card titles.
 
 **What waits for the owner before it is shown to anyone:**
 
@@ -5400,8 +5466,9 @@ index.html              the home page since 13 December: the 48-hour bid
                         visuals offer, written from lab/bid-visuals/ by
                         _tools/lab/promote_bid_visuals.py, with its two
                         italic fonts in assets/fonts/ as
-                        ebgaramond-italic-google-*. Tailwind Play CDN;
-                        edit the lab, never this file
+                        ebgaramond-italic-google-*. Tailwind classes
+                        with the CSS compiled in by the same script, no
+                        CDN; edit the lab, never this file
 brand/index.html        brand portfolio. Same shape of file. Dark, with a
                         paper close. Six folds locked to the viewport by
                         scroll snap, three languages
