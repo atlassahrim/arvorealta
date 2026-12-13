@@ -4519,21 +4519,26 @@ and `rebuild it into` over the session's suggestions.
   is the page's numbered spine, kept.
 - **Headline**: `Turn dense pages into diagrams` / `buyers understand in
   seconds.`, broken by hand.
-- **A terms line under the standfirst**: `24H FREE PROOF · EDITABLE IN
-  POWERPOINT · NDA-SAFE · NO AI UPLOADS`, in the eyebrow's mono. It is
-  set as two pairs that never break inside. From 640px up the pairs share
-  a line with a dot between them; below 640px each pair takes a line and
-  that dot drops. Set as four loose terms, a dot was left alone at the
-  edge of a line on phones.
+- **His four terms are the stats strip under the form**, at his word,
+  in place of `48H fixed turnaround`, `0% public AI exposure`,
+  `170×90MM exact A4 fit` and `15 MIN pre-upload tweak pass`. Each term
+  is split into the strip's large figure and small label: `24H` / `FREE
+  PROOF`, `EDITABLE` / `IN POWERPOINT`, `NDA` / `SAFE`, `NO AI` /
+  `UPLOADS`. The split drops the hyphen in `NDA-SAFE`. The sparklines
+  stay, and below 360px they drop, because `EDITABLE` ran 21px out of
+  its cell at 320.
+  - **For half a day the terms were a line under the standfirst**, set
+    as two pairs that never break inside. Set as four loose terms, a dot
+    was left alone at the edge of a line on phones.
 - **`PROOF` here, `test` everywhere else.** The bar says `24H TEST` and
   the button says `Send 1 test page`. That is his choice; one word for
   the free step would be the tidier page.
 - **The meta description still carries the old hero** (ITT, mémoire
   technique). It is for search, so it was left.
-- **The hero is a little taller**: 1.11 screens at 1280 × 720 against
-  1.06 before, 1.12 at 390 × 844 against 1.04, 1.82 at 320 × 568 against
-  1.76. Folds are allowed to be taller than a screen here, because there
-  is no snap.
+- **The hero's height barely moved**: 1.03 screens at 1280 × 720
+  against 1.06 before, 1.04 at 390 × 844 as before, and 1.56 at
+  320 × 568 against 1.76. Folds may be taller than a screen here,
+  because there is no snap.
 
 **It is the one page on the site that loads Tailwind at runtime.** The
 CDN says it is not for production. Promoting it means hand-written CSS,
@@ -4559,8 +4564,8 @@ which is the pattern above. The fonts are already done.
 
 **Settled by the owner on the third day:**
 
-- **The no-AI promises** (`Zero third-party AI exposure`, `0% public AI
-  exposure`, `We work strictly offline`, `Zero cloud AI training`) are
+- **The no-AI promises** (`Zero third-party AI exposure`, `NO AI
+  UPLOADS`, `We work strictly offline`, `Zero cloud AI training`) are
   met by never putting a client's file into a public AI tool: he edits
   it by hand before any upload, uses a local model, or works by hand
   from a template.

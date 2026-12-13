@@ -342,15 +342,8 @@
         </h1>
 
         <!-- Short Montserrat Subheadline -->
-        <p class="font-sans text-sm sm:text-base font-normal text-forest/80 max-w-2xl mx-auto leading-relaxed mb-5">
+        <p class="font-sans text-sm sm:text-base font-normal text-forest/80 max-w-2xl mx-auto leading-relaxed mb-9">
           When a contract depends on a written document, walls of text hide your best work. Send us one rough page. We rebuild it into a clear, editable diagram in 24 hours, free.
-        </p>
-
-        <!-- The four terms, the owner's line, as two pairs. Below 640px the
-             pairs take a line each and the dot between them drops, so no
-             line starts or ends on a separator. -->
-        <p class="font-mono text-[10px] sm:text-[11px] tracking-[0.14em] uppercase text-bronze max-w-2xl mx-auto mb-9 flex flex-col items-center sm:flex-row sm:flex-wrap sm:justify-center gap-x-2.5 gap-y-1.5">
-          <span class="whitespace-nowrap">24H FREE PROOF<span aria-hidden="true" class="mx-2.5">&middot;</span>EDITABLE IN POWERPOINT</span><span aria-hidden="true" class="hidden sm:inline">&middot;</span><span class="whitespace-nowrap">NDA-SAFE<span aria-hidden="true" class="mx-2.5">&middot;</span>NO AI UPLOADS</span>
         </p>
 
         <!-- Single-Bar Conversion Input Capsule -->
@@ -377,53 +370,55 @@
           Or inspect 3 before &amp; after samples &darr;
         </a>
 
-        <!-- Architectural HUD Telemetry Readout Strip -->
+        <!-- The owner's four terms, each split into a figure and its label:
+             24H FREE PROOF, EDITABLE IN POWERPOINT, NDA-SAFE, NO AI UPLOADS.
+             Below 360px the little lines drop, or EDITABLE runs out of its cell. -->
         <div class="hud-paper-glass rounded-md px-4 py-6 sm:px-6 grid grid-cols-2 lg:grid-cols-4 gap-y-6 lg:gap-y-0 lg:divide-x divide-forest/12 text-left">
           <!-- Telemetry 1 -->
           <div class="flex items-center gap-3.5 px-2 lg:px-4">
-            <svg class="w-10 h-5 shrink-0" viewBox="0 0 44 20" fill="none" aria-hidden="true">
+            <svg class="w-10 h-5 shrink-0 max-[359px]:hidden" viewBox="0 0 44 20" fill="none" aria-hidden="true">
               <path d="M2 15 L12 13 L22 14 L32 8 L42 4" stroke="#7A5530" stroke-width="1.3" stroke-dasharray="2 3" stroke-linecap="round" />
               <circle cx="42" cy="4" r="2" fill="#7A5530" />
             </svg>
             <div>
-              <div class="font-mono text-lg sm:text-xl font-medium text-forest leading-none mb-1">48H</div>
-              <div class="font-mono text-[10px] tracking-[0.12em] uppercase text-bronze">FIXED TURNAROUND</div>
+              <div class="font-mono text-lg sm:text-xl font-medium text-forest leading-none mb-1">24H</div>
+              <div class="font-mono text-[10px] tracking-[0.12em] uppercase text-bronze">FREE PROOF</div>
             </div>
           </div>
 
           <!-- Telemetry 2 -->
           <div class="flex items-center gap-3.5 px-2 lg:px-4">
-            <svg class="w-10 h-5 shrink-0" viewBox="0 0 44 20" fill="none" aria-hidden="true">
+            <svg class="w-10 h-5 shrink-0 max-[359px]:hidden" viewBox="0 0 44 20" fill="none" aria-hidden="true">
               <path d="M2 16 L15 16 L28 16 L42 16" stroke="#7A5530" stroke-width="1.3" stroke-dasharray="2 3" stroke-linecap="round" />
               <circle cx="42" cy="16" r="2" fill="#7A5530" />
             </svg>
             <div>
-              <div class="font-mono text-lg sm:text-xl font-medium text-forest leading-none mb-1">0%</div>
-              <div class="font-mono text-[10px] tracking-[0.12em] uppercase text-bronze">PUBLIC AI EXPOSURE</div>
+              <div class="font-mono text-lg sm:text-xl font-medium text-forest leading-none mb-1">EDITABLE</div>
+              <div class="font-mono text-[10px] tracking-[0.12em] uppercase text-bronze">IN POWERPOINT</div>
             </div>
           </div>
 
           <!-- Telemetry 3 -->
           <div class="flex items-center gap-3.5 px-2 lg:px-4">
-            <svg class="w-10 h-5 shrink-0" viewBox="0 0 44 20" fill="none" aria-hidden="true">
+            <svg class="w-10 h-5 shrink-0 max-[359px]:hidden" viewBox="0 0 44 20" fill="none" aria-hidden="true">
               <path d="M2 6 L14 8 L26 12 L42 15" stroke="#7A5530" stroke-width="1.3" stroke-dasharray="2 3" stroke-linecap="round" />
               <circle cx="42" cy="15" r="2" fill="#7A5530" />
             </svg>
             <div>
-              <div class="font-mono text-lg sm:text-xl font-medium text-forest leading-none mb-1">170&times;90MM</div>
-              <div class="font-mono text-[10px] tracking-[0.12em] uppercase text-bronze">EXACT A4 FIT</div>
+              <div class="font-mono text-lg sm:text-xl font-medium text-forest leading-none mb-1">NDA</div>
+              <div class="font-mono text-[10px] tracking-[0.12em] uppercase text-bronze">SAFE</div>
             </div>
           </div>
 
           <!-- Telemetry 4 -->
           <div class="flex items-center gap-3.5 px-2 lg:px-4">
-            <svg class="w-10 h-5 shrink-0" viewBox="0 0 44 20" fill="none" aria-hidden="true">
+            <svg class="w-10 h-5 shrink-0 max-[359px]:hidden" viewBox="0 0 44 20" fill="none" aria-hidden="true">
               <path d="M2 11 L14 11 L24 6 L34 11 L42 11" stroke="#7A5530" stroke-width="1.3" stroke-dasharray="2 3" stroke-linecap="round" />
               <circle cx="42" cy="11" r="2" fill="#7A5530" />
             </svg>
             <div>
-              <div class="font-mono text-lg sm:text-xl font-medium text-forest leading-none mb-1">15 MIN</div>
-              <div class="font-mono text-[10px] tracking-[0.12em] uppercase text-bronze">PRE-UPLOAD TWEAK PASS</div>
+              <div class="font-mono text-lg sm:text-xl font-medium text-forest leading-none mb-1">NO AI</div>
+              <div class="font-mono text-[10px] tracking-[0.12em] uppercase text-bronze">UPLOADS</div>
             </div>
           </div>
         </div>
