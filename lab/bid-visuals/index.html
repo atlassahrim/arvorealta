@@ -1753,6 +1753,10 @@
         return l;
       });
       const WIND = 34, OUT_SPEED = 88, OUT_GAP = 0.24;
+      /* How much of the lines shows. 0 in the lab since the evening of 13
+         December, at the owner's word: the lines are transparent and only
+         the dots draw the breeze. 1 is the home page as it went live. */
+      const LINES_SHOW = 0;
       let W = 0, H = 0, dpr = 1, G = null, outT = null;
       let outs = [], ambers = 0, lastEmit = 0;
 
@@ -1858,8 +1862,7 @@
         for (const l of LINES) {
           const pts = inPts(l, l.k, t);
           l.T = lut(pts);
-          ctx.globalAlpha = l.alpha;
-          stroke(pts);
+          if (LINES_SHOW) { ctx.globalAlpha = l.alpha * LINES_SHOW; stroke(pts); }
         }
         const po = outPts(t);
         outT = lut(po);
@@ -1867,8 +1870,8 @@
         gout.addColorStop(0, 'rgba(' + FOREST + ',1)');
         gout.addColorStop(0.55, 'rgba(' + FOREST + ',1)');
         gout.addColorStop(1, 'rgba(' + FOREST + ',0)');
-        ctx.globalAlpha = 0.3; ctx.lineWidth = 1.1; ctx.strokeStyle = gout;
-        stroke(po);
+        ctx.lineWidth = 1.1; ctx.strokeStyle = gout;
+        if (LINES_SHOW) { ctx.globalAlpha = 0.3 * LINES_SHOW; stroke(po); }
         for (const l of LINES) for (const d of l.dots) {
           const q = at(l.T, d.s);
           const a = clamp(d.s / 0.1, 0, 1) * clamp(q[0] / 90, 0, 1);

@@ -4669,6 +4669,13 @@ and `rebuild it into` over the session's suggestions.
     runs only while the hero is on screen and the tab is visible.
   - `pointer-events: none` and `aria-hidden`, so the form works as before
     and a screen reader skips it. Every fold measures what it did.
+  - **In the lab only, since later that evening, the lines are
+    transparent and only the dots show**, at his word, to try it. It is
+    one constant, `LINES_SHOW`, at 0 in the lab and in effect 1 on `/`.
+    The dots, their paths and the text clearance are unchanged, measured
+    again at six sizes. **The lab now differs from `/`, so the next run
+    of the promote script carries the dots-only breeze to the home page.**
+    Set `LINES_SHOW` back to 1 before promoting if he has not chosen it.
 - **His four terms are the stats strip under the form**, at his word,
   in place of `48H fixed turnaround`, `0% public AI exposure`,
   `170×90MM exact A4 fit` and `15 MIN pre-upload tweak pass`. Since the
