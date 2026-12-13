@@ -6,22 +6,42 @@ Push to `main` and it is live in about ten seconds.
 `CLAUDE.md` is the full spec — contrast figures, the deck and annex geometry,
 the rules behind every value. This file is the map.
 
+## What the site sells
+
+Three offers, in the order a client meets them, since 13 December:
+
+1. **Decision Diagrams**: a free test page in 24 hours, then the 48-hour
+   diagram pack. This is `/`.
+2. **The Document System**: Word and PowerPoint architecture, a diagram
+   language and capability packs. It has no page of its own yet.
+3. **Identity System Above Market Standard**: the whole visual identity.
+   `/brand/` shows the work, and the €8,000 identity system on
+   `/bid-visuals/` is the nearest thing on sale.
+
+The three lines that go with them (the principle, the positioning and the
+bridge) and which surface carries which are in the brand book's *Message*
+section, `brand/book-arv/`, and in `CLAUDE.md` under *The offers and the
+three lines*.
+
 ## Where things are
 
 ```
-index.html              the offer page          → arvorealta.com
-video/index.html        video portfolio         → arvorealta.com/video/
-home/index.html         redirect to the root    → arvorealta.com/home
-reference/index.html    the first offer page    → arvorealta.com/reference/
-deck/<slug>/index.html  a deck, 1920 × 1080     → arvorealta.com/deck/<slug>/
-annex/<slug>/index.html an A4 annex             → arvorealta.com/annex/<slug>/
-assets/themes/*.css     colour + type values    ← change these
-assets/system.css       layout + structure      ← rarely touched
+index.html              the home page: offer 01   → arvorealta.com
+bid-visuals/index.html  the document standards    → arvorealta.com/bid-visuals/
+                        offer page and its ladder
+brand/index.html        brand portfolio           → arvorealta.com/brand/
+brand/book-arv/         the brand book            → arvorealta.com/brand/book-arv/
+video/index.html        video portfolio           → arvorealta.com/video/
+home/index.html         redirect to the root      → arvorealta.com/home
+reference/index.html    the first offer page      → arvorealta.com/reference/
+deck/<slug>/index.html  a deck, 1920 × 1080       → arvorealta.com/deck/<slug>/
+annex/<slug>/index.html an A4 annex               → arvorealta.com/annex/<slug>/
+lab/<name>/             sandboxes, noindex        → arvorealta.com/lab/<name>/
+assets/themes/*.css     colour + type values      ← change these
+assets/system.css       layout + structure        ← rarely touched
 assets/deck.css         slide geometry + print
-assets/annex.css        A4 geometry + print
-assets/site.js          clocks, scroll reveal
-_tw.src.css             the offer page's Tailwind source
-_build-css.sh           compiles it — run this, never the CLI by hand
+assets/annex-2.css      the tender annexes, A4
+assets/site.js          clocks, scroll reveal, reference/ only
 ```
 
 Anything with a leading underscore, at any depth, is deleted from the checkout
@@ -30,20 +50,19 @@ label, not a lock. See CLAUDE.md.
 
 ## The one build step
 
-The offer page is the only page with a compiled stylesheet. After editing
-`index.html` or `_tw.src.css`:
+The home page is the only page with a build step. It is written from its
+lab, so edit `lab/bid-visuals/index.html`, never the root `index.html`, then:
 
 ```sh
-sh _build-css.sh
+python3 -I _tools/lab/promote_bid_visuals.py
 ```
 
-It compiles, names the output after its own content hash
-(`assets/tw-<hash>.css`), repoints the page and deletes the previous file.
-Never hand-edit the compiled CSS, never rename it, and never call the Tailwind
-CLI directly — the hash in the name is what stops a ten-minute Pages cache
-serving a stylesheet that has never heard of the classes the new HTML asks for.
+It writes the root `index.html` with a live head and compiles the page's
+Tailwind classes into it, so the live page loads nothing from a third party.
+Commit the lab and the page together.
 
-Every other page is plain HTML and CSS with nothing to run.
+Every other page is plain HTML and CSS with nothing to run. The Tailwind
+build for the old offer page, `_build-css.sh`, is deleted.
 
 ## I want to change…
 
@@ -51,9 +70,15 @@ Every other page is plain HTML and CSS with nothing to run.
 system, `assets/themes/technical.css` for decks and annexes. They are nothing
 but values. Every page that loads them follows.
 
-**Words on the offer page** → `index.html`, in the `STR` object near the top.
-Three languages live side by side there, so a sentence changed in one wants
-changing in all three. Then run the build step.
+**Words on the home page** → `lab/bid-visuals/index.html`, then the build
+step. English only.
+
+**Words on the offer page at `/bid-visuals/`** → `bid-visuals/index.html`, in
+the `STR` object near the top. Three languages live side by side there, so a
+sentence changed in one wants changing in all three. Nothing to run.
+
+**The brand's lines and offers** → the brand book, `brand/book-arv/index.html`,
+and `CLAUDE.md` with it.
 
 **A video** → `video/index.html`. Copy a `.reel` block, swap the Vimeo ID,
 title, heading and role line. Set `autoplay=0` past the second one.

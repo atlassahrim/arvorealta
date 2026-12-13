@@ -147,13 +147,37 @@ dl.fields dd{margin:0;font-size:15px;font-weight:500}
 .line{font-family:var(--f-disp);font-size:clamp(40px,6vw,72px);line-height:1;letter-spacing:-.025em}
 .line em{font-style:italic}
 .lines{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:28px}
-.lines>div{border-top:1px solid var(--fg);padding-top:12px;display:grid;gap:8px}
+.lines>div{border-top:1px solid var(--fg);padding-top:12px;display:grid;gap:8px;align-content:start}
 .lines .say{font-family:var(--f-disp);font-size:26px;line-height:1.1}
 .versus{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--rule);margin-top:40px}
 .versus div{padding:11px 0;border-bottom:1px solid var(--rule);font-size:15px}
 .versus div:nth-child(odd){padding-right:16px}
 .versus div:nth-child(even){color:var(--faint)}
 @media (max-width:620px){.lines{grid-template-columns:minmax(0,1fr)}}
+/* the three lines: the principle large, then the positioning and the bridge
+   as rows, with where each one is used hanging on the left */
+.lh{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin-bottom:16px}
+.lh .use{font-size:14px;color:var(--dim)}
+.line.bal{font-size:clamp(32px,4.4vw,56px);line-height:1.06}
+.line.bal>span{display:block;text-wrap:balance}
+@media (max-width:560px){.line .wb{display:none}}
+@media (max-width:340px){.line.bal{font-size:28px}}
+.stmts{margin-top:48px;border-top:1px solid var(--fg)}
+.stmts>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:10px 32px;padding:18px 0 22px;border-bottom:1px solid var(--rule)}
+.stmts .lh{display:grid;gap:6px;margin:0;align-content:start}
+.stmts p{font-family:var(--f-disp);font-size:clamp(21px,2vw,25px);line-height:1.24;text-wrap:pretty}
+.lines.l3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.dd p b{font-weight:600}
+@media (max-width:900px){.lines.l3{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:620px){.stmts>div{grid-template-columns:minmax(0,1fr)}}
+
+/* ── 03 offers ── */
+.offers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.offers>div{border-top:1px solid var(--fg);padding-top:12px;display:grid;gap:10px;align-content:start}
+.offers h3{font-size:clamp(22px,2.2vw,26px);line-height:1.1}
+.offers .how{font:500 12px/1.4 var(--f-mono);letter-spacing:.04em;color:var(--accent)}
+.offers p{font-size:15px;color:var(--dim)}
+@media (max-width:760px){.offers{grid-template-columns:minmax(0,1fr);gap:28px}}
 
 /* ── 03 mark ── */
 .marks{display:grid;grid-template-columns:3fr 2fr;gap:16px}
@@ -497,17 +521,18 @@ a.dl:hover i,a.dl:focus-visible i{color:inherit;opacity:.72}
     <li><a href="#cover"><span class="nn">00</span>Cover</a></li>
     <li><a href="#onepage"><span class="nn">01</span>On one page</a></li>
     <li><a href="#message"><span class="nn">02</span>Message</a></li>
-    <li><a href="#mark"><span class="nn">03</span>Mark</a></li>
-    <li><a href="#colour"><span class="nn">04</span>Colour</a></li>
-    <li><a href="#type"><span class="nn">05</span>Typeface</a></li>
-    <li><a href="#space"><span class="nn">06</span>Space and shape</a></li>
-    <li><a href="#documents"><span class="nn">07</span>Documents</a></li>
-    <li><a href="#voice"><span class="nn">08</span>Voice</a></li>
+    <li><a href="#offers"><span class="nn">03</span>Offers</a></li>
+    <li><a href="#mark"><span class="nn">04</span>Mark</a></li>
+    <li><a href="#colour"><span class="nn">05</span>Colour</a></li>
+    <li><a href="#type"><span class="nn">06</span>Typeface</a></li>
+    <li><a href="#space"><span class="nn">07</span>Space and shape</a></li>
+    <li><a href="#documents"><span class="nn">08</span>Documents</a></li>
+    <li><a href="#voice"><span class="nn">09</span>Voice</a></li>
     
-    <li><a href="#imagery"><span class="nn">09</span>Imagery</a></li>
-    <li><a href="#components"><span class="nn">10</span>Components</a></li>
-    <li><a href="#applications"><span class="nn">11</span>Applications</a></li>
-    <li><a href="#files"><span class="nn">12</span>Files and Drive</a></li>
+    <li><a href="#imagery"><span class="nn">10</span>Imagery</a></li>
+    <li><a href="#components"><span class="nn">11</span>Components</a></li>
+    <li><a href="#applications"><span class="nn">12</span>Applications</a></li>
+    <li><a href="#files"><span class="nn">13</span>Files and Drive</a></li>
     
   </ol>
   <p class="ed lbl">Edition 1.0</p>
@@ -541,7 +566,7 @@ a.dl:hover i,a.dl:focus-visible i{color:inherit;opacity:.72}
     <div class="block" style="margin-top:36px"><span class="lbl">What we promise</span><p>Written once, right every time. Everything we make holds up when somebody scores it.</p></div>
   </div>
   <div class="four">
-    <div><span class="lbl">Rule 1 · Message</span><span class="k">One line, stated</span><p>Written once. Right every time.</p></div>
+    <div><span class="lbl">Rule 1 · Message</span><span class="k">One line per surface</span><p>The principle, the positioning, the bridge.</p></div>
     <div><span class="lbl">Rule 2 · Colour</span><span class="k">Ink, paper, amber</span><p>Used at 70, 20 and 10 per cent.</p></div>
     <div><span class="lbl">Rule 3 · Typeface</span><span class="k">Three faces, three jobs</span><p>EB Garamond, Geist, Geist Mono.</p></div>
     <div><span class="lbl">Rule 4 · Culture</span><span class="k">The hallmark and the press</span><p>Proof before explanation; the impression carries it.</p></div>
@@ -556,11 +581,26 @@ a.dl:hover i,a.dl:focus-visible i{color:inherit;opacity:.72}
 <!-- 02 ───────────────────────────────────────────── -->
 <section id="message">
   <div class="sh"><span class="sn">02</span><h2>The message</h2></div>
-  <p class="why">One line the brand exists to make true. It is stated, never explained.</p>
-  <p class="line">Written once.<br>Right every time.</p>
-  <div class="lines">
-    <div><span class="lbl">Documents and tenders</span><span class="say">Written once. Right every time.</span></div>
-    <div><span class="lbl">Brand identity</span><span class="say">Competence everyone can <em>see</em>.</span></div>
+  <p class="why">What the brand believes, what it does, and how one document leads to the whole identity: three lines, each with its own place. They are stated, never explained.</p>
+  <div class="lh"><span class="lbl">The principle</span><span class="use">For the manifesto and the About page</span></div>
+  <p class="line bal">Beauty is never decoration.<span>It is what appears when real excellence<br class="wb"> is given disciplined form.</span></p>
+  <div class="stmts">
+    <div><div class="lh"><span class="lbl">The positioning</span><span class="use">For the studio homepage, LinkedIn and partner pitches</span></div><p>When the quality of your work is ahead of how it is seen, I restore the balance. I build visual and identity systems above your market's standard so partners and buyers recognise your calibre before the first meeting.</p></div>
+    <div><div class="lh"><span class="lbl">The bridge</span><span class="use">Where the diagrams and the identity meet</span></div><p>Whether on one decisive document or across an entire company identity, I make existing competence unmistakable at first glance.</p></div>
+  </div>
+  <div class="block"><span class="lbl">One line per page</span>
+    <div class="lines l3">
+      <div><span class="lbl">Decision Diagrams</span><span class="say">Turn dense pages into diagrams buyers understand in seconds.</span></div>
+      <div><span class="lbl">Documents and tenders</span><span class="say">Written once. Right every time.</span></div>
+      <div><span class="lbl">Brand identity</span><span class="say">Competence everyone can <em>see</em>.</span></div>
+    </div>
+  </div>
+  <div class="block"><span class="lbl">Where each message lives</span>
+    <div class="dd">
+      <div><span class="lbl">The landing page sent in outreach</span><p>The hero is offer 01 and nothing else: <i>Turn dense pages into diagrams buyers understand in seconds.</i> Near the foot, one quiet section, <i>Beyond single documents</i>, introduces the full identity system to companies ready to bring their entire brand up to the same standard.</p></div>
+      <div><span class="lbl">The studio homepage and LinkedIn</span><p>The positioning first, then two unmistakable doors: <b>Fix one decisive document</b> (the 48-hour diagram pack) and <b>Elevate the whole company</b> (the full identity system).</p></div>
+    </div>
+    <p class="note">Keep the messages apart by where the buyer meets us, never blended into one crowded headline. A bid director in a rush then gets an immediate, obvious answer, and a founder stepping up to a higher tier of clients sees the whole studio without confusion.</p>
   </div>
   <div class="versus">
     <div>Precise</div><div>not decorative</div>
@@ -570,14 +610,25 @@ a.dl:hover i,a.dl:focus-visible i{color:inherit;opacity:.72}
   </div>
   <ol class="rules">
     <li><span><b>Use the line as written.</b> No adjective added, no word swapped.</span></li>
-    <li><span><b>One line per surface.</b> A page, a deck cover or a signature carries one message, never both.</span></li>
+    <li><span><b>One line per surface.</b> A page, a deck cover or a signature carries one message, never two.</span></li>
     <li><span><b>Say it, then show it.</b> The work underneath is the explanation.</span></li>
   </ol>
 </section>
 
 <!-- 03 ───────────────────────────────────────────── -->
+<section id="offers">
+  <div class="sh"><span class="sn">03</span><h2>The offers</h2></div>
+  <p class="why">Three offers, from one document to the whole company, in the order a client meets them.</p>
+  <div class="offers">
+    <div><span class="lbl">01 · Entry wedge</span><h3>Decision Diagrams</h3><span class="how">24h free test → 48h pack</span><p>Turns dense, high-stakes pages into clear, editable diagrams buyers understand in seconds.</p></div>
+    <div><span class="lbl">02 · The bridge</span><h3>The Document System</h3><p>Master Word/PowerPoint architecture, diagram language, and capability packs so every bid or report looks consistent without a designer.</p></div>
+    <div><span class="lbl">03 · Flagship</span><h3>Identity System Above Market Standard</h3><p>Full visual identity (mark, typography, colour rules, document standards, and digital foundation) engineered above the sector's visual ceiling.</p></div>
+  </div>
+</section>
+
+<!-- 04 ───────────────────────────────────────────── -->
 <section id="mark">
-  <div class="sh"><span class="sn">03</span><h2>The mark</h2></div>
+  <div class="sh"><span class="sn">04</span><h2>The mark</h2></div>
   <p class="why">The gold fan is the signature. It appears once per surface, at size, and it is never redrawn.</p>
   <div class="marks">
     <div class="tile t-ink"><img class="fan" src="img/arvo-mark-1-600.webp" alt="The gold fan on ink" width="600" height="222"><span class="lbl">The mark · gold fan</span></div>
@@ -659,9 +710,9 @@ a.dl:hover i,a.dl:focus-visible i{color:inherit;opacity:.72}
   </div>
 </section>
 
-<!-- 04 ───────────────────────────────────────────── -->
+<!-- 05 ───────────────────────────────────────────── -->
 <section id="colour">
-  <div class="sh"><span class="sn">04</span><h2>Colour</h2></div>
+  <div class="sh"><span class="sn">05</span><h2>Colour</h2></div>
   <p class="why">Three colours in a fixed proportion, and a fourth for labels. There is no black: the darkest value in the brand is a green.</p>
   <div class="prop" role="img" aria-label="Forest 70 per cent, paper 20 per cent, amber 10 per cent">
     <div style="background:var(--b-ink);color:var(--b-paper)"><b>Forest</b><span>70</span></div>
@@ -695,9 +746,9 @@ a.dl:hover i,a.dl:focus-visible i{color:inherit;opacity:.72}
   </ol>
 </section>
 
-<!-- 05 ───────────────────────────────────────────── -->
+<!-- 06 ───────────────────────────────────────────── -->
 <section id="type">
-  <div class="sh"><span class="sn">05</span><h2>Typeface</h2></div>
+  <div class="sh"><span class="sn">06</span><h2>Typeface</h2></div>
   <p class="why">Three faces, one job each. All three are free, open-licensed fonts, so anyone working with us can install them.</p>
   <div class="faces">
     <div class="face"><div class="who"><b>EB Garamond</b><span>Headlines and prices</span><div class="dls"><a class="dl" href="https://fonts.google.com/specimen/EB+Garamond" target="_blank" rel="noopener"><b>Font</b>Google Fonts</a></div></div><p class="sp-d">Competence everyone can <em>see</em>.</p></div>
@@ -717,9 +768,9 @@ a.dl:hover i,a.dl:focus-visible i{color:inherit;opacity:.72}
   </ol>
 </section>
 
-<!-- 06 ───────────────────────────────────────────── -->
+<!-- 07 ───────────────────────────────────────────── -->
 <section id="space">
-  <div class="sh"><span class="sn">06</span><h2>Space and shape</h2></div>
+  <div class="sh"><span class="sn">07</span><h2>Space and shape</h2></div>
   <p class="why">Space is what makes a page a pleasure to read. One unit, a line length the eye can follow, two weights of rule and four shapes, each with one job.</p>
 
   <div class="block" style="margin-top:0"><span class="lbl">One unit, and the steps it makes</span>
@@ -767,9 +818,9 @@ a.dl:hover i,a.dl:focus-visible i{color:inherit;opacity:.72}
   </ol>
 </section>
 
-<!-- 07 ───────────────────────────────────────────── -->
+<!-- 08 ───────────────────────────────────────────── -->
 <section id="documents">
-  <div class="sh"><span class="sn">07</span><h2>Documents</h2></div>
+  <div class="sh"><span class="sn">08</span><h2>Documents</h2></div>
   <p class="why">One system for everything we send: letters, proposals, decks and the business card, set in the brand's three faces. Every page is built on the same grid, so a reader learns it once.</p>
 
   <div class="bar">
@@ -818,9 +869,9 @@ a.dl:hover i,a.dl:focus-visible i{color:inherit;opacity:.72}
   
 </section>
 
-<!-- 08 ───────────────────────────────────────────── -->
+<!-- 09 ───────────────────────────────────────────── -->
 <section id="voice">
-  <div class="sh"><span class="sn">08</span><h2>Voice</h2></div>
+  <div class="sh"><span class="sn">09</span><h2>Voice</h2></div>
   <p class="why">We write like an engineer who reads the tender twice: short, exact and checkable.</p>
   <div class="pr">
     <div><h3>Say what can be checked</h3><p class="y"><span class="lbl">Write</span><q>Nine of thirty-four requirements answered.</q></p><p class="n"><span class="lbl">Not</span><q>Our documents score higher.</q></p></div>
@@ -838,7 +889,7 @@ a.dl:hover i,a.dl:focus-visible i{color:inherit;opacity:.72}
 
 <!-- 10 ───────────────────────────────────────────── -->
 <section id="imagery">
-  <div class="sh"><span class="sn">09</span><h2>Imagery and motion</h2></div>
+  <div class="sh"><span class="sn">10</span><h2>Imagery and motion</h2></div>
   <p class="why">Our own footage, shown large, moving slowly. A picture is a ground the type has to be checked against.</p>
   <div class="imgs">
     <figure><img src="img/ground-water-2-720.jpg" alt="Deep water ground" width="1280" height="720"><figcaption>Water: our own footage, looped.</figcaption><div class="dls"><a class="dl" href="https://drive.google.com/file/d/1e-CwjyUUsvxzAJIz1xORWRUqOfCYjssa/view" target="_blank" rel="noopener"><b>MP4</b>Water<i>1.3 MB</i></a><a class="dl" href="https://drive.google.com/file/d/1iL5dcgia9XpVBBjJUWOb4lKm85y60tyY/view" target="_blank" rel="noopener"><b>JPG</b>Water<i>39 KB</i></a><span class="dl off" aria-disabled="true" title="Not available yet"><b>MP4</b>1920x1080<i>Not yet</i></span></div></figure>
@@ -856,7 +907,7 @@ a.dl:hover i,a.dl:focus-visible i{color:inherit;opacity:.72}
 
 <!-- 11 ───────────────────────────────────────────── -->
 <section id="components">
-  <div class="sh"><span class="sn">10</span><h2>Components</h2></div>
+  <div class="sh"><span class="sn">11</span><h2>Components</h2></div>
   <p class="why">The working parts of our pages, live. Hover, tap and use them; this is how they behave on arvorealta.com.</p>
 
   <div class="comp"><span class="lbl">Actions</span>
@@ -913,7 +964,7 @@ a.dl:hover i,a.dl:focus-visible i{color:inherit;opacity:.72}
 
 <!-- 12 ───────────────────────────────────────────── -->
 <section id="applications">
-  <div class="sh"><span class="sn">11</span><h2>Applications</h2></div>
+  <div class="sh"><span class="sn">12</span><h2>Applications</h2></div>
   <p class="why">Where the brand appears, and the two or three rules each surface adds.</p>
   <div class="apps">
     <div class="app"><div class="th"><img src="img/web-brand-720.webp" alt="The brand page on arvorealta.com" width="720" height="450"></div><h3>Web pages</h3>
@@ -934,7 +985,7 @@ a.dl:hover i,a.dl:focus-visible i{color:inherit;opacity:.72}
 
 <!-- 13 ───────────────────────────────────────────── -->
 <section id="files">
-  <div class="sh"><span class="sn">12</span><h2>Files, Drive and contact</h2></div>
+  <div class="sh"><span class="sn">13</span><h2>Files, Drive and contact</h2></div>
   <p class="why">Where every file lives, what it is called and how big it is, so anyone can find the right one without asking.</p>
   <div class="tblw"><table class="tbl">
     <thead><tr><th>Face</th><th>Use</th><th>Licence</th><th>Get it</th></tr></thead>
