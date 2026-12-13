@@ -4588,15 +4588,15 @@ did not. In the hero only the strip moved (above).
   francs (his file has pounds), `atlas@arvorealta.com` and the LinkedIn
   profile (his has `hello@` and a bare `linkedin.com`), the footer's
   links, the head, and Switzerland where he wrote the UK: `European and
-  Swiss public tenders`, `EU/CH COMPLIANT`, and `encrypted EU storage`
-  for his `EU/UK`.
+  Swiss public tenders` for his `EU/UK`. `EU/CH COMPLIANT` and
+  `encrypted EU storage` carried it too, until both left the page (below).
 - **Two edits to his words**: `Clear at glance` became `Clear at a
   glance`, and every em dash became a comma or a colon. The pack buttons
   hold `(3 Diagrams)` together with a no-break space.
-- **The footer** carries his line, `INFORMATION & DIAGRAM DESIGN FOR
-  PROPOSALS, REPORTS & PUBLIC TENDERS`, with `NDA-READY · EU/CH COMPLIANT
-  · EDITABLE OFFICE FORMATS` under it, so the three groups still share
-  one row from 1024px.
+- **The footer carried his line for a few hours**, `INFORMATION &
+  DIAGRAM DESIGN FOR PROPOSALS, REPORTS & PUBLIC TENDERS`, with
+  `NDA-READY · EU/CH COMPLIANT · EDITABLE OFFICE FORMATS` under it. Both
+  are gone at his word (below).
 - **`ISO 27001` is off the page.** His copy dropped all four mentions,
   the made-up bidder's draft included.
 - Measured from 320 to 1920: each strip figure on one line; every fold
@@ -4605,23 +4605,37 @@ did not. In the hero only the strip moved (above).
   jumps within 1px; nothing overlaps in the bar; the form posts; no page
   errors; no dashes.
 
+**Then four flags fixed and the footer signed, the same day, at the
+owner's word.** He asked for his name in the footer and for the claims
+flagged below to be removed or fixed.
+
+- **The footer's left group reads `ARVOREALTA · ATLAS SAHRIM`**, as the
+  footer on `/` reads `Arvorealta / Atlas Sahrim`. His descriptor and
+  the status line under it are gone, and `EU/CH COMPLIANT` with them,
+  since it named no law or standard. The footer is 82px from 1024px and
+  145px below, and the last fold with it now measures 1.00 at every size
+  tried, 320 × 568 included.
+- **`100% Human` is `0 AI Uploads`**, and its label `NDA-SAFE · ZERO AI
+  UPLOADS` is `NDA-SAFE · HUMAN-LED`. He sometimes uses a local model,
+  so a claim of no AI at all was false. A human leads the work, and no
+  client file goes into an AI tool, which is the settled promise. The
+  card's body sentence already said exactly that and is unchanged.
+- **`Human information designers` stays** in the pipeline's second
+  step. It says who designs, not that no tool is used.
+- **One frame size**: the pipeline's `170MM × 92MM` is `170MM × 90MM`,
+  to match `170×90MM` in the strip, which he brought back himself.
+- **The confidentiality answer drops `store all material in encrypted EU
+  storage`.** The test page posts to Basin, and Basin's own GDPR page
+  does not say where it keeps submissions, so the claim could not be
+  checked. The rest of his sentence stands: the mutual NDA, no client
+  content in AI tools, and the 30-day purge on request.
+
 **It is the one page on the site that loads Tailwind at runtime.** The
 CDN says it is not for production. Promoting it means hand-written CSS,
 which is the pattern above. The fonts are already done.
 
 **What waits for the owner before it is shown to anyone:**
 
-- **`100% Human` against the settled promise below.** He meets the
-  no-AI promises partly with a local model, which is AI. `100% Human`
-  and `Human information designers` say no AI at all, and a buyer can
-  hold him to that.
-- **`store all material in encrypted EU storage`.** The test page posts
-  to Basin, and nobody here has checked where Basin keeps files. His
-  draft said `EU/UK`.
-- **`EU/CH COMPLIANT`** in the footer names no law or standard, so a
-  procurement reader asks: compliant with what?
-- **Two frame sizes**: `170×90MM` in the strip, `170MM × 92MM` in the
-  pipeline's second step. Both are his.
 - **The FAQ says confidential proposals and public contracts frequently
   ban uploading pricing, named staff or briefs into third-party AI
   apps.** It names no country now. It was about EU and Swiss tenders,
@@ -4637,7 +4651,7 @@ which is the pattern above. The fonts are already done.
 **Settled by the owner on the third day:**
 
 - **The no-AI promises** (`Zero third-party AI exposure` in the meta
-  description, `NO AI UPLOADS`, `ZERO AI UPLOADS`, `never touch
+  description, `NO AI UPLOADS`, `0 AI Uploads`, `never touch
   third-party AI apps`, `never upload client content to AI tools`; until
   his second page also `We work strictly offline` and `Zero cloud AI
   training`) are
@@ -4647,6 +4661,11 @@ which is the pattern above. The fonts are already done.
 - **The samples are illustrations, and that is his call.** They carry
   no label.
 - **The 24-hour promise in the thanks stays, for now.**
+- **`100% Human`, `encrypted EU storage`, `EU/CH COMPLIANT` and the
+  second frame size were on this list** until he had them fixed; see
+  *Then four flags fixed* above. If the page ever stores files in the
+  EU for certain, the storage line can come back with the fact behind
+  it.
 
 ## The tender set, promoted on 19 November (it was the annex lab)
 
