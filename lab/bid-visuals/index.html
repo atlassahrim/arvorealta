@@ -1093,13 +1093,19 @@
           <div>
             <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
               <span class="font-mono text-[10px] tracking-[0.12em] uppercase text-forest font-medium">AFTER &middot; ARVOREALTA REBUILD</span>
+              <!-- A switch, not a pill: the script sets aria-checked and the
+                   track and knob follow it through group-aria-checked. -->
               <button
                 type="button"
                 id="toggle-pptx-layers"
-                aria-pressed="false"
-                class="px-2.5 py-1 rounded-full border border-forest/25 bg-paper hover:border-forest font-mono text-[9px] tracking-[0.1em] uppercase text-forest transition-colors"
+                role="switch"
+                aria-checked="false"
+                class="group inline-flex items-center gap-2 min-h-6 rounded-full font-mono text-[9px] tracking-[0.1em] uppercase text-forest focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest"
               >
-                HIGHLIGHT EDITABLE PPTX LAYERS
+                <span class="relative inline-block h-4 w-7 flex-none rounded-full bg-forest/20 group-hover:bg-forest/30 group-aria-checked:bg-forest transition-colors" aria-hidden="true">
+                  <span class="absolute left-0.5 top-0.5 h-3 w-3 rounded-full bg-paperlight shadow-sm group-aria-checked:translate-x-3 group-aria-checked:bg-amber transition-transform"></span>
+                </span>
+                Editable layer
               </button>
             </div>
             <div id="sample-after-content" class="mb-3"></div>
@@ -1257,32 +1263,26 @@
           `,
           after: `
             <div class="space-y-2.5 text-[10px]">
+              <!-- The legend names the two tracks, so the bars carry no titles:
+                   amber shades for the people, forest shades for the systems. -->
+              <div class="flex flex-wrap gap-x-4 gap-y-1 font-sans text-forest">
+                <span class="inline-flex items-center gap-1.5"><span class="h-2 w-2 flex-none rounded-full bg-amber"></span><span class="pptx-editable"><span class="font-medium">Team Onboarding</span> <span class="text-forest/70">&middot; HR Lead</span></span></span>
+                <span class="inline-flex items-center gap-1.5"><span class="h-2 w-2 flex-none rounded-full bg-forest"></span><span class="pptx-editable"><span class="font-medium">Systems &amp; Launch</span> <span class="text-forest/70">&middot; IT &amp; Ops</span></span></span>
+              </div>
               <div class="grid grid-cols-3 gap-1 text-center font-mono text-[9px]">
                 <div class="pptx-editable bg-paper rounded-[2px] py-1 text-bronze">DAYS 01-30</div>
                 <div class="pptx-editable bg-paper rounded-[2px] py-1 text-bronze">DAYS 31-60</div>
                 <div class="pptx-editable bg-forest text-amber rounded-[2px] py-1">DAYS 61-90</div>
               </div>
-              <div>
-                <div class="flex justify-between font-sans font-medium text-forest mb-1">
-                  <span class="pptx-editable">Team Onboarding</span>
-                  <span class="pptx-editable font-mono text-bronze">HR Lead</span>
-                </div>
-                <div class="grid grid-cols-12 gap-1 items-center">
-                  <div class="pptx-skeleton col-span-5 h-4 rounded-[2px] bg-forest/20 px-1.5 flex items-center text-[9px] text-forest">Briefings</div>
-                  <div class="pptx-skeleton col-span-4 h-4 rounded-[2px] bg-forest text-paper px-1.5 flex items-center text-[9px]">Training</div>
-                  <div class="pptx-editable col-span-3 text-bronze font-mono text-[9px] text-right">&#9670; D75 GATE</div>
-                </div>
+              <div class="grid grid-cols-12 gap-1 items-center">
+                <div class="pptx-skeleton col-span-5 h-4 rounded-[2px] bg-amber/30 px-1.5 flex items-center text-[9px] text-forest">Briefings</div>
+                <div class="pptx-skeleton col-span-4 h-4 rounded-[2px] bg-amber px-1.5 flex items-center text-[9px] text-forest">Training</div>
+                <div class="pptx-editable col-span-3 text-bronze font-mono text-[9px] text-right"><span class="text-amber">&#9670;</span> D75 GATE</div>
               </div>
-              <div>
-                <div class="flex justify-between font-sans font-medium text-forest mb-1">
-                  <span class="pptx-editable">Systems &amp; Launch</span>
-                  <span class="pptx-editable font-mono text-bronze">IT &amp; Ops</span>
-                </div>
-                <div class="grid grid-cols-12 gap-1 items-center">
-                  <div class="pptx-skeleton col-span-3 h-4 rounded-[2px] bg-forest/15 px-1.5 flex items-center text-[9px] text-forest">Spec</div>
-                  <div class="pptx-skeleton col-span-5 h-4 rounded-[2px] bg-forest/35 px-1.5 flex items-center text-[9px] text-forest">Testing</div>
-                  <div class="pptx-editable col-span-4 h-4 rounded-[2px] bg-forest text-amber px-1.5 flex items-center font-mono text-[9px]">&#10003; D90 LIVE</div>
-                </div>
+              <div class="grid grid-cols-12 gap-1 items-center">
+                <div class="pptx-skeleton col-span-3 h-4 rounded-[2px] bg-forest/15 px-1.5 flex items-center text-[9px] text-forest">Spec</div>
+                <div class="pptx-skeleton col-span-5 h-4 rounded-[2px] bg-forest/35 px-1.5 flex items-center text-[9px] text-forest">Testing</div>
+                <div class="pptx-editable col-span-4 h-4 rounded-[2px] bg-forest text-amber px-1.5 flex items-center font-mono text-[9px]">&#10003; D90 LIVE</div>
               </div>
             </div>
           `
@@ -1366,11 +1366,7 @@
 
       toggleLayersBtn.addEventListener('click', () => {
         const isActive = afterPreviewBox.classList.toggle('pptx-layers-active');
-        toggleLayersBtn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
-        toggleLayersBtn.classList.toggle('bg-forest', isActive);
-        toggleLayersBtn.classList.toggle('text-amber', isActive);
-        toggleLayersBtn.classList.toggle('bg-paper', !isActive);
-        toggleLayersBtn.classList.toggle('text-forest', !isActive);
+        toggleLayersBtn.setAttribute('aria-checked', isActive ? 'true' : 'false');
       });
 
       // --- 4. PRICING CARD INTERACTIVE TOGGLE ---

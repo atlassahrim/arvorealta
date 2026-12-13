@@ -4763,6 +4763,23 @@ did not. In the hero only the strip moved (above).
     its spec line keep one line each in all four states, every fold is
     at least one screen and the last with its footer 1.00, and the
     compiled page matches the lab to the pixel in both sections.
+- **The 90-day sample's after view is colour-coded, the same evening, at
+  his word.** It is the inspector's `mobilisation` sample, not a tile.
+  - **A legend replaces the two track titles**: an amber dot with `Team
+    Onboarding · HR Lead`, a forest dot with `Systems & Launch · IT &
+    Ops`. He wrote a hyphen; it is a middle dot, the page's no-dash rule.
+  - **Each track's steps are shades of its colour.** The people track is
+    `Briefings` on amber at 30 per cent, `Training` on full amber, and
+    the D75 gate's diamond in amber. The systems track is `Spec` on
+    forest at 15 per cent, `Testing` at 35, and `D90 LIVE` on full
+    forest. Every label on a bar is forest ink, except `D90 LIVE`, which
+    stays amber: the layer highlight paints each editable box pale
+    amber, and paper type vanished there.
+  - **`Highlight editable PPTX layers` is a switch reading `Editable
+    layer`**, in the panel's mono capitals. It is a `role="switch"`
+    with `aria-checked`, 24px tall; the track goes forest and the knob
+    amber when on, through Tailwind's `group-aria-checked`, so the
+    script only sets the attribute.
 - **The footer carried his line for a few hours**, `INFORMATION &
   DIAGRAM DESIGN FOR PROPOSALS, REPORTS & PUBLIC TENDERS`, with
   `NDA-READY · EU/CH COMPLIANT · EDITABLE OFFICE FORMATS` under it. Both
