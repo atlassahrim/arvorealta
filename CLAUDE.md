@@ -4697,7 +4697,8 @@ did not. In the hero only the strip moved (above).
   the close's paragraph, `SAMPLE RECEIVED · 24H TIMER READY` in the
   thanks, and a third layer row in the pipeline. Where there was a slot,
   his words took it: each pipeline step's title is that step's mono
-  label.
+  label. The layer row went with the pipeline's fragments on the
+  evening of 13 December (below).
 - **Not carried, because it is not copy**: his header, the sparklines
   beside his card titles, the swatch beside `#102F27`, the `Send another`
   button in the thanks, which needs a script, and the `EDITABLE TEXT` /
@@ -4721,6 +4722,47 @@ did not. In the hero only the strip moved (above).
   arrow`. The line over the cards, `Click any card to inspect before &
   after`, is unchanged, so the cards still say what a click does. The
   arrow is 10px mono, the size the label was.
+- **The pipeline and the price card take his layout, on the evening of
+  13 December, with the page's words kept.** He sent two screenshots of
+  the structure and asked for the layout only; their copy (pounds,
+  `Send rough draft` and the rest) was not taken.
+  - **The pipeline is a timeline card over a table of the four steps.**
+    The timeline reads `Rough notes or an old page` at the start, `No
+    discovery call required` over the middle in bronze, and `15-min
+    pass` at the end, each a phrase the page already carries. Under the
+    line: `00H`, `24H` and `48H` in bronze, and `+15 min`. The line is
+    three dots, a bronze rule with a tick every 8 hours, a bronze dot at
+    48H, then a dashed run to the end. 48H sits at 91 per cent of the
+    track and never closer than 80px to its end, so the last two labels
+    never touch on a phone, and the middle label shows from 768px,
+    where it clears the first. The timeline is `aria-hidden`, because
+    the rows say all of it.
+  - **Each row is a mono tag, a serif title and the step's paragraph**:
+    `01 · 00H`, `02 · 48H`, `03 · .pptx`, `04 · +15 min`. The tags are
+    the only new words, built from figures the page carries. The titles
+    are the steps' old mono labels in sentence case. Three columns from
+    1024px, the tag over the title below that, one column on a phone.
+  - **The fragment boxes beside the steps are gone, and their words
+    with them**: `draft-section-3.docx`, `#102F27 brand palette`, the
+    `NDA SAFE` chip, `170MM × 90MM` and `9PT MIN`, `Verbatim check OK ✓`,
+    the three layer rows (`Editable PPTX Text`, `Linked Excel Numbers`,
+    `Locked Vector Base`), the `.pptx .svg .png` chips, and `Delivered
+    41h 12m · Ready for upload`. His layout has no place for them. The
+    frame size still stands in the hero's strip.
+  - **The price card** keeps every word and price. The packs are in the
+    sans, sentence case, the currencies in mono, on one row from 640px.
+    The price is 72px from 640px and 48px on a phone, the scope is four
+    outlined boxes two by two, and the button is a tall full-width pill.
+    The card is 672px wide, from 576, so the two toggles fit on one row.
+    On a phone the spec line sits under the price rather than wrapping.
+  - **A selected pill kept its hover colour**, so hovering it drew paper
+    on paper. The script now drops `hover:text-paper` from the chosen
+    pill and sets `aria-pressed` on all four.
+  - Measured from 320 to 1920: no timeline label overlaps another or
+    leaves its card, the toggles share a row from 640px, the price and
+    its spec line keep one line each in all four states, every fold is
+    at least one screen and the last with its footer 1.00, and the
+    compiled page matches the lab to the pixel in both sections.
 - **The footer carried his line for a few hours**, `INFORMATION &
   DIAGRAM DESIGN FOR PROPOSALS, REPORTS & PUBLIC TENDERS`, with
   `NDA-READY · EU/CH COMPLIANT · EDITABLE OFFICE FORMATS` under it. Both
@@ -4754,6 +4796,8 @@ flagged below to be removed or fixed.
   step. It says who designs, not that no tool is used.
 - **One frame size**: the pipeline's `170MM × 92MM` is `170MM × 90MM`,
   to match `170×90MM` in the strip, which he brought back himself.
+  History since the evening of 13 December: the pipeline carries no
+  frame size now, and the strip's is the only one.
 - **The confidentiality answer drops `store all material in encrypted EU
   storage`.** The test page posts to Basin, and Basin's own GDPR page
   does not say where it keeps submissions, so the claim could not be
