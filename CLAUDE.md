@@ -100,10 +100,13 @@ What moved:
   site's, so they sit in `assets/fonts/` as
   `ebgaramond-italic-google-latin.woff2` and `-latin-ext.woff2`.
   `bid-visuals/fonts/` is deleted.
-- **Links that name the offer page follow it.** `/brand/`'s footer link
-  `Documents and tenders`, and `/video/`'s footer link and its `Documents`
-  card, point at `/bid-visuals/`. The card's address line reads
-  `arvorealta.com/bid-visuals`.
+- **Links that name the offer page followed it, for an evening.**
+  `/brand/`'s footer link `Documents and tenders`, and `/video/`'s footer
+  link and its `Documents` card, pointed at `/bid-visuals/`. **Since the
+  same night, at the owner's word, both footer links point at `/`**, the
+  home page, with their label unchanged. `/video/`'s `Documents` card
+  still points at `/bid-visuals/`, and its address line reads
+  `arvorealta.com/bid-visuals`, because it is not in a footer.
 - **Links to the site's front door stay on `/`.** These are the wordmarks
   on `/video/` and `reference/`, and the offer page's own bar mark. So the
   offer page's mark now leaves it for the bid visuals page.
