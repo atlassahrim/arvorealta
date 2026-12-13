@@ -4712,6 +4712,15 @@ did not. In the hero only the strip moved (above).
 - **Two edits to his words**: `Clear at glance` became `Clear at a
   glance`, and every em dash became a comma or a colon. The pack buttons
   hold `(3 Diagrams)` together with a no-break space.
+- **The Proof fold, shortened at his word on the evening of 13
+  December.** Its headline reads `What actually changes.`, one line,
+  from `What one rebuilt page` / `actually changes.`; the italic
+  `changes` stays. Each sample card's corner label is the arrow `↗`
+  alone, from `Inspect before & after ↗`, and it is `aria-hidden`, so a
+  screen reader names the card by its title and not by `north east
+  arrow`. The line over the cards, `Click any card to inspect before &
+  after`, is unchanged, so the cards still say what a click does. The
+  arrow is 10px mono, the size the label was.
 - **The footer carried his line for a few hours**, `INFORMATION &
   DIAGRAM DESIGN FOR PROPOSALS, REPORTS & PUBLIC TENDERS`, with
   `NDA-READY · EU/CH COMPLIANT · EDITABLE OFFICE FORMATS` under it. Both
