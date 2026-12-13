@@ -4723,7 +4723,8 @@ did not. In the hero only the strip moved (above).
   from 820px, where it clears the action by 56px.
 - **Where his copy had a line the layout had no slot for, the line was
   added in the layout's own type**: a sentence under each sample's
-  title, a figure over a label in each sample's two cells, the pricing
+  title, a figure over a label in each sample's two cells (meters under
+  the cards since the evening of 13 December, below), the pricing
   lede, `No card required…` under the pricing button, a sixth question,
   the close's paragraph, `SAMPLE RECEIVED · 24H TIMER READY` in the
   thanks, and a third layer row in the pipeline. Where there was a slot,
@@ -4753,6 +4754,37 @@ did not. In the hero only the strip moved (above).
   arrow`. The line over the cards, `Click any card to inspect before &
   after`, is unchanged, so the cards still say what a click does. The
   arrow is 10px mono, the size the label was.
+- **The six figures left the cards and are meters under them, the same
+  evening, at his word**, drawn after an example he sent: a thick forest
+  bar, the rest of the track dotted, an axis of ticks under both, and a
+  leader from the bar's end up to the figure. Each card's two cells are
+  gone, and the words did not change.
+  - **One figure to a line.** From 768px each card's two meters sit
+    under it at the card's width, because the gaps match. Below that
+    the six run in one column. Six to one row was tried first: at
+    150px a column, three labels had no room for a leader.
+  - **Each bar draws what its figure measures**, never a made-up share:
+    - `−60%`: the 40 per cent left, with the 60 saved dotted, as in
+      his example;
+    - `0.4 PG`: 0.4 of one page, in tenths;
+    - `18 → 1`: one row of eighteen;
+    - `100%`: the whole track;
+    - `3 TIERS`: three blocks;
+    - `9PT`: 9 of a 0 to 12pt scale, in steps of 3.
+
+    `data-v`, `data-ticks` and `data-seg` on each `.dv-meter` hold this.
+  - **The script measures each label and puts it where it fits.** It
+    goes right of the bar's end, else left, else to the edge that leaves
+    the leader room. Measured from 320 to 1440: every label inside its
+    column, and every one with a leader.
+  - The figures are real text in the page's mono, forest over bronze.
+    The drawing is an SVG hidden from screen readers. Without script
+    the labels show at the top left and the drawing does not.
+  - **It costs height on phones.** The Proof fold is 1.84 screens at
+    390 × 844, from 1.43, and 2.78 at 320 × 568, from 2.17, because
+    six lines replace three rows of cells. At 1440 it is 1.11 and at
+    1920 still 1.00. Folds may run past a screen here, because there is
+    no snap.
 - **The pipeline and the price card take his layout, on the evening of
   13 December, with the page's words kept.** He sent two screenshots of
   the structure and asked for the layout only; their copy (pounds,
