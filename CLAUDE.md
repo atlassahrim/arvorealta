@@ -4483,26 +4483,14 @@ changed:
 - **The rail's words are 7.5px until hovered, focused or current**, then
   9.5px. The owner asked for `2 points smaller`; it is read as 2px,
   because 2pt (2.67px) would leave the words under 7px.
-- **The three samples are redrawn**, at the owner's word that they stay
-  made up and should look better.
-  - **Each figure is one drawing on a 612 × 324 canvas**, kept in a
-    `<template>` and cloned into its tile and into the inspector. Text
-    boxes are placed in canvas units and sized in container units
-    (`cqw`), so the tile and the inspector are the same figure at two
-    sizes.
-  - **The text is live HTML over an SVG skeleton**, so the page's own
-    `editable layers` toggle outlines real text boxes.
-  - **The three are a delivery flow** (four chevrons, one column each,
-    a figure chip under each), **a 90-day Gantt** (five workstreams, two
-    gates, a go-live check) **and an escalation ladder** (three tiers,
-    our role facing the buyer's, the forum and the response time between).
-    All in forest, amber, paper and bronze, in the page's own faces.
-  - **The befores look like the files a bid team really has**: a
-    justified Times page in Word at 480 words against a 300 limit, an
-    Excel sheet full of `########`, and a SmartArt chart in Arial with
-    its text shrunk to fit.
-  - **The inspector is wider** (`max-w-5xl`, 5 : 7), and on a phone the
-    figure scrolls sideways inside it rather than shrinking past reading.
+- **The three samples were redrawn for a day, and are back as they
+  were**, at the owner's word: the earlier graphics are simpler, and
+  that fold is for scanning fast. The redraw was one detailed figure per
+  sample on a 612 × 324 canvas, cloned from a `<template>` into the tile
+  and the inspector, with Word, Excel and SmartArt befores and a wider
+  inspector. It is in git at `a8abf37` if a detailed version is ever
+  wanted for the inspector alone. **A sample tile is read in a second;
+  detail belongs behind the click, if anywhere.**
 - **EU and Switzerland, not the UK.** The short form follows the place:
   `CH` in the mono capitals of the footer (`EU & CH PUBLIC TENDER
   VISUALS`), where codes like `CET` and `CHF` already sit, and `Swiss`
@@ -4511,9 +4499,14 @@ changed:
     Swiss FADP, and ISO 27001 rules`, because the GDPR is EU law and
     Switzerland has its Federal Act on Data Protection.
   - **DBS left the samples.** It is a UK criminal-record check, so the
-    figures and the befores say `vetting` instead (`CAFM and vetting`,
-    `Inductions and vetting`, `Inductions_Vetting_All`).
+    methodology sample says `CAFM & Vetting Gate` and `complete security
+    vetting` instead.
   - `ITT` stays: the European Commission uses `invitation to tender` too.
+- **The footer links the other two pages**, at the owner's word, the way
+  the footer on `/` does: `Brand and identity / Video`, between the name
+  and the contact, in the same mono capitals as `LinkedIn`. `EDITION 1.0`
+  is gone. Three groups in a row from 1024px up, stacked and centred
+  below; the last fold still measures one screen with the taller footer.
 
 **It is the one page on the site that loads Tailwind at runtime.** The
 CDN says it is not for production. Promoting it means hand-written CSS,
@@ -4544,8 +4537,8 @@ which is the pattern above. The fonts are already done.
   met by never putting a client's file into a public AI tool: he edits
   it by hand before any upload, uses a local model, or works by hand
   from a template.
-- **The samples are illustrations, and that is his call.** They were
-  redrawn rather than labelled.
+- **The samples are illustrations, and that is his call.** They carry
+  no label.
 - **The 24-hour promise in the thanks stays, for now.**
 
 ## The tender set, promoted on 19 November (it was the annex lab)
