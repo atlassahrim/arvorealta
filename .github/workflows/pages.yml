@@ -40,7 +40,8 @@ jobs:
         # The rule is the leading underscore, and it applies at every depth.
         # deck/_template stays private; deck/acme, a real client deck,
         # publishes as normal. .claude is on the list because agent tooling is
-        # never site, and the upload takes the whole checkout.
+        # never site, and the upload takes the whole checkout. .scrollcraft.json
+        # only points the scroll-craft skill at _scrollcraft/, so it goes too.
         #
         # This used to name deck/_* and annex/_* one path at a time, which
         # meant a new underscore folder anywhere else, _draft at the top of
@@ -49,7 +50,7 @@ jobs:
         # are pruned so the sweep cannot walk into repository plumbing.
         run: |
           set -euo pipefail
-          rm -rf templates .claude
+          rm -rf templates .claude .scrollcraft.json
           find . \( -name .git -o -name .github \) -prune -o \
                -name '_*' -print0 | xargs -0 -r rm -rf
           echo "Remaining underscore paths (expect none):"

@@ -326,6 +326,7 @@ alone.** Checked against every published page's own tag:
 | `proposta-motorhome/` | `noindex` | a Portuguese offer page, its own prices |
 | `templates/` | `noindex` | belt and braces: it is also swept by `pages.yml` |
 | `lab/home/` | `noindex, nofollow` | the homepage sandbox of 2 December, rebuilt on 3 December to the owner's sketches, then to the design assessment, then as one sky with the offer solved; built by `_tools/lab/build_home.py` |
+| `lab/premium/` | `noindex, nofollow` | the garden sandbox of 12 December, a premium homepage drawn in code in pixels and walked in first person; built by `_scrollcraft/builds/premium-home/build.py` |
 | `lab/bid-visuals/` | `noindex, nofollow` | the owner's 48-hour bid visuals landing page, 13 December; see its section |
 
 `reference/` is the near-copy, so without the label it would be a second
@@ -4305,6 +4306,79 @@ Verified:
 - the rail, the reveals and the form unchanged;
 - no page errors.
 
+### `lab/premium/`, the homepage as a garden walk, a sandbox (12 December)
+
+**The owner ran `/scroll-craft` for a more premium homepage** and answered
+its eight questions one at a time. His answers, verbatim, and every
+decision built on them are in `_scrollcraft/builds/premium-home/BRIEF.md`.
+It is a sandbox, so nothing here binds it and nothing in it is evidence
+that `/` should change until he promotes it.
+
+- **One unbroken garden, walked by the scroll**: tree, stones, old
+  furniture, sand, moving water. Calm until the water. Each stop is one
+  object in empty warm space, which is his reference image's palette and
+  materials with his rule of one focus per stop. The image is
+  `_references/garden-1.jpg`; its source is unknown, so it never goes on a
+  page.
+- **Drawn in code, in pixels, at his word.** A canvas about 180 pixels
+  tall, scaled up by a whole number. Nothing is generated. **Kie or
+  Midjourney come once he approves the structure**, and the drawing stays
+  as the floor for reduced motion and a failed load.
+- **The stones carry the live tender**: each stone's area is its share of
+  the points, 50 / 30 / 20, with four pebbles for the four answers the 30
+  sit on. The clock and timeline are derived from the timestamps, as on
+  `/`.
+- **Every string is `/`'s English.** English only, the tiers without
+  their lists, no Norwegian title. The intake is `/`'s, ported whole.
+- **His sentence for it**: *It's the site where a garden showed me my
+  documents can bring my core offer before it's read.*
+- **A walk in first person, the same day, at his word**: *a walk in the
+  garden, not linear horizontal or vertical*, with the same pixel
+  drawings. The garden has a ground plan in metres now, and a path that
+  turns at every stop so the next one stays hidden until the walk turns
+  to it. The ground is cast row by row and the drawings stand in it as
+  billboards. The plan, and every pine, shrub and stone in the lake, are
+  the session's. BRIEF.md has the method.
+
+**It is written by `build.py` from `page.html`, never edited by hand.**
+The build inlines the skill's engine, unedited, and checks comments,
+braces and em dashes. **Rerun it after editing `page.html`.**
+
+**One trap, general to anything drawn under fixed type.** The footer is
+bone over the water, and the sparkle under the sun ran behind it on a
+phone: 1.52:1 at the worst frame. The water under the footer is held dark,
+measured from the footer's own top edge. That edge moved when the webfont
+arrived and rewrapped the footer, which left one frame at 3.25:1, so it is
+measured again on every resize of the footer. **A position read once at
+load is a position before the fonts.** The walk found the same trap from
+the other side. The engine nudges a block down while it fades in, so a top
+edge read off the screen mid-fade was 3.05:1 on a 390 × 664 phone. The
+edge is read from layout now (`offsetTop`), which ignores the nudge.
+**Read a fixed element's position from layout, not from the screen, when
+something else animates its transform.**
+
+**One rule, general to anything drawn behind copy: the scene steps aside
+for the words, computed, not placed.** In a walk, everything is behind
+some block from some stop. For each stop the page projects every drawn
+object from that stop's poses. It checks each one against the real boxes
+of that stop's copy, and anything that would stand behind them goes into
+the mist as the walk arrives. That holds at every screen size, the 21:9
+one that sees 100 degrees included. Placing things by hand held at the
+sizes that were tried and at no others.
+
+Verified on the walk at 1440 × 900, 1280 × 720, 820 × 1180, 390 × 844
+and 390 × 664, and under reduced motion:
+
+- every line clears 4.5:1 at its worst frame;
+- every stop composes at both ends of its hold;
+- the map lands on all five stops;
+- the pebbles press and sit at least 52px apart on a phone;
+- the dialog validates and closes;
+- there is no sideways scroll and there are no page errors.
+
+The skill's harness reports dead scroll at the holds. They are authored
+dwell, and the camera drifts through them.
+
 ### `lab/bid-visuals/` — the 48-hour bid visuals pack, a sandbox (13 December)
 
 **The owner supplied a finished landing page and asked for it at a lab
@@ -6330,12 +6404,24 @@ it is the part worth having checked before the page is used in an approach.
 
 ## Skills, and which one wins
 
-`.claude/skills/` holds eight of ours and seven vendored from one upstream
-bundle. `.claude/skills/VENDORED.md` carries the source, the commit, the
+`.claude/skills/` holds eight of ours, seven vendored from one upstream
+bundle and `scroll-craft` from another. `.claude/skills/VENDORED.md` carries the source, the commit, the
 licence and what was checked before installing.
 
 Ours: `audit`, `brand-book`, `eu-tender-documents`, `midjourney`, `plan`,
 `profile`, `research`, `taste-skill`.
+
+**`scroll-craft` is vendored too, since 12 December, at the owner's
+word**: Nate Herk's skill for premium scroll-driven pages, MIT, pinned in
+`VENDORED.md`. **Its workspace is `_scrollcraft/`**, set by
+`.scrollcraft.json`, because its default `scrollcraft/` has no underscore
+and would publish. It ranks with the vendored seven: this file and
+`taste-skill` outrank it. Its interview, fingerprint gate and contact-sheet
+harness are worth using. Its kie.ai generation is not, for anything that
+would read as a client's delivered work. **It asks its eight questions one
+at a time**, a local change at the owner's word, recorded in
+`VENDORED.md`. Its first build is `lab/premium/`, and its fingerprint row
+is in `_scrollcraft/FINGERPRINTS.md`.
 
 **`midjourney` is also in the owner's claude.ai account, since
 5 December**, so sessions outside this repository have it. He installs
