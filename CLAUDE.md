@@ -4523,12 +4523,20 @@ and `rebuild it into` over the session's suggestions.
   slanted upright.
 - **His four terms are the stats strip under the form**, at his word,
   in place of `48H fixed turnaround`, `0% public AI exposure`,
-  `170×90MM exact A4 fit` and `15 MIN pre-upload tweak pass`. Each term
-  is split into the strip's large figure and small label: `24H` / `FREE
-  PROOF`, `EDITABLE` / `IN POWERPOINT`, `NDA` / `SAFE`, `NO AI` /
-  `UPLOADS`. The split drops the hyphen in `NDA-SAFE`. The sparklines
-  stay, and below 360px they drop, because `EDITABLE` ran 21px out of
-  its cell at 320.
+  `170×90MM exact A4 fit` and `15 MIN pre-upload tweak pass`. Since the
+  same evening each pair is his own, figure over label: `24H PROOF` /
+  `FREE`, `EDITABLE` / `IN POWERPOINT`, `NDA-SAFE` / `SECURITY`, `NO AI
+  UPLOADS` / `COMPLIANCE`. For a few hours before that the session split
+  his terms itself (`24H` / `FREE PROOF`, `NDA` / `SAFE`).
+  - **Every figure stays on one line** (`whitespace-nowrap`). `NO AI
+    UPLOADS` set on three lines in four equal columns, so from 1024px
+    the strip is a flex row in which each cell takes its own width plus
+    an equal share of the rest: 27px spare in every cell at 1440.
+  - **Below 640px the sparklines drop and the figure scales with the
+    screen**, `clamp(13px, 4.2vw, 18px)`: 16.4px at 390 and 13.4px at
+    320, where `NO AI UPLOADS` keeps 14px spare. With the sparklines it
+    could not fit two to a row on any phone. From 640px they are back
+    at the old 20px.
   - **For half a day the terms were a line under the standfirst**, set
     as two pairs that never break inside. Set as four loose terms, a dot
     was left alone at the edge of a line on phones.
