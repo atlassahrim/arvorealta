@@ -4512,7 +4512,8 @@ changed:
   His three section links became `/`'s rail from 980px up (from 1180px
   since the third day), with seven rows: `Tenders`, `Proof`, `Process`,
   `Why not AI`, `Pricing`, `FAQ` and `Start`. `Proof` and `Process` read
-  `Samples` and `Workflow` until his second page.
+  `Samples` and `Workflow` until his second page. Six rows since the
+  evening of 13 December, when `Why not AI` left with its section.
   - **Each control takes its own colour**, sampled at its centre against
     the two forest panels. On a phone a panel covers the mark and the
     action; on a desktop it passes between them.
@@ -4641,41 +4642,43 @@ and `rebuild it into` over the session's suggestions.
   Safari zooms the page into any field set smaller. Tailwind trap: in a
   `flex-col`, `flex-1` sets a basis of 0, which beats the field's own
   height and measured it at 21px. The fix is `flex-none sm:flex-1`.
-- **A breeze runs into the form, since the evening of 13 December, at
-  his word**: curved hairlines come in from the left, converge on the
-  capsule's left tip, and one line leaves its right end. Very small dots
-  ride every line. It is a canvas, `#breeze`, drawn by the page's last
-  script, with nothing generated.
-  - **Eleven lines in forest**, at 10 to 20 per cent, each with a slow
-    ripple that travels with the wind and dies out as the line
-    converges, so they meet in one point. The lines stay level at the
-    left and curve in late, which is what makes it read as wind rather
-    than a fan. A fixed seed keeps the breeze the same on every visit.
-  - **The dots arrive at their own pace and leave in an even file**,
-    one every 0.24 s, keeping the colour they came in with: about one
-    dot in five is amber. The line out fades before the rail, or 40px
-    past the screen's edge where there is no rail.
-  - **The words decide where the lines go, computed, not placed.** On
+- **A breeze of dots feeds the form from both sides, since the evening
+  of 13 December, at his word.** Very small dots come in from the left
+  and converge on the capsule's left tip, and from the right on its
+  right end. It is a canvas, `#breeze`, drawn by the page's last script,
+  with nothing generated.
+  - **It went live as lines, at first.** Eleven curved hairlines came
+    in from the left and one line left the button's right end, with the
+    dots riding them. Then, the same evening, at his word: the lines
+    went transparent, first in the lab and then on `/`. The line out
+    went too, and the left side was mirrored on the right, so both
+    sides feed the input. `LINES_SHOW` is 0; at 1 the paths draw as
+    hairlines again.
+  - **Eleven paths a side, each with a slow ripple** that travels with
+    the wind and dies out as the path converges, so they meet in one
+    point. The paths stay level at the edge and curve in late, which is
+    what makes it read as wind rather than a fan. About one dot in five
+    is amber. Fixed seeds keep the breeze the same on every visit.
+  - **The right side is the left reflected about the form's centre**,
+    with its own dots and its own ripple phase, so it reads as a mirror
+    and not a copy. Where the rail shows, the right-hand dots fade in
+    before it. The bound is the rail's reserved room, `--railc`, as well
+    as its box, because the box widens when a row becomes current: read
+    at load alone, it let dots draw up to 20px past the rail's edge.
+  - **The words decide where the paths go, computed, not placed.** On
     every resize and once the fonts load, the script reads every line
-    of text in the hero, the form's own excepted, and draws each
-    incoming line closer to the form until it clears all of them by its
-    ripple plus 8px. Measured from the canvas's own pixels at 1920,
-    1440, 1280 × 720, 1180, 1024 × 768 and 1024 × 600, moving and still:
-    zero alpha on any line of text, inside the capsule or past the rail.
+    of text in the hero, the form's own excepted, and draws each path
+    closer to the form until it clears all of them by its ripple plus
+    8px. Measured from the canvas's own pixels at 1920, 1440,
+    1280 × 720, 1180, 1024 × 768 and 1024 × 600, moving and still: zero
+    alpha on any line of text, inside the capsule or past the rail.
   - **From 1024px up only.** Below that the run from the screen's edge
     to the form is 70 to 220px, and the lines drew as a short spiky
     tuft. It was tried from 768px first.
   - **Still under reduced motion**: drawn once, dots evenly spaced. It
     runs only while the hero is on screen and the tab is visible.
   - `pointer-events: none` and `aria-hidden`, so the form works as before
-    and a screen reader skips it. Every fold measures what it did.
-  - **In the lab only, since later that evening, the lines are
-    transparent and only the dots show**, at his word, to try it. It is
-    one constant, `LINES_SHOW`, at 0 in the lab and in effect 1 on `/`.
-    The dots, their paths and the text clearance are unchanged, measured
-    again at six sizes. **The lab now differs from `/`, so the next run
-    of the promote script carries the dots-only breeze to the home page.**
-    Set `LINES_SHOW` back to 1 before promoting if he has not chosen it.
+    and a screen reader skips it.
 - **His four terms are the stats strip under the form**, at his word,
   in place of `48H fixed turnaround`, `0% public AI exposure`,
   `170×90MM exact A4 fit` and `15 MIN pre-upload tweak pass`. Since the
@@ -4725,6 +4728,21 @@ did not. In the hero only the strip moved (above).
   is `01`. His file numbers them from `01`. The ids `#samples` and
   `#workflow` stay, so no link breaks. `Tenders` still names the hero in
   the rail; that word is ours, not his.
+- **`04 · Why not AI` is off the page, since the evening of 13
+  December, at his word**, with its three cards: `Zero AI Uploads`,
+  `Zero Hallucinations` and `Native .PPTX`. `Pricing` is `04` now and
+  `Questions` `05`, so the numbered spine has no gap. The rail lost its
+  `Why not AI` row and holds six. Every bullet below that names those
+  cards or that section is history.
+  - **The no-AI promise is still on the page**, in the hero's
+    `NO AI UPLOADS` term and in the FAQ, so the settled meaning below
+    still governs it.
+  - **`--railc` stays at 168px.** It was measured for the `Why not AI`
+    row at its widest. It is kept so the column does not move, and it
+    is now the bound for the breeze's right-hand dots too.
+  - Folds measured after: six, each at least one screen, the last with
+    its footer at 1.00 from 320 to 1920. Every rail jump lands within
+    1px.
 - **The bar reads `LIVE STUDIO QUEUE · 48H SLA`** and drops the date, as
   his header does. The longer line wrapped at 768px, so the clock shows
   from 820px, where it clears the action by 56px.
