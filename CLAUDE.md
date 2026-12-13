@@ -4508,6 +4508,33 @@ changed:
   is gone. Three groups in a row from 1024px up, stacked and centred
   below; the last fold still measures one screen with the taller footer.
 
+**The hero is the owner's own copy, since the third day.** It is written
+for a reader who does not know what a tender is. Only the punctuation was
+changed, at his word: the comma splice became a full stop (`Send us one
+rough page. We rebuild it…`), and the headline gained the full stop every
+other headline on the page carries. He kept `24H FREE PROOF`, `NDA-SAFE`
+and `rebuild it into` over the session's suggestions.
+
+- **Eyebrow**: `01 · FOR PROPOSALS, REPORTS & PUBLIC TENDERS`. The `01 ·`
+  is the page's numbered spine, kept.
+- **Headline**: `Turn dense pages into diagrams` / `buyers understand in
+  seconds.`, broken by hand.
+- **A terms line under the standfirst**: `24H FREE PROOF · EDITABLE IN
+  POWERPOINT · NDA-SAFE · NO AI UPLOADS`, in the eyebrow's mono. It is
+  set as two pairs that never break inside. From 640px up the pairs share
+  a line with a dot between them; below 640px each pair takes a line and
+  that dot drops. Set as four loose terms, a dot was left alone at the
+  edge of a line on phones.
+- **`PROOF` here, `test` everywhere else.** The bar says `24H TEST` and
+  the button says `Send 1 test page`. That is his choice; one word for
+  the free step would be the tidier page.
+- **The meta description still carries the old hero** (ITT, mémoire
+  technique). It is for search, so it was left.
+- **The hero is a little taller**: 1.11 screens at 1280 × 720 against
+  1.06 before, 1.12 at 390 × 844 against 1.04, 1.82 at 320 × 568 against
+  1.76. Folds are allowed to be taller than a screen here, because there
+  is no snap.
+
 **It is the one page on the site that loads Tailwind at runtime.** The
 CDN says it is not for production. Promoting it means hand-written CSS,
 which is the pattern above. The fonts are already done.
