@@ -4441,8 +4441,8 @@ changed:
   CHF 500 and CHF 775, from about 0.915 CHF to the euro in December 2026,
   rounded to the nearest 25 as the pounds were. `CHF` is set at half
   size beside the figure, because at full size `CHF 775` broke onto two
-  lines in the card on a phone. **The title, a FAQ answer, a FAQ
-  question and the footer still say `EU & UK`.**
+  lines in the card on a phone. The title, a FAQ answer, a FAQ
+  question and the footer said `EU & UK` until the third day.
 - **The fonts are self-hosted, with the same output.** The page loads
   the same files Google Fonts served, and full-page screenshots before
   and after differ by zero pixels at 1440 and 390. Six of the eight files
@@ -4503,6 +4503,17 @@ changed:
     its text shrunk to fit.
   - **The inspector is wider** (`max-w-5xl`, 5 : 7), and on a phone the
     figure scrolls sideways inside it rather than shrinking past reading.
+- **EU and Switzerland, not the UK.** The short form follows the place:
+  `CH` in the mono capitals of the footer (`EU & CH PUBLIC TENDER
+  VISUALS`), where codes like `CET` and `CHF` already sit, and `Swiss`
+  in the title and the FAQ, which are read as sentences.
+  - **The FAQ's data law now names Switzerland's own**: `NDA, GDPR,
+    Swiss FADP, and ISO 27001 rules`, because the GDPR is EU law and
+    Switzerland has its Federal Act on Data Protection.
+  - **DBS left the samples.** It is a UK criminal-record check, so the
+    figures and the befores say `vetting` instead (`CAFM and vetting`,
+    `Inductions and vetting`, `Inductions_Vetting_All`).
+  - `ITT` stays: the European Commission uses `invitation to tender` too.
 
 **It is the one page on the site that loads Tailwind at runtime.** The
 CDN says it is not for production. Promoting it means hand-written CSS,
@@ -4519,6 +4530,9 @@ which is the pattern above. The fonts are already done.
   AI tools. Still open; nothing is changed until he decides. The
   `ISO 27001 CAFM platform` inside sample 1's draft is the made-up
   bidder's own text, and stays.
+- **The FAQ says live EU and Swiss tenders regularly forbid putting
+  confidential material into consumer AI tools.** It said the same of
+  the UK before. Nobody here has checked it against Swiss tenders.
 - **A third price ladder on the domain**: €550 and €850, CHF 500 and
   CHF 775, 48 hours. It shares nothing with the euro ladder or the BRL
   one.
