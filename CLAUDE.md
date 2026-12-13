@@ -56,8 +56,9 @@ front of the figures. Promoting one is that decision, and the owner makes it.
 | arvorealta.com/video/ | `video/index.html` — video portfolio |
 | arvorealta.com/deck/`<slug>`/ | decks — 1920 × 1080, for presenting |
 | arvorealta.com/annex/`<slug>`/ | annexes — A4, for submitting |
+| arvorealta.com/bid-visuals/ | `bid-visuals/index.html` — the 48-hour bid visuals offer, written from its lab |
 
-All five are live and in use. **Do not restructure any of them without being
+All six are live and in use. **Do not restructure any of them without being
 asked.** Copy changes are fine; layout surgery is not.
 
 **`index.html` and `brand/index.html` are single self-contained files.** No
@@ -66,6 +67,9 @@ the file and everything the page is, is in it. **Since 6 November that is
 true of `video/index.html` too**, so no page on the site uses Tailwind any
 more. `_tw.src.css`, `_build-css.sh` and `assets/tw-430c50f5.css` are
 deleted with the last page that needed them; git has all three.
+**`/bid-visuals/` is the exception since 13 December**: it and its lab
+load the Tailwind Play CDN at runtime. See the `lab/bid-visuals/`
+section.
 
 **All three pages wear `/brand/`'s interface since 6 November**: its two
 grounds, one-screen folds locked by scroll snap from 980px up, its bar and
@@ -327,7 +331,7 @@ alone.** Checked against every published page's own tag:
 | `templates/` | `noindex` | belt and braces: it is also swept by `pages.yml` |
 | `lab/home/` | `noindex, nofollow` | the homepage sandbox of 2 December, rebuilt on 3 December to the owner's sketches, then to the design assessment, then as one sky with the offer solved; built by `_tools/lab/build_home.py` |
 | `lab/premium/` | `noindex, nofollow` | the garden sandbox of 12 December, a premium homepage drawn in code in pixels and walked in first person; built by `_scrollcraft/builds/premium-home/build.py` |
-| `lab/bid-visuals/` | `noindex, nofollow` | the owner's 48-hour bid visuals landing page, 13 December; see its section |
+| `lab/bid-visuals/` | `noindex, nofollow` | the owner's 48-hour bid visuals landing page, 13 December, live at `/bid-visuals/` since the same day and kept as the place to edit it; see its section |
 
 `reference/` is the near-copy, so without the label it would be a second
 `index.html` bidding against the first for the same terms.
@@ -431,7 +435,8 @@ promotion with `/video/` alone: 62,553 bytes to 52,359.
 
 The offer page needed React for the language switcher and the intake dialog
 until it was rebuilt; it does neither with a runtime now, and **no page on
-the site loads one.** The bundle that used to sit at
+the site loads one**, except the Tailwind Play CDN on `/bid-visuals/` and
+its lab since 13 December. The bundle that used to sit at
 `assets/vendor/runtime.js` is deleted.
 The reveal is about thirty lines of vanilla JS and the header state is one
 sentinel, on every page that has them.
@@ -4379,7 +4384,7 @@ and 390 × 664, and under reduced motion:
 The skill's harness reports dead scroll at the holds. They are authored
 dwell, and the camera drifts through them.
 
-### `lab/bid-visuals/` — the 48-hour bid visuals pack, a sandbox (13 December)
+### `lab/bid-visuals/` — the 48-hour bid visuals pack, a sandbox, live at `/bid-visuals/` (13 December)
 
 **The owner supplied a finished landing page and asked for it at a lab
 URL with the logo and links made to work.** It is his page, not a copy
@@ -4615,8 +4620,10 @@ flagged below to be removed or fixed.
   since it named no law or standard. The footer is 82px from 1024px and
   145px below, and the last fold with it now measures 1.00 at every size
   tried, 320 × 568 included.
-- **`100% Human` is `0 AI Uploads`**, and its label `NDA-SAFE · ZERO AI
-  UPLOADS` is `NDA-SAFE · HUMAN-LED`. He sometimes uses a local model,
+- **`100% Human` is `Zero AI Uploads`**, and its label `NDA-SAFE · ZERO
+  AI UPLOADS` is `NDA-SAFE · HUMAN-LED`. It read `0 AI Uploads` for a
+  few hours; at his word both figures are words, so the second card
+  reads `Zero Hallucinations` too. He sometimes uses a local model,
   so a claim of no AI at all was false. A human leads the work, and no
   client file goes into an AI tool, which is the settled promise. The
   card's body sentence already said exactly that and is unchanged.
@@ -4630,9 +4637,45 @@ flagged below to be removed or fixed.
   checked. The rest of his sentence stands: the mutual NDA, no client
   content in AI tools, and the 30-day purge on request.
 
-**It is the one page on the site that loads Tailwind at runtime.** The
-CDN says it is not for production. Promoting it means hand-written CSS,
-which is the pattern above. The fonts are already done.
+**Live at `/bid-visuals/` since the same day, at the owner's word, and the
+lab stays for further edits.** He asked for it live with the lab kept.
+
+- **The live page is written by `_tools/lab/promote_bid_visuals.py`,
+  never edited by hand.** Edit the lab, then run
+  `python3 -I _tools/lab/promote_bid_visuals.py` and commit both. The
+  script swaps the head and copies the two italic font files into
+  `bid-visuals/fonts/`, so the live page never loads anything from
+  `/lab/`. Every swap must match once, so a lab change that moves one of
+  those strings fails the script instead of shipping. This file's rule is
+  that a promoted sandbox becomes a second copy that drifts; the script
+  is what stops that, as long as nobody edits the live file.
+- **The live head**: indexed, a canonical to the live path, and Open
+  Graph and Twitter tags carrying the page's own title and description.
+  There is no social image, so a shared link shows the text only. The
+  lab keeps `noindex, nofollow` and no canonical.
+- **The form needs no change.** It sends `page` as `location.href`, so a
+  submission says which copy it came from. Both copies draw on the
+  offer page's 50 a month, and the live page is indexed now.
+- **Nothing on the site links to it yet.** The owner sends the link.
+- **The three titles on `Why not AI` step down to 20px from 768px to
+  1023px.** At 24px, `Zero Hallucinations` set on two lines at 768
+  (an iPad held upright), so the card's text started lower than its
+  neighbours'. All three take the step, so they still match.
+- Measured on the live path, the same as the lab: every strip figure on
+  one line; every fold at least one screen, and the last with its footer
+  at 1.00 from 320 to 1920; rail jumps within 1px; nothing overlaps in
+  the bar; the three card titles on one line at every width; the form
+  posts; the italic loads from `bid-visuals/fonts/`; no page errors.
+
+**It is the one page on the site that loads Tailwind at runtime, and it
+went live with it.** The CDN says it is not for production. The script
+is 407 KB, 123 KB gzipped, from a third party, and it writes the styles
+in the browser, so if `cdn.tailwindcss.com` is slow or down the page
+shows unstyled. This file's rule was that promoting it means
+hand-written CSS first. The owner asked for it live, so it went live
+with the CDN, and the rule waits for his word. **Converting it is the
+next job if it stays**: hand-written CSS in the lab, then rerun the
+script. The fonts are already done.
 
 **What waits for the owner before it is shown to anyone:**
 
@@ -4651,7 +4694,7 @@ which is the pattern above. The fonts are already done.
 **Settled by the owner on the third day:**
 
 - **The no-AI promises** (`Zero third-party AI exposure` in the meta
-  description, `NO AI UPLOADS`, `0 AI Uploads`, `never touch
+  description, `NO AI UPLOADS`, `Zero AI Uploads`, `never touch
   third-party AI apps`, `never upload client content to AI tools`; until
   his second page also `We work strictly offline` and `Zero cloud AI
   training`) are
@@ -5283,6 +5326,10 @@ proposta-motorhome/index.html
                         Not the same file as annex/proposta-motorhome/
 video/index.html        video portfolio. One self-contained file on
                         /brand/'s interface since 6 November; English only
+bid-visuals/index.html  the 48-hour bid visuals offer, written from
+                        lab/bid-visuals/ by _tools/lab/promote_bid_visuals.py,
+                        with its two italic fonts in bid-visuals/fonts/.
+                        Tailwind Play CDN; edit the lab, never this file
 reference/index.html    the first offer page, kept for reference — noindex.
                         Still where the original ladder copy lives
 templates/index.html    index of every template
