@@ -157,7 +157,8 @@
       --gut: 16px;
       /* the old header's column, max-w-6xl with px-4 / sm:px-6 */
       --pad: max(var(--gut), calc((100% - 72rem) / 2 + 24px));
-      /* the room the rail's widest row needs, measured, plus air */
+      /* the room the rail needs at its widest, a current "Why not AI" row
+         (123px) and its 2vw from the edge, plus air; measured */
       --railc: 168px;
     }
     @media (min-width: 640px) { :root { --gut: 24px; } }
@@ -218,15 +219,21 @@
       position: fixed; right: max(18px, 2vw); top: 50%; transform: translateY(-50%); z-index: 39;
       display: none; gap: 14px; justify-items: end;
     }
-    @media (min-width: 980px) { .rail { display: grid; } }
+    /* From 1180px up, not 980 as on /: the page stays centred (the owner's
+       word), and below 1180 a centred column wide enough to read leaves the
+       rail no room of its own. */
+    @media (min-width: 1180px) { .rail { display: grid; } }
+    /* The words are 2px under /'s 9.5 until the row is hovered, focused or
+       current (the section a click landed on), at the owner's word. */
     .rail a {
       display: flex; align-items: center; gap: 9px; min-height: 24px;
-      font-family: "Geist Mono", monospace; font-size: 9.5px; font-weight: 600;
+      font-family: "Geist Mono", monospace; font-size: 7.5px; font-weight: 600;
       letter-spacing: .2em; text-transform: uppercase;
-      opacity: .34; transition: opacity .45s var(--ease);
+      opacity: .34; transition: opacity .45s var(--ease), font-size .3s var(--ease);
     }
     .rail a i { display: block; width: 16px; height: 1px; background: currentColor; transition: width .45s var(--ease); }
     .rail a:hover { opacity: .7; }
+    .rail a:hover, .rail a:focus-visible, .rail a[aria-current="true"] { font-size: 9.5px; }
     .rail a[aria-current="true"] { opacity: 1; }
     .rail a[aria-current="true"] i { width: 38px; }
 
@@ -239,19 +246,27 @@
        its no-break space keeps the two together and reads as a space */
     #price-readout .cur { font-size: .46em; letter-spacing: .06em; }
 
-    /* the bar no longer takes 64px of flow, so the hero gives them back:
-       its words start where they did under the sticky header (64px and its
-       1px hairline) */
-    #top { padding-top: 121px; }
-    @media (min-width: 640px) { #top { padding-top: 145px; } }
+    /* EVERY FOLD IS AT LEAST ONE SCREEN, so a jump from the rail or a link
+       lands on one fold with nothing of the next showing. Its content is
+       centred in it. A fold with more than a screen of content simply runs
+       longer: there is no scroll snap, because a mandatory snap point taller
+       than the screen traps the reader. svh, the unit iOS keeps steady while
+       its bars move. The last fold shares its screen with the footer, so a
+       jump to it lands with the footer in view and nothing past it. */
+    #main > section { min-height: 100svh; display: flex; flex-direction: column; justify-content: center; }
+    #main > section > * { width: 100%; }
+    #main > #start { min-height: calc(100svh - var(--foot, 0px)); }
+    /* the hero keeps the bar's height clear above its words */
+    #top { padding-top: 96px; }
+    @media (min-width: 640px) { #top { padding-top: 112px; } }
 
-    /* the rail is fixed on the right, so from 980px up the content gives it
-       room on that side only: no more than it needs, and nothing once the
-       screen is wide enough for the widest column (64rem) to clear it.
-       R = 24px + 1024px + 2 * railc - 100vw keeps the column's right edge
-       at least railc from the screen edge at every width. */
-    @media (min-width: 980px) {
-      #main > section { padding-right: max(1.5rem, calc(1048px + 2 * var(--railc) - 100vw)); }
+    /* The rail never pushes the page off centre. Where the widest column
+       (64rem) would reach under it, the sections narrow on BOTH sides by the
+       rail's room, so the column shrinks about its own centre; once the
+       screen is wide enough (about 1360px) the padding is slack inside the
+       column's max-width and changes nothing. */
+    @media (min-width: 1180px) {
+      #main > section { padding-left: var(--railc); padding-right: var(--railc); }
     }
 
     /* the page's two sizes for the bar on a phone, as on / */
@@ -277,6 +292,84 @@
       [data-chrome], .bar .act, .rail a, .rail a i { transition: none; }
       .bar .act:active { transform: none; }
     }
+
+    /* =====================================================================
+       THE SAMPLE FIGURES (see the templates at the foot of the page). Every
+       position and size is in units of the 612 x 324 canvas, so the same
+       figure is a miniature in its tile and readable in the inspector.
+       ===================================================================== */
+    .fig {
+      position: relative; aspect-ratio: 612 / 324; container-type: inline-size; overflow: hidden;
+      background: #FFFDF9; color: #102F27; border: 1px solid rgba(16, 47, 39, .12); border-radius: 3px;
+      box-shadow: 0 1px 0 rgba(16, 47, 39, .04), 0 12px 26px -16px rgba(16, 47, 39, .2);
+    }
+    .fig > svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+    .fig .hl { stroke: #102F27; stroke-opacity: .14; }
+    .fig .t {
+      position: absolute; margin: 0;
+      left: calc(var(--x) / 612 * 100%); top: calc(var(--y) / 324 * 100%);
+      width: calc(var(--w, 160) / 612 * 100%);
+      font-size: calc(var(--fs, 8) / 6.12 * 1cqw); line-height: 1.3;
+    }
+    .fig .m { font-family: "Geist Mono", monospace; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: #7A5530; }
+    .fig .s { font-family: Montserrat, sans-serif; }
+    .fig .g { font-family: "EB Garamond", serif; line-height: 1.12; }
+    .fig .b { font-weight: 600; }
+    .fig .cap { font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
+    .fig .mu { color: rgba(16, 47, 39, .72); line-height: 1.45; }
+    .fig .r { text-align: right; }
+    .fig .c { text-align: center; }
+    .fig .am { color: #BD9059; }
+    .fig .pa { color: #EFEAE1; }
+    .fig .pa2 { color: rgba(239, 234, 225, .72); }
+    .fig .br { color: #7A5530; }
+    .fig .fo { color: #102F27; }
+    .fig .k {
+      width: auto; white-space: nowrap; color: #102F27;
+      border: 1px solid rgba(16, 47, 39, .28); border-radius: 999px;
+      padding: calc(2.5 / 6.12 * 1cqw) calc(7 / 6.12 * 1cqw);
+    }
+    .fig .kf { background: #102F27; border-color: #102F27; color: #BD9059; }
+    .fig .vu, .fig .vd { width: auto; writing-mode: vertical-rl; letter-spacing: .2em; }
+    .fig .vu { transform: rotate(180deg); }
+    /* in the inspector a phone keeps the figure readable and lets it scroll */
+    .fig-scroll { overflow-x: auto; }
+    .fig-scroll .fig { min-width: 520px; }
+
+    /* THE "BEFORE" PANELS: what arrives, in Office's own defaults, so the
+       difference is the drawing and not the palette. */
+    .bf { font-family: Calibri, Carlito, "Segoe UI", Arial, sans-serif; color: #2B2B2B; background: #FFFFFF;
+      border: 1px solid rgba(16, 47, 39, .14); border-radius: 2px; overflow: hidden;
+      box-shadow: 0 10px 22px -16px rgba(16, 47, 39, .28); }
+    .bf-top { display: flex; justify-content: space-between; gap: 8px; padding: 5px 8px; background: #F1EFEA;
+      border-bottom: 1px solid rgba(16, 47, 39, .1); font-size: 9px; color: #6B6B6B; }
+    .bf-doc .page { height: 214px; overflow: hidden; padding: 14px 16px 0;
+      font-family: "Times New Roman", Times, "Liberation Serif", serif; font-size: 9.5px; line-height: 1.45;
+      text-align: justify; color: #333333;
+      -webkit-mask-image: linear-gradient(#000 72%, transparent); mask-image: linear-gradient(#000 72%, transparent); }
+    .bf-doc .page h4 { margin: 0 0 6px; font-weight: 700; font-size: 10.5px; line-height: 1.3; color: #1F1F1F; text-align: left; }
+    .bf-doc .page p { margin: 0 0 6px; }
+    .bf-doc .page u { text-decoration: underline wavy #BD9059; text-underline-offset: 2px; }
+    .bf-foot { display: flex; justify-content: space-between; gap: 8px; padding: 7px 8px;
+      border-top: 1px solid rgba(16, 47, 39, .1); font-family: "Geist Mono", monospace; font-size: 8.5px;
+      letter-spacing: .1em; text-transform: uppercase; color: #7A5530; }
+    .bf-foot b { font-weight: 500; color: #102F27; }
+    .bf-xl .fx { display: flex; gap: 8px; align-items: center; padding: 4px 6px; background: #F7F6F3;
+      border-bottom: 1px solid rgba(16, 47, 39, .12); font-size: 9px; color: #555555; white-space: nowrap; overflow: hidden; }
+    .bf-xl .fx i { padding-right: 8px; border-right: 1px solid rgba(16, 47, 39, .15); color: #888888; }
+    .bf-xl table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 8.5px; }
+    .bf-xl th, .bf-xl td { height: 17px; padding: 0 4px; border: 1px solid rgba(16, 47, 39, .12);
+      white-space: nowrap; overflow: hidden; text-align: left; }
+    .bf-xl thead th, .bf-xl tbody th { background: #EFEDE8; color: #666666; font-weight: 400; text-align: center; }
+    .bf-xl td.sel { outline: 2px solid #102F27; outline-offset: -2px; }
+    .bf-xl td.more { color: #7A5530; font-style: italic; }
+    .bf-xl .tabs { display: flex; gap: 2px; padding: 3px 6px 0; background: #F1EFEA;
+      border-top: 1px solid rgba(16, 47, 39, .12); font-size: 8.5px; color: #666666; }
+    .bf-xl .tabs span { padding: 3px 9px; }
+    .bf-xl .tabs .on { background: #FFFFFF; color: #222222; border-bottom: 2px solid #102F27; }
+    .bf-sa svg { display: block; width: 100%; height: auto; }
+    /* the before sits centred in its column, level with the figure */
+    #sample-before-content { margin-top: auto; margin-bottom: auto; }
   </style>
 </head>
 <body class="font-sans antialiased selection:bg-forest/15 selection:text-forest">
@@ -445,27 +538,8 @@
                 </span>
               </div>
 
-              <!-- Miniature 4-Stage Compliance Flow Preview -->
-              <div class="bg-paper border border-forest/12 rounded p-3 mb-5">
-                <div class="grid grid-cols-4 gap-1.5 items-center">
-                  <div class="bg-paperlight border border-forest/15 rounded-[2px] p-1.5 text-center">
-                    <span class="block font-mono text-[8px] text-bronze">01</span>
-                    <span class="block font-sans text-[8px] font-semibold text-forest mt-0.5">AUDIT</span>
-                  </div>
-                  <div class="bg-paperlight border border-forest/15 rounded-[2px] p-1.5 text-center">
-                    <span class="block font-mono text-[8px] text-bronze">02</span>
-                    <span class="block font-sans text-[8px] font-semibold text-forest mt-0.5">CAFM</span>
-                  </div>
-                  <div class="bg-forest text-paper rounded-[2px] p-1.5 text-center">
-                    <span class="block font-mono text-[8px] text-amber">03</span>
-                    <span class="block font-sans text-[8px] font-semibold mt-0.5">4H SLA</span>
-                  </div>
-                  <div class="bg-paperlight border border-forest/15 rounded-[2px] p-1.5 text-center">
-                    <span class="block font-mono text-[8px] text-bronze">04</span>
-                    <span class="block font-sans text-[8px] font-semibold text-forest mt-0.5">ISO</span>
-                  </div>
-                </div>
-              </div>
+              <!-- The figure itself, in miniature: cloned from #fig-methodology -->
+              <div class="mb-5" data-fig="methodology" aria-hidden="true"></div>
 
               <h3 class="font-serif text-xl font-normal text-forest">Methodology &amp; Delivery Flow</h3>
             </div>
@@ -490,26 +564,8 @@
                 </span>
               </div>
 
-              <!-- Miniature Phased Gantt Bars with Sign-Off Gates -->
-              <div class="bg-paper border border-forest/12 rounded p-3 mb-5 space-y-2">
-                <div class="grid grid-cols-12 gap-1 items-center">
-                  <div class="col-span-5 h-2 rounded-full bg-forest/25"></div>
-                  <div class="col-span-4 h-2 rounded-full bg-forest"></div>
-                  <div class="col-span-3 flex justify-end">
-                    <span class="w-2 h-2 rotate-45 bg-bronze"></span>
-                  </div>
-                </div>
-                <div class="grid grid-cols-12 gap-1 items-center">
-                  <div class="col-span-3 h-2 rounded-full bg-forest/15"></div>
-                  <div class="col-span-6 h-2 rounded-full bg-forest/55"></div>
-                  <div class="col-span-3 h-2 rounded-full bg-bronze"></div>
-                </div>
-                <div class="flex justify-between font-mono text-[8px] text-bronze pt-0.5">
-                  <span>D01</span>
-                  <span>D45 GATE</span>
-                  <span>D90 LIVE</span>
-                </div>
-              </div>
+              <!-- The figure itself, in miniature: cloned from #fig-mobilisation -->
+              <div class="mb-5" data-fig="mobilisation" aria-hidden="true"></div>
 
               <h3 class="font-serif text-xl font-normal text-forest">90-Day Mobilisation &amp; TUPE</h3>
             </div>
@@ -534,21 +590,8 @@
                 </span>
               </div>
 
-              <!-- Miniature 3-Tier SLA Reporting Hierarchy -->
-              <div class="bg-paper border border-forest/12 rounded p-2.5 mb-5 space-y-1.5">
-                <div class="flex items-center justify-between bg-paperlight border border-forest/12 rounded-[2px] px-2 py-1 text-[9px]">
-                  <span class="font-sans font-medium text-forest">TIER 1 &middot; OPS</span>
-                  <span class="font-mono text-bronze">4H SLA</span>
-                </div>
-                <div class="flex items-center justify-between bg-paperlight border border-forest/12 rounded-[2px] px-2 py-1 text-[9px]">
-                  <span class="font-sans font-medium text-forest">TIER 2 &middot; DIRECTOR</span>
-                  <span class="font-mono text-bronze">24H SLA</span>
-                </div>
-                <div class="flex items-center justify-between bg-forest text-paper rounded-[2px] px-2 py-1 text-[9px]">
-                  <span class="font-sans font-medium">TIER 3 &middot; BOARD</span>
-                  <span class="font-mono text-amber">QUARTERLY</span>
-                </div>
-              </div>
+              <!-- The figure itself, in miniature: cloned from #fig-governance -->
+              <div class="mb-5" data-fig="governance" aria-hidden="true"></div>
 
               <h3 class="font-serif text-xl font-normal text-forest">Governance &amp; Escalation Matrix</h3>
             </div>
@@ -1033,7 +1076,7 @@
        MODAL 2: BEFORE / AFTER HUD INSPECTION LIGHTBOX
        ===================================================================== -->
   <div id="sample-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-forest/45 backdrop-blur-xs" role="dialog" aria-modal="true" aria-labelledby="sample-modal-title">
-    <div class="bg-paperlight rounded-lg border border-forest/20 shadow-foresthud w-full max-w-4xl p-6 relative max-h-[90vh] overflow-y-auto">
+    <div class="bg-paperlight rounded-lg border border-forest/20 shadow-foresthud w-full max-w-5xl p-6 relative max-h-[90vh] overflow-y-auto">
       <button type="button" data-close-modals aria-label="Close sample modal" class="absolute top-4 right-4 w-8 h-8 rounded-full hover:bg-forest/10 text-bronze hover:text-forest flex items-center justify-center transition-colors">
         <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
           <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
@@ -1050,9 +1093,9 @@
       <h3 id="sample-modal-title" class="font-serif text-2xl font-normal text-forest mb-1"></h3>
       <p id="sample-modal-subtitle" class="font-sans text-xs text-forest/75 mb-5"></p>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+      <div class="grid grid-cols-1 md:grid-cols-[5fr_7fr] gap-4 mb-6">
         <!-- Left: BEFORE · RAW DRAFT -->
-        <div class="rounded bg-paper border border-forest/15 p-4">
+        <div class="rounded bg-paper border border-forest/15 p-4 flex flex-col">
           <span class="font-mono text-[10px] tracking-[0.12em] uppercase text-bronze block mb-3">BEFORE &middot; RAW DRAFT</span>
           <div id="sample-before-content"></div>
         </div>
@@ -1071,7 +1114,7 @@
                 HIGHLIGHT EDITABLE PPTX LAYERS
               </button>
             </div>
-            <div id="sample-after-content" class="mb-3"></div>
+            <div id="sample-after-content" class="fig-scroll mb-3"></div>
           </div>
 
           <div class="flex flex-wrap items-center gap-2 pt-3 border-t border-forest/12 font-mono text-[9px] tracking-[0.08em] uppercase">
@@ -1089,6 +1132,215 @@
       </div>
     </div>
   </div>
+
+  <!-- =====================================================================
+       THE THREE SAMPLE FIGURES. One source each, cloned into its tile as a
+       miniature and into the inspector at size. Drawn on a 612 x 324 canvas
+       (170 x 90 mm): the SVG is the locked vector skeleton, every word is a
+       separate box positioned in canvas units, which is what the inspector's
+       layer toggle outlines. Type sizes are in canvas units too, so the
+       figure scales as one object. The samples are illustrations.
+       ===================================================================== -->
+  <template id="fig-methodology">
+    <div class="fig">
+      <svg class="pptx-skeleton" viewBox="0 0 612 324" aria-hidden="true">
+        <line x1="18" y1="34" x2="594" y2="34" class="hl"/>
+        <line x1="18" y1="58" x2="594" y2="58" stroke="#102F27" stroke-opacity=".3"/>
+        <g stroke="#102F27" stroke-opacity=".38">
+          <line x1="18" y1="52" x2="18" y2="64"/><line x1="162" y1="52" x2="162" y2="64"/><line x1="306" y1="52" x2="306" y2="64"/><line x1="450" y1="52" x2="450" y2="64"/><line x1="594" y1="52" x2="594" y2="64"/>
+        </g>
+        <g stroke="#102F27" stroke-opacity=".18">
+          <line x1="54" y1="55" x2="54" y2="61"/><line x1="90" y1="55" x2="90" y2="61"/><line x1="126" y1="55" x2="126" y2="61"/>
+          <line x1="198" y1="55" x2="198" y2="61"/><line x1="234" y1="55" x2="234" y2="61"/><line x1="270" y1="55" x2="270" y2="61"/>
+          <line x1="342" y1="55" x2="342" y2="61"/><line x1="378" y1="55" x2="378" y2="61"/><line x1="414" y1="55" x2="414" y2="61"/>
+          <line x1="486" y1="55" x2="486" y2="61"/><line x1="522" y1="55" x2="522" y2="61"/><line x1="558" y1="55" x2="558" y2="61"/>
+        </g>
+        <polygon points="18,70 150,70 162,90 150,110 18,110" fill="#EEE8DD"/>
+        <polygon points="166,70 294,70 306,90 294,110 166,110 178,90" fill="#E4DCCD"/>
+        <polygon points="310,70 438,70 450,90 438,110 310,110 322,90" fill="#102F27"/>
+        <polygon points="454,70 582,70 594,90 582,110 454,110 466,90" fill="#D9CFBE"/>
+        <rect x="310" y="118" width="140" height="156" fill="#102F27" fill-opacity=".045"/>
+        <g stroke="#102F27" stroke-opacity=".14">
+          <line x1="18.5" y1="122" x2="18.5" y2="270"/><line x1="166.5" y1="122" x2="166.5" y2="270"/><line x1="454.5" y1="122" x2="454.5" y2="270"/>
+        </g>
+        <line x1="310.75" y1="118" x2="310.75" y2="274" stroke="#102F27" stroke-width="1.5"/>
+        <g fill="#102F27"><rect x="16" y="120" width="5" height="5"/><rect x="164" y="120" width="5" height="5"/><rect x="452" y="120" width="5" height="5"/></g>
+        <rect x="308" y="116" width="6" height="6" fill="#BD9059"/>
+        <line x1="18" y1="286" x2="594" y2="286" class="hl"/>
+      </svg>
+      <p class="t m pptx-editable" style="--x:18;--y:13;--w:270;--fs:8">Fig. 3.2 · Delivery flow</p>
+      <p class="t m r pptx-editable" style="--x:324;--y:13;--w:270;--fs:8">ITT Q3 · sub-criteria 3.1 to 3.4</p>
+      <p class="t m pptx-editable" style="--x:22;--y:40;--w:120;--fs:7.5">Wk 1-2</p>
+      <p class="t m pptx-editable" style="--x:166;--y:40;--w:120;--fs:7.5">Wk 3-6</p>
+      <p class="t m pptx-editable" style="--x:310;--y:40;--w:120;--fs:7.5">Wk 7+</p>
+      <p class="t m pptx-editable" style="--x:454;--y:40;--w:120;--fs:7.5">Monthly</p>
+
+      <p class="t m pptx-editable" style="--x:30;--y:76;--w:110;--fs:7.5">Q3.1</p>
+      <p class="t s cap pptx-editable" style="--x:30;--y:88;--w:110;--fs:9">Discovery</p>
+      <p class="t m pptx-editable" style="--x:188;--y:76;--w:100;--fs:7.5">Q3.2</p>
+      <p class="t s cap pptx-editable" style="--x:188;--y:88;--w:100;--fs:9">Transition</p>
+      <p class="t m am pptx-editable" style="--x:332;--y:76;--w:100;--fs:7.5">Q3.3</p>
+      <p class="t s cap pa pptx-editable" style="--x:332;--y:88;--w:110;--fs:9">Live delivery</p>
+      <p class="t m pptx-editable" style="--x:476;--y:76;--w:100;--fs:7.5">Q3.4</p>
+      <p class="t s cap pptx-editable" style="--x:476;--y:88;--w:100;--fs:9">Assurance</p>
+
+      <p class="t g pptx-editable" style="--x:28;--y:130;--w:128;--fs:14">14-site asset audit</p>
+      <p class="t s mu pptx-editable" style="--x:28;--y:168;--w:126;--fs:9">Every asset verified on all 14 sites. KPI baseline agreed with the Authority Rep.</p>
+      <p class="t m k pptx-editable" style="--x:28;--y:246;--fs:7.5">14 sites</p>
+
+      <p class="t g pptx-editable" style="--x:176;--y:130;--w:126;--fs:14">CAFM and DBS gate</p>
+      <p class="t s mu pptx-editable" style="--x:176;--y:168;--w:122;--fs:9">Helpdesk moved onto the CAFM platform. Enhanced DBS clearance for every engineer.</p>
+      <p class="t m k pptx-editable" style="--x:176;--y:246;--fs:7.5">100% cleared</p>
+
+      <p class="t g pptx-editable" style="--x:320;--y:130;--w:126;--fs:14">4h emergency SLA</p>
+      <p class="t s mu pptx-editable" style="--x:320;--y:168;--w:122;--fs:9">Regional engineers on a four-hour emergency response, every job logged by PDA.</p>
+      <p class="t m k kf pptx-editable" style="--x:320;--y:246;--fs:7.5">99.2% in 4h</p>
+
+      <p class="t g pptx-editable" style="--x:464;--y:130;--w:126;--fs:14">ISO 9001 review</p>
+      <p class="t s mu pptx-editable" style="--x:464;--y:168;--w:122;--fs:9">Monthly KPI scorecard, reviewed with the Authority and closed out in writing.</p>
+      <p class="t m k pptx-editable" style="--x:464;--y:246;--fs:7.5">12 reviews a year</p>
+
+      <p class="t m pptx-editable" style="--x:18;--y:294;--w:360;--fs:7.5">Mapped verbatim to the buyer's sub-criteria</p>
+      <p class="t m r pptx-editable" style="--x:394;--y:294;--w:200;--fs:7.5">170 × 90 mm</p>
+    </div>
+  </template>
+
+  <template id="fig-mobilisation">
+    <div class="fig">
+      <svg class="pptx-skeleton" viewBox="0 0 612 324" aria-hidden="true">
+        <line x1="18" y1="34" x2="594" y2="34" class="hl"/>
+        <rect x="162" y="44" width="144" height="20" fill="#EEE8DD"/>
+        <rect x="306" y="44" width="144" height="20" fill="#E4DCCD"/>
+        <rect x="450" y="44" width="144" height="20" fill="#D9CFBE"/>
+        <g stroke="#102F27" stroke-opacity=".3">
+          <line x1="195.6" y1="64" x2="195.6" y2="68"/><line x1="229.2" y1="64" x2="229.2" y2="68"/><line x1="262.8" y1="64" x2="262.8" y2="68"/><line x1="296.4" y1="64" x2="296.4" y2="68"/>
+          <line x1="330" y1="64" x2="330" y2="68"/><line x1="363.6" y1="64" x2="363.6" y2="68"/><line x1="397.2" y1="64" x2="397.2" y2="68"/><line x1="430.8" y1="64" x2="430.8" y2="68"/>
+          <line x1="464.4" y1="64" x2="464.4" y2="68"/><line x1="498" y1="64" x2="498" y2="68"/><line x1="531.6" y1="64" x2="531.6" y2="68"/><line x1="565.2" y1="64" x2="565.2" y2="68"/>
+        </g>
+        <g stroke="#102F27" stroke-opacity=".12" stroke-dasharray="2 3">
+          <line x1="306" y1="64" x2="306" y2="266"/><line x1="450" y1="64" x2="450" y2="266"/>
+        </g>
+        <g stroke="#102F27" stroke-opacity=".08">
+          <line x1="18" y1="112" x2="594" y2="112"/><line x1="18" y1="150" x2="594" y2="150"/><line x1="18" y1="188" x2="594" y2="188"/><line x1="18" y1="226" x2="594" y2="226"/>
+        </g>
+        <g stroke="#BD9059" stroke-width="1" stroke-dasharray="3 3">
+          <line x1="374" y1="64" x2="374" y2="266"/><line x1="517" y1="64" x2="517" y2="266"/>
+        </g>
+        <rect x="162" y="87" width="130" height="12" rx="2" fill="#E4DCCD"/>
+        <rect x="296" y="87" width="74" height="12" rx="2" fill="#5C6F66"/>
+        <rect x="378" y="125" width="134" height="12" rx="2" fill="#5C6F66"/>
+        <rect x="196" y="163" width="154" height="12" rx="2" fill="#E4DCCD"/>
+        <rect x="354" y="163" width="150" height="12" rx="2" fill="#5C6F66"/>
+        <rect x="301" y="201" width="176" height="12" rx="2" fill="#E4DCCD"/>
+        <rect x="450" y="239" width="128" height="12" rx="2" fill="#102F27"/>
+        <g fill="#BD9059"><rect x="369.5" y="88.5" width="9" height="9" transform="rotate(45 374 93)"/><rect x="512.5" y="126.5" width="9" height="9" transform="rotate(45 517 131)"/></g>
+        <circle cx="588" cy="245" r="6.5" fill="#102F27"/>
+        <polyline points="584.6,245.2 587,247.6 591.4,242.6" fill="none" stroke="#BD9059" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <line x1="18" y1="286" x2="594" y2="286" class="hl"/>
+        <rect x="318" y="295.5" width="12" height="6" rx="1" fill="#E4DCCD"/>
+        <rect x="398" y="295.5" width="12" height="6" rx="1" fill="#5C6F66"/>
+        <rect x="466" y="295.5" width="12" height="6" rx="1" fill="#102F27"/>
+        <rect x="551" y="295.5" width="6" height="6" fill="#BD9059" transform="rotate(45 554 298.5)"/>
+      </svg>
+      <p class="t m pptx-editable" style="--x:18;--y:13;--w:270;--fs:8">Fig. 4.1 · 90-day mobilisation</p>
+      <p class="t m r pptx-editable" style="--x:324;--y:13;--w:270;--fs:8">3 phases · 2 sign-off gates</p>
+      <p class="t m pptx-editable" style="--x:18;--y:50;--w:140;--fs:7">Workstream · owner</p>
+      <p class="t m pptx-editable" style="--x:168;--y:50;--w:136;--fs:7">Days 01-30 · prepare</p>
+      <p class="t m pptx-editable" style="--x:312;--y:50;--w:136;--fs:7">Days 31-60 · transfer</p>
+      <p class="t m pptx-editable" style="--x:456;--y:50;--w:136;--fs:7">Days 61-90 · go live</p>
+
+      <p class="t s b pptx-editable" style="--x:18;--y:82;--w:136;--fs:9.5">TUPE and ELI</p>
+      <p class="t m pptx-editable" style="--x:18;--y:95;--w:136;--fs:7">HR Lead</p>
+      <p class="t s b pptx-editable" style="--x:18;--y:120;--w:136;--fs:9.5">Inductions and DBS</p>
+      <p class="t m pptx-editable" style="--x:18;--y:133;--w:136;--fs:7">HR and Ops</p>
+      <p class="t s b pptx-editable" style="--x:18;--y:158;--w:136;--fs:9.5">CAFM integration</p>
+      <p class="t m pptx-editable" style="--x:18;--y:171;--w:136;--fs:7">IT Architect</p>
+      <p class="t s b pptx-editable" style="--x:18;--y:196;--w:136;--fs:9.5">Fleet and PPE</p>
+      <p class="t m pptx-editable" style="--x:18;--y:209;--w:136;--fs:7">Ops Manager</p>
+      <p class="t s b pptx-editable" style="--x:18;--y:234;--w:136;--fs:9.5">Shadow shifts, go-live</p>
+      <p class="t m pptx-editable" style="--x:18;--y:247;--w:136;--fs:7">Contract Manager</p>
+
+      <p class="t s pptx-editable" style="--x:167;--y:88.5;--w:120;--fs:7">ELI data and letters</p>
+      <p class="t s pa pptx-editable" style="--x:301;--y:88.5;--w:66;--fs:7">Consultation</p>
+      <p class="t s pa pptx-editable" style="--x:383;--y:126.5;--w:126;--fs:7">Inductions, DBS checks</p>
+      <p class="t s pptx-editable" style="--x:201;--y:164.5;--w:146;--fs:7">Spec and API build</p>
+      <p class="t s pa pptx-editable" style="--x:359;--y:164.5;--w:142;--fs:7">UAT and data migration</p>
+      <p class="t s pptx-editable" style="--x:306;--y:202.5;--w:168;--fs:7">Procure, fit out, inspect</p>
+      <p class="t s pa pptx-editable" style="--x:455;--y:240.5;--w:120;--fs:7">Shadow shifts</p>
+
+      <p class="t m c br pptx-editable" style="--x:346;--y:270;--w:56;--fs:7">D45 gate</p>
+      <p class="t m c br pptx-editable" style="--x:489;--y:270;--w:56;--fs:7">D75 gate</p>
+      <p class="t m r fo pptx-editable" style="--x:546;--y:270;--w:48;--fs:7">D90 live</p>
+
+      <p class="t m pptx-editable" style="--x:18;--y:294;--w:280;--fs:7.5">18 rows in · 5 workstreams out</p>
+      <p class="t s mu pptx-editable" style="--x:334;--y:293;--w:60;--fs:7">Preparation</p>
+      <p class="t s mu pptx-editable" style="--x:414;--y:293;--w:50;--fs:7">Delivery</p>
+      <p class="t s mu pptx-editable" style="--x:482;--y:293;--w:64;--fs:7">Critical path</p>
+      <p class="t s mu pptx-editable" style="--x:563;--y:293;--w:31;--fs:7">Gate</p>
+    </div>
+  </template>
+
+  <template id="fig-governance">
+    <div class="fig">
+      <svg class="pptx-skeleton" viewBox="0 0 612 324" aria-hidden="true">
+        <line x1="18" y1="34" x2="594" y2="34" class="hl"/>
+        <g stroke="#102F27" stroke-opacity=".35">
+          <line x1="234" y1="92" x2="378" y2="92"/><line x1="234" y1="164" x2="378" y2="164"/><line x1="234" y1="236" x2="378" y2="236"/>
+        </g>
+        <rect x="64" y="62" width="170" height="60" rx="3" fill="#102F27"/>
+        <rect x="378" y="62" width="170" height="60" rx="3" fill="#102F27"/>
+        <rect x="64.5" y="134.5" width="169" height="59" rx="3" fill="#FFFDF9" stroke="#102F27" stroke-opacity=".22"/>
+        <rect x="378.5" y="134.5" width="169" height="59" rx="3" fill="#FFFDF9" stroke="#102F27" stroke-opacity=".22"/>
+        <rect x="64.5" y="206.5" width="169" height="59" rx="3" fill="#FFFDF9" stroke="#102F27" stroke-opacity=".22"/>
+        <rect x="378.5" y="206.5" width="169" height="59" rx="3" fill="#FFFDF9" stroke="#102F27" stroke-opacity=".22"/>
+        <rect x="250.5" y="75.5" width="111" height="33" rx="16.5" fill="#F6F2EA" stroke="#BD9059"/>
+        <rect x="250.5" y="147.5" width="111" height="33" rx="16.5" fill="#F6F2EA" stroke="#102F27" stroke-opacity=".25"/>
+        <rect x="250.5" y="219.5" width="111" height="33" rx="16.5" fill="#F6F2EA" stroke="#102F27" stroke-opacity=".25"/>
+        <g stroke="#102F27" stroke-opacity=".5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="40" y1="258" x2="40" y2="70"/><polyline points="35.5,76 40,69 44.5,76"/>
+          <line x1="572" y1="70" x2="572" y2="258"/><polyline points="567.5,252 572,259 576.5,252"/>
+        </g>
+        <line x1="18" y1="282" x2="594" y2="282" class="hl"/>
+      </svg>
+      <p class="t m pptx-editable" style="--x:18;--y:13;--w:270;--fs:8">Fig. 5.3 · Governance and escalation</p>
+      <p class="t m r pptx-editable" style="--x:324;--y:13;--w:270;--fs:8">3 tiers · named counterparts</p>
+      <p class="t m c pptx-editable" style="--x:64;--y:45;--w:170;--fs:7">Our team</p>
+      <p class="t m c pptx-editable" style="--x:246;--y:45;--w:120;--fs:7">Forum · response</p>
+      <p class="t m c pptx-editable" style="--x:378;--y:45;--w:170;--fs:7">The Authority</p>
+      <p class="t m vu pptx-editable" style="--x:22;--y:126;--w:12;--fs:6.5">Escalates</p>
+      <p class="t m vd pptx-editable" style="--x:578;--y:134;--w:12;--fs:6.5">Reports</p>
+
+      <p class="t m am pptx-editable" style="--x:76;--y:70;--w:150;--fs:6.5">Tier 3 · strategic</p>
+      <p class="t g pa pptx-editable" style="--x:76;--y:82;--w:154;--fs:13">Managing Director</p>
+      <p class="t s pa2 pptx-editable" style="--x:76;--y:101;--w:150;--fs:8">Executive sponsor</p>
+      <p class="t m am pptx-editable" style="--x:390;--y:70;--w:150;--fs:6.5">Counterpart</p>
+      <p class="t g pa pptx-editable" style="--x:390;--y:82;--w:154;--fs:13">Procurement Director</p>
+      <p class="t s pa2 pptx-editable" style="--x:390;--y:101;--w:150;--fs:8">Strategic lead</p>
+      <p class="t s b c pptx-editable" style="--x:252;--y:81;--w:108;--fs:8">Quarterly board</p>
+      <p class="t m c pptx-editable" style="--x:252;--y:94;--w:108;--fs:6.5">5 working days</p>
+
+      <p class="t m pptx-editable" style="--x:76;--y:142;--w:150;--fs:6.5">Tier 2 · tactical</p>
+      <p class="t g pptx-editable" style="--x:76;--y:154;--w:154;--fs:13">Operations Director</p>
+      <p class="t s mu pptx-editable" style="--x:76;--y:173;--w:150;--fs:8">Service owner</p>
+      <p class="t m pptx-editable" style="--x:390;--y:142;--w:150;--fs:6.5">Counterpart</p>
+      <p class="t g pptx-editable" style="--x:390;--y:154;--w:154;--fs:13">Service Manager</p>
+      <p class="t s mu pptx-editable" style="--x:390;--y:173;--w:150;--fs:8">Contract performance</p>
+      <p class="t s b c pptx-editable" style="--x:252;--y:153;--w:108;--fs:8">Monthly review</p>
+      <p class="t m c pptx-editable" style="--x:252;--y:166;--w:108;--fs:6.5">24h response</p>
+
+      <p class="t m pptx-editable" style="--x:76;--y:214;--w:150;--fs:6.5">Tier 1 · operational</p>
+      <p class="t g pptx-editable" style="--x:76;--y:226;--w:154;--fs:13">Contract Manager</p>
+      <p class="t s mu pptx-editable" style="--x:76;--y:245;--w:150;--fs:8">With 14 site leads</p>
+      <p class="t m pptx-editable" style="--x:390;--y:214;--w:150;--fs:6.5">Counterpart</p>
+      <p class="t g pptx-editable" style="--x:390;--y:226;--w:154;--fs:13">Authority Representative</p>
+      <p class="t s mu pptx-editable" style="--x:390;--y:245;--w:150;--fs:8">Day to day</p>
+      <p class="t s b c pptx-editable" style="--x:252;--y:225;--w:108;--fs:8">Daily log</p>
+      <p class="t m c pptx-editable" style="--x:252;--y:238;--w:108;--fs:6.5">4h response</p>
+
+      <p class="t m pptx-editable" style="--x:18;--y:291;--w:360;--fs:8">Role titles as written in the buyer's specification</p>
+      <p class="t m r pptx-editable" style="--x:394;--y:291;--w:200;--fs:8">170 × 90 mm</p>
+    </div>
+  </template>
 
   <!-- =====================================================================
        VANILLA JAVASCRIPT: Live CET Clock, Pricing, Modals, Layer Toggle, FAQ
@@ -1177,39 +1429,21 @@
       });
 
       // --- 3. SAMPLE INSPECTION LIGHTBOX + PPTX LAYER TOGGLE ---
+      // The figures live in <template id="fig-..."> above; the befores are
+      // drawn here in Office's own defaults.
       const samples = {
         methodology: {
           title: 'Methodology & Delivery Flow: ITT Quality Question 3',
           subtitle: '480-word dense narrative engineered into a 170×90mm A4 diagram mapped verbatim to 4 tender sub-criteria (-0.6 pages).',
           before: `
-            <div class="bg-paperlight rounded-[3px] border border-forest/15 p-3.5 text-[11px] leading-relaxed text-forest/75 space-y-2 font-serif">
-              <p class="font-medium text-forest underline">3.2 Service Delivery &amp; Mobilisation Assurance</p>
-              <p>Following contract award, the Contractor shall initiate mobilisation activities in accordance with Schedule 4. During Discovery (Weeks 1-2), our Mobilisation Lead will conduct full asset verification across all 14 municipal sites and agree baseline KPIs with the Authority Representative...</p>
-              <p>During Transition (Weeks 3-6), we migrate all helpdesk tickets onto our ISO 27001 CAFM platform, complete enhanced DBS clearances, and execute shadow shifts. Upon Live Delivery (Week 7+), regional engineers operate to a 4-hour emergency SLA with monthly ISO 9001 KPI scorecards...</p>
-            </div>
-          `,
-          after: `
-            <div class="grid grid-cols-2 gap-2 text-[11px]">
-              <div class="rounded-[3px] bg-paper border border-forest/15 p-2.5">
-                <span class="pptx-editable inline-block font-mono text-[9px] text-bronze mb-0.5">Q3.1 DISCOVERY</span>
-                <strong class="pptx-editable block font-sans text-forest font-medium">14-Site Asset Audit</strong>
-                <span class="pptx-editable inline-block text-[10px] text-forest/75">Wk 1-2 KPI baseline</span>
+            <div class="bf bf-doc">
+              <div class="bf-top"><span>Tender_Response_v7_FINAL(2).docx</span><span>Page 14 of 31</span></div>
+              <div class="page">
+                <h4>3.2 Service Delivery &amp; Mobilisation Assurance</h4>
+                <p>Following contract award, the Contractor shall initiate mobilisation activities in accordance with Schedule 4. During Discovery (Weeks 1-2), our Mobilisation Lead will conduct full asset verification across all 14 municipal sites and agree baseline KPIs with the <u>Authority Representative</u>, ensuring that all statutory and contractual obligations are captured within the asset register prior to the transfer of services.</p>
+                <p>During Transition (Weeks 3-6), we migrate all helpdesk tickets onto our ISO 27001 CAFM platform, complete enhanced DBS clearances, and execute shadow shifts alongside the incumbent's engineers. Upon Live Delivery (Week 7+), regional engineers operate to a 4-hour emergency SLA with monthly ISO 9001 KPI scorecards, and our quality team will review performance against each of the sub-criteria set out in the specification...</p>
               </div>
-              <div class="rounded-[3px] bg-paper border border-forest/15 p-2.5">
-                <span class="pptx-editable inline-block font-mono text-[9px] text-bronze mb-0.5">Q3.2 TRANSITION</span>
-                <strong class="pptx-editable block font-sans text-forest font-medium">CAFM &amp; DBS Gate</strong>
-                <span class="pptx-editable inline-block text-[10px] text-forest/75">Wk 3-6 shadow shifts</span>
-              </div>
-              <div class="rounded-[3px] bg-forest text-paper p-2.5">
-                <span class="pptx-editable inline-block font-mono text-[9px] text-amber mb-0.5">Q3.3 LIVE DELIVERY</span>
-                <strong class="pptx-editable block font-sans font-medium">4h Emergency SLA</strong>
-                <span class="pptx-editable inline-block text-[10px] text-paper/80">99.2% target &middot; PDA logs</span>
-              </div>
-              <div class="rounded-[3px] bg-paper border border-forest/15 p-2.5">
-                <span class="pptx-editable inline-block font-mono text-[9px] text-bronze mb-0.5">Q3.4 ASSURANCE</span>
-                <strong class="pptx-editable block font-sans text-forest font-medium">ISO 9001 Review</strong>
-                <span class="pptx-editable inline-block text-[10px] text-forest/75">Monthly KPI scorecards</span>
-              </div>
+              <div class="bf-foot"><span>480 words</span><b>Limit 300</b></div>
             </div>
           `
         },
@@ -1217,50 +1451,25 @@
           title: '90-Day Mobilisation & TUPE Timeline',
           subtitle: '18-row truncated Excel schedule rebuilt into a single scannable 3-phase Gantt chart with editable native PowerPoint labels.',
           before: `
-            <div class="bg-paperlight rounded-[3px] border border-forest/15 overflow-hidden text-[10px] font-mono">
-              <div class="grid grid-cols-3 bg-forest/10 border-b border-forest/15 font-medium text-forest">
-                <div class="p-2">Workstream</div><div class="p-2">Owner</div><div class="p-2">Status</div>
-              </div>
-              <div class="grid grid-cols-3 border-b border-forest/10 p-2 text-forest/75">
-                <div class="truncate">TUPE_ELI_Req...</div><div>HR_Lead</div><div class="text-bronze">PENDING</div>
-              </div>
-              <div class="grid grid-cols-3 border-b border-forest/10 p-2 text-forest/75">
-                <div class="truncate">1to1_Consult...</div><div>HR/Ops</div><div class="text-bronze">TBC_D25</div>
-              </div>
-              <div class="grid grid-cols-3 p-2 text-forest/75">
-                <div class="truncate">CAFM_API_Int...</div><div>IT_Arch</div><div class="text-bronze">RISK_02</div>
-              </div>
-            </div>
-          `,
-          after: `
-            <div class="space-y-2.5 text-[10px]">
-              <div class="grid grid-cols-3 gap-1 text-center font-mono text-[9px]">
-                <div class="pptx-editable bg-paper rounded-[2px] py-1 text-bronze">DAYS 01-30</div>
-                <div class="pptx-editable bg-paper rounded-[2px] py-1 text-bronze">DAYS 31-60</div>
-                <div class="pptx-editable bg-forest text-amber rounded-[2px] py-1">DAYS 61-90</div>
-              </div>
-              <div>
-                <div class="flex justify-between font-sans font-medium text-forest mb-1">
-                  <span class="pptx-editable">TUPE Transfer</span>
-                  <span class="pptx-editable font-mono text-bronze">HR Lead</span>
-                </div>
-                <div class="grid grid-cols-12 gap-1 items-center">
-                  <div class="pptx-skeleton col-span-5 h-4 rounded-[2px] bg-forest/20 px-1.5 flex items-center text-[9px] text-forest">ELI &amp; 1-to-1s</div>
-                  <div class="pptx-skeleton col-span-4 h-4 rounded-[2px] bg-forest text-paper px-1.5 flex items-center text-[9px]">Inductions</div>
-                  <div class="pptx-editable col-span-3 text-bronze font-mono text-[9px] text-right">&#9670; D75 GATE</div>
-                </div>
-              </div>
-              <div>
-                <div class="flex justify-between font-sans font-medium text-forest mb-1">
-                  <span class="pptx-editable">CAFM &amp; Fleet</span>
-                  <span class="pptx-editable font-mono text-bronze">IT &amp; Ops</span>
-                </div>
-                <div class="grid grid-cols-12 gap-1 items-center">
-                  <div class="pptx-skeleton col-span-3 h-4 rounded-[2px] bg-forest/15 px-1.5 flex items-center text-[9px] text-forest">Spec</div>
-                  <div class="pptx-skeleton col-span-5 h-4 rounded-[2px] bg-forest/35 px-1.5 flex items-center text-[9px] text-forest">UAT &amp; Fleet</div>
-                  <div class="pptx-editable col-span-4 h-4 rounded-[2px] bg-forest text-amber px-1.5 flex items-center font-mono text-[9px]">&#10003; D90 LIVE</div>
-                </div>
-              </div>
+            <div class="bf bf-xl">
+              <div class="fx"><i>fx</i><span>TUPE_ELI_Req_Final_v3 (see HR tracker, tab 4)</span></div>
+              <table>
+                <colgroup><col style="width:22px"><col style="width:38%"><col><col style="width:17%"><col style="width:20%"></colgroup>
+                <thead><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th></tr></thead>
+                <tbody>
+                  <tr><th>1</th><td><b>Workstream</b></td><td><b>Owner</b></td><td><b>Start</b></td><td><b>Status</b></td></tr>
+                  <tr><th>2</th><td class="sel">TUPE_ELI_Req_Final_v3 (see HR tracker, tab 4)</td><td>HR_Lead</td><td>########</td><td>PENDING</td></tr>
+                  <tr><th>3</th><td>1to1_Consultations_wave1+2</td><td>HR/Ops</td><td>D25?</td><td>TBC_D25</td></tr>
+                  <tr><th>4</th><td>CAFM_API_Integration_PhaseA</td><td>IT_Arch</td><td>########</td><td>RISK_02</td></tr>
+                  <tr><th>5</th><td>UAT_DataMigration_CAFM_v2</td><td>IT_Arch/Vendor</td><td>D41</td><td>NOT STARTED</td></tr>
+                  <tr><th>6</th><td>Fleet_PPE_Procurement_Lot2</td><td>Ops_Mgr</td><td>########</td><td>ON HOLD</td></tr>
+                  <tr><th>7</th><td>Inductions_DBS_Enhanced_All</td><td>HR/Ops</td><td>D46</td><td>TBC</td></tr>
+                  <tr><th>8</th><td>Shadow_Shifts_Incumbent</td><td>Contract_Mgr</td><td>D61</td><td>DRAFT</td></tr>
+                  <tr><th>9</th><td>Gate_Review_D45_SignOff</td><td>Board?</td><td>########</td><td></td></tr>
+                  <tr><th>10</th><td colspan="4" class="more">9 more rows and 3 hidden columns below</td></tr>
+                </tbody>
+              </table>
+              <div class="tabs"><span class="on">Mobilisation</span><span>Sheet2</span><span>Sheet3</span></div>
             </div>
           `
         },
@@ -1268,43 +1477,38 @@
           title: 'Governance & Escalation Matrix',
           subtitle: 'Unreadable Word SmartArt rebuilt into a 3-tier reporting map preserving verbatim buyer role titles and SLA response times.',
           before: `
-            <div class="bg-paperlight rounded-[3px] border border-forest/15 p-4 flex flex-col items-center justify-center text-center space-y-2">
-              <div class="bg-forest/20 text-forest text-[9px] px-3 py-1 rounded-[2px]">Account Director / Board Sponsor</div>
-              <div class="flex gap-1.5">
-                <div class="bg-forest/10 text-forest/80 text-[8px] px-2 py-1 rounded-[2px]">Contract Mgr</div>
-                <div class="bg-forest/10 text-forest/80 text-[8px] px-2 py-1 rounded-[2px]">HSEQ Lead</div>
-                <div class="bg-forest/10 text-forest/80 text-[8px] px-2 py-1 rounded-[2px]">Helpdesk</div>
-              </div>
-              <span class="text-[9px] text-bronze italic">No SLA windows &middot; Missing Authority counterparts</span>
-            </div>
-          `,
-          after: `
-            <div class="space-y-2 text-[10px]">
-              <div class="rounded-[3px] bg-paper border border-forest/15 p-2 flex items-center justify-between">
-                <div>
-                  <strong class="pptx-editable text-forest font-medium block">Tier 1 &middot; Operational</strong>
-                  <span class="pptx-editable text-forest/75">Contract Mgr &harr; Site Lead</span>
-                </div>
-                <span class="pptx-editable px-2 py-0.5 rounded-[2px] border border-forest/20 text-forest font-mono">4H SLA</span>
-              </div>
-              <div class="rounded-[3px] bg-paper border border-forest/15 p-2 flex items-center justify-between">
-                <div>
-                  <strong class="pptx-editable text-forest font-medium block">Tier 2 &middot; Tactical</strong>
-                  <span class="pptx-editable text-forest/75">Ops Director &harr; Authority Mgr</span>
-                </div>
-                <span class="pptx-editable px-2 py-0.5 rounded-[2px] border border-forest/20 text-forest font-mono">24H SLA</span>
-              </div>
-              <div class="rounded-[3px] bg-forest text-paper p-2 flex items-center justify-between">
-                <div>
-                  <strong class="pptx-editable font-medium block">Tier 3 &middot; Strategic</strong>
-                  <span class="pptx-editable text-paper/80">MD &harr; Procurement Director</span>
-                </div>
-                <span class="pptx-editable px-2 py-0.5 rounded-[2px] bg-amber/20 text-amber font-mono">QUARTERLY</span>
-              </div>
+            <div class="bf bf-sa">
+              <div class="bf-top"><span>Figure 7: Organisation Chart (SmartArt)</span><span>Page 22 of 31</span></div>
+              <svg viewBox="0 0 360 214" role="img" aria-label="A crowded default organisation chart: one director over three managers, with tiny shrunk boxes below and no response times">
+                <g font-family="Arial, Helvetica, sans-serif" fill="#FFFFFF" text-anchor="middle">
+                  <g stroke="#9AA6A1" stroke-width="1" fill="none">
+                    <path d="M180 52 V64 M60 64 H300 M60 64 V74 M180 64 V74 M300 64 V74"/>
+                    <path d="M60 104 V114 M22 114 H98 M22 114 V122 M47 114 V122 M72 114 V122 M98 114 V122"/>
+                    <path d="M300 104 V122"/>
+                  </g>
+                  <rect x="104" y="16" width="152" height="36" rx="3" fill="#6E7F78"/>
+                  <text x="180" y="31" font-size="9.5">Account Director /</text>
+                  <text x="180" y="44" font-size="9.5">Board Sponsor</text>
+                  <rect x="12" y="74" width="96" height="30" rx="3" fill="#6E7F78"/><text x="60" y="92" font-size="7.5">Contract Mgr</text>
+                  <rect x="132" y="74" width="96" height="30" rx="3" fill="#6E7F78"/><text x="180" y="88" font-size="6.5">HSEQ Lead / Quality</text><text x="180" y="97" font-size="6.5">&amp; Compliance</text>
+                  <rect x="252" y="74" width="96" height="30" rx="3" fill="#6E7F78"/><text x="300" y="92" font-size="7.5">Helpdesk</text>
+                  <rect x="6" y="122" width="32" height="22" rx="2" fill="#8C9A94"/><text x="22" y="135" font-size="4.6">Site Sup. (TBC)</text>
+                  <rect x="31" y="150" width="32" height="22" rx="2" fill="#8C9A94"/><text x="47" y="163" font-size="4.6">Engineers x14</text>
+                  <rect x="56" y="122" width="32" height="22" rx="2" fill="#8C9A94"/><text x="72" y="135" font-size="4.6">Mobile Ops</text>
+                  <rect x="82" y="150" width="32" height="22" rx="2" fill="#8C9A94"/><text x="98" y="163" font-size="4.6">Subcontr.</text>
+                  <path d="M47 114 V150 M98 114 V150" stroke="#9AA6A1" fill="none"/>
+                  <rect x="262" y="122" width="76" height="24" rx="2" fill="#8C9A94"/><text x="300" y="133" font-size="5.2">Out of hours</text><text x="300" y="141" font-size="5.2">(see Section 4.7)</text>
+                </g>
+                <text x="180" y="200" font-family="Arial, Helvetica, sans-serif" font-size="8" font-style="italic" fill="#7A5530" text-anchor="middle">No response times · No Authority counterparts · Text shrunk to fit</text>
+              </svg>
             </div>
           `
         }
       };
+
+      // a fresh copy of a figure from its template
+      const figOf = (key) => document.getElementById('fig-' + key).content.firstElementChild.cloneNode(true);
+      document.querySelectorAll('[data-fig]').forEach((el) => el.appendChild(figOf(el.getAttribute('data-fig'))));
 
       const afterPreviewBox = document.getElementById('after-preview-box');
       const toggleLayersBtn = document.getElementById('toggle-pptx-layers');
@@ -1315,7 +1519,7 @@
         document.getElementById('sample-modal-title').textContent = data.title;
         document.getElementById('sample-modal-subtitle').textContent = data.subtitle;
         document.getElementById('sample-before-content').innerHTML = data.before;
-        document.getElementById('sample-after-content').innerHTML = data.after;
+        document.getElementById('sample-after-content').replaceChildren(figOf(key));
 
         document.querySelectorAll('.sample-tab').forEach((tab) => {
           const isActive = tab.getAttribute('data-switch-sample') === key;
@@ -1565,6 +1769,10 @@
         rails.forEach((a, i) => a.setAttribute('aria-current', i === cur ? 'true' : 'false'));
       }
       function request() { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }
+      const foot = document.querySelector('body > footer');
+      const setFoot = () => document.documentElement.style.setProperty('--foot', foot.offsetHeight + 'px');
+      setFoot();
+      if (window.ResizeObserver) new ResizeObserver(setFoot).observe(foot);
       addEventListener('scroll', request, { passive: true });
       addEventListener('resize', request);
       frame();

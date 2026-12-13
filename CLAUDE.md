@@ -4416,8 +4416,8 @@ changed:
   its place is `/`'s bar: transparent, fixed, the mark and the spaced
   name, his CET clock where `/` carries its languages, and `24H TEST` as
   `/`'s outline pill with a dot. It uses `/`'s sizes and steps down to
-  320px. His three section links became `/`'s rail from 980px up, with
-  seven rows: `Tenders`, `Samples`, `Workflow`, `Why not AI`, `Pricing`,
+  320px. His three section links became `/`'s rail from 980px up (from
+  1180px since the third day), with seven rows: `Tenders`, `Samples`, `Workflow`, `Why not AI`, `Pricing`,
   `FAQ` and `Start`.
   - **Each control takes its own colour**, sampled at its centre against
     the two forest panels. On a phone a panel covers the mark and the
@@ -4429,10 +4429,12 @@ changed:
     and focus moves with it.
   - **The hero gives back the old header's 65px**, so it starts on the
     pixel it did.
-  - **From 980px up the sections give the rail room on the right only:**
+  - **History since the third day.** From 980px up the sections gave
+    the rail room on the right only:
     `max(1.5rem, 1048px + 2 × --railc − 100vw)`, with `--railc` at 168px.
-    Measured at fifteen sizes from 320 to 1920, nothing in `main` reaches
-    the rail.
+    Measured at fifteen sizes from 320 to 1920, nothing in `main`
+    reached the rail, but the page sat left of centre, and the owner
+    said not to move it for the rail.
   - **The bar is transparent, so on a phone the page's text passes under
     the mark and the action as it scrolls**, as on the three live pages.
 - **Euros and Swiss francs.** The pound prices are gone. The francs are
@@ -4452,6 +4454,56 @@ changed:
 - **`FLAT FEE` no longer breaks onto two lines** beside the price on a
   phone.
 
+**The third day, at the owner's word, three more changes:**
+
+- **Every fold is at least one screen tall**, so a rail jump lands on a
+  fold and nothing of the next one shows under it. Each section in
+  `main` is `min-height: 100svh` with its content centred top to bottom.
+  - **The last fold shares its screen with the footer.** A
+    ResizeObserver writes the footer's height to `--foot`, and `#start`
+    is `100svh` minus that. The selector is `#main > #start`, because
+    `#start` alone (1,0,0) lost to `#main > section` (1,0,1) and the
+    fold measured 1.07 screens with its footer.
+  - **The hero's top padding is the bar's height**, 96px and 112px from
+    640px, in place of the old 121px and 145px, since the fold now
+    centres it.
+  - **Folds taller than a screen stay taller.** On a phone most are,
+    up to 2.94 screens at 320 × 568. There is no scroll snap, because a
+    mandatory snap on a fold taller than the screen traps the reader.
+  - Measured at 1920, 1440, 1366, 1280 × 720, 1180, 1024, 820, 390 and
+    320: no fold under 1.00, the last fold with its footer at exactly
+    1.00, every rail jump landing within 1px, no sideways scroll.
+- **The page stays centred and the rail fits around it.** The right-only
+  room above is gone. The rail shows from 1180px up, and there every
+  section gives back `--railc` (168px) on both sides, so the column
+  stays on the screen's centre line. Below 1180px there is no rail and
+  the bar's action is the way in. Measured: centring off by 0px at every
+  size, and the rail clear of the column by 42px or more with its widest
+  row current.
+- **The rail's words are 7.5px until hovered, focused or current**, then
+  9.5px. The owner asked for `2 points smaller`; it is read as 2px,
+  because 2pt (2.67px) would leave the words under 7px.
+- **The three samples are redrawn**, at the owner's word that they stay
+  made up and should look better.
+  - **Each figure is one drawing on a 612 × 324 canvas**, kept in a
+    `<template>` and cloned into its tile and into the inspector. Text
+    boxes are placed in canvas units and sized in container units
+    (`cqw`), so the tile and the inspector are the same figure at two
+    sizes.
+  - **The text is live HTML over an SVG skeleton**, so the page's own
+    `editable layers` toggle outlines real text boxes.
+  - **The three are a delivery flow** (four chevrons, one column each,
+    a figure chip under each), **a 90-day Gantt** (five workstreams, two
+    gates, a go-live check) **and an escalation ladder** (three tiers,
+    our role facing the buyer's, the forum and the response time between).
+    All in forest, amber, paper and bronze, in the page's own faces.
+  - **The befores look like the files a bid team really has**: a
+    justified Times page in Word at 480 words against a 300 limit, an
+    Excel sheet full of `########`, and a SmartArt chart in Arial with
+    its text shrunk to fit.
+  - **The inspector is wider** (`max-w-5xl`, 5 : 7), and on a phone the
+    figure scrolls sideways inside it rather than shrinking past reading.
+
 **It is the one page on the site that loads Tailwind at runtime.** The
 CDN says it is not for production. Promoting it means hand-written CSS,
 which is the pattern above. The fonts are already done.
@@ -4459,17 +4511,28 @@ which is the pattern above. The fonts are already done.
 **What waits for the owner before it is shown to anyone:**
 
 - **`ISO 27001`** appears three times (`NDA · ISO 27001 SAFE`, `NDA &
-  ISO 27001 clean room`, and in the FAQ). A procurement reader takes it
-  as a certification, and checks.
-- **The no-AI promises**: `Zero third-party AI exposure`, `0% public AI
-  exposure`, `We work strictly offline`, `Zero cloud AI training`.
+  ISO 27001 clean room`, and in the FAQ). ISO/IEC 27001 is a standard a
+  company is certified against, so a procurement reader takes it as a
+  claim of certification and asks for the certificate. A bid that
+  passes on a subcontractor's claim that cannot be backed is the
+  bidder's problem as well as ours. The standard also says nothing about
+  AI tools. Still open; nothing is changed until he decides. The
+  `ISO 27001 CAFM platform` inside sample 1's draft is the made-up
+  bidder's own text, and stays.
 - **A third price ladder on the domain**: €550 and €850, CHF 500 and
   CHF 775, 48 hours. It shares nothing with the euro ladder or the BRL
   one.
-- **The three before-and-after samples are invented**, with figures such
-  as `14 municipal sites` and `99.2% target`, and nothing on the page
-  says they are illustrations.
-- **The thanks promises delivery within 24 hours.**
+
+**Settled by the owner on the third day:**
+
+- **The no-AI promises** (`Zero third-party AI exposure`, `0% public AI
+  exposure`, `We work strictly offline`, `Zero cloud AI training`) are
+  met by never putting a client's file into a public AI tool: he edits
+  it by hand before any upload, uses a local model, or works by hand
+  from a template.
+- **The samples are illustrations, and that is his call.** They were
+  redrawn rather than labelled.
+- **The 24-hour promise in the thanks stays, for now.**
 
 ## The tender set, promoted on 19 November (it was the annex lab)
 
