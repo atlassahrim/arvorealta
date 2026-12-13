@@ -133,6 +133,12 @@
       position: relative;
     }
 
+    /* The highlight paints every editable box pale amber, so light type on a
+       dark box turns dark with it, or it vanishes. */
+    .pptx-layers-active .pptx-light-type {
+      color: #000;
+    }
+
     .pptx-layers-active .pptx-skeleton {
       opacity: 0.45;
       transition: opacity 0.2s ease;
@@ -1264,10 +1270,11 @@
                 <span class="inline-flex items-center gap-1.5"><span class="h-2 w-2 flex-none rounded-full bg-amber"></span><span class="pptx-editable"><span class="font-medium">Team Onboarding</span> <span class="text-forest/70">&middot; HR Lead</span></span></span>
                 <span class="inline-flex items-center gap-1.5"><span class="h-2 w-2 flex-none rounded-full bg-forest"></span><span class="pptx-editable"><span class="font-medium">Systems &amp; Launch</span> <span class="text-forest/70">&middot; IT &amp; Ops</span></span></span>
               </div>
-              <div class="grid grid-cols-3 gap-1 text-center font-mono text-[9px]">
-                <div class="pptx-editable bg-paper rounded-[2px] py-1 text-bronze">DAYS 01-30</div>
-                <div class="pptx-editable bg-paper rounded-[2px] py-1 text-bronze">DAYS 31-60</div>
-                <div class="pptx-editable bg-forest text-amber rounded-[2px] py-1">DAYS 61-90</div>
+              <!-- The phases are grey, light to dark, so the colour stays with the tracks. -->
+              <div class="grid grid-cols-3 gap-1 text-center font-mono text-[8px] leading-none">
+                <div class="pptx-editable bg-neutral-200 text-black rounded-[2px] py-1">DAYS 01-30</div>
+                <div class="pptx-editable bg-neutral-400 text-black rounded-[2px] py-1">DAYS 31-60</div>
+                <div class="pptx-editable pptx-light-type bg-neutral-900 text-white rounded-[2px] py-1">DAYS 61-90</div>
               </div>
               <div class="grid grid-cols-12 gap-1 items-center">
                 <div class="pptx-skeleton col-span-5 h-4 rounded-[2px] bg-amber/30 px-1.5 flex items-center text-[9px] text-forest">Briefings</div>

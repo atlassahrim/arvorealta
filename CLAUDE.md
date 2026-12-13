@@ -4788,6 +4788,15 @@ did not. In the hero only the strip moved (above).
     with `aria-checked`, 24px tall; the track goes forest and the knob
     amber when on, through Tailwind's `group-aria-checked`, so the
     script only sets the attribute.
+  - **The `DAYS 01-30` row is grey, light to dark, at 8px**, from 9px,
+    at his word the same evening, so the colour stays with the two
+    tracks. `DAYS 01-30` and `31-60` are black on Tailwind's
+    `neutral-200` and `neutral-400` (16.7:1 and 8.3:1), and `61-90` is
+    white on `neutral-900` (17.9:1). The layer highlight paints every
+    editable box pale amber, where white would read 1.26:1, so
+    `.pptx-light-type` turns that label black while the layer is on.
+    These are the page's only greys; the rest of it is the four brand
+    colours.
 - **The inspector's after panel has no key under it**, at his word the
   same evening. The two chips `LOCKED VECTOR BASE` and `EDITABLE PPTX
   TEXT / EXCEL` sat at the foot of the panel in all three samples, and
