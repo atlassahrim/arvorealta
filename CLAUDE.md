@@ -4616,6 +4616,20 @@ and `rebuild it into` over the session's suggestions.
   is upright. Until then the whole second line was italic, full stop
   included. It is EB Garamond's own italic, checked loaded, not a
   slanted upright.
+- **On a phone the headline is larger and on four lines, since the
+  evening of 13 December, at his word.** It was 36px below 640px and
+  wrapped on its own into four ragged lines, with `diagrams` and
+  `seconds.` each alone on one. Below 768px it is now broken by hand
+  as `Turn dense pages` / `into diagrams` / `buyers understand` / `in
+  seconds.`, with two `<br class="md:hidden">`. Its size follows the
+  width, `min(3.5rem, (100vw − 2rem) / 7.2)`, so the widest line,
+  `buyers understand` at 6.72em, fills the column with about 7 per
+  cent to spare: 40px at 320, 45.6 at 360, 49.7 at 390, 55.3 at 430,
+  and 56px from about 440 to 639. From 640px the size is `text-6xl`,
+  60px, so between 640 and 767 it is 60px on the four hand-set lines,
+  where it used to wrap on its own too. From 768px it is the two
+  lines at 60px, as before. Measured from 320 to 767: four lines
+  everywhere, never a fifth, and no sideways scroll.
 - **Below 640px the field and the button are two pills**, at his word
   on the same evening: the field over the button, each 52px tall with
   10px between them. Before, they were one rounded capsule with the
@@ -4660,7 +4674,8 @@ and `rebuild it into` over the session's suggestions.
   against 1.06 before, 1.04 at 390 × 844 as before, and 1.56 at
   320 × 568 against 1.76. Folds may be taller than a screen here,
   because there is no snap. Since the quiet strip and the two pills of
-  13 December it is 1.00 at 390 × 844 and 1.45 at 320 × 568.
+  13 December it is 1.00 at 390 × 844 and 1.45 at 320 × 568; since
+  the larger phone headline, 1.02 and 1.48.
 
 **His second page, the same day: every word outside the hero is his.**
 He sent the whole page again with new copy and asked for the copy only.

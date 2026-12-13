@@ -344,9 +344,13 @@
 
         <!-- Hand-broken EB Garamond H1. The one italic is the word
              "seconds", at the owner's word; the full stop stays upright. -->
-        <h1 class="font-serif text-4xl sm:text-6xl font-normal tracking-[-0.02em] text-forest leading-[1.08] mb-6">
-          Turn dense pages into diagrams<br />
-          buyers understand in <em class="italic">seconds</em>.
+        <!-- Below 768px the headline sets on four lines, broken by hand, and
+             its size follows the screen width so the widest line, "buyers
+             understand", fills the column: 40px at 320, 50px at 390, 56px
+             at most. From 768px it is the two lines and 60px. -->
+        <h1 class="font-serif text-[length:min(3.5rem,calc((100vw_-_2rem)/7.2))] sm:text-6xl font-normal tracking-[-0.02em] text-forest leading-[1.08] mb-6">
+          Turn dense pages<br class="md:hidden" /> into diagrams<br />
+          buyers understand<br class="md:hidden" /> in <em class="italic">seconds</em>.
         </h1>
 
         <!-- Short Montserrat Subheadline -->
