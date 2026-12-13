@@ -4638,7 +4638,8 @@ changed:
   His three section links became `/`'s rail from 980px up (from 1180px
   since the third day), with seven rows: `Tenders`, `Proof`, `Process`,
   `Why not AI`, `Pricing`, `FAQ` and `Start`. `Proof` and `Process` read
-  `Samples` and `Workflow` until his second page.
+  `Samples` and `Workflow` until his second page. Six rows since the
+  evening of 13 December, when `Why not AI` left with its section.
   - **Each control takes its own colour**, sampled at its centre against
     the two forest panels. On a phone a panel covers the mark and the
     action; on a desktop it passes between them.
@@ -4767,41 +4768,43 @@ and `rebuild it into` over the session's suggestions.
   Safari zooms the page into any field set smaller. Tailwind trap: in a
   `flex-col`, `flex-1` sets a basis of 0, which beats the field's own
   height and measured it at 21px. The fix is `flex-none sm:flex-1`.
-- **A breeze runs into the form, since the evening of 13 December, at
-  his word**: curved hairlines come in from the left, converge on the
-  capsule's left tip, and one line leaves its right end. Very small dots
-  ride every line. It is a canvas, `#breeze`, drawn by the page's last
-  script, with nothing generated.
-  - **Eleven lines in forest**, at 10 to 20 per cent, each with a slow
-    ripple that travels with the wind and dies out as the line
-    converges, so they meet in one point. The lines stay level at the
-    left and curve in late, which is what makes it read as wind rather
-    than a fan. A fixed seed keeps the breeze the same on every visit.
-  - **The dots arrive at their own pace and leave in an even file**,
-    one every 0.24 s, keeping the colour they came in with: about one
-    dot in five is amber. The line out fades before the rail, or 40px
-    past the screen's edge where there is no rail.
-  - **The words decide where the lines go, computed, not placed.** On
+- **A breeze of dots feeds the form from both sides, since the evening
+  of 13 December, at his word.** Very small dots come in from the left
+  and converge on the capsule's left tip, and from the right on its
+  right end. It is a canvas, `#breeze`, drawn by the page's last script,
+  with nothing generated.
+  - **It went live as lines, at first.** Eleven curved hairlines came
+    in from the left and one line left the button's right end, with the
+    dots riding them. Then, the same evening, at his word: the lines
+    went transparent, first in the lab and then on `/`. The line out
+    went too, and the left side was mirrored on the right, so both
+    sides feed the input. `LINES_SHOW` is 0; at 1 the paths draw as
+    hairlines again.
+  - **Eleven paths a side, each with a slow ripple** that travels with
+    the wind and dies out as the path converges, so they meet in one
+    point. The paths stay level at the edge and curve in late, which is
+    what makes it read as wind rather than a fan. About one dot in five
+    is amber. Fixed seeds keep the breeze the same on every visit.
+  - **The right side is the left reflected about the form's centre**,
+    with its own dots and its own ripple phase, so it reads as a mirror
+    and not a copy. Where the rail shows, the right-hand dots fade in
+    before it. The bound is the rail's reserved room, `--railc`, as well
+    as its box, because the box widens when a row becomes current: read
+    at load alone, it let dots draw up to 20px past the rail's edge.
+  - **The words decide where the paths go, computed, not placed.** On
     every resize and once the fonts load, the script reads every line
-    of text in the hero, the form's own excepted, and draws each
-    incoming line closer to the form until it clears all of them by its
-    ripple plus 8px. Measured from the canvas's own pixels at 1920,
-    1440, 1280 × 720, 1180, 1024 × 768 and 1024 × 600, moving and still:
-    zero alpha on any line of text, inside the capsule or past the rail.
+    of text in the hero, the form's own excepted, and draws each path
+    closer to the form until it clears all of them by its ripple plus
+    8px. Measured from the canvas's own pixels at 1920, 1440,
+    1280 × 720, 1180, 1024 × 768 and 1024 × 600, moving and still: zero
+    alpha on any line of text, inside the capsule or past the rail.
   - **From 1024px up only.** Below that the run from the screen's edge
     to the form is 70 to 220px, and the lines drew as a short spiky
     tuft. It was tried from 768px first.
   - **Still under reduced motion**: drawn once, dots evenly spaced. It
     runs only while the hero is on screen and the tab is visible.
   - `pointer-events: none` and `aria-hidden`, so the form works as before
-    and a screen reader skips it. Every fold measures what it did.
-  - **In the lab only, since later that evening, the lines are
-    transparent and only the dots show**, at his word, to try it. It is
-    one constant, `LINES_SHOW`, at 0 in the lab and in effect 1 on `/`.
-    The dots, their paths and the text clearance are unchanged, measured
-    again at six sizes. **The lab now differs from `/`, so the next run
-    of the promote script carries the dots-only breeze to the home page.**
-    Set `LINES_SHOW` back to 1 before promoting if he has not chosen it.
+    and a screen reader skips it.
 - **His four terms are the stats strip under the form**, at his word,
   in place of `48H fixed turnaround`, `0% public AI exposure`,
   `170×90MM exact A4 fit` and `15 MIN pre-upload tweak pass`. Since the
@@ -4851,13 +4854,28 @@ did not. In the hero only the strip moved (above).
   is `01`. His file numbers them from `01`. The ids `#samples` and
   `#workflow` stay, so no link breaks. `Tenders` still names the hero in
   the rail; that word is ours, not his.
+- **`04 · Why not AI` is off the page, since the evening of 13
+  December, at his word**, with its three cards: `Zero AI Uploads`,
+  `Zero Hallucinations` and `Native .PPTX`. `Pricing` is `04` now and
+  `Questions` `05`, so the numbered spine has no gap. The rail lost its
+  `Why not AI` row and holds six. Every bullet below that names those
+  cards or that section is history.
+  - **The no-AI promise is still on the page**, in the hero's
+    `NO AI UPLOADS` term and in the FAQ, so the settled meaning below
+    still governs it.
+  - **`--railc` stays at 168px.** It was measured for the `Why not AI`
+    row at its widest. It is kept so the column does not move, and it
+    is now the bound for the breeze's right-hand dots too.
+  - Folds measured after: six, each at least one screen, the last with
+    its footer at 1.00 from 320 to 1920. Every rail jump lands within
+    1px.
 - **The bar reads `LIVE STUDIO QUEUE · 48H SLA`** and drops the date, as
   his header does. The longer line wrapped at 768px, so the clock shows
   from 820px, where it clears the action by 56px.
 - **Where his copy had a line the layout had no slot for, the line was
   added in the layout's own type**: a sentence under each sample's
-  title, a figure over a label in each sample's two cells (meters under
-  the cards since the evening of 13 December, below), the pricing
+  title, a figure over a label in each sample's two cells (a data tab
+  under the cards since the evening of 13 December, below), the pricing
   lede, `No card required…` under the pricing button, a sixth question,
   the close's paragraph, `SAMPLE RECEIVED · 24H TIMER READY` in the
   thanks, and a third layer row in the pipeline. Where there was a slot,
@@ -4887,37 +4905,45 @@ did not. In the hero only the strip moved (above).
   arrow`. The line over the cards, `Click any card to inspect before &
   after`, is unchanged, so the cards still say what a click does. The
   arrow is 10px mono, the size the label was.
-- **The six figures left the cards and are meters under them, the same
-  evening, at his word**, drawn after an example he sent: a thick forest
-  bar, the rest of the track dotted, an axis of ticks under both, and a
-  leader from the bar's end up to the figure. Each card's two cells are
-  gone, and the words did not change.
-  - **One figure to a line.** From 768px each card's two meters sit
-    under it at the card's width, because the gaps match. Below that
-    the six run in one column. Six to one row was tried first: at
-    150px a column, three labels had no room for a leader.
-  - **Each bar draws what its figure measures**, never a made-up share:
-    - `−60%`: the 40 per cent left, with the 60 saved dotted, as in
-      his example;
-    - `0.4 PG`: 0.4 of one page, in tenths;
-    - `18 → 1`: one row of eighteen;
-    - `100%`: the whole track;
-    - `3 TIERS`: three blocks;
-    - `9PT`: 9 of a 0 to 12pt scale, in steps of 3.
-
-    `data-v`, `data-ticks` and `data-seg` on each `.dv-meter` hold this.
-  - **The script measures each label and puts it where it fits.** It
-    goes right of the bar's end, else left, else to the edge that leaves
-    the leader room. Measured from 320 to 1440: every label inside its
-    column, and every one with a leader.
-  - The figures are real text in the page's mono, forest over bronze.
-    The drawing is an SVG hidden from screen readers. Without script
-    the labels show at the top left and the drawing does not.
-  - **It costs height on phones.** The Proof fold is 1.84 screens at
-    390 × 844, from 1.43, and 2.78 at 320 × 568, from 2.17, because
-    six lines replace three rows of cells. At 1440 it is 1.11 and at
-    1920 still 1.00. Folds may run past a screen here, because there is
-    no snap.
+- **Fold two ends on a data tab, the owner's own drawing, since later
+  on the evening of 13 December.** It is one strip under the cards, of
+  three figures, each a small mark, a figure and a word: `−60% SPACE`,
+  `8s SCAN` and `100% EDITABLE`. The cells in the cards were gone by
+  then (history below).
+  - **The marks are inline SVG, drawn once, with no script.** The
+    space mark is a bar for the 40 per cent left, then dots for the 60
+    saved. The scan mark is dots growing to one, a gaze settling. The
+    editable mark is three lines of text. They are hidden from screen
+    readers; the words are real text.
+  - **Three across from 640px**: the outer two sit 32px from the
+    strip's ends, the middle one on its centre, with hairline
+    separators. The strip lines up with the cards to the pixel, since
+    it shares their column. Below 640px the three stack, one to a row.
+    Every label is on one line, from 320 to 1440.
+  - **Ink, by its job**: figures in forest at 90 per cent and words at
+    70, which reads about 5.2:1 on the strip. His drawing has the words
+    in a paler grey, near 3:1, and small text needs 4.5. The fill is
+    paperlight at 90 per cent: at 60 the page's guide line showed
+    through the middle of it.
+  - **Two figures differ from his drawing, and the third is new:**
+    - **`−60%`, not his `−62%`.** The sample inspector says `−60% space
+      saved`, and the page should not say two things. One string
+      changes it if he wants 62.
+    - **`8s SCAN` is his, and new.** The page has not claimed a time to
+      read before. Nothing here backs it.
+    - **`0.4 PG`, `18 → 1`, `3 TIERS` and `9PT` left the fold** with
+      the meters. `0.4 page` and `9pt` still stand in the inspector's
+      subtitles.
+  - **The fold is back to its old height**: Proof is 1.00 at 1440 (it
+    was 1.11 with the meters), 1.46 at 390 × 844 (1.84) and 2.22 at
+    320 × 568 (2.78).
+- **History: for an hour the six figures were meters under the cards**,
+  drawn after an earlier example of his. Each was a thick forest bar, the
+  rest of the track dotted, an axis of ticks and a leader up to the
+  figure. Each card's two meters stood under it, and a script placed
+  each label where it fit. Six to one row was tried first; at 150px a
+  column, three labels had no room for a leader. The data tab replaced
+  them, and the meter styles and script went with them.
 - **The pipeline and the price card take his layout, on the evening of
   13 December, with the page's words kept.** He sent two screenshots of
   the structure and asked for the layout only; their copy (pounds,
