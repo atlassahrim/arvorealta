@@ -51,25 +51,96 @@ front of the figures. Promoting one is that decision, and the owner makes it.
 
 | URL | File |
 |---|---|
-| arvorealta.com | `index.html` — the offer page |
+| arvorealta.com | `index.html` — the 48-hour bid visuals offer, written from its lab. The home page since 13 December |
 | arvorealta.com/brand/ | `brand/index.html` — brand portfolio |
 | arvorealta.com/video/ | `video/index.html` — video portfolio |
 | arvorealta.com/deck/`<slug>`/ | decks — 1920 × 1080, for presenting |
 | arvorealta.com/annex/`<slug>`/ | annexes — A4, for submitting |
-| arvorealta.com/bid-visuals/ | `bid-visuals/index.html` — the 48-hour bid visuals offer, written from its lab |
+| arvorealta.com/bid-visuals/ | `bid-visuals/index.html` — the offer page for tender documents, which was the home page until 13 December |
 
 All six are live and in use. **Do not restructure any of them without being
 asked.** Copy changes are fine; layout surgery is not.
 
-**`index.html` and `brand/index.html` are single self-contained files.** No
+**The offer page (`bid-visuals/index.html` since 13 December) and
+`brand/index.html` are single self-contained files.** No
 Tailwind, no compiled stylesheet, no vendored runtime, no build step: open
 the file and everything the page is, is in it. **Since 6 November that is
 true of `video/index.html` too**, so no page on the site uses Tailwind any
 more. `_tw.src.css`, `_build-css.sh` and `assets/tw-430c50f5.css` are
 deleted with the last page that needed them; git has all three.
-**`/bid-visuals/` is the exception since 13 December**: it and its lab
-load the Tailwind Play CDN at runtime. See the `lab/bid-visuals/`
-section.
+**The home page is the exception since 13 December**: `/` and its lab,
+`lab/bid-visuals/`, load the Tailwind Play CDN at runtime. See the
+`lab/bid-visuals/` section.
+
+### The home page and `/bid-visuals/` exchanged places, 13 December
+
+**At the owner's word, `/` is the 48-hour bid visuals page and the offer
+page it replaced is at `/bid-visuals/`.** The bid visuals page had been
+live at `/bid-visuals/` for a few hours.
+
+**How to read the rest of this file.** Almost everything below was written
+while the offer page was `/`. Read `index.html`, `/`, *the offer page* and
+*the home page* as `bid-visuals/index.html` at `/bid-visuals/`. Read the
+bid visuals section's `/bid-visuals/` as `/`. The measurements still hold;
+only the paths moved. The exceptions are the Live table above, the Files
+list and the bid visuals section, which describe the site as it is now.
+
+What moved:
+
+- **The offer page moved whole.** Only its canonical and `og:url` changed,
+  to `/bid-visuals/`. Its title, its description and `assets/og.png` went
+  with it, so the search title `Arvorealta · Document standards for public
+  tenders` now belongs to `/bid-visuals/`.
+- **`/` is written by `_tools/lab/promote_bid_visuals.py`** from the lab,
+  with a canonical to `/`. Its title and description are the bid visuals
+  page's own. Its two italic files are Google's EB Garamond italic, not the
+  site's, so they sit in `assets/fonts/` as
+  `ebgaramond-italic-google-latin.woff2` and `-latin-ext.woff2`.
+  `bid-visuals/fonts/` is deleted.
+- **Links that name the offer page follow it.** `/brand/`'s footer link
+  `Documents and tenders`, and `/video/`'s footer link and its `Documents`
+  card, point at `/bid-visuals/`. The card's address line reads
+  `arvorealta.com/bid-visuals`.
+- **Links to the site's front door stay on `/`.** These are the wordmarks
+  on `/video/` and `reference/`, and the offer page's own bar mark. So the
+  offer page's mark now leaves it for the bid visuals page.
+- **`_tools/lab/build_home.py` reads `bid-visuals/index.html`.** It rebuilt
+  `lab/home/` byte for byte the same.
+- **`home/` still redirects `/home/` to `/`**, which is now the bid visuals
+  page.
+
+What it costs, stated rather than buried:
+
+- **The front door loads its styles from a third party.** If
+  `cdn.tailwindcss.com` is slow or down, `/` shows unstyled. The rule that
+  a promoted page gets hand-written CSS first waits for the owner's word.
+  Converting it is the next job.
+- **The search surface changed at `/`.** It was indexed as document
+  standards for Nordic manufacturers. It now carries the bid visuals title
+  and a description that still names the old hero (`ITT or mémoire
+  technique`). Search engines take weeks to settle both addresses.
+- **`/` has no social image.** It shares as text only, where it showed
+  `assets/og.png`, which was stale anyway.
+- **Nothing on `/` leads to the offer page.** Its footer links `/brand/`
+  and `/video/` only. The offer page is reached from those two pages'
+  footers.
+- **The address `/bid-visuals/` now holds a page that is not the bid
+  visuals offer.** A clearer path for it is the owner's decision; moving it
+  again means a stub at `/bid-visuals/`, because a public path stays
+  public.
+
+Verified, on both paths:
+
+- `/` passes everything the bid visuals page passed at `/bid-visuals/`.
+  Every fold is at least one screen, and the last with its footer is 1.00
+  from 320 to 1920. Rail jumps land within 1px, nothing overlaps in the
+  bar, the form posts, the italic loads from `assets/fonts/`, and there
+  are no page errors.
+- `/bid-visuals/` has no failed request and no page error at 1440, 1180,
+  820 and 390. Its folds are one screen from 980px up, and the rail lands
+  on `#weigh` with the snap back on `y mandatory`. Norwegian switches, and
+  the dialog opens with focus in the email field.
+- The repointed links on `/brand/` and `/video/` open it.
 
 **All three pages wear `/brand/`'s interface since 6 November**: its two
 grounds, one-screen folds locked by scroll snap from 980px up, its bar and
@@ -331,7 +402,7 @@ alone.** Checked against every published page's own tag:
 | `templates/` | `noindex` | belt and braces: it is also swept by `pages.yml` |
 | `lab/home/` | `noindex, nofollow` | the homepage sandbox of 2 December, rebuilt on 3 December to the owner's sketches, then to the design assessment, then as one sky with the offer solved; built by `_tools/lab/build_home.py` |
 | `lab/premium/` | `noindex, nofollow` | the garden sandbox of 12 December, a premium homepage drawn in code in pixels and walked in first person; built by `_scrollcraft/builds/premium-home/build.py` |
-| `lab/bid-visuals/` | `noindex, nofollow` | the owner's 48-hour bid visuals landing page, 13 December, live at `/bid-visuals/` since the same day and kept as the place to edit it; see its section |
+| `lab/bid-visuals/` | `noindex, nofollow` | the owner's 48-hour bid visuals landing page, 13 December, live at `/bid-visuals/` and then at `/` since the same day, and kept as the place to edit it; see its section |
 
 `reference/` is the near-copy, so without the label it would be a second
 `index.html` bidding against the first for the same terms.
@@ -435,7 +506,7 @@ promotion with `/video/` alone: 62,553 bytes to 52,359.
 
 The offer page needed React for the language switcher and the intake dialog
 until it was rebuilt; it does neither with a runtime now, and **no page on
-the site loads one**, except the Tailwind Play CDN on `/bid-visuals/` and
+the site loads one**, except the Tailwind Play CDN on the home page and
 its lab since 13 December. The bundle that used to sit at
 `assets/vendor/runtime.js` is deleted.
 The reveal is about thirty lines of vanilla JS and the header state is one
@@ -4384,7 +4455,16 @@ and 390 × 664, and under reduced motion:
 The skill's harness reports dead scroll at the holds. They are authored
 dwell, and the camera drifts through them.
 
-### `lab/bid-visuals/` — the 48-hour bid visuals pack, a sandbox, live at `/bid-visuals/` (13 December)
+### `lab/bid-visuals/` — the 48-hour bid visuals pack, a sandbox, the home page (13 December)
+
+**Since the evening of 13 December this page is `/`**, and the offer page
+it replaced is at `/bid-visuals/`; see *The home page and `/bid-visuals/`
+exchanged places* near the top. Where this section says `/bid-visuals/`
+or *the live page*, read `/`. The procedure is the same: edit the lab,
+then run `python3 -I _tools/lab/promote_bid_visuals.py`, which now writes
+the root `index.html` and puts the italic files in `assets/fonts/` as
+`ebgaramond-italic-google-*`. **It never touches `bid-visuals/index.html`,
+which is the hand-written offer page now.**
 
 **The owner supplied a finished landing page and asked for it at a lab
 URL with the logo and links made to work.** It is his page, not a copy
@@ -4667,8 +4747,8 @@ lab stays for further edits.** He asked for it live with the lab kept.
   the bar; the three card titles on one line at every width; the form
   posts; the italic loads from `bid-visuals/fonts/`; no page errors.
 
-**It is the one page on the site that loads Tailwind at runtime, and it
-went live with it.** The CDN says it is not for production. The script
+**It is the one page on the site that loads Tailwind at runtime, it
+went live with it, and since the exchange it is the home page.** The CDN says it is not for production. The script
 is 407 KB, 123 KB gzipped, from a third party, and it writes the styles
 in the browser, so if `cdn.tailwindcss.com` is slow or down the page
 shows unstyled. This file's rule was that promoting it means
@@ -5301,11 +5381,12 @@ document agreed before the work starts, not listed on the page.
 ## Files
 
 ```
-index.html              offer page. One self-contained file, hand-written
-                        CSS, vanilla JS, no build step and no Tailwind.
-                        On /brand/'s interface since 6 November: five
-                        one-screen folds, the gate inside the hero. Three
-                        languages, the intake form and the tender clock
+index.html              the home page since 13 December: the 48-hour bid
+                        visuals offer, written from lab/bid-visuals/ by
+                        _tools/lab/promote_bid_visuals.py, with its two
+                        italic fonts in assets/fonts/ as
+                        ebgaramond-italic-google-*. Tailwind Play CDN;
+                        edit the lab, never this file
 brand/index.html        brand portfolio. Same shape of file. Dark, with a
                         paper close. Six folds locked to the viewport by
                         scroll snap, three languages
@@ -5326,10 +5407,13 @@ proposta-motorhome/index.html
                         Not the same file as annex/proposta-motorhome/
 video/index.html        video portfolio. One self-contained file on
                         /brand/'s interface since 6 November; English only
-bid-visuals/index.html  the 48-hour bid visuals offer, written from
-                        lab/bid-visuals/ by _tools/lab/promote_bid_visuals.py,
-                        with its two italic fonts in bid-visuals/fonts/.
-                        Tailwind Play CDN; edit the lab, never this file
+bid-visuals/index.html  the offer page, the home page until 13 December.
+                        One self-contained file, hand-written CSS, vanilla
+                        JS, no build step and no Tailwind. On /brand/'s
+                        interface since 6 November: five one-screen folds,
+                        the gate inside the hero. Three languages, the
+                        intake form and the tender clock. lab/home/ is
+                        built from it
 reference/index.html    the first offer page, kept for reference — noindex.
                         Still where the original ladder copy lives
 templates/index.html    index of every template

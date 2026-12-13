@@ -1,4 +1,5 @@
-"""Write lab/home/index.html from index.html.
+"""Write lab/home/index.html from bid-visuals/index.html, the offer page
+that was the home page until 13 December.
 
 Every change is a literal replacement that must match exactly once, so a
 change to the live page that moves one of these strings fails loudly here
@@ -7,7 +8,7 @@ instead of producing a lab that silently differs in some other way.
 import math, pathlib, re, sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-src = (ROOT / "index.html").read_text(encoding="utf-8")
+src = (ROOT / "bid-visuals" / "index.html").read_text(encoding="utf-8")
 out = src
 
 def sub(old, new, count=1):
