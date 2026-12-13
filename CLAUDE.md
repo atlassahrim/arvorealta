@@ -7093,9 +7093,11 @@ Push to `main`. GitHub Actions (`.github/workflows/pages.yml`) builds and
 deploys. Nothing to run locally.
 
 **A deploy can fail on GitHub's side with nothing wrong in the repo.**
-Twice so far, on 5 and 8 December, `deploy-pages` failed with `Fetching
+Twice, on 5 and 8 December, `deploy-pages` failed with `Fetching
 artifact metadata failed`, and the live site stayed on the previous
-version. **Check the run after every push, and check the live page for a
+version. On 13 December it failed a third time with `Deployment failed,
+try again later.`, which is the same fault in other words, and a fresh
+run deployed it. **Check the run after every push, and check the live page for a
 string the change added.** A green push is not a deployed page.
 
 - **Do not re-run the failed job.** The re-run uploads a second
