@@ -4788,6 +4788,12 @@ did not. In the hero only the strip moved (above).
     with `aria-checked`, 24px tall; the track goes forest and the knob
     amber when on, through Tailwind's `group-aria-checked`, so the
     script only sets the attribute.
+- **The inspector's after panel has no key under it**, at his word the
+  same evening. The two chips `LOCKED VECTOR BASE` and `EDITABLE PPTX
+  TEXT / EXCEL` sat at the foot of the panel in all three samples, and
+  are gone with the hairline above them. The panel ends on the sample.
+  What the key said, that some of the drawing is editable, the
+  `Editable layer` switch now shows by doing it.
 - **The footer carried his line for a few hours**, `INFORMATION &
   DIAGRAM DESIGN FOR PROPOSALS, REPORTS & PUBLIC TENDERS`, with
   `NDA-READY · EU/CH COMPLIANT · EDITABLE OFFICE FORMATS` under it. Both
