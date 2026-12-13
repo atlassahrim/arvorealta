@@ -1,0 +1,1379 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- A sandbox: reachable by link, asking search engines to leave it out.
+       No canonical, so it never bids against the live pages. -->
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+  <title>ARVOREALTA — 48-Hour Bid Visuals Pack | EU &amp; UK Public Tenders</title>
+  <meta name="description" content="Turn dense ITT or mémoire technique drafts into evaluator-ready diagrams in 48 hours. Zero third-party AI exposure. Native PowerPoint text and Excel numbers your writers can edit right up to upload." />
+
+  <!-- Google Fonts: EB Garamond (Headlines & Prices), Montserrat (Body), Geist Mono (HUD Labels & Telemetry) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Geist+Mono:wght@400;500&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"EB Garamond"', 'Georgia', 'serif'],
+            sans: ['Montserrat', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['"Geist Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            forest: '#102F27',
+            paper: '#EFEAE1',
+            paperlight: '#F6F2EA',
+            amber: '#BD9059',
+            bronze: '#7A5530',
+          },
+          /* The page writes /12 hairlines and backdrop-blur-xs. Neither is in
+             the CDN's v3 scale, so without these the /12 borders fell back to
+             Tailwind's default grey and the modal backdrop had no blur. */
+          opacity: {
+            12: '0.12',
+          },
+          backdropBlur: {
+            xs: '2px',
+          },
+          boxShadow: {
+            hud: '0 24px 60px -16px rgba(16, 47, 39, 0.10)',
+            foresthud: '0 28px 64px -16px rgba(16, 47, 39, 0.28)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* =====================================================================
+       ARVOREALTA ARCHITECTURAL LIGHT-MODE HUD FOUNDATION (ZERO BLACK)
+       ===================================================================== */
+    body {
+      background-color: #EFEAE1;
+      color: #102F27;
+      background-image:
+        radial-gradient(ellipse 85% 45% at 50% -5%, rgba(255, 253, 249, 0.78) 0%, rgba(239, 234, 225, 0) 70%),
+        repeating-linear-gradient(
+          to bottom,
+          transparent 0px,
+          transparent 119px,
+          rgba(16, 47, 39, 0.065) 119px,
+          rgba(16, 47, 39, 0.065) 120px
+        );
+    }
+
+    /* Translucent Paper Frosted HUD Card */
+    .hud-paper-glass {
+      background: rgba(255, 253, 249, 0.65);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(16, 47, 39, 0.12);
+      box-shadow: 0 20px 50px -18px rgba(16, 47, 39, 0.09);
+    }
+
+    /* Translucent Forest Frosted HUD Focal Panel */
+    .hud-forest-glass {
+      background: rgba(16, 47, 39, 0.92);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(189, 144, 89, 0.24);
+      box-shadow: 0 28px 64px -16px rgba(16, 47, 39, 0.28);
+    }
+
+    /* Subtle 1px Forest Seam */
+    .seam-forest {
+      border-color: rgba(16, 47, 39, 0.12);
+    }
+
+    /* Editable Native PowerPoint Layer Highlight (Lightbox Toggle) */
+    .pptx-layers-active .pptx-editable {
+      outline: 1.5px dashed #BD9059;
+      outline-offset: 2px;
+      background-color: rgba(189, 144, 89, 0.14) !important;
+      position: relative;
+    }
+
+    .pptx-layers-active .pptx-skeleton {
+      opacity: 0.45;
+      transition: opacity 0.2s ease;
+    }
+
+    /* Drag-over highlight for file upload */
+    .drop-active {
+      border-color: #102F27 !important;
+      background-color: rgba(16, 47, 39, 0.06) !important;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-forest/15 selection:text-forest">
+
+  <!-- =====================================================================
+       1. TOP MINIMAL HUD TELEMETRY BAR (Sticky, Translucent Paper Glass)
+       ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-paper/85 backdrop-blur-md border-b border-forest/12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <!-- Left: Geometric Canopy Mark + ARVOREALTA Wordmark + Live CET Clock -->
+      <div class="flex items-center gap-3 sm:gap-5 min-w-0">
+        <a href="/" class="flex items-center gap-2.5 shrink-0 min-h-[24px]">
+          <!-- The primary mark, the gold fan, 44px wide: the same file and size
+               as the bar on / and /brand/, and the brand book's own index -->
+          <img src="/assets/img/arvo-mark-1-132.webp" alt="" width="132" height="49" class="w-11 h-auto shrink-0" />
+          <span class="font-mono text-[11px] font-medium tracking-[0.22em] text-forest uppercase">ARVOREALTA</span>
+        </a>
+
+        <div class="hidden md:flex items-center gap-2.5 pl-4 border-l border-forest/15 font-mono text-[11px] tracking-[0.08em] text-bronze uppercase">
+          <span class="w-1.5 h-1.5 rounded-full bg-bronze/80"></span>
+          <span id="hud-clock" class="tabular-nums text-forest font-medium">09:14</span>
+          <span>&middot;</span>
+          <span id="hud-date">CET</span>
+          <span>&middot;</span>
+          <span>EU BID DESK</span>
+        </div>
+      </div>
+
+      <!-- Right: Minimal Geist Mono Links + Forest Pill CTA -->
+      <div class="flex items-center gap-4 sm:gap-6">
+        <nav class="hidden sm:flex items-center gap-5 font-mono text-[11px] tracking-[0.12em] uppercase text-bronze" aria-label="Primary">
+          <a href="#samples" class="hover:text-forest transition-colors">SAMPLES</a>
+          <a href="#pricing" class="hover:text-forest transition-colors">PRICING</a>
+          <a href="#faq" class="hover:text-forest transition-colors">FAQ</a>
+        </nav>
+        <button
+          type="button"
+          data-open-test-modal
+          class="px-4 py-2 bg-forest hover:bg-forest/90 text-paper font-mono text-[11px] font-medium tracking-[0.12em] uppercase rounded-full transition-colors shrink-0"
+        >
+          24H TEST
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- =====================================================================
+         2. HERO SECTION (Centered, Airy, Above-the-Fold Fast Conversion)
+         ===================================================================== -->
+    <section class="pt-14 pb-16 sm:pt-20 sm:pb-24 px-4 sm:px-6">
+      <div class="max-w-4xl mx-auto text-center">
+        <!-- Eyebrow in Geist Mono Bronze -->
+        <p class="font-mono text-[11px] tracking-[0.14em] uppercase text-bronze mb-6">
+          01 &middot; EUROPEAN PUBLIC TENDERS &middot; WHITE-LABEL BID VISUALS
+        </p>
+
+        <!-- Hand-Broken EB Garamond H1 (Forest, Italic Emphasis Only) -->
+        <h1 class="font-serif text-4xl sm:text-6xl font-normal tracking-[-0.02em] text-forest leading-[1.08] mb-6">
+          Get one tender diagram rebuilt<br />
+          in 24 hours, <em class="italic">for nothing.</em>
+        </h1>
+
+        <!-- Short Montserrat Subheadline -->
+        <p class="font-sans text-sm sm:text-base font-normal text-forest/80 max-w-2xl mx-auto leading-relaxed mb-9">
+          Turn dense ITT or <em>m&eacute;moire technique</em> drafts into evaluator-ready diagrams in 48 hours. Zero third-party AI exposure. Native PowerPoint text and Excel numbers your writers can edit right up to upload.
+        </p>
+
+        <!-- Single-Bar Conversion Input Capsule -->
+        <form id="hero-email-form" class="max-w-xl mx-auto mb-4" novalidate>
+          <div class="flex flex-col sm:flex-row items-stretch bg-paperlight border border-forest/25 rounded-full p-1.5 shadow-hud focus-within:border-forest transition-colors gap-2 sm:gap-0">
+            <label for="hero-email-input" class="sr-only">Work email</label>
+            <input
+              type="email"
+              id="hero-email-input"
+              placeholder="Enter your work email..."
+              class="flex-1 bg-transparent px-4 py-2.5 text-sm font-sans text-forest placeholder:text-bronze/75 focus:outline-none"
+            />
+            <button
+              type="submit"
+              class="px-6 py-2.5 bg-forest hover:bg-forest/90 text-paper font-sans text-xs font-medium tracking-wide rounded-full transition-colors shrink-0"
+            >
+              Send 1 test page &rarr;
+            </button>
+          </div>
+        </form>
+
+        <!-- Secondary Subtle Micro-Link -->
+        <a href="#samples" class="inline-block font-mono text-[11px] tracking-[0.08em] text-bronze hover:text-forest transition-colors mb-14">
+          Or inspect 3 before &amp; after samples &darr;
+        </a>
+
+        <!-- Architectural HUD Telemetry Readout Strip -->
+        <div class="hud-paper-glass rounded-md px-4 py-6 sm:px-6 grid grid-cols-2 lg:grid-cols-4 gap-y-6 lg:gap-y-0 lg:divide-x divide-forest/12 text-left">
+          <!-- Telemetry 1 -->
+          <div class="flex items-center gap-3.5 px-2 lg:px-4">
+            <svg class="w-10 h-5 shrink-0" viewBox="0 0 44 20" fill="none" aria-hidden="true">
+              <path d="M2 15 L12 13 L22 14 L32 8 L42 4" stroke="#7A5530" stroke-width="1.3" stroke-dasharray="2 3" stroke-linecap="round" />
+              <circle cx="42" cy="4" r="2" fill="#7A5530" />
+            </svg>
+            <div>
+              <div class="font-mono text-lg sm:text-xl font-medium text-forest leading-none mb-1">48H</div>
+              <div class="font-mono text-[10px] tracking-[0.12em] uppercase text-bronze">FIXED TURNAROUND</div>
+            </div>
+          </div>
+
+          <!-- Telemetry 2 -->
+          <div class="flex items-center gap-3.5 px-2 lg:px-4">
+            <svg class="w-10 h-5 shrink-0" viewBox="0 0 44 20" fill="none" aria-hidden="true">
+              <path d="M2 16 L15 16 L28 16 L42 16" stroke="#7A5530" stroke-width="1.3" stroke-dasharray="2 3" stroke-linecap="round" />
+              <circle cx="42" cy="16" r="2" fill="#7A5530" />
+            </svg>
+            <div>
+              <div class="font-mono text-lg sm:text-xl font-medium text-forest leading-none mb-1">0%</div>
+              <div class="font-mono text-[10px] tracking-[0.12em] uppercase text-bronze">PUBLIC AI EXPOSURE</div>
+            </div>
+          </div>
+
+          <!-- Telemetry 3 -->
+          <div class="flex items-center gap-3.5 px-2 lg:px-4">
+            <svg class="w-10 h-5 shrink-0" viewBox="0 0 44 20" fill="none" aria-hidden="true">
+              <path d="M2 6 L14 8 L26 12 L42 15" stroke="#7A5530" stroke-width="1.3" stroke-dasharray="2 3" stroke-linecap="round" />
+              <circle cx="42" cy="15" r="2" fill="#7A5530" />
+            </svg>
+            <div>
+              <div class="font-mono text-lg sm:text-xl font-medium text-forest leading-none mb-1">170&times;90MM</div>
+              <div class="font-mono text-[10px] tracking-[0.12em] uppercase text-bronze">EXACT A4 FIT</div>
+            </div>
+          </div>
+
+          <!-- Telemetry 4 -->
+          <div class="flex items-center gap-3.5 px-2 lg:px-4">
+            <svg class="w-10 h-5 shrink-0" viewBox="0 0 44 20" fill="none" aria-hidden="true">
+              <path d="M2 11 L14 11 L24 6 L34 11 L42 11" stroke="#7A5530" stroke-width="1.3" stroke-dasharray="2 3" stroke-linecap="round" />
+              <circle cx="42" cy="11" r="2" fill="#7A5530" />
+            </svg>
+            <div>
+              <div class="font-mono text-lg sm:text-xl font-medium text-forest leading-none mb-1">15 MIN</div>
+              <div class="font-mono text-[10px] tracking-[0.12em] uppercase text-bronze">PRE-UPLOAD TWEAK PASS</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         3. PROOF STRIP — 02 · WHAT EVALUATORS SEE (#samples)
+         ===================================================================== -->
+    <section id="samples" class="py-16 sm:py-24 px-4 sm:px-6 border-t border-forest/12 scroll-mt-16">
+      <div class="max-w-5xl mx-auto">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+          <div>
+            <p class="font-mono text-[11px] tracking-[0.14em] uppercase text-bronze mb-2">
+              02 &middot; WHAT EVALUATORS SEE
+            </p>
+            <h2 class="font-serif text-3xl sm:text-4xl font-normal tracking-[-0.015em] text-forest leading-[1.12]">
+              Same technical proof.<br />
+              Half the <em class="italic">page footprint.</em>
+            </h2>
+          </div>
+          <span class="font-mono text-[10px] tracking-[0.12em] uppercase text-bronze">
+            CLICK ANY TILE TO INSPECT LAYERS
+          </span>
+        </div>
+
+        <!-- 3-Column Frosted Paper HUD Tiles -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+
+          <!-- Tile 1: Methodology & Delivery Flow -->
+          <button
+            type="button"
+            data-open-sample="methodology"
+            class="group text-left hud-paper-glass rounded-md overflow-hidden hover:border-forest/35 transition-all flex flex-col justify-between"
+          >
+            <div class="p-5">
+              <div class="flex items-center justify-between mb-4">
+                <span class="font-mono text-[10px] tracking-[0.12em] uppercase text-bronze">SAMPLE 01</span>
+                <span class="font-mono text-[10px] tracking-[0.1em] uppercase text-bronze opacity-80 group-hover:opacity-100 group-hover:text-forest transition-all">
+                  INSPECT BEFORE / AFTER &rarr;
+                </span>
+              </div>
+
+              <!-- Miniature 4-Stage Compliance Flow Preview -->
+              <div class="bg-paper border border-forest/12 rounded p-3 mb-5">
+                <div class="grid grid-cols-4 gap-1.5 items-center">
+                  <div class="bg-paperlight border border-forest/15 rounded-[2px] p-1.5 text-center">
+                    <span class="block font-mono text-[8px] text-bronze">01</span>
+                    <span class="block font-sans text-[8px] font-semibold text-forest mt-0.5">AUDIT</span>
+                  </div>
+                  <div class="bg-paperlight border border-forest/15 rounded-[2px] p-1.5 text-center">
+                    <span class="block font-mono text-[8px] text-bronze">02</span>
+                    <span class="block font-sans text-[8px] font-semibold text-forest mt-0.5">CAFM</span>
+                  </div>
+                  <div class="bg-forest text-paper rounded-[2px] p-1.5 text-center">
+                    <span class="block font-mono text-[8px] text-amber">03</span>
+                    <span class="block font-sans text-[8px] font-semibold mt-0.5">4H SLA</span>
+                  </div>
+                  <div class="bg-paperlight border border-forest/15 rounded-[2px] p-1.5 text-center">
+                    <span class="block font-mono text-[8px] text-bronze">04</span>
+                    <span class="block font-sans text-[8px] font-semibold text-forest mt-0.5">ISO</span>
+                  </div>
+                </div>
+              </div>
+
+              <h3 class="font-serif text-xl font-normal text-forest">Methodology &amp; Delivery Flow</h3>
+            </div>
+
+            <div class="grid grid-cols-2 border-t border-forest/12 bg-paperlight/70 divide-x divide-forest/12 font-mono text-[10px] tracking-[0.1em] uppercase text-forest">
+              <div class="px-4 py-3">-0.6 PAGES</div>
+              <div class="px-4 py-3 text-bronze">EDITABLE PPTX</div>
+            </div>
+          </button>
+
+          <!-- Tile 2: 90-Day Mobilisation & TUPE -->
+          <button
+            type="button"
+            data-open-sample="mobilisation"
+            class="group text-left hud-paper-glass rounded-md overflow-hidden hover:border-forest/35 transition-all flex flex-col justify-between"
+          >
+            <div class="p-5">
+              <div class="flex items-center justify-between mb-4">
+                <span class="font-mono text-[10px] tracking-[0.12em] uppercase text-bronze">SAMPLE 02</span>
+                <span class="font-mono text-[10px] tracking-[0.1em] uppercase text-bronze opacity-80 group-hover:opacity-100 group-hover:text-forest transition-all">
+                  INSPECT BEFORE / AFTER &rarr;
+                </span>
+              </div>
+
+              <!-- Miniature Phased Gantt Bars with Sign-Off Gates -->
+              <div class="bg-paper border border-forest/12 rounded p-3 mb-5 space-y-2">
+                <div class="grid grid-cols-12 gap-1 items-center">
+                  <div class="col-span-5 h-2 rounded-full bg-forest/25"></div>
+                  <div class="col-span-4 h-2 rounded-full bg-forest"></div>
+                  <div class="col-span-3 flex justify-end">
+                    <span class="w-2 h-2 rotate-45 bg-bronze"></span>
+                  </div>
+                </div>
+                <div class="grid grid-cols-12 gap-1 items-center">
+                  <div class="col-span-3 h-2 rounded-full bg-forest/15"></div>
+                  <div class="col-span-6 h-2 rounded-full bg-forest/55"></div>
+                  <div class="col-span-3 h-2 rounded-full bg-bronze"></div>
+                </div>
+                <div class="flex justify-between font-mono text-[8px] text-bronze pt-0.5">
+                  <span>D01</span>
+                  <span>D45 GATE</span>
+                  <span>D90 LIVE</span>
+                </div>
+              </div>
+
+              <h3 class="font-serif text-xl font-normal text-forest">90-Day Mobilisation &amp; TUPE</h3>
+            </div>
+
+            <div class="grid grid-cols-2 border-t border-forest/12 bg-paperlight/70 divide-x divide-forest/12 font-mono text-[10px] tracking-[0.1em] uppercase text-forest">
+              <div class="px-4 py-3">18 ROWS &rarr; 1</div>
+              <div class="px-4 py-3 text-bronze">EXCEL-LINKED</div>
+            </div>
+          </button>
+
+          <!-- Tile 3: Governance & Escalation Matrix -->
+          <button
+            type="button"
+            data-open-sample="governance"
+            class="group text-left hud-paper-glass rounded-md overflow-hidden hover:border-forest/35 transition-all flex flex-col justify-between"
+          >
+            <div class="p-5">
+              <div class="flex items-center justify-between mb-4">
+                <span class="font-mono text-[10px] tracking-[0.12em] uppercase text-bronze">SAMPLE 03</span>
+                <span class="font-mono text-[10px] tracking-[0.1em] uppercase text-bronze opacity-80 group-hover:opacity-100 group-hover:text-forest transition-all">
+                  INSPECT BEFORE / AFTER &rarr;
+                </span>
+              </div>
+
+              <!-- Miniature 3-Tier SLA Reporting Hierarchy -->
+              <div class="bg-paper border border-forest/12 rounded p-2.5 mb-5 space-y-1.5">
+                <div class="flex items-center justify-between bg-paperlight border border-forest/12 rounded-[2px] px-2 py-1 text-[9px]">
+                  <span class="font-sans font-medium text-forest">TIER 1 &middot; OPS</span>
+                  <span class="font-mono text-bronze">4H SLA</span>
+                </div>
+                <div class="flex items-center justify-between bg-paperlight border border-forest/12 rounded-[2px] px-2 py-1 text-[9px]">
+                  <span class="font-sans font-medium text-forest">TIER 2 &middot; DIRECTOR</span>
+                  <span class="font-mono text-bronze">24H SLA</span>
+                </div>
+                <div class="flex items-center justify-between bg-forest text-paper rounded-[2px] px-2 py-1 text-[9px]">
+                  <span class="font-sans font-medium">TIER 3 &middot; BOARD</span>
+                  <span class="font-mono text-amber">QUARTERLY</span>
+                </div>
+              </div>
+
+              <h3 class="font-serif text-xl font-normal text-forest">Governance &amp; Escalation Matrix</h3>
+            </div>
+
+            <div class="grid grid-cols-2 border-t border-forest/12 bg-paperlight/70 divide-x divide-forest/12 font-mono text-[10px] tracking-[0.1em] uppercase text-forest">
+              <div class="px-4 py-3">3-TIER MAP</div>
+              <div class="px-4 py-3 text-bronze">VERBATIM TERMS</div>
+            </div>
+          </button>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         4. COMPACT 4-STEP PIPELINE — 03 · THE WORKFLOW
+         ===================================================================== -->
+    <section class="py-16 sm:py-24 px-4 sm:px-6 border-t border-forest/12">
+      <div class="max-w-5xl mx-auto">
+        <div class="mb-10">
+          <p class="font-mono text-[11px] tracking-[0.14em] uppercase text-bronze mb-2">
+            03 &middot; THE WORKFLOW
+          </p>
+          <h2 class="font-serif text-3xl sm:text-4xl font-normal tracking-[-0.015em] text-forest leading-[1.12]">
+            Engineered for bid-room speed.<br />
+            Zero <em class="italic">agency meetings.</em>
+          </h2>
+        </div>
+
+        <!-- Stacked 2-Column Architectural Cards Separated by 1px Forest Seams -->
+        <div class="hud-paper-glass rounded-md divide-y divide-forest/12 overflow-hidden">
+
+          <!-- Row 1 -->
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-6 p-6 sm:p-8 items-center">
+            <div class="md:col-span-7">
+              <span class="font-mono text-[11px] tracking-[0.12em] uppercase text-bronze block mb-2">
+                01 &middot; SEND ROUGH BULLETS OR AN AI DRAFT
+              </span>
+              <p class="font-sans text-sm text-forest/80 leading-relaxed">
+                Drop messy Word paragraphs, Excel tables, whiteboard photos, or an unformatted AI sketch alongside client brand colours and page caps.
+              </p>
+            </div>
+            <div class="md:col-span-5 bg-paper border border-forest/12 rounded p-4 flex items-center justify-between gap-3">
+              <div class="font-mono text-[10px] text-forest/80 space-y-1">
+                <div class="text-forest font-medium">ITT_Q3_draft_v4.docx</div>
+                <div class="text-bronze">480 words &middot; 170&times;90mm cap</div>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-forest text-paper font-mono text-[9px] tracking-[0.1em] uppercase shrink-0">
+                NDA &middot; ISO 27001 SAFE
+              </span>
+            </div>
+          </div>
+
+          <!-- Row 2 -->
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-6 p-6 sm:p-8 items-center">
+            <div class="md:col-span-7">
+              <span class="font-mono text-[11px] tracking-[0.12em] uppercase text-bronze block mb-2">
+                02 &middot; ENGINEERED TO YOUR SCORING GRID
+              </span>
+              <p class="font-sans text-sm text-forest/80 leading-relaxed">
+                We map every heading, milestone, and SLA verbatim to the buyer&rsquo;s evaluation criteria and fit the visual to an exact A4 millimeter frame at legible 9pt print scale.
+              </p>
+            </div>
+            <div class="md:col-span-5 bg-paper border border-forest/12 rounded p-4">
+              <div class="flex items-center justify-between font-mono text-[9px] text-bronze mb-2">
+                <span>A4 FRAME // 170&times;90MM</span>
+                <span>MIN 9.0PT</span>
+              </div>
+              <div class="flex flex-wrap gap-1.5">
+                <span class="px-2 py-0.5 border border-forest/20 rounded-[2px] font-mono text-[9px] text-forest">Q3.1 MOBILISATION</span>
+                <span class="px-2 py-0.5 border border-forest/20 rounded-[2px] font-mono text-[9px] text-forest">Q3.2 TUPE GATE</span>
+                <span class="px-2 py-0.5 border border-forest/20 rounded-[2px] font-mono text-[9px] text-forest">Q3.3 4H SLA</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Row 3 -->
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-6 p-6 sm:p-8 items-center">
+            <div class="md:col-span-7">
+              <span class="font-mono text-[11px] tracking-[0.12em] uppercase text-bronze block mb-2">
+                03 &middot; STUDIO VECTOR + NATIVE PPTX TEXT
+              </span>
+              <p class="font-sans text-sm text-forest/80 leading-relaxed">
+                Complex curves and custom dataviz are built in studio vector tools, then layered underneath native PowerPoint text boxes and Excel-linked charts so writers edit copy and figures effortlessly.
+              </p>
+            </div>
+            <div class="md:col-span-5 bg-paper border border-forest/12 rounded p-4 space-y-2">
+              <div class="flex items-center justify-between bg-paperlight border border-dashed border-bronze rounded-[2px] px-2.5 py-1.5 font-mono text-[9px] text-forest">
+                <span>TOP LAYER: NATIVE PPTX TEXT &amp; EXCEL</span>
+                <span class="text-bronze">EDITABLE</span>
+              </div>
+              <div class="flex items-center justify-between bg-forest text-paper rounded-[2px] px-2.5 py-1.5 font-mono text-[9px]">
+                <span>BASE LAYER: STUDIO VECTOR SKELETON</span>
+                <span class="text-amber">LOCKED</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Row 4 -->
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-6 p-6 sm:p-8 items-center">
+            <div class="md:col-span-7">
+              <span class="font-mono text-[11px] tracking-[0.12em] uppercase text-bronze block mb-2">
+                04 &middot; PASTE, TWEAK, OR USE YOUR 15-MIN PASS
+              </span>
+              <p class="font-sans text-sm text-forest/80 leading-relaxed">
+                Drop crisp 300-DPI PNG/SVGs straight into Word or edit the native <span class="font-mono text-xs">.pptx</span> yourself. Need a last-minute chart tweak before portal close? Your same-day 15-minute pass is included.
+              </p>
+            </div>
+            <div class="md:col-span-5 bg-paper border border-forest/12 rounded p-4 flex flex-wrap gap-2">
+              <span class="px-2.5 py-1 rounded-[2px] bg-paperlight border border-forest/15 font-mono text-[10px] text-forest">PNG 300DPI</span>
+              <span class="px-2.5 py-1 rounded-[2px] bg-paperlight border border-forest/15 font-mono text-[10px] text-forest">.PPTX NATIVE</span>
+              <span class="px-2.5 py-1 rounded-[2px] bg-forest text-amber font-mono text-[10px]">15-MIN TWEAK</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         5. THREE DIFFERENTIATORS — 04 · WHY NOT AN AI ASSISTANT
+         ===================================================================== -->
+    <section class="py-16 sm:py-24 px-4 sm:px-6 border-t border-forest/12">
+      <div class="max-w-5xl mx-auto">
+        <div class="mb-10">
+          <p class="font-mono text-[11px] tracking-[0.14em] uppercase text-bronze mb-2">
+            04 &middot; WHY NOT AN AI ASSISTANT
+          </p>
+          <h2 class="font-serif text-3xl sm:text-4xl font-normal tracking-[-0.015em] text-forest leading-[1.12]">
+            AI drafts fast.<br />
+            Public procurement <em class="italic">punishes shortcuts.</em>
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 items-stretch">
+          <!-- Card 1 (Paper HUD) -->
+          <div class="hud-paper-glass rounded-md p-6 sm:p-7 flex flex-col justify-between">
+            <div>
+              <span class="font-mono text-[10px] tracking-[0.14em] uppercase text-bronze block mb-3">01 // CLEAN ROOM</span>
+              <h3 class="font-serif text-2xl font-normal text-forest mb-3">NDA &amp; ISO 27001 clean room</h3>
+              <p class="font-sans text-xs sm:text-sm text-forest/80 leading-relaxed">
+                Public-sector bids forbid pasting client dossiers, pricing, or named staff into consumer AI tools. We work strictly offline and NDA-bound.
+              </p>
+            </div>
+            <div class="pt-5 mt-6 border-t border-forest/12 font-mono text-[10px] tracking-[0.12em] uppercase text-bronze">
+              ZERO CLOUD AI TRAINING
+            </div>
+          </div>
+
+          <!-- Card 2 (Signature Frosted Forest HUD Focal Panel with Paper Text & Amber Figures/Sparkline) -->
+          <div class="hud-forest-glass rounded-md p-6 sm:p-7 text-paper flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="font-mono text-[10px] tracking-[0.14em] uppercase text-amber">02 // SCORING PRECISION</span>
+                <svg class="w-10 h-4" viewBox="0 0 44 16" fill="none" aria-hidden="true">
+                  <path d="M2 12 L12 10 L22 11 L32 5 L42 3" stroke="#BD9059" stroke-width="1.3" stroke-dasharray="2 3" stroke-linecap="round" />
+                  <circle cx="42" cy="3" r="2" fill="#BD9059" />
+                </svg>
+              </div>
+              <h3 class="font-serif text-2xl font-normal text-paper mb-3">Zero hallucinated criteria</h3>
+              <p class="font-sans text-xs sm:text-sm text-paper/85 leading-relaxed">
+                AI paraphrases away scored terminology and ignores A4 margins. Every box mirrors the buyer&rsquo;s evaluation grid verbatim at legible 9pt print scale.
+              </p>
+            </div>
+            <div class="pt-5 mt-6 border-t border-amber/25 flex items-center justify-between font-mono text-[10px] tracking-[0.12em] uppercase text-amber">
+              <span>100% VERBATIM</span>
+              <span>9.0PT MIN</span>
+            </div>
+          </div>
+
+          <!-- Card 3 (Paper HUD) -->
+          <div class="hud-paper-glass rounded-md p-6 sm:p-7 flex flex-col justify-between">
+            <div>
+              <span class="font-mono text-[10px] tracking-[0.14em] uppercase text-bronze block mb-3">03 // EDITABILITY</span>
+              <h3 class="font-serif text-2xl font-normal text-forest mb-3">Real dataviz, still editable</h3>
+              <p class="font-sans text-xs sm:text-sm text-forest/80 leading-relaxed">
+                Complex charts and curves are built in studio vector tools, then delivered with native PowerPoint text layers, linked Excel charts, and a same-day 15-minute tweak pass before upload.
+              </p>
+            </div>
+            <div class="pt-5 mt-6 border-t border-forest/12 font-mono text-[10px] tracking-[0.12em] uppercase text-bronze">
+              EDITABLE UP TO UPLOAD
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         6. SINGLE CENTERED FLAT-FEE PRICING HUD PANEL — 05 · FLAT SCOPE (#pricing)
+         ===================================================================== -->
+    <section id="pricing" class="py-16 sm:py-24 px-4 sm:px-6 border-t border-forest/12 scroll-mt-16">
+      <div class="max-w-xl mx-auto">
+        <div class="text-center mb-10">
+          <p class="font-mono text-[11px] tracking-[0.14em] uppercase text-bronze mb-2">
+            05 &middot; FLAT SCOPE, NO RETAINER
+          </p>
+          <h2 class="font-serif text-3xl sm:text-4xl font-normal tracking-[-0.015em] text-forest leading-[1.12]">
+            Fixed fee. Predictable turnaround.<br />
+            Easy <em class="italic">client pass-through.</em>
+          </h2>
+        </div>
+
+        <!-- Frosted Forest Architectural HUD Card -->
+        <div class="hud-forest-glass rounded-lg p-6 sm:p-9 text-paper">
+          <!-- Top Interactive Pill Toggles -->
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-7">
+            <!-- Pack Selector -->
+            <div class="inline-flex bg-paper/10 border border-paper/15 rounded-full p-1" role="group" aria-label="Pack size">
+              <button type="button" id="pack-starter-btn" class="px-3.5 py-1.5 rounded-full font-mono text-[10px] tracking-[0.1em] uppercase text-paper/75 hover:text-paper transition-colors">
+                Starter &middot; 3 Graphics
+              </button>
+              <button type="button" id="pack-full-btn" class="px-3.5 py-1.5 rounded-full font-mono text-[10px] tracking-[0.1em] uppercase bg-paper text-forest font-medium transition-colors">
+                Full Bid Pack &middot; 5 Graphics
+              </button>
+            </div>
+
+            <!-- Currency Selector -->
+            <div class="inline-flex bg-paper/10 border border-paper/15 rounded-full p-1" role="group" aria-label="Currency">
+              <button type="button" id="curr-eur-btn" class="px-3 py-1.5 rounded-full font-mono text-[10px] tracking-[0.1em] uppercase bg-paper text-forest font-medium transition-colors">
+                EUR &euro;
+              </button>
+              <button type="button" id="curr-gbp-btn" class="px-3 py-1.5 rounded-full font-mono text-[10px] tracking-[0.1em] uppercase text-paper/75 hover:text-paper transition-colors">
+                GBP &pound;
+              </button>
+            </div>
+          </div>
+
+          <!-- Large Price Strictly in EB Garamond Serif (NEVER Geist Mono) -->
+          <div class="flex items-baseline justify-between gap-4 pb-5 border-b border-amber/30 mb-6">
+            <div>
+              <span id="price-readout" class="font-serif text-5xl sm:text-6xl font-normal text-paper leading-none">&euro;850</span>
+              <span class="font-mono text-[10px] tracking-[0.14em] uppercase text-amber ml-2.5">FLAT FEE</span>
+            </div>
+            <span id="pack-spec-line" class="font-mono text-[10px] tracking-[0.12em] uppercase text-amber text-right">
+              5 CUSTOM GRAPHICS &middot; 48H
+            </span>
+          </div>
+
+          <!-- Clean 2x2 Scope Grid -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
+            <div class="border border-paper/12 rounded p-3.5 bg-paper/[0.04]">
+              <div class="font-mono text-[10px] tracking-[0.12em] uppercase text-amber mb-1">TURNAROUND</div>
+              <div class="font-sans text-xs text-paper/90 leading-relaxed">48 hours fixed + 1 rapid revision round</div>
+            </div>
+            <div class="border border-paper/12 rounded p-3.5 bg-paper/[0.04]">
+              <div class="font-mono text-[10px] tracking-[0.12em] uppercase text-amber mb-1">DELIVERABLES</div>
+              <div class="font-sans text-xs text-paper/90 leading-relaxed">300 DPI PNG/SVG + editable PPTX text &amp; Excel charts</div>
+            </div>
+            <div class="border border-paper/12 rounded p-3.5 bg-paper/[0.04]">
+              <div class="font-mono text-[10px] tracking-[0.12em] uppercase text-amber mb-1">SAFEGUARD</div>
+              <div class="font-sans text-xs text-paper/90 leading-relaxed">Same-day 15-min pre-upload tweak pass</div>
+            </div>
+            <div class="border border-paper/12 rounded p-3.5 bg-paper/[0.04]">
+              <div class="font-mono text-[10px] tracking-[0.12em] uppercase text-amber mb-1">RIGHTS</div>
+              <div class="font-sans text-xs text-paper/90 leading-relaxed">100% white-label &middot; NDA-ready</div>
+            </div>
+          </div>
+
+          <!-- Full-Width Paper Pill CTA Button -->
+          <button
+            type="button"
+            data-open-test-modal
+            class="w-full py-3.5 px-6 bg-paper hover:bg-paperlight text-forest font-sans text-xs sm:text-sm font-semibold tracking-wide rounded-full transition-colors"
+          >
+            Start with 1 free 24-hour test &rarr;
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         7. COMPACT FAQ ACCORDION — 06 · PRACTICAL DETAILS (#faq)
+         ===================================================================== -->
+    <section id="faq" class="py-16 sm:py-24 px-4 sm:px-6 border-t border-forest/12 scroll-mt-16">
+      <div class="max-w-2xl mx-auto">
+        <div class="text-center mb-10">
+          <p class="font-mono text-[11px] tracking-[0.14em] uppercase text-bronze mb-2">
+            06 &middot; PRACTICAL DETAILS
+          </p>
+          <h2 class="font-serif text-3xl sm:text-4xl font-normal tracking-[-0.015em] text-forest">
+            Common questions
+          </h2>
+        </div>
+
+        <div class="divide-y divide-forest/15 border-y border-forest/15">
+          <!-- Q1 -->
+          <div class="faq-item py-4">
+            <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 text-left focus:outline-none" aria-expanded="false">
+              <span class="font-sans text-sm font-medium text-forest">Why pay for this if our writers have ChatGPT, Napkin, or Copilot?</span>
+              <svg class="faq-chevron w-4 h-4 text-bronze shrink-0 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            <div class="faq-content hidden pt-3 font-sans text-xs sm:text-sm text-forest/80 leading-relaxed">
+              Live UK and EU public tenders regularly prohibit uploading confidential pricing, named staff, or buyer dossiers into consumer AI tools under NDA, GDPR, and ISO 27001 rules. AI also paraphrases scored criteria and breaks A4 margins. We keep your senior writers focused on winning copy&mdash;and you are always welcome to send us a rough AI sketch as raw input.
+            </div>
+          </div>
+
+          <!-- Q2 -->
+          <div class="faq-item py-4">
+            <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 text-left focus:outline-none" aria-expanded="false">
+              <span class="font-sans text-sm font-medium text-forest">PowerPoint has weak dataviz tools&mdash;how are complex charts actually editable?</span>
+              <svg class="faq-chevron w-4 h-4 text-bronze shrink-0 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            <div class="faq-content hidden pt-3 font-sans text-xs sm:text-sm text-forest/80 leading-relaxed">
+              We use a three-tier workflow: (1) complex diagrams and custom dataviz are built as a locked studio vector skeleton with native PowerPoint text and number boxes layered cleanly on top; (2) standard process flows and org charts are delivered as native PowerPoint vector shapes; and (3) quantitative bar and line charts are delivered as clean, Excel-linked native charts.
+            </div>
+          </div>
+
+          <!-- Q3 -->
+          <div class="faq-item py-4">
+            <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 text-left focus:outline-none" aria-expanded="false">
+              <span class="font-sans text-sm font-medium text-forest">What if a client changes a figure or job title two hours before portal close?</span>
+              <svg class="faq-chevron w-4 h-4 text-bronze shrink-0 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            <div class="faq-content hidden pt-3 font-sans text-xs sm:text-sm text-forest/80 leading-relaxed">
+              Your writers can click any native PowerPoint text box or Excel table cell and update it themselves in seconds. For rare complex custom dataviz where the underlying geometry needs to shift, every pack includes a complimentary same-day 15-minute pre-upload tweak pass.
+            </div>
+          </div>
+
+          <!-- Q4 -->
+          <div class="faq-item py-4">
+            <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 text-left focus:outline-none" aria-expanded="false">
+              <span class="font-sans text-sm font-medium text-forest">Do you work white-label and sign mutual NDAs?</span>
+              <svg class="faq-chevron w-4 h-4 text-bronze shrink-0 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            <div class="faq-content hidden pt-3 font-sans text-xs sm:text-sm text-forest/80 leading-relaxed">
+              Yes. We remain completely invisible to your end clients, sign your mutual NDA prior to receiving live tender content, strip our metadata from all delivered files, and permanently delete working files 30 days after submission upon request.
+            </div>
+          </div>
+
+          <!-- Q5 -->
+          <div class="faq-item py-4">
+            <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 text-left focus:outline-none" aria-expanded="false">
+              <span class="font-sans text-sm font-medium text-forest">Will these diagrams comply with strict EU/UK tender page and font caps?</span>
+              <svg class="faq-chevron w-4 h-4 text-bronze shrink-0 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            <div class="faq-content hidden pt-3 font-sans text-xs sm:text-sm text-forest/80 leading-relaxed">
+              Yes. Share the buyer&rsquo;s exact formatting constraints upfront&mdash;minimum graphic font size, A4 margins, contrast requirements, or portal file-size limits&mdash;and we engineer every diagram strictly inside those bounds.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         8. CLOSING CTA BAND & MINIMAL ARCHITECTURAL FOOTER
+         ===================================================================== -->
+    <section class="py-16 sm:py-24 px-4 sm:px-6 border-t border-forest/12 text-center">
+      <div class="max-w-2xl mx-auto">
+        <h2 class="font-serif text-3xl sm:text-5xl font-normal tracking-[-0.02em] text-forest leading-[1.12] mb-8">
+          Don&rsquo;t test a new partner on a live deadline.<br />
+          Send us <em class="italic">one old page first.</em>
+        </h2>
+        <button
+          type="button"
+          data-open-test-modal
+          class="px-8 py-4 bg-forest hover:bg-forest/90 text-paper font-sans text-xs sm:text-sm font-medium tracking-wide rounded-full shadow-hud transition-colors"
+        >
+          Book 24-hour free test &rarr;
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimal Architectural Footer -->
+  <footer class="border-t border-forest/12 bg-paperlight/60 py-7 px-4 sm:px-6">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2.5 font-mono text-[10px] tracking-[0.14em] uppercase">
+        <span class="text-forest font-medium">ARVOREALTA</span>
+        <span class="text-bronze">&middot;</span>
+        <span class="text-bronze">EDITION 1.0 &middot; EU &amp; UK PUBLIC TENDER VISUALS</span>
+      </div>
+      <div class="flex items-center gap-5 font-mono text-[11px] text-bronze">
+        <a href="mailto:atlas@arvorealta.com?subject=24h%20Bid%20Visual%20Test" class="hover:text-forest transition-colors">atlas@arvorealta.com</a>
+        <a href="https://www.linkedin.com/in/atlassahrim" target="_blank" rel="noopener noreferrer" class="hover:text-forest transition-colors uppercase tracking-[0.1em]">LinkedIn</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       MODAL 1: 24-HOUR FREE TEST INTAKE MODAL
+       ===================================================================== -->
+  <div id="test-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-forest/45 backdrop-blur-xs" role="dialog" aria-modal="true" aria-labelledby="test-modal-title">
+    <div class="bg-paperlight rounded-lg border border-forest/20 shadow-foresthud w-full max-w-md p-6 relative max-h-[90vh] overflow-y-auto">
+      <button type="button" data-close-modals aria-label="Close modal" class="absolute top-4 right-4 w-8 h-8 rounded-full hover:bg-forest/10 text-bronze hover:text-forest flex items-center justify-center transition-colors">
+        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <!-- Form View -->
+      <div id="modal-form-view">
+        <span class="inline-block px-2.5 py-0.5 rounded-full bg-forest text-amber font-mono text-[10px] tracking-[0.12em] uppercase mb-3">
+          24-HOUR FREE TEST
+        </span>
+        <h3 id="test-modal-title" class="font-serif text-2xl font-normal text-forest mb-1">
+          Send one old bid page
+        </h3>
+        <p class="font-sans text-xs text-forest/75 mb-5">
+          Rebuilt into an evaluator-ready, editable PowerPoint graphic in 24h. Zero AI uploads.
+        </p>
+
+        <!-- Posts to the site's Basin form from the script below -->
+        <form id="modal-test-form" novalidate class="space-y-3.5">
+          <div>
+            <label for="modal-name" class="block font-mono text-[10px] tracking-[0.12em] uppercase text-bronze mb-1">YOUR NAME *</label>
+            <input type="text" id="modal-name" name="name" required placeholder="Claire Laurent"
+              class="w-full rounded-[4px] bg-paper border border-forest/20 px-3 py-2 font-sans text-sm text-forest placeholder:text-bronze/60 focus:border-forest focus:outline-none" />
+          </div>
+
+          <div>
+            <label for="modal-email" class="block font-mono text-[10px] tracking-[0.12em] uppercase text-bronze mb-1">WORK EMAIL *</label>
+            <input type="email" id="modal-email" name="email" required placeholder="claire@consultancy.eu"
+              class="w-full rounded-[4px] bg-paper border border-forest/20 px-3 py-2 font-sans text-sm text-forest placeholder:text-bronze/60 focus:border-forest focus:outline-none" />
+          </div>
+
+          <div>
+            <label class="block font-mono text-[10px] tracking-[0.12em] uppercase text-bronze mb-1">UPLOAD 1 OLD PAGE OR PASTE ROUGH TEXT *</label>
+            <label id="drop-zone" for="modal-file" class="flex items-center justify-center gap-2 w-full rounded-[4px] border border-dashed border-forest/30 bg-paper hover:bg-forest/[0.04] px-3 py-3 cursor-pointer transition-colors mb-2 text-xs text-forest">
+              <svg class="w-4 h-4 text-bronze shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+              </svg>
+              <span id="modal-file-label" class="truncate font-sans font-medium">Drop PDF, DOCX, PPTX, or PNG</span>
+              <input type="file" id="modal-file" name="attachment" accept=".pdf,.doc,.docx,.ppt,.pptx,.png,.jpg,.jpeg" class="sr-only" />
+            </label>
+            <textarea id="modal-text" name="draft_text" rows="3" placeholder="Or paste a dense paragraph / rough bullets here..."
+              class="w-full rounded-[4px] bg-paper border border-forest/20 px-3 py-2 font-sans text-xs text-forest placeholder:text-bronze/60 focus:border-forest focus:outline-none"></textarea>
+          </div>
+
+          <div>
+            <label for="modal-hex" class="block font-mono text-[10px] tracking-[0.12em] uppercase text-bronze mb-1">CLIENT BRAND HEX (OPTIONAL)</label>
+            <div class="flex items-center gap-2">
+              <span id="hex-swatch" class="w-8 h-8 rounded-[4px] border border-forest/20 shrink-0" style="background-color: #102F27;"></span>
+              <input type="text" id="modal-hex" name="brand_hex" placeholder="#102F27" maxlength="7"
+                class="w-full rounded-[4px] bg-paper border border-forest/20 px-3 py-2 font-mono text-xs text-forest placeholder:text-bronze/60 focus:border-forest focus:outline-none" />
+            </div>
+          </div>
+
+          <label class="flex items-start gap-2.5 pt-1 cursor-pointer">
+            <input type="checkbox" id="modal-nda" name="nda_first" value="yes" class="mt-0.5 rounded-[2px] border-forest/30 accent-forest" />
+            <span class="font-sans text-[11px] text-forest/80 leading-snug">
+              Send your standard mutual NDA first (we never upload client files to AI tools).
+            </span>
+          </label>
+
+          <div id="modal-error" class="hidden rounded-[4px] bg-bronze/15 border border-bronze/40 px-3 py-2 font-sans text-xs text-forest" role="alert"></div>
+
+          <button type="submit" id="modal-submit" class="w-full py-3 disabled:opacity-60 bg-forest hover:bg-forest/90 text-paper font-sans text-xs font-semibold tracking-wide rounded-full transition-colors">
+            Send my test page &rarr;
+          </button>
+        </form>
+      </div>
+
+      <!-- Confirmation View -->
+      <div id="modal-success-view" class="hidden py-6 text-center space-y-3">
+        <div class="w-10 h-10 rounded-full bg-forest text-amber flex items-center justify-center mx-auto">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+          </svg>
+        </div>
+        <h3 class="font-serif text-2xl text-forest">Test brief received</h3>
+        <p class="font-sans text-xs text-forest/80 leading-relaxed">
+          We&rsquo;ll deliver your editable <span class="font-mono text-forest">.pptx</span> + 300-DPI PNG rebuild to <strong id="success-email" class="text-forest font-semibold"></strong> within 24 hours.
+        </p>
+        <button type="button" data-close-modals class="mt-2 px-6 py-2.5 bg-forest text-paper font-mono text-[10px] tracking-[0.14em] uppercase rounded-full hover:bg-forest/90 transition-colors">
+          CLOSE
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL 2: BEFORE / AFTER HUD INSPECTION LIGHTBOX
+       ===================================================================== -->
+  <div id="sample-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-forest/45 backdrop-blur-xs" role="dialog" aria-modal="true" aria-labelledby="sample-modal-title">
+    <div class="bg-paperlight rounded-lg border border-forest/20 shadow-foresthud w-full max-w-4xl p-6 relative max-h-[90vh] overflow-y-auto">
+      <button type="button" data-close-modals aria-label="Close sample modal" class="absolute top-4 right-4 w-8 h-8 rounded-full hover:bg-forest/10 text-bronze hover:text-forest flex items-center justify-center transition-colors">
+        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <!-- Sample Switcher Tabs Inside Modal -->
+      <div class="flex flex-wrap items-center gap-2 mb-4 pr-10" role="tablist" aria-label="Switch sample">
+        <button type="button" data-switch-sample="methodology" class="sample-tab px-3 py-1 rounded-full font-mono text-[10px] tracking-[0.1em] uppercase transition-colors">01 &middot; Methodology</button>
+        <button type="button" data-switch-sample="mobilisation" class="sample-tab px-3 py-1 rounded-full font-mono text-[10px] tracking-[0.1em] uppercase transition-colors">02 &middot; Mobilisation</button>
+        <button type="button" data-switch-sample="governance" class="sample-tab px-3 py-1 rounded-full font-mono text-[10px] tracking-[0.1em] uppercase transition-colors">03 &middot; Governance</button>
+      </div>
+
+      <h3 id="sample-modal-title" class="font-serif text-2xl font-normal text-forest mb-1"></h3>
+      <p id="sample-modal-subtitle" class="font-sans text-xs text-forest/75 mb-5"></p>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+        <!-- Left: BEFORE · RAW DRAFT -->
+        <div class="rounded bg-paper border border-forest/15 p-4">
+          <span class="font-mono text-[10px] tracking-[0.12em] uppercase text-bronze block mb-3">BEFORE &middot; RAW DRAFT</span>
+          <div id="sample-before-content"></div>
+        </div>
+
+        <!-- Right: AFTER · EVALUATOR-READY + Interactive Editable PPTX Layer Toggle -->
+        <div id="after-preview-box" class="rounded bg-paperlight border border-forest/25 p-4 flex flex-col justify-between">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <span class="font-mono text-[10px] tracking-[0.12em] uppercase text-forest font-medium">AFTER &middot; EVALUATOR-READY</span>
+              <button
+                type="button"
+                id="toggle-pptx-layers"
+                aria-pressed="false"
+                class="px-2.5 py-1 rounded-full border border-forest/25 bg-paper hover:border-forest font-mono text-[9px] tracking-[0.1em] uppercase text-forest transition-colors"
+              >
+                HIGHLIGHT EDITABLE PPTX LAYERS
+              </button>
+            </div>
+            <div id="sample-after-content" class="mb-3"></div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 pt-3 border-t border-forest/12 font-mono text-[9px] tracking-[0.08em] uppercase">
+            <span class="px-2 py-0.5 rounded-[2px] bg-forest text-amber">LOCKED STUDIO VECTOR SKELETON</span>
+            <span class="px-2 py-0.5 rounded-[2px] border border-dashed border-bronze text-bronze">NATIVE PPTX EDITABLE TEXT</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-3 pt-4 border-t border-forest/12">
+        <span class="font-sans text-xs text-forest/75">Test this exact A4 engineering on one of your past bids.</span>
+        <button type="button" id="sample-to-test-btn" class="w-full sm:w-auto px-5 py-2.5 bg-forest hover:bg-forest/90 text-paper font-mono text-[10px] tracking-[0.12em] uppercase rounded-full transition-colors">
+          START FREE 24H TEST &rarr;
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       VANILLA JAVASCRIPT: Live CET Clock, Pricing, Modals, Layer Toggle, FAQ
+       ===================================================================== -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // --- 1. LIVE CET CLOCK & DATE ---
+      const clockEl = document.getElementById('hud-clock');
+      const dateEl = document.getElementById('hud-date');
+
+      function updateClock() {
+        try {
+          const now = new Date();
+          clockEl.textContent = new Intl.DateTimeFormat('en-GB', {
+            timeZone: 'Europe/Paris',
+            hour: '2-digit',
+            minute: '2-digit',
+            hour12: false
+          }).format(now);
+          const dayStr = new Intl.DateTimeFormat('en-GB', {
+            timeZone: 'Europe/Paris',
+            day: '2-digit',
+            month: 'short'
+          }).format(now).toUpperCase();
+          dateEl.textContent = `${dayStr} · CET`;
+        } catch (err) {
+          const d = new Date();
+          clockEl.textContent = `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+        }
+      }
+      updateClock();
+      setInterval(updateClock, 15000);
+
+      // --- 2. MODAL CONTROLS ---
+      const testModal = document.getElementById('test-modal');
+      const sampleModal = document.getElementById('sample-modal');
+      const modalFormView = document.getElementById('modal-form-view');
+      const modalSuccessView = document.getElementById('modal-success-view');
+      const modalEmailInput = document.getElementById('modal-email');
+
+      function openModal(modal) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        document.body.classList.add('overflow-hidden');
+      }
+
+      function closeAllModals() {
+        [testModal, sampleModal].forEach((m) => {
+          m.classList.add('hidden');
+          m.classList.remove('flex');
+        });
+        document.body.classList.remove('overflow-hidden');
+      }
+
+      function openTestModal(prefillEmail = '') {
+        closeAllModals();
+        modalFormView.classList.remove('hidden');
+        modalSuccessView.classList.add('hidden');
+        if (prefillEmail) modalEmailInput.value = prefillEmail;
+        openModal(testModal);
+      }
+
+      document.getElementById('hero-email-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        openTestModal(document.getElementById('hero-email-input').value.trim());
+      });
+
+      document.querySelectorAll('[data-open-test-modal]').forEach((btn) => {
+        btn.addEventListener('click', () => openTestModal());
+      });
+
+      document.getElementById('sample-to-test-btn').addEventListener('click', () => openTestModal());
+
+      document.querySelectorAll('[data-close-modals]').forEach((btn) => {
+        btn.addEventListener('click', closeAllModals);
+      });
+
+      [testModal, sampleModal].forEach((modal) => {
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) closeAllModals();
+        });
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeAllModals();
+      });
+
+      // --- 3. SAMPLE INSPECTION LIGHTBOX + PPTX LAYER TOGGLE ---
+      const samples = {
+        methodology: {
+          title: 'Methodology & Delivery Flow — ITT Quality Question 3',
+          subtitle: '480-word dense narrative engineered into a 170×90mm A4 diagram mapped verbatim to 4 tender sub-criteria (-0.6 pages).',
+          before: `
+            <div class="bg-paperlight rounded-[3px] border border-forest/15 p-3.5 text-[11px] leading-relaxed text-forest/75 space-y-2 font-serif">
+              <p class="font-medium text-forest underline">3.2 Service Delivery &amp; Mobilisation Assurance</p>
+              <p>Following contract award, the Contractor shall initiate mobilisation activities in accordance with Schedule 4. During Discovery (Weeks 1&ndash;2), our Mobilisation Lead will conduct full asset verification across all 14 municipal sites and agree baseline KPIs with the Authority Representative...</p>
+              <p>During Transition (Weeks 3&ndash;6), we migrate all helpdesk tickets onto our ISO 27001 CAFM platform, complete enhanced DBS clearances, and execute shadow shifts. Upon Live Delivery (Week 7+), regional engineers operate to a 4-hour emergency SLA with monthly ISO 9001 KPI scorecards...</p>
+            </div>
+          `,
+          after: `
+            <div class="grid grid-cols-2 gap-2 text-[11px]">
+              <div class="rounded-[3px] bg-paper border border-forest/15 p-2.5">
+                <span class="pptx-editable inline-block font-mono text-[9px] text-bronze mb-0.5">Q3.1 DISCOVERY</span>
+                <strong class="pptx-editable block font-sans text-forest font-medium">14-Site Asset Audit</strong>
+                <span class="pptx-editable inline-block text-[10px] text-forest/75">Wk 1&ndash;2 KPI baseline</span>
+              </div>
+              <div class="rounded-[3px] bg-paper border border-forest/15 p-2.5">
+                <span class="pptx-editable inline-block font-mono text-[9px] text-bronze mb-0.5">Q3.2 TRANSITION</span>
+                <strong class="pptx-editable block font-sans text-forest font-medium">CAFM &amp; DBS Gate</strong>
+                <span class="pptx-editable inline-block text-[10px] text-forest/75">Wk 3&ndash;6 shadow shifts</span>
+              </div>
+              <div class="rounded-[3px] bg-forest text-paper p-2.5">
+                <span class="pptx-editable inline-block font-mono text-[9px] text-amber mb-0.5">Q3.3 LIVE DELIVERY</span>
+                <strong class="pptx-editable block font-sans font-medium">4h Emergency SLA</strong>
+                <span class="pptx-editable inline-block text-[10px] text-paper/80">99.2% target &middot; PDA logs</span>
+              </div>
+              <div class="rounded-[3px] bg-paper border border-forest/15 p-2.5">
+                <span class="pptx-editable inline-block font-mono text-[9px] text-bronze mb-0.5">Q3.4 ASSURANCE</span>
+                <strong class="pptx-editable block font-sans text-forest font-medium">ISO 9001 Review</strong>
+                <span class="pptx-editable inline-block text-[10px] text-forest/75">Monthly KPI scorecards</span>
+              </div>
+            </div>
+          `
+        },
+        mobilisation: {
+          title: '90-Day Mobilisation & TUPE Timeline',
+          subtitle: '18-row truncated Excel schedule rebuilt into a single scannable 3-phase Gantt chart with editable native PowerPoint labels.',
+          before: `
+            <div class="bg-paperlight rounded-[3px] border border-forest/15 overflow-hidden text-[10px] font-mono">
+              <div class="grid grid-cols-3 bg-forest/10 border-b border-forest/15 font-medium text-forest">
+                <div class="p-2">Workstream</div><div class="p-2">Owner</div><div class="p-2">Status</div>
+              </div>
+              <div class="grid grid-cols-3 border-b border-forest/10 p-2 text-forest/75">
+                <div class="truncate">TUPE_ELI_Req...</div><div>HR_Lead</div><div class="text-bronze">PENDING</div>
+              </div>
+              <div class="grid grid-cols-3 border-b border-forest/10 p-2 text-forest/75">
+                <div class="truncate">1to1_Consult...</div><div>HR/Ops</div><div class="text-bronze">TBC_D25</div>
+              </div>
+              <div class="grid grid-cols-3 p-2 text-forest/75">
+                <div class="truncate">CAFM_API_Int...</div><div>IT_Arch</div><div class="text-bronze">RISK_02</div>
+              </div>
+            </div>
+          `,
+          after: `
+            <div class="space-y-2.5 text-[10px]">
+              <div class="grid grid-cols-3 gap-1 text-center font-mono text-[9px]">
+                <div class="pptx-editable bg-paper rounded-[2px] py-1 text-bronze">DAYS 01&ndash;30</div>
+                <div class="pptx-editable bg-paper rounded-[2px] py-1 text-bronze">DAYS 31&ndash;60</div>
+                <div class="pptx-editable bg-forest text-amber rounded-[2px] py-1">DAYS 61&ndash;90</div>
+              </div>
+              <div>
+                <div class="flex justify-between font-sans font-medium text-forest mb-1">
+                  <span class="pptx-editable">TUPE Transfer</span>
+                  <span class="pptx-editable font-mono text-bronze">HR Lead</span>
+                </div>
+                <div class="grid grid-cols-12 gap-1 items-center">
+                  <div class="pptx-skeleton col-span-5 h-4 rounded-[2px] bg-forest/20 px-1.5 flex items-center text-[9px] text-forest">ELI &amp; 1-to-1s</div>
+                  <div class="pptx-skeleton col-span-4 h-4 rounded-[2px] bg-forest text-paper px-1.5 flex items-center text-[9px]">Inductions</div>
+                  <div class="pptx-editable col-span-3 text-bronze font-mono text-[9px] text-right">&#9670; D75 GATE</div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between font-sans font-medium text-forest mb-1">
+                  <span class="pptx-editable">CAFM &amp; Fleet</span>
+                  <span class="pptx-editable font-mono text-bronze">IT &amp; Ops</span>
+                </div>
+                <div class="grid grid-cols-12 gap-1 items-center">
+                  <div class="pptx-skeleton col-span-3 h-4 rounded-[2px] bg-forest/15 px-1.5 flex items-center text-[9px] text-forest">Spec</div>
+                  <div class="pptx-skeleton col-span-5 h-4 rounded-[2px] bg-forest/35 px-1.5 flex items-center text-[9px] text-forest">UAT &amp; Fleet</div>
+                  <div class="pptx-editable col-span-4 h-4 rounded-[2px] bg-forest text-amber px-1.5 flex items-center font-mono text-[9px]">&#10003; D90 LIVE</div>
+                </div>
+              </div>
+            </div>
+          `
+        },
+        governance: {
+          title: 'Governance & Escalation Matrix',
+          subtitle: 'Unreadable Word SmartArt rebuilt into a 3-tier reporting map preserving verbatim buyer role titles and SLA response times.',
+          before: `
+            <div class="bg-paperlight rounded-[3px] border border-forest/15 p-4 flex flex-col items-center justify-center text-center space-y-2">
+              <div class="bg-forest/20 text-forest text-[9px] px-3 py-1 rounded-[2px]">Account Director / Board Sponsor</div>
+              <div class="flex gap-1.5">
+                <div class="bg-forest/10 text-forest/80 text-[8px] px-2 py-1 rounded-[2px]">Contract Mgr</div>
+                <div class="bg-forest/10 text-forest/80 text-[8px] px-2 py-1 rounded-[2px]">HSEQ Lead</div>
+                <div class="bg-forest/10 text-forest/80 text-[8px] px-2 py-1 rounded-[2px]">Helpdesk</div>
+              </div>
+              <span class="text-[9px] text-bronze italic">No SLA windows &middot; Missing Authority counterparts</span>
+            </div>
+          `,
+          after: `
+            <div class="space-y-2 text-[10px]">
+              <div class="rounded-[3px] bg-paper border border-forest/15 p-2 flex items-center justify-between">
+                <div>
+                  <strong class="pptx-editable text-forest font-medium block">Tier 1 &middot; Operational</strong>
+                  <span class="pptx-editable text-forest/75">Contract Mgr &harr; Site Lead</span>
+                </div>
+                <span class="pptx-editable px-2 py-0.5 rounded-[2px] border border-forest/20 text-forest font-mono">4H SLA</span>
+              </div>
+              <div class="rounded-[3px] bg-paper border border-forest/15 p-2 flex items-center justify-between">
+                <div>
+                  <strong class="pptx-editable text-forest font-medium block">Tier 2 &middot; Tactical</strong>
+                  <span class="pptx-editable text-forest/75">Ops Director &harr; Authority Mgr</span>
+                </div>
+                <span class="pptx-editable px-2 py-0.5 rounded-[2px] border border-forest/20 text-forest font-mono">24H SLA</span>
+              </div>
+              <div class="rounded-[3px] bg-forest text-paper p-2 flex items-center justify-between">
+                <div>
+                  <strong class="pptx-editable font-medium block">Tier 3 &middot; Strategic</strong>
+                  <span class="pptx-editable text-paper/80">MD &harr; Procurement Director</span>
+                </div>
+                <span class="pptx-editable px-2 py-0.5 rounded-[2px] bg-amber/20 text-amber font-mono">QUARTERLY</span>
+              </div>
+            </div>
+          `
+        }
+      };
+
+      const afterPreviewBox = document.getElementById('after-preview-box');
+      const toggleLayersBtn = document.getElementById('toggle-pptx-layers');
+
+      function renderSample(key) {
+        const data = samples[key];
+        if (!data) return;
+        document.getElementById('sample-modal-title').textContent = data.title;
+        document.getElementById('sample-modal-subtitle').textContent = data.subtitle;
+        document.getElementById('sample-before-content').innerHTML = data.before;
+        document.getElementById('sample-after-content').innerHTML = data.after;
+
+        document.querySelectorAll('.sample-tab').forEach((tab) => {
+          const isActive = tab.getAttribute('data-switch-sample') === key;
+          tab.classList.toggle('bg-forest', isActive);
+          tab.classList.toggle('text-paper', isActive);
+          tab.classList.toggle('bg-paper', !isActive);
+          tab.classList.toggle('text-bronze', !isActive);
+          tab.classList.toggle('border', !isActive);
+          tab.classList.toggle('border-forest/15', !isActive);
+        });
+      }
+
+      document.querySelectorAll('[data-open-sample]').forEach((card) => {
+        card.addEventListener('click', () => {
+          renderSample(card.getAttribute('data-open-sample'));
+          openModal(sampleModal);
+        });
+      });
+
+      document.querySelectorAll('[data-switch-sample]').forEach((tab) => {
+        tab.addEventListener('click', () => {
+          renderSample(tab.getAttribute('data-switch-sample'));
+        });
+      });
+
+      toggleLayersBtn.addEventListener('click', () => {
+        const isActive = afterPreviewBox.classList.toggle('pptx-layers-active');
+        toggleLayersBtn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+        toggleLayersBtn.classList.toggle('bg-forest', isActive);
+        toggleLayersBtn.classList.toggle('text-amber', isActive);
+        toggleLayersBtn.classList.toggle('bg-paper', !isActive);
+        toggleLayersBtn.classList.toggle('text-forest', !isActive);
+      });
+
+      // --- 4. PRICING CARD INTERACTIVE TOGGLE ---
+      let activePack = 'full';
+      let activeCurrency = 'EUR';
+
+      const starterBtn = document.getElementById('pack-starter-btn');
+      const fullBtn = document.getElementById('pack-full-btn');
+      const eurBtn = document.getElementById('curr-eur-btn');
+      const gbpBtn = document.getElementById('curr-gbp-btn');
+      const priceReadout = document.getElementById('price-readout');
+      const packSpecLine = document.getElementById('pack-spec-line');
+
+      function setPillActive(btn, active) {
+        btn.classList.toggle('bg-paper', active);
+        btn.classList.toggle('text-forest', active);
+        btn.classList.toggle('font-medium', active);
+        btn.classList.toggle('text-paper/75', !active);
+      }
+
+      function renderPricing() {
+        const isStarter = activePack === 'starter';
+        const isEur = activeCurrency === 'EUR';
+
+        setPillActive(starterBtn, isStarter);
+        setPillActive(fullBtn, !isStarter);
+        setPillActive(eurBtn, isEur);
+        setPillActive(gbpBtn, !isEur);
+
+        packSpecLine.textContent = isStarter ? '3 CUSTOM GRAPHICS · 48H' : '5 CUSTOM GRAPHICS · 48H';
+        priceReadout.textContent = isStarter
+          ? (isEur ? '€550' : '£475')
+          : (isEur ? '€850' : '£725');
+      }
+
+      starterBtn.addEventListener('click', () => { activePack = 'starter'; renderPricing(); });
+      fullBtn.addEventListener('click', () => { activePack = 'full'; renderPricing(); });
+      eurBtn.addEventListener('click', () => { activeCurrency = 'EUR'; renderPricing(); });
+      gbpBtn.addEventListener('click', () => { activeCurrency = 'GBP'; renderPricing(); });
+
+      // --- 5. DRAG & DROP FILE UPLOAD + HEX SWATCH + FORM VALIDATION ---
+      const dropZone = document.getElementById('drop-zone');
+      const modalFile = document.getElementById('modal-file');
+      const modalFileLabel = document.getElementById('modal-file-label');
+      const modalHex = document.getElementById('modal-hex');
+      const hexSwatch = document.getElementById('hex-swatch');
+      const modalError = document.getElementById('modal-error');
+
+      function updateFileLabel(files) {
+        modalFileLabel.textContent = files && files.length
+          ? `Attached: ${files[0].name}`
+          : 'Drop PDF, DOCX, PPTX, or PNG';
+      }
+
+      modalFile.addEventListener('change', () => updateFileLabel(modalFile.files));
+
+      ['dragenter', 'dragover'].forEach((evt) => {
+        dropZone.addEventListener(evt, (e) => {
+          e.preventDefault();
+          dropZone.classList.add('drop-active');
+        });
+      });
+
+      ['dragleave', 'drop'].forEach((evt) => {
+        dropZone.addEventListener(evt, (e) => {
+          e.preventDefault();
+          dropZone.classList.remove('drop-active');
+        });
+      });
+
+      dropZone.addEventListener('drop', (e) => {
+        if (e.dataTransfer.files && e.dataTransfer.files.length) {
+          modalFile.files = e.dataTransfer.files;
+          updateFileLabel(modalFile.files);
+        }
+      });
+
+      modalHex.addEventListener('input', () => {
+        const val = modalHex.value.trim();
+        if (/^#([0-9A-Fa-f]{3}|[0-9A-Fa-f]{6})$/.test(val)) {
+          hexSwatch.style.backgroundColor = val;
+        }
+      });
+
+      /* The site's Basin form, the same endpoint the offer page posts to.
+         A form action lives in the page source anyway, so it is not a
+         secret. Free tier: 50 submissions a month, 30-day retention. */
+      const INTAKE = 'https://usebasin.com/f/945efcd39804';
+      const MAX_BYTES = 10 * 1024 * 1024;
+      const OK_EXT = ['pdf', 'doc', 'docx', 'ppt', 'pptx', 'png', 'jpg', 'jpeg'];
+      const submitBtn = document.getElementById('modal-submit');
+      const submitLabel = submitBtn.innerHTML;
+      let busy = false;
+
+      function showError(msg) {
+        modalError.textContent = msg;
+        modalError.classList.remove('hidden');
+      }
+
+      document.getElementById('modal-test-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (busy) return;
+        modalError.classList.add('hidden');
+
+        const name = document.getElementById('modal-name').value.trim();
+        const email = modalEmailInput.value.trim();
+        const text = document.getElementById('modal-text').value.trim();
+        const hasFile = modalFile.files && modalFile.files.length > 0;
+
+        if (!name) {
+          modalError.textContent = 'Please enter your name.';
+          modalError.classList.remove('hidden');
+          return;
+        }
+        if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          modalError.textContent = 'Please enter a valid work email.';
+          modalError.classList.remove('hidden');
+          return;
+        }
+        if (!hasFile && !text) {
+          modalError.textContent = 'Please upload 1 old bid page or paste a short paragraph.';
+          modalError.classList.remove('hidden');
+          return;
+        }
+        /* The cap and the extension are checked before any request, so
+           nobody waits for an upload the server would refuse. */
+        if (hasFile) {
+          const f = modalFile.files[0];
+          const ext = (f.name.split('.').pop() || '').toLowerCase();
+          if (!OK_EXT.includes(ext)) { showError('Please send a PDF, Word, PowerPoint, PNG or JPG file.'); return; }
+          if (f.size > MAX_BYTES) { showError('That file is over 10 MB. Please send one page, or paste the text instead.'); return; }
+        }
+
+        busy = true;
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Sending\u2026';
+        try {
+          const fd = new FormData();
+          fd.append('kind', 'bid visuals test');
+          fd.append('name', name);
+          fd.append('email', email);
+          if (hasFile) fd.append('file', modalFile.files[0]);
+          if (text) fd.append('draft_text', text);
+          const hex = modalHex.value.trim();
+          if (hex) fd.append('brand_hex', hex);
+          fd.append('nda_first', document.getElementById('modal-nda').checked ? 'yes' : 'no');
+          fd.append('page', location.href);
+          /* Accept: application/json is not optional: without it Basin
+             answers with a 302 to its own thank-you page, fetch follows it
+             and ok reads true whatever happened. Content-Type is left unset
+             so FormData writes the multipart boundary itself. */
+          const res = await fetch(INTAKE, { method: 'POST', body: fd, headers: { Accept: 'application/json' } });
+          if (!res.ok) throw new Error('http ' + res.status);
+          document.getElementById('success-email').textContent = email;
+          modalFormView.classList.add('hidden');
+          modalSuccessView.classList.remove('hidden');
+        } catch (err) {
+          showError('It did not send. Please try again, or email atlas@arvorealta.com.');
+        } finally {
+          busy = false;
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = submitLabel;
+        }
+      });
+
+      // --- 6. FAQ ACCORDION ---
+      document.querySelectorAll('.faq-trigger').forEach((trigger) => {
+        trigger.addEventListener('click', () => {
+          const item = trigger.closest('.faq-item');
+          const content = item.querySelector('.faq-content');
+          const chevron = trigger.querySelector('.faq-chevron');
+          const isOpen = trigger.getAttribute('aria-expanded') === 'true';
+
+          trigger.setAttribute('aria-expanded', isOpen ? 'false' : 'true');
+          content.classList.toggle('hidden', isOpen);
+          chevron.classList.toggle('rotate-180', !isOpen);
+        });
+      });
+    });
+  </script>
+</body>
+</html>

@@ -326,6 +326,7 @@ alone.** Checked against every published page's own tag:
 | `proposta-motorhome/` | `noindex` | a Portuguese offer page, its own prices |
 | `templates/` | `noindex` | belt and braces: it is also swept by `pages.yml` |
 | `lab/home/` | `noindex, nofollow` | the homepage sandbox of 2 December, rebuilt on 3 December to the owner's sketches, then to the design assessment, then as one sky with the offer solved; built by `_tools/lab/build_home.py` |
+| `lab/bid-visuals/` | `noindex, nofollow` | the owner's 48-hour bid visuals landing page, 13 December; see its section |
 
 `reference/` is the near-copy, so without the label it would be a second
 `index.html` bidding against the first for the same terms.
@@ -4303,6 +4304,50 @@ Verified:
 - the bar's action keeps its gutter at 320, 390 and 1440;
 - the rail, the reveals and the form unchanged;
 - no page errors.
+
+### `lab/bid-visuals/` — the 48-hour bid visuals pack, a sandbox (13 December)
+
+**The owner supplied a finished landing page and asked for it at a lab
+URL with the logo and links made to work.** It is his page, not a copy
+of a live one, so nothing here was redesigned and no copy moved. It is a
+sandbox and the rules above do not bind it. What changed:
+
+- **The head**: `noindex, nofollow`, no canonical, the site favicon. His
+  title and description are kept.
+- **The logo is the real mark**: the gold fan, `arvo-mark-1-132.webp` at
+  44px, beside the spaced name, as in the bar on `/` and `/brand/` and
+  the brand book's index. It links to `/`. His drawn canopy SVG is gone.
+- **The footer links are the site's**: `atlas@arvorealta.com` and
+  `linkedin.com/in/atlassahrim`, in place of `hello@` and a bare
+  `linkedin.com`.
+- **The form sends.** It showed `Test brief received` without sending
+  anything. It now posts to the offer page's Basin form with
+  `kind=bid visuals test`: name, email, file or pasted text, brand hex,
+  the NDA box and the page. It shows the thanks only on a 200, and checks
+  the 10 MB cap and the extension first. **It draws on the same 50 a
+  month as the offer page.**
+- **Two Tailwind classes did nothing.** The page loads the Play CDN,
+  which is v3: `/12` is not in its opacity scale, so every `/12` hairline
+  drew Tailwind's default grey, and `backdrop-blur-xs` does not exist.
+  Both are added to the page's config.
+
+**It is the one page on the site that loads Tailwind and Google Fonts at
+runtime.** The CDN says it is not for production. Promoting it means
+hand-written CSS and the self-hosted fonts, which is the pattern above.
+
+**What waits for the owner before it is shown to anyone:**
+
+- **`ISO 27001`** appears three times (`NDA · ISO 27001 SAFE`, `NDA &
+  ISO 27001 clean room`, and in the FAQ). A procurement reader takes it
+  as a certification, and checks.
+- **The no-AI promises**: `Zero third-party AI exposure`, `0% public AI
+  exposure`, `We work strictly offline`, `Zero cloud AI training`.
+- **A third price ladder on the domain**: €550 and €850, £475 and £725,
+  48 hours. It shares nothing with the euro ladder or the BRL one.
+- **The three before-and-after samples are invented**, with figures such
+  as `14 municipal sites` and `99.2% target`, and nothing on the page
+  says they are illustrations.
+- **The thanks promises delivery within 24 hours.**
 
 ## The tender set, promoted on 19 November (it was the annex lab)
 
