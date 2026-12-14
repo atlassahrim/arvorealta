@@ -20,7 +20,7 @@
 # as PNG. It needs Python with Pillow, or macOS's sips.
 set -eu
 CHROME=${CHROME:-"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"}
-PAIRS=${*:-"home.html:og-home-1.jpg brand.html:og-brand-2.jpg video.html:og-video-2.jpg bid-visuals.html:og-bid-visuals-1.jpg index.html:og.png"}
+PAIRS=${*:-"home.html:og-home-2.jpg brand.html:og-brand-2.jpg video.html:og-video-2.jpg bid-visuals.html:og-bid-visuals-1.jpg index.html:og.png"}
 python3 -m http.server 8123 >/dev/null 2>&1 &
 SERVER=$!
 TMP=$(mktemp -d)

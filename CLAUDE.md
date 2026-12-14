@@ -132,7 +132,7 @@ What it costs, stated rather than buried:
   *Six headlines of the owner's* in the bid visuals section.
 - **`/` has no social image.** It shares as text only, where it showed
   `assets/og.png`, which was stale anyway. **History since 14
-  December**: it shares `assets/og-home-1.jpg`; see *The social cards*.
+  December**: it shares `assets/og-home-2.jpg`; see *The social cards*.
 - **Nothing on `/` leads to the offer page.** Its footer links `/brand/`
   and `/video/` only. The offer page is reached from those two pages'
   footers.
@@ -6378,7 +6378,7 @@ smaller.
 
 | page | card | ground | line |
 |---|---|---|---|
-| `/` | `assets/og-home-1.jpg` | forest `#102F27`, one soft amber glow behind the mark | `Make your data glow in the dark.` |
+| `/` | `assets/og-home-2.jpg` | the dew still, `/brand/`'s fourth fold | `Competence everyone can see.` |
 | `/brand/` | `assets/og-brand-2.jpg` | the hero's water | `Competence everyone can see.` |
 | `/video/` | `assets/og-video-2.jpg` | the open's water, mirrored | `Cut for the scroll. Built to survive it.` |
 | `/bid-visuals/` | `assets/og-bid-visuals-1.jpg` | the hero's photograph | `Written once. Right every time.` |
@@ -6390,9 +6390,20 @@ smaller.
   faces are the site's own, so a render makes no outside request.
 - **Every line stays inside the middle 630px**, so a square crop keeps
   it. The longest, `/video/`'s, runs from 307 to 893.
-- **`/` is the one dark card for a light page.** The page is on paper.
-  The card is forest because its line is about the dark, and the gold
-  mark reads best there: on paper it measures 1.35:1 at its median.
+- **`/`'s card carries `/brand/`'s line, at the owner's word, later on
+  14 December**, on the green dew still, `ground-dew-1-720.jpg`, rather
+  than flat forest. For an evening it was `og-home-1.jpg`: forest
+  `#102F27`, an amber glow behind the mark and the hero's own line,
+  `Make your data glow in the dark.` That file is deleted.
+  - **Two cards now say the same line on two grounds**, and `/`'s card
+    no longer names what its page sells. The title and the description
+    shared beside it still do.
+  - **The card is dark for a light page.** The page is on paper, and
+    the gold mark on paper measures 1.35:1 at its median.
+  - **A scrim of ink runs from .40 at the centre to clear at the
+    edges**, so the still's pale sun is softened behind the mark and
+    the green shows at the edges. At .55 the type gained about one
+    step of contrast and the green went grey.
 - **The office photograph is drawn 24 per cent larger from its left
   edge**, so the man's white shirt, its one bright object, sits right of
   the line and not behind it. Behind it, the line's brightest 2 per cent
@@ -6402,12 +6413,12 @@ smaller.
 
   | card | name | line |
   |---|---|---|
-  | `/` | 10.36:1 | 11.19 |
+  | `/` | 10.58:1 | 9.44 |
   | `/brand/` | 12.51 | 10.11 |
   | `/video/` | 12.51 | 10.26 |
   | `/bid-visuals/` | 5.93 | 8.46 |
 
-- **JPEGs of 32 to 95 KB**, with `og:image:type`, width, height and alt
+- **JPEGs of 71 to 95 KB**, with `og:image:type`, width, height and alt
   on all four pages. `/`'s tags are written by `HEAD_LIVE` in the
   promote script, and its `twitter:card` is `summary_large_image` now.
 - **`/video/` and `/bid-visuals/` keep their descriptions**, which still
