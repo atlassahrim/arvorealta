@@ -52,7 +52,7 @@ front of the figures. Promoting one is that decision, and the owner makes it.
 | URL | File |
 |---|---|
 | arvorealta.com | `index.html` — the 48-hour bid visuals offer, written from its lab, in English, Norwegian and Finnish since 14 December. The home page since 13 December, and offer 01 of three; see *The offers and the three lines* |
-| arvorealta.com/brand/ | `brand/index.html` — brand portfolio |
+| arvorealta.com/brand/ | `brand/index.html` — brand identity: the work and offer 03, the identity system, on the owner's draft copy since 14 December; see *`/brand/` on the owner's draft* |
 | arvorealta.com/video/ | `video/index.html` — video portfolio |
 | arvorealta.com/deck/`<slug>`/ | decks — 1920 × 1080, for presenting |
 | arvorealta.com/annex/`<slug>`/ | annexes — A4, for submitting |
@@ -349,10 +349,10 @@ own initiative. Each is a decision for the owner.
 - **Offers 02 and 03 carry no price.** The credit mechanic in *The
   pricing ladder* is written for €600, €2,400 and €8,000. Whether the
   diagram pack credits into the document system is not stated. Do not
-  invent it. **Since 14 December the brand lab says the diagram pack's
+  invent it. **Since 14 December `/brand/` says the diagram pack's
   fee credits in full toward the identity system**, from the owner's
-  draft, and that credits never expire, at his word. The home page does
-  not say it.
+  draft, and that credits never expire, at his word. It said so in its
+  lab first. The home page does not say it.
 - **Names.** Offer 01 is `Decision Diagrams` in the table, `48-Hour
   Diagram Pack` in the map and `48-Hour Bid Visuals Pack` in its own
   page's title. Offer 03 is `Identity System Above Market Standard` and
@@ -536,7 +536,6 @@ alone.** Checked against every published page's own tag:
 | `home/` | `noindex, follow` | a stub redirecting `/home/` to `/` |
 | `proposta-motorhome/` | `noindex` | a Portuguese offer page, its own prices |
 | `templates/` | `noindex` | belt and braces: it is also swept by `pages.yml` |
-| `lab/brand/` | `noindex, nofollow` | `/brand/` carrying the owner's draft copy of 14 December, with a pricing fold; built by `_tools/lab/brand-lab/build.py`; see its section |
 
 **No lab is published since 14 December, at the owner's word.** The table
 carried three until then, and all three answer 404 now:
@@ -551,8 +550,9 @@ carried three until then, and all three answer 404 now:
   it never reaches the site. Preview it with `python3 -m http.server` from
   the repo root, at `/_lab/bid-visuals/`.
 
-**`lab/brand/` went up later the same day, at the owner's word**, so one
-lab is published again; it is in the table above.
+**`lab/brand/` went up later the same day, at the owner's word, and was
+promoted to `/brand/` the same evening**, so no lab is published again,
+`lab/` is gone, and `/lab/brand/` answers 404.
 
 `reference/` is the near-copy, so without the label it would be a second
 `index.html` bidding against the first for the same terms.
@@ -2531,6 +2531,8 @@ owner's lock-in for those devices, so it was his decision.
 navigate and that `/brand/` still opens on its fourth fold, and said that
 if it is an iPad matter it stays. The lock is kept on every device and
 the wrong fold on iPad is accepted. Do not reopen it unless he does.
+**History since 14 December on `/brand/`**: it locks from 980px up only,
+so a phone or an iPad held upright scrolls freely there.
 
 **This container can run desktop WebKit, and this file said it could
 not.** `apt-get install webkit2gtk-driver xvfb` and `pip install selenium`
@@ -4003,7 +4005,51 @@ languages:
 - the system fold measures 1.02 and 1.03 at 600 and 620 × 900;
 - the close measures 1.06 at 320 × 568.
 
-### `lab/brand/` — `/brand/` with the owner's draft copy, a sandbox (14 December)
+### `/brand/` on the owner's draft (14 December, built as `lab/brand/`)
+
+**Promoted to `/brand/` the same evening, at the owner's word.** This
+section was written while the page was the lab, so read `lab/brand/`
+and *the lab* below as `/brand/`, and *live `/brand/`* or *`/brand/`
+itself* as the page it replaced, which git has. What the promotion did:
+
+- **The head is the live page's.** The title, the description, the
+  canonical, and the Open Graph and Twitter tags are the ones `/brand/`
+  carried, because they exist for search and for a shared link.
+  `noindex, nofollow` is off. The font block is the lab's: the home
+  page's faces, so `/brand/` no longer loads Geist.
+- **The build is deleted with the lab**: `_tools/lab/brand-lab/`
+  (`build.py`, `lab.css`, `lab.js`) and `lab/brand/`. Git has them.
+  **`brand/index.html` is edited by hand again**, and the paragraph below
+  about the build is history. The comments that named the lab now name
+  the page.
+- **Every check below was run again on `/brand/` itself** and matched
+  the lab: folds, rail, layers, currency, form and hand-off, viewer and
+  swipe, fonts, centring, and the alignment test's two paths.
+
+**What went live with it, kept here so it is decided rather than
+inherited:**
+
+- **The lock holds from 980px up only.** On phones and on an iPad held
+  upright the folds now scroll freely, where the owner's decision of
+  14 November kept the lock on every device. An iPad held sideways keeps
+  it. That also means the iOS wrong-fold report can now only happen
+  from 980px up.
+- **Montserrat reads where Geist did**, and the hero's line height is 1,
+  where the owner set .88 on 15 November. Both follow the home page.
+- **The new copy is English in Norwegian and Finnish** until the owner
+  has settled the English. The alignment fold and the footer keep their
+  translations.
+- **The page now sells**: €8,000 or CHF 7,325, the credit line, and a
+  written audit in 48 hours. The CHF figure is computed, and the
+  investment line and the credit's wording are a session's.
+- **The audit form is on an indexed page now**, drawing on the offer
+  page's 50 Basin submissions a month, with `kind=brand audit`.
+- **`15+ years` is his statement**; the gallery's earliest dated
+  project is 2014.
+- **The search head describes the old page.** `Eighteen identities,
+  shown the way they were made` still holds for the gallery, but the
+  page now leads on competence and an offer. `assets/og-brand.png` is
+  stale as before. Changing either is the owner's call.
 
 **The owner sent a full draft of the brand page's copy** and asked for a
 lab: a copy of `/brand/` carrying it, ignoring what does not match, such
@@ -6157,8 +6203,8 @@ suggestion, and this is the owner's decision. EB Garamond and Geist Mono
 are unchanged. **It is in the brand books and on the business card only.
 `/`, `/brand/` and `/video/` keep Geist, by the owner's decision on
 18 November, for convenience.** **History since 13 December**: `/` is
-the bid visuals page now and reads in Montserrat, and `lab/brand/`
-follows it since 14 December. `/brand/` and `/video/` keep Geist. The owner's mark files are in Drive,
+the bid visuals page now and reads in Montserrat, and `/brand/`
+follows it since 14 December. `/video/` keeps Geist. The owner's mark files are in Drive,
 `Arvorealta Brand/01 Mark`: the flat symbol (nine rays from one point),
 the lockup with a spaced wordmark, and the one-colour set. **The
 business card is 85 × 45 mm**, the owner's height, and paper on both
@@ -6313,7 +6359,7 @@ days, at the owner's word on 15 November, in place of `3 to 4 days`,
 **Since 14 December the identity system's term is 4 weeks, a fixed
 deadline, at the owner's word**: `4 weeks`, `4 uker` and `4 viikkoa` on
 `/bid-visuals/`, `4 weeks` on `reference/` and on the brand book's
-price columns, and `4 weeks · fixed deadline` on `lab/brand/`. He said
+price columns, and `4 weeks · fixed deadline` on `/brand/`. He said
 to substitute it everywhere the brand's deadline is stated. The brand
 book's Geist Mono specimen, `What it costs · 14 days · Option 01`, is
 sample text and was left. The other two terms did not move.
@@ -6338,16 +6384,16 @@ index.html              the home page since 13 December: the 48-hour bid
                         with the CSS compiled in by the same script, no
                         CDN; edit the lab, never this file. English,
                         Norwegian and Finnish since 14 December
-lab/brand/index.html    a sandbox: /brand/ carrying the owner's draft
-                        copy, noindex, written by
-                        _tools/lab/brand-lab/build.py; never by hand
 _lab/bid-visuals/index.html
                         the home page's source, private since
                         14 December: Tailwind from its CDN, previewed
                         with python3 -m http.server from the repo root
-brand/index.html        brand portfolio. Same shape of file. Dark, with a
-                        paper close. Six folds locked to the viewport by
-                        scroll snap, three languages
+brand/index.html        brand identity: the work and the identity system
+                        offer, on the owner's draft since 14 December.
+                        One self-contained file, edited by hand. Dark,
+                        with a paper close. Seven folds, locked by scroll
+                        snap from 980px up; the new copy is English in
+                        all three languages for now
 brand/book-eli/index.html
                         a client's brand book, Eliria, noindex, nofollow,
                         linked from nowhere. Portuguese

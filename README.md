@@ -15,8 +15,9 @@ Three offers, in the order a client meets them, since 13 December:
 2. **The Document System**: Word and PowerPoint architecture, a diagram
    language and capability packs. It has no page of its own yet.
 3. **Identity System Above Market Standard**: the whole visual identity.
-   `/brand/` shows the work, and the €8,000 identity system on
-   `/bid-visuals/` is the nearest thing on sale.
+   `/brand/` shows the work and sells it, at €8,000 or CHF 7,325, with a
+   request for a written audit in 48 hours. `/bid-visuals/` still carries
+   it as the top rung of its ladder.
 
 The three lines that go with them (the principle, the positioning and the
 bridge) and which surface carries which are in the brand book's *Message*
@@ -29,7 +30,8 @@ three lines*.
 index.html              the home page: offer 01   → arvorealta.com
 bid-visuals/index.html  the document standards    → arvorealta.com/bid-visuals/
                         offer page and its ladder
-brand/index.html        brand portfolio           → arvorealta.com/brand/
+brand/index.html        brand identity: the work  → arvorealta.com/brand/
+                        and offer 03
 brand/book-arv/         the brand book            → arvorealta.com/brand/book-arv/
 video/index.html        video portfolio           → arvorealta.com/video/
 home/index.html         redirect to the root      → arvorealta.com/home

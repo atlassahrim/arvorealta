@@ -24,11 +24,31 @@
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 
 <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/ebgaramond-latin.woff2" crossorigin>
-<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/ebgaramond-italic-latin.woff2" crossorigin>
-<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/geist-latin.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/ebgaramond-italic-google-latin.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/montserrat-latin.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/geist-mono-latin.woff2" crossorigin>
-<link rel="stylesheet" href="/assets/fonts/ebgaramond.css">
-<link rel="stylesheet" href="/assets/fonts/geist.css">
+<style>
+@font-face{font-family:'EB Garamond';font-style:italic;font-weight:400;font-display:swap;src:url(/assets/fonts/ebgaramond-italic-google-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'EB Garamond';font-style:italic;font-weight:400;font-display:swap;src:url(/assets/fonts/ebgaramond-italic-google-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'EB Garamond';font-style:italic;font-weight:500;font-display:swap;src:url(/assets/fonts/ebgaramond-italic-google-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'EB Garamond';font-style:italic;font-weight:500;font-display:swap;src:url(/assets/fonts/ebgaramond-italic-google-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'EB Garamond';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/ebgaramond-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'EB Garamond';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/ebgaramond-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'EB Garamond';font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/ebgaramond-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'EB Garamond';font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/ebgaramond-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Geist Mono';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/geist-mono-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Geist Mono';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/geist-mono-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Geist Mono';font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/geist-mono-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Geist Mono';font-style:normal;font-weight:600;font-display:swap;src:url(/assets/fonts/geist-mono-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Geist Mono';font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/geist-mono-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Geist Mono';font-style:normal;font-weight:600;font-display:swap;src:url(/assets/fonts/geist-mono-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Montserrat';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/montserrat-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Montserrat';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/montserrat-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Montserrat';font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/montserrat-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Montserrat';font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/montserrat-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Montserrat';font-style:normal;font-weight:600;font-display:swap;src:url(/assets/fonts/montserrat-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Montserrat';font-style:normal;font-weight:600;font-display:swap;src:url(/assets/fonts/montserrat-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+</style>
 <link rel="preload" as="image" href="/assets/video/ground-water-2-720.jpg" fetchpriority="high">
 
 <style>
@@ -789,6 +809,401 @@ html.rv [data-rv].in{opacity:1;transform:none}
 @media (max-width:340px){
   .lp-opts{gap:6px;padding-block:0}
 }
+
+/* ══ THE OWNER'S DRAFT COPY, 14 December ═════════════════════════════════
+   Built in lab/brand/ on the owner's draft and promoted here the same
+   day. This block is everything the draft added to the page before it,
+   appended last so it wins at the same specificity. What it changes,
+   in the page's order:
+
+   THE LOCK HOLDS FROM 980PX UP. Below it the folds scroll freely. The
+   draft carries about twice the words of the page before it, and a
+   phone cannot show them one screen per fold without hiding some; a mandatory snap on a fold
+   taller than the screen traps the reader, so there is no snap there. */
+@media (max-width:979px){html{scroll-snap-type:none}}
+
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;
+  overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* an action that carries the draft's arrow does not carry the dot too */
+.act.arw::after{display:none}
+
+/* ── the hero: two hand-set lines, the field, the strip ────────────────
+   The headline's widest line fills the column from 761px up, as the home
+   page's does; on a phone it wraps, balanced. The strip sits on the
+   hero's floor, the field and its note under the standfirst. */
+.open{grid-template-rows:minmax(0,1fr) auto;align-content:stretch;
+  row-gap:clamp(18px,3vh,36px);padding-bottom:clamp(22px,4.5vh,48px)}
+.open .inner{align-self:center;max-width:min(100%,52rem);container-type:inline-size;
+  gap:clamp(14px,2.2vh,26px)}
+/* the headline is the page's own, three hand-set lines; on a short screen
+   it sizes by the height as well, so the field and the strip still fit */
+.open h1{font-size:min(var(--t-display),10.5svh)}
+.open .sub{max-width:48ch}
+.open .foot{margin-top:clamp(2px,1vh,12px)}
+.hq{display:flex;align-items:center;gap:6px;width:100%;max-width:36rem;
+  padding:5px 5px 5px 22px;border:1px solid rgba(239,236,231,.34);border-radius:999px;
+  background:rgba(7,13,11,.42);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  transition:border-color .3s var(--ease)}
+.hq:focus-within{border-color:rgba(239,236,231,.72)}
+.hq:has(input:focus-visible){outline:2px solid var(--bone);outline-offset:3px}
+/* 16px, or iOS zooms the page into the field */
+.hq input{flex:1 1 auto;min-width:0;width:0;border:0;background:none;color:var(--bone);
+  font:inherit;font-size:16px;padding:11px 0}
+.hq input::placeholder{color:rgba(239,236,231,.62)}
+.hq input:focus-visible{outline:none}
+.hq button{flex:none;white-space:nowrap;border-radius:999px;background:var(--bone);color:var(--ink);
+  padding:14px 20px;font-family:"Geist Mono",ui-monospace,monospace;font-size:10.5px;font-weight:600;
+  letter-spacing:.16em;text-transform:uppercase;transition:background-color .25s ease,transform .12s ease}
+.hq button:hover{background:#fff}
+.hq button:active{transform:scale(.975)}
+.micro{margin:0;font-family:"Geist Mono",ui-monospace,monospace;font-size:10px;font-weight:600;
+  letter-spacing:.18em;text-transform:uppercase;line-height:1.7;color:rgba(239,236,231,.68)}
+@media (max-width:600px){
+  .hq{flex-direction:column;align-items:stretch;gap:10px;padding:0;border:0;background:none;
+    -webkit-backdrop-filter:none;backdrop-filter:none}
+  .hq:has(input:focus-visible){outline:none}
+  .hq input{width:100%;padding:15px 20px;border:1px solid rgba(239,236,231,.34);border-radius:999px;
+    background:rgba(7,13,11,.42)}
+  .hq input:focus-visible{outline:2px solid var(--bone);outline-offset:3px}
+  .hq button{padding:16px 20px}
+}
+.tele{list-style:none;margin:0;padding:clamp(12px,2vh,20px) 0 0;display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--rule);width:100%}
+.tele li{display:grid;align-content:start;gap:2px;padding:0 clamp(14px,2.2vw,30px);
+  border-left:1px solid var(--rule)}
+.tele li:first-child{padding-left:0;border-left:0}
+.tele b{font-family:"Geist Mono",ui-monospace,monospace;font-size:11px;font-weight:600;
+  letter-spacing:.2em;text-transform:uppercase;color:var(--amber)}
+.tele span{font-size:14px;line-height:1.4;color:rgba(239,236,231,.9)}
+.tele i{font-family:"EB Garamond",Georgia,serif;font-size:15.5px;line-height:1.3;color:rgba(239,236,231,.7)}
+@media (max-width:760px){
+  .tele{grid-template-columns:1fr;gap:12px}
+  .tele li{grid-template-columns:5.6rem minmax(0,1fr);column-gap:12px;row-gap:0;padding:0;border:0}
+  .tele b{grid-row:span 2;padding-top:3px}
+}
+
+/* ── Architecture: four names, their pictures filling the media half ───
+   At the owner's word the pictures take the fold's whole media side, top
+   to bottom, where they took about a quarter of it: the lockup across the
+   top, the type roles and the proportion side by side, the printed card
+   across the foot at its own 16:9 so nothing in it is cropped. The media
+   side is the wider of the two. The four names carry no description and
+   no toggle mark. At rest every picture shows at full strength; a name
+   picked, hovered or focused lights its own picture and quietens the
+   rest, the way the award bar isolates a segment. */
+.duo-text h2 em,.galhead h2 em,.void h2 em,.inv-head h2 em,.sheet h2 em{font-style:italic}
+.spec{--spt:clamp(84px,11svh,130px);--spb:clamp(26px,5svh,90px)}
+.rules.lx li{display:block;padding:0;background:var(--ink-2);transition:background-color .3s var(--ease)}
+.rules.lx li.on{background:var(--ink-3)}
+.rules.lx button{display:grid;grid-template-columns:22px minmax(0,1fr);gap:14px;align-items:baseline;
+  width:100%;text-align:left;padding:clamp(11px,1.8vh,18px) clamp(14px,2vw,22px)}
+.rules.lx button:focus-visible{outline:2px solid var(--bone);outline-offset:-2px}
+.rules.lx b{color:var(--bone-faint);transition:color .3s var(--ease)}
+.rules.lx li.on b{color:var(--amber)}
+.rules.lx i{transition:opacity .3s var(--ease)}
+.rules.lx:has(li.on) li:not(.on) i{opacity:.55}
+.quad.lx{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(6px,.8vw,12px)}
+.quad.lx .q{aspect-ratio:auto;height:auto;min-height:0;cursor:pointer;
+  outline:1px solid transparent;outline-offset:3px;
+  transition:opacity .45s var(--ease),outline-color .45s var(--ease)}
+.quad.lx .q[data-q="0"],.quad.lx .q[data-q="3"]{grid-column:1/-1}
+.quad.lx .q[data-q="3"]{aspect-ratio:16/9}
+.quad.lx.iso .q{opacity:.3}
+.quad.lx.iso .q.on{opacity:1;outline-color:rgba(239,236,231,.45)}
+/* the lockup is placed in its own box rather than sized by a percentage
+   height, which an fr row would leave indefinite */
+.quad.lx .q.paper{padding:0}
+.quad.lx .q.paper img{position:absolute;inset:0;margin:auto;width:76%;height:58%;object-fit:contain}
+.quad.lx .q.type{container-type:inline-size;display:grid;align-content:center;gap:clamp(4px,.7vw,12px);
+  padding:clamp(14px,2.4vw,40px);background:var(--ink-3)}
+.q.type .ta{font-family:"EB Garamond",Georgia,serif;font-size:clamp(26px,15cqi,64px);line-height:1;
+  letter-spacing:-.02em}
+.q.type .tb{font-size:clamp(11px,5.4cqi,17px);line-height:1.4;color:var(--bone-dim)}
+.q.type .tc{font-family:"Geist Mono",ui-monospace,monospace;font-size:clamp(8.5px,3.6cqi,11px);font-weight:600;
+  letter-spacing:.2em;text-transform:uppercase;color:var(--amber)}
+@media (min-width:980px){
+  .spec{padding-block:var(--spt) var(--spb)}
+  .spec .duo-in{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(40px,5vw,96px)}
+  .spec .duo-text h2{max-width:none}
+  .quad.lx{height:calc(100svh - var(--spt) - var(--spb));
+    grid-template-rows:minmax(0,.62fr) minmax(0,1fr) auto}
+}
+@media (max-width:979px){
+  .quad.lx{gap:6px}
+  .quad.lx .q[data-q="0"]{aspect-ratio:3/1}
+  .quad.lx .q[data-q="1"],.quad.lx .q[data-q="2"]{aspect-ratio:1/1}
+}
+@media (max-width:420px){.q.type .tb{display:none}}
+
+/* ── The standard: three tiers on the dew, the pull line under them ──── */
+.void{gap:clamp(14px,2.6vh,32px);padding-block:clamp(84px,11vh,140px) clamp(28px,5vh,80px)}
+.void h2{max-width:17ch}
+.void .tiers{list-style:none;margin:clamp(2px,.8vh,10px) 0;padding:0;display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));width:min(100%,64rem);text-align:left;
+  border-radius:3px;overflow:hidden;background:rgba(7,13,11,.5);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.void .tiers li{display:grid;align-content:start;gap:8px;
+  padding:clamp(14px,2.2vh,24px) clamp(16px,1.8vw,26px);border-top:2px solid rgba(239,236,231,.2)}
+.void .tiers li+li{border-left:1px solid var(--rule)}
+.void .tiers li:nth-child(2){border-top-color:rgba(239,236,231,.48)}
+.void .tiers li.top{border-top-color:var(--amber)}
+.void .tiers b{font-family:"Geist Mono",ui-monospace,monospace;font-size:10.5px;font-weight:600;
+  letter-spacing:.2em;text-transform:uppercase;color:rgba(239,236,231,.74)}
+.void .tiers li.top b{color:var(--amber)}
+.void .tiers span{font-size:14.5px;line-height:1.55;color:rgba(239,236,231,.84)}
+.void .tiers li.top span{color:var(--bone)}
+.void p.pull{font-family:"EB Garamond",Georgia,serif;font-style:italic;font-size:var(--t-sub);
+  line-height:1.25;max-width:38ch;color:var(--bone)}
+@media (max-width:760px){
+  .void .tiers{grid-template-columns:1fr}
+  .void .tiers li+li{border-left:0}
+}
+
+/* ── Investment: one fee, the identity system, centred ────────────────
+   At the owner's word the only price on the page is the identity
+   system's, the ladder's own figure. The fold is centred, the figure the
+   largest object in it, and the card is the offer: what it is, its fee
+   and term, the currency, who it is for and the action on the left, what
+   it includes on the right. */
+.inv{background:var(--ink-2);min-height:100svh;display:grid;align-content:center;
+  padding:clamp(84px,11vh,130px) var(--pad) clamp(28px,5vh,64px);border-top:1px solid var(--rule)}
+.inv-in{width:100%;max-width:60rem;margin-inline:auto;display:grid;gap:clamp(22px,4vh,44px)}
+.inv-head{display:grid;justify-items:center;text-align:center;gap:clamp(10px,1.6vh,18px)}
+.inv-head .eyebrow{margin:0}
+.inv-head h2{margin:0;font-size:var(--t-head);line-height:1.04}
+.inv-head .say{margin:0;max-width:44ch;color:var(--bone-dim)}
+.cur{display:flex;gap:2px;justify-self:start}
+.cur button{font-family:"Geist Mono",ui-monospace,monospace;font-size:10px;font-weight:600;
+  letter-spacing:.16em;text-transform:uppercase;padding:9px 12px;border-radius:999px;min-height:24px;
+  opacity:.5;transition:opacity .3s var(--ease),background-color .3s var(--ease)}
+.cur button:hover{opacity:.85}
+.cur button[aria-pressed="true"]{opacity:1;background:color-mix(in srgb,currentColor 12%,transparent)}
+.track{display:grid;gap:clamp(20px,3vh,32px) clamp(28px,4vw,56px);
+  padding:clamp(20px,3.4vh,40px) clamp(20px,3vw,44px);border:1px solid rgba(239,236,231,.42);
+  border-radius:3px;background:var(--ink-3)}
+@media (min-width:860px){.track{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}}
+.tk-main{display:grid;justify-items:start;gap:clamp(8px,1.4vh,14px)}
+.track .tk{margin:0;font-family:"Geist Mono",ui-monospace,monospace;font-size:10.5px;font-weight:600;
+  letter-spacing:.2em;text-transform:uppercase;color:var(--amber)}
+.track h3{margin:0;font-family:"EB Garamond",Georgia,serif;font-weight:400;font-size:var(--t-sub);
+  line-height:1.1;letter-spacing:-.015em}
+.track .price{margin:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}
+.track .fig{font-family:"EB Garamond",Georgia,serif;font-size:var(--t-figure);line-height:1;
+  letter-spacing:-.02em;white-space:nowrap}
+.track .term{font-family:"Geist Mono",ui-monospace,monospace;font-size:10.5px;font-weight:600;
+  letter-spacing:.18em;text-transform:uppercase;color:var(--bone-dim)}
+.track .cur{margin-left:-12px}
+.track .credit{margin:0;max-width:40ch;font-size:13.5px;line-height:1.5;color:var(--bone);
+  padding-left:12px;border-left:1px solid var(--amber)}
+.track .best{margin:0;font-size:14.5px;line-height:1.5;color:var(--bone-dim)}
+.track .best b{font-family:"Geist Mono",ui-monospace,monospace;font-size:10px;font-weight:600;
+  letter-spacing:.2em;text-transform:uppercase;color:var(--bone);margin-right:6px}
+.track .act{margin-top:clamp(4px,1vh,10px)}
+.track .inc{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+.track .inc li{font-size:14.5px;line-height:1.45;padding:clamp(9px,1.5vh,14px) 0;
+  border-bottom:1px solid var(--rule);color:rgba(239,236,231,.86)}
+
+/* ── the gallery: the picture follows a swipe a little, then settles ─── */
+.shot{touch-action:pan-y}
+.shot .fr{transition:opacity .6s var(--ease),transform .45s var(--ease);-webkit-user-select:none;user-select:none}
+.shot.swiping .fr{cursor:grabbing}
+.shot img{-webkit-user-drag:none}
+
+/* ── a centred fold stays on the screen's centre line ─────────────────
+   At the owner's word: the page gave the rail its room on the right only,
+   which put the alignment test 43px left of the screen's centre at 1440.
+   A centred fold takes the rail's room on both sides instead, so it keeps
+   its centre and the rail fits around it, as on the home page. A
+   left-anchored fold keeps its left edge on the bar's mark and stops short
+   of the rail on the right, which moves nothing off a centre. The room is
+   the rail's widest row when current, plus its own offset from the edge,
+   so it no longer grows with the column's margin on a wide screen. */
+:root{--railroom:calc(max(18px,2vw) + 165px)}
+@media (min-width:980px){.align{padding-inline:var(--pad)}}
+@media (min-width:1101px){
+  .duo,.gal{padding-right:max(var(--pad),var(--railroom))}
+  .align,.void,.inv{padding-inline:max(var(--pad),var(--railroom))}
+}
+
+/* ── the close's headline is two lines now, so on a short screen the
+   headline and the signature size by the height as well as the width,
+   and the footer comes up. Measured over one screen at 1280 x 720 (1.14)
+   before this. */
+.close h2{max-width:20ch;font-size:min(var(--t-display),10.5svh)}
+.sig img{width:clamp(150px,min(27vw,32svh),400px)}
+.close footer{margin-top:clamp(22px,5vh,90px)}
+
+/* short desktops and tablets on their side, 780px tall and under: the
+   system's standfirst a step smaller and the close's gaps tighter, which
+   is what fits both at 1133 x 700 and 1280 x 720 */
+@media (min-width:980px) and (max-height:780px){
+  .spec .duo-text .say{font-size:15.5px;line-height:1.55}
+  .close .inner{gap:12px}
+  /* the hero's three-line headline, and the investment card's credit
+     line: measured 1.01 to 1.04 screens there before these */
+  .open{padding-top:clamp(84px,12.5svh,150px)}
+  .open .inner{gap:clamp(10px,1.6svh,26px)}
+  .open h1{font-size:min(var(--t-display),9.8svh)}
+  .track{padding-block:clamp(18px,2.8svh,40px)}
+  .track .inc li{padding-block:clamp(6px,1.1svh,14px)}
+  .inv-in{gap:clamp(14px,2.6svh,44px)}
+  /* the fixed term wraps under the fee in a card under about 360px
+     wide: 1.03 screens at 1133 x 700 before these */
+  .tk-main{gap:clamp(6px,1.1svh,14px)}
+  .track .credit,.track .best{line-height:1.42}
+  /* the 72px fee and the Montserrat lines: the offer's column takes the
+     wider share, so its sentences wrap less and the card fits */
+  .track{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr)}
+}
+
+/* ── the intake: the draft's track, its fields and its NDA line ──────── */
+.sheet{overflow-y:auto;gap:16px}
+.sheet .ttl{display:grid;gap:8px}
+#dlgBody{display:grid;gap:14px}
+.trk{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.trk label{position:relative;cursor:pointer}
+.trk input{position:absolute;inset:0;margin:0;opacity:0;cursor:pointer}
+.trk span{display:inline-flex;align-items:center;min-height:32px;padding:7px 12px;
+  border:1px solid var(--rule);border-radius:999px;font-family:"Geist Mono",ui-monospace,monospace;
+  font-size:9.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--bone-dim);
+  transition:background-color .25s ease,color .25s ease,border-color .25s ease}
+.trk label:hover span{border-color:rgba(239,236,231,.42);color:var(--bone)}
+.trk input:checked+span{background:var(--bone);color:var(--ink);border-color:var(--bone)}
+.trk input:focus-visible+span{outline:2px solid var(--bone);outline-offset:2px}
+.fld textarea{font:inherit;font-size:16px;color:var(--bone);background:rgba(239,236,231,.05);
+  border:1px solid var(--rule);border-radius:2px;padding:12px 13px;width:100%;min-height:76px;resize:vertical}
+.fld textarea:focus-visible{outline:2px solid var(--bone);outline-offset:2px;border-color:transparent}
+.fld input[aria-invalid="true"]{border-color:#E9A09A}
+.nda{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start;cursor:pointer;
+  font-size:13.5px;line-height:1.5;color:var(--bone-dim)}
+.nda input{width:16px;height:16px;margin:2px 0 0;accent-color:var(--amber)}
+
+/* ══ TYPE, ON THE HOME PAGE'S RULES ═══════════════════════════════════
+   At the owner's word, 14 December: this page's type follows the home
+   page's, value for value, read off the home page's own classes. Last in
+   the sheet, so it wins over every rule above it.
+   Three faces, each with one job: EB Garamond at 400 displays, with one
+   italic word to a headline; Montserrat reads; Geist Mono labels, at 400,
+   with 600 kept for the bar and the rail as on the home page. Two steps,
+   640px and 1024px, the home page's sm and lg.                          */
+:root{--bronze:#7A5530}
+body{font-family:Montserrat,system-ui,-apple-system,sans-serif;font-weight:400;
+  font-size:14px;line-height:1.625}
+@media (min-width:1024px){body{font-size:15px}}
+
+/* display: the hero 60px, set on its own lines; on a phone the widest
+   line fills the column, at most 3.5rem, as the home page's does */
+.open h1{font-size:min(3.5rem,calc((100vw - 2 * var(--gut)) / var(--h1k)));
+  line-height:1.08;letter-spacing:-.02em;--h1k:5.03}
+/* the widest line in ems, plus 7 per cent: Competence 4.70,
+   Kompetanse 4.62, jonka kaikki 4.37 */
+html:lang(nb) .open h1{--h1k:4.94}
+html:lang(fi) .open h1{--h1k:4.68}
+/* section headings 30 then 36, the close 30 then 48 */
+.duo .duo-text h2,.align .lp-head h2,.void h2,.gal .galhead h2,.inv .inv-head h2{
+  font-size:30px;line-height:1.12;letter-spacing:-.015em}
+.close h2{font-size:30px;line-height:1.12;letter-spacing:-.02em}
+/* titles 24 then 26; the dialog's and the viewer's stay 24 */
+.rules.lx i,.track h3,.void p.pull{font-family:"EB Garamond",Georgia,serif;font-weight:400;
+  font-style:normal;font-size:24px;line-height:1.15;letter-spacing:-.01em}
+.sheet h2,.view .vh h3{font-size:24px;line-height:1.15;letter-spacing:-.01em}
+/* the price 48 then 72, no tracking */
+.track .fig{font-weight:400;font-size:48px;line-height:1;letter-spacing:0}
+.q.type .ta{font-weight:400}
+@media (min-width:640px){
+  .open h1{font-size:60px;line-height:1}
+  .duo .duo-text h2,.align .lp-head h2,.void h2,.gal .galhead h2,.inv .inv-head h2{font-size:36px}
+  .close h2{font-size:48px;line-height:1}
+  .track .fig{font-size:72px}
+}
+@media (min-width:1024px){.rules.lx i,.track h3,.void p.pull{font-size:26px}}
+
+/* reading: the lede under a headline 14 then 16; body 14 then 15, the
+   body's own step; small 12 then 14; the finest 12 */
+.open .foot .sub,.duo .duo-text .say,.align .lp-head .lp-sub,.void p[data-t="dirSay"],
+.inv .inv-head .say,.close .say{font-size:14px;line-height:1.625}
+.void .tiers span,.track .inc li{font-size:inherit;line-height:1.625}
+.align .lp .note,.track .credit,.track .best,.sheet .intro,.sheet .err,.nda{font-size:12px;line-height:1.625}
+.tele i,.fld .hint,.sheet .alt{font-family:inherit;font-style:normal;font-size:12px;line-height:1.625}
+.q.type .tb{font-family:inherit;font-weight:400}
+@media (min-width:640px){
+  .open .foot .sub,.duo .duo-text .say,.align .lp-head .lp-sub,.void p[data-t="dirSay"],
+  .inv .inv-head .say,.close .say{font-size:16px}
+  .align .lp .note,.track .credit,.track .best,.sheet .intro,.sheet .err,.nda{font-size:14px}
+}
+
+/* labels: Geist Mono at 400, tracked capitals. The eyebrow is 11px at
+   .14em, numbered as the home page's are, in amber on a dark ground and
+   bronze on paper; amber is never text on paper. */
+.eyebrow,.lbl,.micro,.tele b,.tele span,.rules.lx b,.void .tiers b,.q.type .tc{
+  font-family:"Geist Mono",ui-monospace,monospace;font-size:11px;font-weight:400;
+  letter-spacing:.14em;text-transform:uppercase}
+.tele span{line-height:1.5}
+.q.type .tc{font-size:clamp(8.5px,3.6cqi,11px)}
+.duo-text .eyebrow,.galhead .eyebrow,.inv-head .eyebrow{color:var(--amber)}
+.align .eyebrow,.close .lbl,.close .eyebrow{color:var(--bronze)}
+/* Over a photograph a label takes bone, this site's rule for type on a
+   picture: amber measured 3.47:1 at its median under the hero's eyebrow
+   on a phone and 2.21 on the dew, against 6.66 and 5.41 in bone. */
+.open .lbl{color:rgba(239,236,231,.85)}
+.void .lbl{color:var(--bone)}
+.tele b{color:var(--bone)}
+.tele span{color:rgba(239,236,231,.72)}
+.micro{color:rgba(239,236,231,.75)}
+[data-n]::before{content:attr(data-n) " · "}
+.track .tk,.track .term{font-family:"Geist Mono",ui-monospace,monospace;font-size:11px;font-weight:400;
+  letter-spacing:.16em;color:var(--amber)}
+.track .best b,.fld label,.shotcap{font-size:10px;font-weight:400;letter-spacing:.12em}
+.shotcap b{font-weight:500}
+.op-act,.lp-opts .verdict p{letter-spacing:.12em}
+.cur button{font-size:11px;font-weight:400;letter-spacing:.1em}
+.cur button[aria-pressed="true"]{font-weight:500}
+.close footer{font-size:10px;font-weight:400;letter-spacing:.14em}
+.close footer a[href^="mailto:"]{font-size:11px;letter-spacing:0;text-transform:none}
+
+/* actions: Montserrat at 500 in sentence case, .025em, 12 then 14; the
+   hero's pill 14 then 12, and the dialog's send 12 at 600, as on the
+   home page. The bar's action stays mono, as it is there. */
+section .act,.hq button{font-family:Montserrat,system-ui,-apple-system,sans-serif;font-weight:500;
+  font-size:12px;letter-spacing:.025em;text-transform:none}
+.hq button{font-size:14px}
+.sheet .act{font-family:Montserrat,system-ui,-apple-system,sans-serif;font-weight:600;
+  font-size:12px;letter-spacing:.025em;text-transform:none}
+.trk span{font-family:inherit;font-size:12px;font-weight:400;letter-spacing:0;text-transform:none}
+.trk input:checked+span{font-weight:500}
+@media (min-width:640px){
+  section .act{font-size:14px}
+  .hq button{font-size:12px}
+  .trk span{font-size:13px}
+}
+
+/* ══ THE HERO, CENTRED ═════════════════════════════════════════════════
+   At the owner's word, 14 December: every object in the hero sits on the
+   screen's centre line, the eyebrow, the three hand-set lines, the
+   standfirst, the field, its note and the strip of three. /brand/ held
+   its hero to the left half, so the type never meets the brightest part
+   of the frame; centred, it was measured over the water instead, and the
+   figures are in CLAUDE.md. Like the other centred folds, it takes the
+   rail's room on both sides from 1101px up, so its centre is the screen's
+   and the rail fits around it. The inner box states its width, because a
+   centred grid item shrinks to its content.
+   The strip carries no reveal. It sits on the hero's floor, under the
+   sweep's gate on a tall screen, so it waited for the four-second
+   deadline at 1440 x 900 and 1920 x 1080: the gate trap in CLAUDE.md. */
+.open .inner{justify-self:center;width:min(100%,52rem);justify-items:center;text-align:center}
+.open h1,.open .sub{margin-inline:auto}
+.open .foot{justify-content:center}
+/* the note breaks only after one of its dots, never inside an item */
+.micro{text-wrap:balance}
+.tele li,.tele li:first-child{justify-items:center;text-align:center;padding-inline:clamp(14px,2.2vw,30px)}
+@media (min-width:1101px){.open{padding-inline:max(var(--pad),var(--railroom))}}
+/* on a phone the figure and its label share a line and the note sits
+   under them, so each item keeps the two rows it had */
+@media (max-width:760px){
+  .tele li,.tele li:first-child{grid-template-columns:auto auto;justify-content:center;column-gap:10px;padding-inline:0}
+  .tele b{grid-row:auto;padding-top:0}
+  .tele i{grid-column:1/-1}
+}
 </style>
 </head>
 <body>
@@ -855,15 +1270,16 @@ html.rv [data-rv].in{opacity:1;transform:none}
 <header class="bar">
   <a class="wm" href="#open"><img src="/assets/img/arvo-mark-1-132.webp" alt="" width="132" height="49"><span>Arvorealta</span></a>
   <div class="langs" id="langs" role="group" aria-label="Language"></div>
-  <button type="button" class="act" data-cta data-t="cta">Start a project</button>
+  <button type="button" class="act" data-cta data-track="identity" data-t="cta">Request brand audit</button>
 </header>
 
 <nav class="rail" aria-label="Sections">
   <a href="#open" data-rail><span data-t="r0">Open</span><i></i></a>
   <a href="#alignment" data-rail><span data-t="r1">Alignment</span><i></i></a>
-  <a href="#system" data-rail><span data-t="r3">System</span><i></i></a>
-  <a href="#direction" data-rail><span data-t="r2">Result</span><i></i></a>
-  <a href="#marks" data-rail><span data-t="r4">Record</span><i></i></a>
+  <a href="#system" data-rail><span data-t="r3">Architecture</span><i></i></a>
+  <a href="#direction" data-rail><span data-t="r2">Standard</span><i></i></a>
+  <a href="#marks" data-rail><span data-t="r4">Work</span><i></i></a>
+  <a href="#investment" data-rail><span data-t="r7">Investment</span><i></i></a>
   <a href="#start" data-rail><span data-t="r5">Start</span><i></i></a>
 </nav>
 
@@ -876,12 +1292,23 @@ html.rv [data-rv].in{opacity:1;transform:none}
     </video>
   </div>
   <div class="inner">
-    <p class="lbl" data-t="kicker">Brand identity</p>
+    <p class="lbl" data-t="kicker" data-n="01">Brand identity systems</p>
     <h1 class="disp"><span data-t="h1a">Competence<br>everyone<br>can <em>see</em>.</span></h1>
     <div class="foot">
-      <p class="sub" data-t="sub">A hallmark told a buyer the metal was good before anyone tested it. A well-drawn mark does the same. It shows people a company knows what it is doing before they have read a word.</p>
+      <p class="sub" data-t="sub">Beauty is never decoration. It is what appears when excellence is given disciplined form. We build identity systems above your market&rsquo;s visual standard, closing the gap between your actual calibre and first-impression trust.</p>
     </div>
+    <form class="hq" id="hq" novalidate>
+      <label class="sr-only" for="hqIn" data-t="hqL">Work email or company URL</label>
+      <input id="hqIn" name="q" type="text" autocomplete="email" inputmode="email" data-tp="hqL" placeholder="Work email or company URL">
+      <button type="submit" data-t="hqB">Request a 48h Visual Audit &rarr;</button>
+    </form>
+    <p class="micro" data-t="micro">Written&nbsp;diagnostic&nbsp;in&nbsp;48&nbsp;hours&nbsp;&middot; No&nbsp;pitch&nbsp;deck&nbsp;&middot; NDA-ready</p>
   </div>
+  <ul class="tele">
+    <li><b data-t="t1f">15+ years</b><span data-t="t1l">Identity systems</span><i data-t="t1n">Check portfolio below</i></li>
+    <li><b data-t="t2f">4 wks</b><span data-t="t2l">Concept to live toolkit</span><i data-t="t2n">Actionable files, not shelf manuals</i></li>
+    <li><b data-t="t3f">100%</b><span data-t="t3l">Native Office &amp; web ready</span><i data-t="t3n">Your team owns every source file</i></li>
+  </ul>
 </section>
 
 <!-- ACT II ─ ALIGNMENT ───────────────────────────────────────────────── -->
@@ -895,7 +1322,7 @@ html.rv [data-rv].in{opacity:1;transform:none}
   <div class="lp">
     <header class="lp-head" data-rv>
       <div>
-        <p class="eyebrow" data-t="e2">Alignment</p>
+        <p class="eyebrow" data-t="e2" data-n="02">Alignment</p>
         <h2 class="disp" id="alignQ" data-t="h2a">Can you see the difference?</h2>
         <p class="lp-sub" data-t="aAsk">Select the best one below.</p>
       </div>
@@ -927,40 +1354,40 @@ html.rv [data-rv].in{opacity:1;transform:none}
   </div>
 </section>
 
-<section class="spec duo flip" id="system" aria-label="The system">
+<section class="spec duo flip" id="system" aria-label="Architecture" data-ta="e4">
   <div class="duo-in">
     <div class="duo-text">
-      <p class="eyebrow" data-rv data-t="e4">The system</p>
-      <h2 class="disp" data-rv data-t="h4a">Tools are the easy part.</h2>
-      <p class="say" data-rv data-t="sysSay">Matching your look to your competence takes consistency, and consistency is built on direction people can follow. We keep it actionable by keeping it simple: clean vectors, not 30-page rulebooks.</p>
-      <ol class="rules" data-rv>
-        <li><b>01</b><span><i data-t="p1t">The vector</i></span></li>
-        <li><b>02</b><span><i data-t="p2t">Ten, twenty, seventy</i></span></li>
-        <li><b>03</b><span><i data-t="p3t">One typeface</i></span></li>
-        <li><b>04</b><span><i data-t="p4t">The culture stack</i></span></li>
+      <p class="eyebrow" data-rv data-t="e4" data-n="03">Architecture</p>
+      <h2 class="disp" data-rv data-t="h4a">A system your team can <em>actually</em> run.</h2>
+      <p class="say" data-rv data-t="sysSay">Most brand guidelines die in a PDF folder because they ignore how serious companies operate. We engineer four disciplined layers that hold their authority from a boardroom cover to a technical submission.</p>
+      <ol class="rules lx" id="layers" data-rv>
+        <li data-q="0"><button type="button" aria-pressed="false" aria-controls="cells"><b>A</b><i data-t="p1t">Mark &amp; proportion grid</i></button></li>
+        <li data-q="1"><button type="button" aria-pressed="false" aria-controls="cells"><b>B</b><i data-t="p2t">Typographic hierarchy</i></button></li>
+        <li data-q="2"><button type="button" aria-pressed="false" aria-controls="cells"><b>C</b><i data-t="p3t">Controlled colour ratio</i></button></li>
+        <li data-q="3"><button type="button" aria-pressed="false" aria-controls="cells"><b>D</b><i data-t="p4t">Document &amp; digital kit</i></button></li>
       </ol>
     </div>
     <div class="duo-media">
-      <!-- four cells, one per rule, so the grid is the specification and
-           not decoration: the vector, the proportion drawn at 10/20/70,
-           and the mark carried on two of its three grounds -->
-      <div class="quad" data-rv>
-        <figure class="q paper">
+      <!-- four cells, one per layer, in the layers' order, filling the
+           fold's media half: the lockup across the top, the three type
+           roles and the proportion at ten, twenty, seventy side by side,
+           and the mark carried onto a printed card across the foot. -->
+      <div class="quad lx" id="cells" data-rv>
+        <figure class="q paper" data-q="0">
           <img src="/assets/img/turva-new-3-1400.webp" width="1400" height="250" loading="lazy"
-               sizes="(min-width:980px) 22vw, 43vw"
+               sizes="(min-width:980px) 34vw, 86vw"
                srcset="/assets/img/turva-new-3-700.webp 700w, /assets/img/turva-new-3-1400.webp 1400w"
                alt="The Turvatikas lockup on its own stock">
         </figure>
-        <figure class="q band" aria-label="Ten, twenty, seventy">
+        <figure class="q type" data-q="1" aria-hidden="true">
+          <span class="ta">Headline</span><span class="tb">Reading text, set for long passages.</span><span class="tc">Label &middot; 01</span>
+        </figure>
+        <figure class="q band" data-q="2" aria-label="Ten, twenty, seventy">
           <span class="s1"></span><span class="s2"></span><span class="s3"></span>
         </figure>
-        <figure class="q">
-          <img src="/assets/land/turvatikas-w-1-1400.webp" width="1400" height="788" loading="lazy"
-               sizes="(min-width:980px) 22vw, 43vw" alt="The Turvatikas mark over deep water">
-        </figure>
-        <figure class="q">
+        <figure class="q" data-q="3">
           <img src="/assets/land/turvatikas-p-1-1400.webp" width="1400" height="788" loading="lazy"
-               sizes="(min-width:980px) 22vw, 43vw" alt="The Turvatikas card on bare paper">
+               sizes="(min-width:980px) 40vw, 86vw" alt="The Turvatikas card on bare paper">
         </figure>
       </div>
     </div>
@@ -968,16 +1395,22 @@ html.rv [data-rv].in{opacity:1;transform:none}
 </section>
 
 <!-- ACT III ─ DIRECTION, the page's one void ─────────────────────────── -->
-<section class="void" id="direction" aria-label="The result">
+<section class="void" id="direction" aria-label="The standard" data-ta="e3">
   <div class="bed" aria-hidden="true">
     <img src="/assets/video/ground-dew-1-720.jpg" alt="" width="1280" height="720" loading="lazy">
     <video id="dirv" muted playsinline loop preload="none" poster="/assets/video/ground-dew-1-720.jpg">
       <source src="/assets/video/ground-dew-1-720.mp4" type="video/mp4">
     </video>
   </div>
-  <p class="lbl" data-rv data-t="e3">The result</p>
-  <h2 class="disp" data-rv data-t="h3a">Something to stand behind.</h2>
-  <p data-rv data-t="dirSay">A kamon, the Japanese family crest, told everyone which house you belonged to. A company&rsquo;s mark does that for its people. Staff who are proud of it wear it, hand out the card and defend the standard.</p>
+  <p class="lbl" data-rv data-t="e3" data-n="04">The standard</p>
+  <h2 class="disp" data-rv data-t="h3a">Above the ceiling of your <em>sector</em>.</h2>
+  <p data-rv data-t="dirSay">In technical, industrial, and advisory markets, competitors default to stock templates and safe clich&eacute;s. Raising your visual discipline changes who takes your call, and how quickly trust forms.</p>
+  <ol class="tiers" data-rv>
+    <li><b data-t="t1t">Market baseline</b><span data-t="t1b">Crowded templates, inconsistent decks, and improvised documents. Buyers assume average delivery before reading line one.</span></li>
+    <li><b data-t="t2t">Category competitive</b><span data-t="t2b">Styled agency branding built for ads that breaks the moment internal teams open Word or PowerPoint under a deadline.</span></li>
+    <li class="top"><b data-t="t3t">Arvorealta standard</b><span data-t="t3b">Quiet, architectural order across identity and working documents. Partners and buyers recognise your calibre before the first meeting.</span></li>
+  </ol>
+  <p class="pull" data-rv data-t="pull">When the standard is exact, careless work next to it shows immediately. The system raises the bar internally before it ever reaches a client.</p>
 </section>
 
 <!-- ACT IV ─ THE SYSTEM. four rules, four shapes, never four cards ───── -->
@@ -987,8 +1420,8 @@ html.rv [data-rv].in{opacity:1;transform:none}
 <section class="work" id="marks">
   <div class="gal">
     <div class="galhead">
-      <p class="eyebrow" data-rv data-t="e5">The record</p>
-      <h2 class="disp" data-rv data-t="more">Each one of a kind.</h2>
+      <p class="eyebrow" data-rv data-t="e5" data-n="05">Selected work</p>
+      <h2 class="disp" data-rv data-t="more">Built for companies that <em>deliver</em>.</h2>
     </div>
     <div class="shot" id="cloud"></div>
     <div class="galfoot">
@@ -1003,6 +1436,38 @@ html.rv [data-rv].in{opacity:1;transform:none}
       </p>
       <div class="thumbs" id="namerail" role="group" aria-label="All marks"></div>
     </div>
+  </div>
+</section>
+
+<!-- INVESTMENT. one fee: the identity system, centred ──────────────── -->
+<section class="inv" id="investment" aria-labelledby="invH">
+  <div class="inv-in">
+    <header class="inv-head" data-rv>
+      <p class="eyebrow" data-t="e7" data-n="06">Investment</p>
+      <h2 class="disp" id="invH" data-t="invH">Clear scope. Fixed <em>fee</em>.</h2>
+      <p class="say" data-t="invSay">The complete identity system, at one fixed fee agreed before the work starts.</p>
+    </header>
+    <article class="track lead" data-rv>
+      <div class="tk-main">
+        <p class="tk" data-t="k2">Core commission</p>
+        <h3 data-t="k2n">Full Identity System</h3>
+        <p class="price"><span class="fig" data-eur="&euro;8,000" data-chf="CHF&nbsp;7,325">&euro;8,000</span><span class="term" data-t="k2term">4 weeks &middot; fixed deadline</span></p>
+        <div class="cur" id="cur" role="group" aria-label="Currency" data-ta="invCur">
+          <button type="button" data-cur="eur" aria-pressed="true">EUR (&euro;)</button>
+          <button type="button" data-cur="chf" aria-pressed="false">CHF</button>
+        </div>
+        <p class="credit" data-t="k2cr">Fees already paid for a diagram pack or a document standard are credited in full. Credits never expire.</p>
+        <p class="best"><b data-t="bestL">Best for</b> <span data-t="k2best">Established companies ready to bring how they are seen in line with the calibre of their work.</span></p>
+        <button type="button" class="act arw" data-cta data-track="identity" data-t="k2cta">Request a 48h Visual Audit &rarr;</button>
+      </div>
+      <ul class="inc">
+        <li data-t="k2i1">Primary mark, construction grid &amp; usage proportions</li>
+        <li data-t="k2i2">Fixed colour ratio &amp; open-licensed typographic architecture</li>
+        <li data-t="k2i3">Interactive web brand book + downloadable specification kit</li>
+        <li data-t="k2i4">Locked Word, PowerPoint &amp; capability document templates</li>
+        <li data-t="k2i5">Complete intellectual property transfer &amp; master source files</li>
+      </ul>
+    </article>
   </div>
 </section>
 
@@ -1021,10 +1486,10 @@ html.rv [data-rv].in{opacity:1;transform:none}
            srcset="/assets/img/arvo-mark-1-600.webp 600w, /assets/img/arvo-mark-1-1200.webp 1200w"
            alt="The Arvorealta mark">
     </div>
-    <p class="lbl" data-rv data-t="e6">Where to start</p>
-    <h2 class="disp" data-rv data-t="closeH">Raise the standard.</h2>
-    <p class="say" data-rv data-t="closeB">When the mark is exact, sloppy work next to it shows. The mark raises the standard quietly, for everyone.</p>
-    <button type="button" class="act" data-rv data-cta data-t="cta">Start a project</button>
+    <p class="lbl" data-rv data-t="e6" data-n="07">Start with evidence</p>
+    <h2 class="disp" data-rv data-t="closeH">See the gap before you <em>commit</em>.</h2>
+    <p class="say" data-rv data-t="closeB">Send us your website and one recent client document. Within 48 hours we return a concise, confidential visual audit showing exactly where perception lags behind your standard.</p>
+    <button type="button" class="act arw" data-rv data-cta data-track="identity" data-t="cta2">Request Your 48h Visual Audit &rarr;</button>
     <!-- The two links are to the OTHER pages of the site, not to this
          page's own sections: the offer page at `/` carries the same pair in the
          same place, pointing here and at the video page, so the three read
@@ -1039,26 +1504,42 @@ html.rv [data-rv].in{opacity:1;transform:none}
   </div>
 </section>
 <dialog id="dlg" aria-labelledby="dlgT">
-  <form method="dialog" class="sheet" id="sheet">
+  <form method="dialog" class="sheet" id="sheet" novalidate>
     <div class="top">
-      <h2 id="dlgT" data-t="fT">Start a project</h2>
+      <div class="ttl">
+        <p class="eyebrow" data-t="fE">Confidential diagnostic &middot; 48h</p>
+        <h2 id="dlgT" data-t="fT">Request a visual <em>audit</em>.</h2>
+      </div>
       <button type="button" class="x" id="dlgX" aria-label="Close">&#10005;</button>
     </div>
     <div id="dlgBody">
-      <p class="intro" data-t="fI">Two lines is enough. I read these myself and answer the same day.</p>
-      <div class="fld" style="margin-top:16px">
-        <label for="fem" data-t="fEm">Email</label>
-        <input type="email" id="fem" name="email" autocomplete="email" inputmode="email" required>
+      <fieldset class="trk">
+        <legend class="sr-only" data-t="fTrk">Track</legend>
+        <label><input type="radio" name="track" value="identity" checked><span data-t="fT1">Full Identity System</span></label>
+        <label><input type="radio" name="track" value="document"><span data-t="fT2">Document System</span></label>
+        <label><input type="radio" name="track" value="test"><span data-t="fT3">24h Free Diagram Test</span></label>
+      </fieldset>
+      <div class="fld">
+        <label for="fnm" data-t="fNm">Your name</label>
+        <input type="text" id="fnm" name="name" autocomplete="name">
       </div>
-      <div class="fld" style="margin-top:14px">
-        <label for="fph" data-t="fPh">Phone</label>
-        <input type="tel" id="fph" name="phone" autocomplete="tel" inputmode="tel">
-        <span class="hint" data-t="fPhH">Optional. Only if you would rather talk than write.</span>
+      <div class="fld">
+        <label for="fem" data-t="fEm">Work email</label>
+        <input type="email" id="fem" name="email" autocomplete="email" inputmode="email" required aria-describedby="dlgErr">
       </div>
+      <div class="fld">
+        <label for="furl" data-t="fUrl">Company website URL</label>
+        <input type="text" id="furl" name="url" autocomplete="url" inputmode="url">
+      </div>
+      <div class="fld">
+        <label for="fgap" data-t="fGap">What gap are you trying to close? (Optional)</label>
+        <textarea id="fgap" name="gap" rows="3"></textarea>
+      </div>
+      <label class="nda"><input type="checkbox" id="fnda" name="nda"><span data-t="fNda">Send a mutual NDA before we share internal documents</span></label>
       <p class="err" id="dlgErr" role="alert" hidden></p>
     </div>
     <div class="row" id="dlgActs">
-      <button type="button" class="act" id="dlgSend" data-t="fS">Send it</button>
+      <button type="button" class="act arw" id="dlgSend" data-t="fS">Submit Audit Request &rarr;</button>
       <button type="button" class="act" id="dlgCancel" data-t="fC">Close</button>
     </div>
     <p class="alt" id="dlgAlt"></p>
@@ -1210,7 +1691,7 @@ if (dirv && !reduce) {
   io.observe($("#direction"));
 } else if (dirv) dirv.remove();
 
-/* lab: the same paper loop under the alignment fold */
+/* the same paper loop under the alignment fold */
 const alignv = $("#alignv");
 if (alignv && !reduce) {
   const io = new IntersectionObserver(es => {
@@ -1519,6 +2000,190 @@ const LANG = {
   }
 };
 const LCODES = ["en","nb","fi"];
+/* ══ THE OWNER'S DRAFT COPY, 14 December ════════════════════════════════
+   In English in all three languages until the owner has settled the
+   English: translating once, after that, is cheaper than translating
+   twice. The alignment fold and the footer keep their three languages.
+   Edited from the draft only where this site's rules ask: no dashes,
+   British spelling, and nothing that could not be shown to be true. */
+const LAB = {
+  cta:"Request brand audit",
+  r0:"Open", r1:"Alignment", r3:"Architecture", r2:"Standard", r4:"Work", r7:"Investment", r5:"Start",
+  kicker:"Brand identity systems",
+  sub:"Beauty is never decoration. It is what appears when excellence is given disciplined form. We build identity systems above your market’s visual standard, closing the gap between your actual calibre and first-impression trust.",
+  hqL:"Work email or company URL",
+  hqB:"Request a 48h Visual Audit &rarr;",
+  micro:"Written&nbsp;diagnostic&nbsp;in&nbsp;48&nbsp;hours&nbsp;&middot; No&nbsp;pitch&nbsp;deck&nbsp;&middot; NDA-ready",
+  t1f:"15+ years", t1l:"Identity systems", t1n:"Check portfolio below",
+  t2f:"4 wks", t2l:"Concept to live toolkit", t2n:"Actionable files, not shelf manuals",
+  t3f:"100%", t3l:"Native Office &amp; web ready", t3n:"Your team owns every source file",
+  e4:"Architecture",
+  h4a:"A system your team can <em>actually</em> run.",
+  sysSay:"Most brand guidelines die in a PDF folder because they ignore how serious companies operate. We engineer four disciplined layers that hold their authority from a boardroom cover to a technical submission.",
+  p1t:"Mark &amp; proportion grid",
+  p2t:"Typographic hierarchy",
+  p3t:"Controlled colour ratio",
+  p4t:"Document &amp; digital kit",
+  e3:"The standard",
+  h3a:"Above the ceiling of your <em>sector</em>.",
+  dirSay:"In technical, industrial, and advisory markets, competitors default to stock templates and safe clichés. Raising your visual discipline changes who takes your call, and how quickly trust forms.",
+  t1t:"Market baseline",
+  t1b:"Crowded templates, inconsistent decks, and improvised documents. Buyers assume average delivery before reading line one.",
+  t2t:"Category competitive",
+  t2b:"Styled agency branding built for ads that breaks the moment internal teams open Word or PowerPoint under a deadline.",
+  t3t:"Arvorealta standard",
+  t3b:"Quiet, architectural order across identity and working documents. Partners and buyers recognise your calibre before the first meeting.",
+  pull:"When the standard is exact, careless work next to it shows immediately. The system raises the bar internally before it ever reaches a client.",
+  e5:"Selected work",
+  more:"Built for companies that <em>deliver</em>.",
+  e7:"Investment",
+  invH:"Clear scope. Fixed <em>fee</em>.",
+  invSay:"The complete identity system, at one fixed fee agreed before the work starts.",
+  invCur:"Currency",
+  bestL:"Best for",
+  k2cr:"Fees already paid for a diagram pack or a document standard are credited in full. Credits never expire.",
+  k2:"Core commission", k2n:"Full Identity System", k2term:"4 weeks &middot; fixed deadline",
+  k2best:"Established companies ready to bring how they are seen in line with the calibre of their work.",
+  k2i1:"Primary mark, construction grid &amp; usage proportions",
+  k2i2:"Fixed colour ratio &amp; open-licensed typographic architecture",
+  k2i3:"Interactive web brand book + downloadable specification kit",
+  k2i4:"Locked Word, PowerPoint &amp; capability document templates",
+  k2i5:"Complete intellectual property transfer &amp; master source files",
+  k2cta:"Request a 48h Visual Audit &rarr;",
+  e6:"Start with evidence",
+  closeH:"See the gap before you <em>commit</em>.",
+  closeB:"Send us your website and one recent client document. Within 48 hours we return a concise, confidential visual audit showing exactly where perception lags behind your standard.",
+  cta2:"Request Your 48h Visual Audit &rarr;",
+  fE:"Confidential diagnostic &middot; 48h",
+  fT:"Request a visual <em>audit</em>.",
+  fTrk:"Track", fT1:"Full Identity System", fT2:"Document System", fT3:"24h Free Diagram Test",
+  fNm:"Your name", fEm:"Work email", fUrl:"Company website URL",
+  fGap:"What gap are you trying to close? (Optional)",
+  fNda:"Send a mutual NDA before we share internal documents",
+  fS:"Submit Audit Request &rarr;", fSending:"Sending", fC:"Close",
+  fErrEm:"That email address does not look right.",
+  fErrSend:"That did not send. The address below always works.",
+  fDry:"Nothing was sent. The address below always works.",
+  fDoneT:"Logged · Response within 48 hours",
+  fDoneB:"Your request is in. We will review your current footprint and reply directly by email, with no automated follow-ups.",
+  fAlt:"Or write directly to",
+  fMailS:"A visual audit",
+  fMailB:"Hello Atlas,\n\nI would like a visual audit. Our website is:\n\n\nThe gap we are trying to close:\n\n\nThank you."
+};
+for (const c of LCODES) Object.assign(LANG[c], LAB);
+
+/* the four layers: at rest every picture shows at full strength. A name
+   picked, or hovered where there is a pointer, or focused from the
+   keyboard, lights its own picture and quietens the other three; picking
+   it again lets them all back. A click on a picture picks its layer too. */
+(() => {
+  const list = document.getElementById("layers"), cells = document.getElementById("cells");
+  if (!list || !cells) return;
+  const items = [...list.children];
+  const fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
+  let pick = null, hot = null;
+  const show = () => {
+    const q = hot != null ? hot : pick;
+    cells.classList.toggle("iso", q != null);
+    for (const li of items) {
+      li.classList.toggle("on", li.dataset.q === q);
+      li.querySelector("button").setAttribute("aria-pressed", li.dataset.q === pick ? "true" : "false");
+    }
+    for (const c of cells.children) c.classList.toggle("on", c.dataset.q === q);
+  };
+  const toggle = q => { pick = pick === q ? null : q; show(); };
+  list.addEventListener("click", e => { const b = e.target.closest("button"); if (b) toggle(b.parentElement.dataset.q); });
+  cells.addEventListener("click", e => { const c = e.target.closest("[data-q]"); if (c) toggle(c.dataset.q); });
+  if (fine) for (const li of items) {
+    li.addEventListener("pointerenter", () => { hot = li.dataset.q; show(); });
+    li.addEventListener("pointerleave", () => { hot = null; show(); });
+  }
+  list.addEventListener("focusin", e => {
+    const li = e.target.closest("li");
+    if (li && e.target.matches(":focus-visible")) { hot = li.dataset.q; show(); }
+  });
+  list.addEventListener("focusout", () => { if (!list.matches(":hover")) { hot = null; show(); } });
+})();
+
+/* the currency: each figure is stated in the markup, never converted here */
+(() => {
+  const box = document.getElementById("cur");
+  if (!box) return;
+  box.addEventListener("click", e => {
+    const b = e.target.closest("button[data-cur]");
+    if (!b) return;
+    for (const x of box.children) x.setAttribute("aria-pressed", x === b ? "true" : "false");
+    for (const f of document.querySelectorAll(".track .fig")) f.textContent = f.dataset[b.dataset.cur];
+  });
+})();
+
+/* the gallery: swipe the picture to change it, as well as the row of
+   thumbnails under it. A touch or a pen swipes, a mouse drags, a
+   trackpad's sideways stroke counts once per stroke, and the arrow keys
+   work while the picture has focus. It wraps at both ends. A swipe never
+   opens the viewer; a tap on the picture still does. The viewer takes the
+   trackpad's stroke too; it already took a touch swipe. */
+(() => {
+  const stage = document.getElementById("cloud");
+  if (!stage || !CELLS.length) return;
+  const n = CELLS.length;
+  const step = d => {
+    const at0 = CELLS.findIndex(c => c.i === litK);
+    const c = CELLS[(at0 + d + n) % n];
+    const had = stage.contains(document.activeElement);
+    lit(c.i);
+    const f = cloudCells.find(el => +el.dataset.k === c.i);
+    if (had && f) f.focus({ preventScroll:true });
+  };
+  let x0 = null, y0 = 0, pid = null, moved = false, swiped = false, fr = null;
+  const settle = () => { if (fr) { fr.style.transition = ""; fr.style.transform = ""; } stage.classList.remove("swiping"); };
+  stage.addEventListener("pointerdown", e => {
+    if (e.button !== 0) return;
+    x0 = e.clientX; y0 = e.clientY; pid = e.pointerId; moved = false; swiped = false;
+    fr = stage.querySelector(".fr.lit");
+  });
+  stage.addEventListener("pointermove", e => {
+    if (x0 === null || e.pointerId !== pid) return;
+    const dx = e.clientX - x0, dy = e.clientY - y0;
+    if (!moved && Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy)) {
+      moved = true; stage.classList.add("swiping");
+      try { stage.setPointerCapture(pid); } catch (err) {}
+    }
+    if (moved && fr && !reduce) { fr.style.transition = "none"; fr.style.transform = "translateX(" + (dx * .25).toFixed(1) + "px)"; }
+  });
+  stage.addEventListener("pointerup", e => {
+    if (x0 === null || e.pointerId !== pid) return;
+    const dx = e.clientX - x0, dy = e.clientY - y0; x0 = null;
+    settle();
+    if (moved) { swiped = true; if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.2) step(dx < 0 ? 1 : -1); }
+  });
+  stage.addEventListener("pointercancel", () => { x0 = null; settle(); });
+  stage.addEventListener("click", e => { if (swiped) { swiped = false; e.stopPropagation(); e.preventDefault(); } }, true);
+  stage.addEventListener("dragstart", e => e.preventDefault());
+  stage.addEventListener("keydown", e => {
+    if (e.key === "ArrowRight") { e.preventDefault(); step(1); }
+    else if (e.key === "ArrowLeft") { e.preventDefault(); step(-1); }
+  });
+  /* one step per sideways stroke: a trackpad keeps sending events through
+     its momentum, so the stroke is spent until the events pause */
+  const stroke = go => {
+    let acc = 0, last = 0, spent = false;
+    return e => {
+      if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+      e.preventDefault();
+      const t = performance.now();
+      if (t - last > 220) { acc = 0; spent = false; }
+      last = t;
+      if (spent) return;
+      acc += e.deltaX;
+      if (Math.abs(acc) > 50) { spent = true; go(acc > 0 ? 1 : -1); }
+    };
+  };
+  stage.addEventListener("wheel", stroke(step), { passive:false });
+  const vw = document.getElementById("view");
+  if (vw) vw.addEventListener("wheel", stroke(d => show(at + d)), { passive:false });
+})();
+
 const langBox = $("#langs");
 
 let curLang = "en";
@@ -1534,6 +2199,10 @@ function setLang(code, remember){
   for (const el of document.querySelectorAll("[data-ta]")) {
     const v = t[el.dataset.ta];
     if (v != null) el.setAttribute("aria-label", v);
+  }
+  for (const el of document.querySelectorAll("[data-tp]")) {
+    const v = t[el.dataset.tp];
+    if (v != null) el.setAttribute("placeholder", v);
   }
   /* the prewritten mail is the path that always works, and it is filled in
      the reader's own language. encodeURIComponent, not escape: the body
@@ -1845,8 +2514,10 @@ const dlg = $("#dlg"), sheet = $("#sheet");
 const esc = v => String(v).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 let sending = false;
 
-function openDlg(){
+function openDlg(track, carry){
   if (!dlg.showModal) { location.href = mailto(); return; }
+  if (track) { const r = sheet.querySelector('input[name="track"][value="' + track + '"]'); if (r) r.checked = true; }
+  if (carry) { if (carry.indexOf("@") > -1) $("#fem").value = carry; else $("#furl").value = carry; }
   dlg.showModal();
   document.body.style.overflow = "hidden";
   /* by hand, through the node. Written as a lowercase `autofocus` attribute
@@ -1854,12 +2525,17 @@ function openDlg(){
      back to the first focusable thing in the dialog, which is the close
      button. There is no React here, but the lesson is the same: check the
      live property, never the markup. */
-  const em = $("#fem"); if (em) { em.focus({ preventScroll:true }); }
+  const first = [$("#fnm"), $("#fem"), $("#furl")].find(f => f && !f.value) || $("#fem");
+  first.focus({ preventScroll:true });
 }
 function closeDlg(){ if (dlg.open) dlg.close(); }
 dlg.addEventListener("close", () => { document.body.style.overflow = ""; });
 for (const b of document.querySelectorAll("[data-cta]"))
-  b.addEventListener("click", e => { e.preventDefault(); openDlg(); });
+  b.addEventListener("click", e => { e.preventDefault(); openDlg(b.dataset.track); });
+$("#hq").addEventListener("submit", e => {
+  e.preventDefault();
+  openDlg("identity", $("#hqIn").value.trim());
+});
 $("#dlgX").addEventListener("click", closeDlg);
 $("#dlgCancel").addEventListener("click", closeDlg);
 
@@ -1876,8 +2552,10 @@ $("#dlgSend").addEventListener("click", async () => {
   if (sending) return;
   dlgClear();
   const t = LANG_T();
-  const em = $("#fem").value.trim(), ph = $("#fph").value.trim();
-  if (!em || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) { dlgErr(t.fErrEm); return; }
+  const em = $("#fem").value.trim();
+  if (!em || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) {
+    $("#fem").setAttribute("aria-invalid", "true"); dlgErr(t.fErrEm); $("#fem").focus(); return; }
+  $("#fem").removeAttribute("aria-invalid");
 
   /* kept on purpose: if the endpoint is ever unset the dialog says nothing
      was sent rather than faking a success */
@@ -1887,8 +2565,13 @@ $("#dlgSend").addEventListener("click", async () => {
   const btn = $("#dlgSend"); btn.disabled = true; btn.textContent = t.fSending;
   try {
     const fd = new FormData();
+    fd.append("kind", "brand audit");
+    fd.append("track", (sheet.querySelector('input[name="track"]:checked') || {}).value || "");
+    fd.append("name", $("#fnm").value.trim());
     fd.append("email", em);
-    fd.append("phone", ph);
+    fd.append("url", $("#furl").value.trim());
+    fd.append("gap", $("#fgap").value.trim());
+    fd.append("nda", $("#fnda").checked ? "yes" : "no");
     fd.append("page", location.href);
     fd.append("language", curLang);
     /* Accept: application/json is not optional. Without it Basin answers a
@@ -1899,8 +2582,7 @@ $("#dlgSend").addEventListener("click", async () => {
     const res = await fetch(INTAKE, { method:"POST", body:fd, headers:{ Accept:"application/json" } });
     if (!res.ok) throw new Error("http " + res.status);
     $("#dlgBody").innerHTML =
-      '<p style="font-family:\'EB Garamond\',Georgia,serif;font-size:1.5rem;line-height:1.15;margin-bottom:10px">' +
-      esc(t.fDoneT) + '</p><p class="intro">' + esc(t.fDoneB) + '</p>';
+      '<p class="eyebrow" style="margin-bottom:10px">' + esc(t.fDoneT) + '</p><p class="intro">' + esc(t.fDoneB) + '</p>';
     $("#dlgActs").innerHTML = "";
     const c = document.createElement("button");
     c.type = "button"; c.className = "mag"; c.textContent = t.fC;
@@ -1908,7 +2590,7 @@ $("#dlgSend").addEventListener("click", async () => {
     $("#dlgActs").appendChild(c);
   } catch (err) {
     dlgErr(t.fErrSend);
-    sending = false; btn.disabled = false; btn.textContent = t.fS;
+    sending = false; btn.disabled = false; btn.innerHTML = t.fS;
   }
 });
 
