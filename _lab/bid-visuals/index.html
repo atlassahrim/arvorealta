@@ -9,7 +9,7 @@
   <meta name="robots" content="noindex, nofollow" />
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
   <title>ARVOREALTA: 48-Hour Bid Visuals Pack | EU &amp; Swiss Public Tenders</title>
-  <meta name="description" content="Turn dense ITT or mémoire technique drafts into evaluator-ready diagrams in 48 hours. Zero third-party AI exposure. Native PowerPoint text and Excel numbers your writers can edit right up to upload." />
+  <meta name="description" content="Make your data glow in the dark: dense pages rebuilt as clear diagrams your writers can edit, in 48 hours from €550. Test one page free in 24 hours." />
 
   <!-- Fonts, self-hosted: EB Garamond (headlines and prices), Montserrat
        (body), Geist Mono (labels). The same files Google Fonts served, so the
@@ -275,12 +275,13 @@
     /* THE NORWEGIAN AND FINNISH HEADLINES size themselves the way the
        English one does: each language has its own hand-set breaks, and its
        widest line fills the hero's column with a few per cent to spare, at
-       most the English size. --h1k is that line in em on the four phone
-       lines, --h1d on the two desktop lines; measured in EB Garamond. The
-       English keeps its own classes, untouched. */
+       most the English size. --h1k is that line in em on a phone, --h1d
+       from 768px; measured in EB Garamond. Since 14 December the headline
+       is two lines at every width, so the two are the same figure. The
+       English keeps its own classes. */
     [data-hero-body] { container-type: inline-size; }
-    html[lang="nb"] { --h1k: 7.2; --h1d: 13.27; }
-    html[lang="fi"] { --h1k: 6.3; --h1d: 12.78; }
+    html[lang="nb"] { --h1k: 6.6; --h1d: 6.6; }
+    html[lang="fi"] { --h1k: 6.7; --h1d: 6.7; }
     html[lang="nb"] #top h1, html[lang="fi"] #top h1 { font-size: min(3.5rem, calc(100cqw / var(--h1k))); }
     @media (min-width: 640px) {
       html[lang="nb"] #top h1, html[lang="fi"] #top h1 { font-size: min(3.75rem, calc(100cqw / var(--h1k))); }
@@ -368,15 +369,15 @@
           01 &middot; FOR PROPOSALS, REPORTS &amp; PUBLIC TENDERS
         </p>
 
-        <!-- Hand-broken EB Garamond H1. The one italic is the word
-             "seconds", at the owner's word; the full stop stays upright. -->
-        <!-- Below 768px the headline sets on four lines, broken by hand, and
-             its size follows the screen width so the widest line, "buyers
-             understand", fills the column: 40px at 320, 50px at 390, 56px
-             at most. From 768px it is the two lines and 60px. -->
-        <h1 class="font-serif text-[length:min(3.5rem,calc((100vw_-_2rem)/7.2))] sm:text-6xl font-normal tracking-[-0.02em] text-forest leading-[1.08] mb-6" data-t="h1">
-          Turn dense pages<br class="md:hidden" /> into diagrams<br />
-          buyers understand<br class="md:hidden" /> in <em class="italic">seconds</em>.
+        <!-- Hand-broken EB Garamond H1, the owner's line of 14 December. The
+             one italic is "glow"; the full stop stays upright. It is two
+             lines at every width. Below 640px its size follows the screen so
+             the widest line, "glow in the dark." (5.87em), fills the column
+             with 7 per cent to spare: 46px at 320, 56px at most. From 640px
+             it is 60px. -->
+        <h1 class="font-serif text-[length:min(3.5rem,calc((100vw_-_2rem)/6.3))] sm:text-6xl font-normal tracking-[-0.02em] text-forest leading-[1.08] mb-6" data-t="h1">
+          Make your data<br />
+          <em class="italic">glow</em> in the dark.
         </h1>
 
         <!-- Short Montserrat Subheadline -->
@@ -445,12 +446,13 @@
     <section id="samples" class="py-16 sm:py-24 px-4 sm:px-6 border-t border-forest/12">
       <div class="max-w-5xl mx-auto">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
-          <div>
+          <div class="sm:shrink-0">
             <p class="font-mono text-[11px] tracking-[0.14em] uppercase text-bronze mb-2" data-t="pEye">
               02 &middot; PROOF
             </p>
-            <h2 class="font-serif text-3xl sm:text-4xl font-normal tracking-[-0.015em] text-forest leading-[1.12]" data-t="pH2">
-              What actually <em class="italic">changes</em>.
+            <h2 class="font-serif text-3xl sm:text-4xl font-normal text-balance tracking-[-0.015em] text-forest leading-[1.12]" data-t="pH2">
+              Same numbers.<br />
+              <em class="italic">Unfairly</em> easier to read.
             </h2>
           </div>
           <span class="font-mono text-[10px] tracking-[0.12em] uppercase text-bronze" data-t="pHint">
@@ -624,8 +626,8 @@
           <p class="font-mono text-[11px] tracking-[0.14em] uppercase text-bronze mb-2" data-t="wEye">
             03 &middot; THE PIPELINE
           </p>
-          <h2 class="font-serif text-3xl sm:text-4xl font-normal tracking-[-0.015em] text-forest leading-[1.12]" data-t="wH2">
-            From rough draft to clear visual<br />
+          <h2 class="font-serif text-3xl sm:text-4xl font-normal text-balance tracking-[-0.015em] text-forest leading-[1.12]" data-t="wH2">
+            From raw mess to high-voltage clarity<br />
             in <em class="italic">48 hours</em>.
           </h2>
         </div>
@@ -724,8 +726,8 @@
           <p class="font-mono text-[11px] tracking-[0.14em] uppercase text-bronze mb-2" data-t="prEye">
             04 &middot; PRICING
           </p>
-          <h2 class="font-serif text-3xl sm:text-4xl font-normal tracking-[-0.015em] text-forest leading-[1.12] mb-3" data-t="prH2">
-            Flat fee. Zero <em class="italic">retainers</em>.
+          <h2 class="font-serif text-3xl sm:text-4xl font-normal text-balance tracking-[-0.015em] text-forest leading-[1.12] mb-3" data-t="prH2">
+            One&nbsp;flat&nbsp;fee. No&nbsp;monthly&nbsp;<em class="italic">leash</em>.
           </h2>
           <p class="font-sans text-xs sm:text-sm text-forest/80 max-w-md mx-auto leading-relaxed" data-t="prLede">
             Fixed scope, 48-hour delivery, easy to approve on a single document or pass through to a client.
@@ -818,8 +820,8 @@
           <p class="font-mono text-[11px] tracking-[0.14em] uppercase text-bronze mb-2" data-t="fEye">
             05 &middot; QUESTIONS
           </p>
-          <h2 class="font-serif text-3xl sm:text-4xl font-normal tracking-[-0.015em] text-forest" data-t="fH2">
-            Common <em class="italic">questions</em>.
+          <h2 class="font-serif text-3xl sm:text-4xl font-normal text-balance tracking-[-0.015em] text-forest" data-t="fH2">
+            Everything you&rsquo;re about to <em class="italic">ask</em>.
           </h2>
         </div>
 
@@ -910,9 +912,9 @@
          ===================================================================== -->
     <section id="start" class="py-16 sm:py-24 px-4 sm:px-6 border-t border-forest/12 text-center">
       <div class="max-w-2xl mx-auto">
-        <h2 class="font-serif text-3xl sm:text-5xl font-normal tracking-[-0.02em] text-forest leading-[1.12] mb-4" data-t="cH2">
-          See it on your own<br />
-          <em class="italic">work</em> first.
+        <h2 class="font-serif text-3xl sm:text-5xl font-normal text-balance tracking-[-0.02em] text-forest leading-[1.12] mb-4" data-t="cH2">
+          Watch your own work<br />
+          <em class="italic">light up</em> first.
         </h2>
         <p class="font-sans text-xs sm:text-sm text-forest/80 leading-relaxed mb-8" data-t="cBody">
           Send one dense, non-confidential page from an old document. Get a clear, editable diagram back in 24 hours, free.
@@ -1145,7 +1147,7 @@
           r0: 'Anbud', r1: 'Bevis', r2: 'Prosess', r3: 'Priser', r4: 'Spørsmål', r5: 'Start',
 
           hEye: '01 &middot; FOR TILBUD, RAPPORTER OG OFFENTLIGE ANBUD',
-          h1: 'Gjør tunge sider<br class="md:hidden" /> om til diagrammer<br /> innkjøpere forstår<br class="md:hidden" /> på <em class="italic">sekunder</em>.',
+          h1: 'Få dataene dine<br /> til å <em class="italic">lyse</em> i mørket.',
           hSub: 'Når en kontrakt avhenger av et skriftlig dokument, skjuler tekstvegger ditt beste arbeid. Send oss én uferdig side. Vi bygger den om til et klart, redigerbart diagram på 24 timer, gratis.',
           hLabel: 'Jobb-e-post', hPh: 'Jobb-e-posten din',
           hBtn: 'Send 1 testside &rarr;',
@@ -1154,7 +1156,7 @@
           s4a: 'INGENTING TIL AI', s4b: 'ETTERLEVELSE',
 
           pEye: '02 &middot; BEVIS',
-          pH2: 'Hva som faktisk <em class="italic">endres</em>.',
+          pH2: 'Samme tall.<br /> <em class="italic">Urettferdig</em> lettere å lese.',
           pHint: 'KLIKK PÅ ET KORT FOR Å SE FØR OG ETTER',
           c1t: 'Leveranseflyt',
           c1d: 'En metodebeskrivelse på 480 ord bygget om til én oversiktlig figur.',
@@ -1166,7 +1168,7 @@
           dSpace: 'Plass', dScan: 'Overblikk', dEdit: 'Redigerbart',
 
           wEye: '03 &middot; ARBEIDSFLYTEN',
-          wH2: 'Fra grovt utkast til klar figur<br /> på <em class="italic">48 timer</em>.',
+          wH2: 'Fra rått rot til høyspent klarhet<br /> på <em class="italic">48 timer</em>.',
           tl1: 'Notater eller en gammel side', tl2: 'Ingen innledende samtale', tl3: 'Finpuss',
           st1t: 'Send oss notatene dine',
           st1p: 'Send punktlister, et tett Word-avsnitt, en rotete tabell eller til og med en grov AI-skisse i profilfargene dine. Ingen innledende samtale.',
@@ -1178,7 +1180,7 @@
           st4p: 'Du får skarpe, trykklare PNG- og SVG-filer pluss redigerbare <span class="font-mono text-xs">.pptx</span>-lysbilder. Rediger hvilken som helst tekst selv helt frem til fristen, eller bruk vår gratis finpuss på 15 minutter før innlevering.',
 
           prEye: '04 &middot; PRISER',
-          prH2: 'Fast pris. Ingen <em class="italic">binding</em>.',
+          prH2: 'Én fast pris. Ingen <em class="italic">månedsbinding</em>.',
           prLede: 'Fast omfang, levering på 48 timer, lett å godkjenne på ett bilag eller viderefakturere til en kunde.',
           aPack: 'Pakkestørrelse', aCurr: 'Valuta',
           packS: 'Startpakke (3&nbsp;diagrammer)', packF: 'Full pakke (5&nbsp;diagrammer)',
@@ -1192,7 +1194,7 @@
           prNote: 'Ingen betalingskort. Test kvaliteten på én gammel side først.',
 
           fEye: '05 &middot; SPØRSMÅL',
-          fH2: 'Vanlige <em class="italic">spørsmål</em>.',
+          fH2: 'Alt du er i ferd med å <em class="italic">spørre</em> om.',
           q1: 'Hvorfor betale for dette når vi allerede har AI-verktøy?',
           a1: 'Fortrolige tilbud og offentlige kontrakter forbyr ofte opplasting av priser, navngitte ansatte eller kundenes oppdragsbeskrivelser i AI-apper fra tredjeparter. AI oppsummerer dessuten bort påkrevde begreper og overser reelle A4-marger. Vi lager figurer med nøyaktig fotavtrykk og uten oppdiktede nøkkelord, så seniorteamet ditt kan holde fokus på argumentene som vinner.',
           q2: 'Kan teamet vårt redigere tekst og tall rett før innsending?',
@@ -1206,7 +1208,7 @@
           q6: 'Hvordan håndterer dere konfidensialitet, NDA-er og GDPR?',
           a6: 'Vi signerer en standard gjensidig NDA før vi mottar ekte filer, laster aldri opp kundeinnhold i AI-verktøy, og sletter arbeidsfiler permanent 30 dager etter levering hvis du ber om det.',
 
-          cH2: 'Se det på ditt eget<br /> <em class="italic">arbeid</em> først.',
+          cH2: 'Se ditt eget arbeid<br /> <em class="italic">lyse opp</em> først.',
           cBody: 'Send én tett, ikke-fortrolig side fra et gammelt dokument. Få et klart, redigerbart diagram tilbake på 24 timer, gratis.',
           cBtn: 'Test 1 side gratis (24 timer) &rarr;',
           aOther: 'Andre sider', ftBrand: 'Merkevare og design',
@@ -1254,7 +1256,7 @@
           r0: 'Tarjoukset', r1: 'Näyttö', r2: 'Prosessi', r3: 'Hinnat', r4: 'Kysymykset', r5: 'Aloita',
 
           hEye: '01 &middot; TARJOUKSIIN, RAPORTTEIHIN JA JULKISIIN HANKINTOIHIN',
-          h1: 'Raskaat sivut<br class="md:hidden" /> kaavioiksi,<br class="hidden md:inline" /> jotka<br class="md:hidden" /> ostaja ymmärtää<br class="md:hidden" /> <em class="italic">sekunneissa</em>.',
+          h1: 'Anna datasi<br /> <em class="italic">hehkua</em> pimeässä.',
           hSub: 'Kun sopimus riippuu kirjallisesta asiakirjasta, tekstimuurit kätkevät parhaan työsi. Lähetä meille yksi keskeneräinen sivu. Teemme siitä selkeän, muokattavan kaavion 24 tunnissa, ilmaiseksi.',
           hLabel: 'Työsähköposti', hPh: 'Työsähköpostisi',
           hBtn: 'Lähetä 1 testisivu &rarr;',
@@ -1263,7 +1265,7 @@
           s4a: 'EI AI-LATAUKSIA', s4b: 'SÄÄNTÖJEN MUKAAN',
 
           pEye: '02 &middot; NÄYTTÖ',
-          pH2: 'Mikä oikeasti <em class="italic">muuttuu</em>.',
+          pH2: 'Samat luvut.<br /> <em class="italic">Epäreilusti</em> helpompi&nbsp;lukea.',
           pHint: 'KLIKKAA KORTTIA NÄHDÄKSESI ENNEN JA JÄLKEEN',
           c1t: 'Palvelutoimituksen kulku',
           c1d: '480 sanan menetelmäkuvaus muutettuna yhdeksi silmäiltäväksi kuvaksi.',
@@ -1275,7 +1277,7 @@
           dSpace: 'Tilaa', dScan: 'Silmäys', dEdit: 'Muokattava',
 
           wEye: '03 &middot; TYÖNKULKU',
-          wH2: 'Karkeasta luonnoksesta selkeäksi kuvaksi<br /> <em class="italic">48 tunnissa</em>.',
+          wH2: 'Raa’asta sotkusta säkenöivään selkeyteen<br /> <em class="italic">48 tunnissa</em>.',
           tl1: 'Muistiinpanot tai vanha sivu', tl2: 'Ei alkupalaveria', tl3: 'Hionta',
           st1t: 'Lähetä karkeat muistiinpanosi',
           st1p: 'Lähetä ranskalaisia viivoja, tiivis Word-kappale, sotkuinen taulukko tai vaikka karkea tekoälyluonnos brändiväreissäsi. Alkupalaveria ei tarvita.',
@@ -1287,7 +1289,7 @@
           st4p: 'Saat terävät, painovalmiit PNG- ja SVG-tiedostot sekä muokattavat <span class="font-mono text-xs">.pptx</span>-diat. Muokkaa mitä tahansa tekstiä itse aivan määräaikaan asti tai käytä maksutonta 15 minuutin hiontaamme ennen jättämistä.',
 
           prEye: '04 &middot; HINNOITTELU',
-          prH2: 'Kiinteä hinta. Ei <em class="italic">sitoumuksia</em>.',
+          prH2: 'Yksi kiinteä hinta. Ei <em class="italic">kuukausisitoumusta</em>.',
           prLede: 'Kiinteä laajuus, toimitus 48 tunnissa, helppo hyväksyä yhdellä tositteella tai laskuttaa edelleen asiakkaalta.',
           aPack: 'Paketin koko', aCurr: 'Valuutta',
           packS: 'Aloituspaketti (3&nbsp;kaaviota)', packF: 'Täysi paketti (5&nbsp;kaaviota)',
@@ -1301,7 +1303,7 @@
           prNote: 'Maksukorttia ei tarvita. Testaa laatu ensin yhdellä vanhalla sivulla.',
 
           fEye: '05 &middot; KYSYMYKSET',
-          fH2: 'Yleisiä <em class="italic">kysymyksiä</em>.',
+          fH2: 'Kaikki, mitä olet juuri <em class="italic">kysymässä</em>.',
           q1: 'Miksi maksaa tästä, kun meillä on jo tekoälytyökaluja?',
           a1: 'Luottamukselliset tarjoukset ja julkiset sopimukset kieltävät usein lataamasta hinnoittelua, nimettyä henkilöstöä tai asiakkaan toimeksiantoja kolmansien osapuolten tekoälysovelluksiin. Tekoäly myös tiivistää pois vaaditun terminologian eikä huomioi todellisia A4-marginaaleja. Teemme tarkkaan mitoitettuja kuvia ilman keksittyjä avainsanoja, jotta kokenut tiimisi voi keskittyä voittaviin perusteluihin.',
           q2: 'Voiko tiimimme muokata tekstejä ja lukuja juuri ennen lähettämistä?',
@@ -1315,7 +1317,7 @@
           q6: 'Miten huolehditte luottamuksellisuudesta, salassapitosopimuksista ja GDPR:stä?',
           a6: 'Allekirjoitamme tavanomaisen molemminpuolisen salassapitosopimuksen ennen kuin vastaanotamme varsinaisia tiedostoja, emme koskaan lataa asiakkaan aineistoa tekoälytyökaluihin ja poistamme työtiedostot pysyvästi 30 päivää toimituksen jälkeen pyynnöstä.',
 
-          cH2: 'Näe se ensin<br /> omassa <em class="italic">työssäsi</em>.',
+          cH2: 'Katso oman työsi<br /> <em class="italic">syttyvän</em> ensin.',
           cBody: 'Lähetä yksi tiivis, ei-luottamuksellinen sivu vanhasta asiakirjasta. Saat selkeän, muokattavan kaavion takaisin 24 tunnissa, ilmaiseksi.',
           cBtn: 'Testaa 1 sivu ilmaiseksi (24 h) &rarr;',
           aOther: 'Muut sivut', ftBrand: 'Brändi ja muotoilu',

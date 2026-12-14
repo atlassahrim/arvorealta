@@ -3,7 +3,7 @@
 # Run from the repo root. The images are committed; this only regenerates
 # them when the words or the look change.
 #
-#   sh assets/_og/render.sh                          # all three
+#   sh assets/_og/render.sh                          # all five
 #   sh assets/_og/render.sh brand.html:og-brand-2.jpg  # one
 #
 # In the cloud container, point CHROME at Playwright's Chromium:
@@ -11,15 +11,16 @@
 #
 # --virtual-time-budget lets the webfonts finish loading; without it the card
 # is drawn in fallback serifs and every hand-broken line ending moves.
-# index.html and video.html still load Google Fonts; brand.html loads the
-# site's own fonts and needs no outside request.
+# The four live cards share card-2.css and load the site's own fonts, so
+# they need no outside request. index.html is the older design, for
+# reference/ alone, and still loads Google Fonts.
 #
 # A .jpg output is shot as PNG and converted at quality 90, because the
-# brand card is a photograph: 98 KB as JPEG against 861 KB as PNG. It needs
-# Python with Pillow, or macOS's sips.
+# cards are photographs or gradients: about 100 KB as JPEG against 860 KB
+# as PNG. It needs Python with Pillow, or macOS's sips.
 set -eu
 CHROME=${CHROME:-"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"}
-PAIRS=${*:-"index.html:og.png video.html:og-video.png brand.html:og-brand-2.jpg"}
+PAIRS=${*:-"home.html:og-home-1.jpg brand.html:og-brand-2.jpg video.html:og-video-2.jpg bid-visuals.html:og-bid-visuals-1.jpg index.html:og.png"}
 python3 -m http.server 8123 >/dev/null 2>&1 &
 SERVER=$!
 TMP=$(mktemp -d)

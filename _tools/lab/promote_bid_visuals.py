@@ -51,7 +51,12 @@ HEAD_LIVE = f"""  <!-- The home page. Written from _lab/bid-visuals/ by
   <meta property="og:url" content="{URL}" />
   <meta property="og:title" content="{title}" />
   <meta property="og:description" content="{desc}" />
-  <meta name="twitter:card" content="summary" />
+  <meta property="og:image" content="https://arvorealta.com/assets/og-home-1.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="The Arvorealta mark on forest green, and the line: Make your data glow in the dark." />
+  <meta name="twitter:card" content="summary_large_image" />
 """
 
 def once(text, old, new):

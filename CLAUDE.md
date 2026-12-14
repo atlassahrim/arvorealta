@@ -94,7 +94,9 @@ What moved:
 - **The offer page moved whole.** Only its canonical and `og:url` changed,
   to `/bid-visuals/`. Its title, its description and `assets/og.png` went
   with it, so the search title `Arvorealta · Document standards for public
-  tenders` now belongs to `/bid-visuals/`.
+  tenders` now belongs to `/bid-visuals/`. **History since 14 December**:
+  it shares `assets/og-bid-visuals-1.jpg`, and `og.png` is `reference/`'s
+  alone; see *The social cards*.
 - **`/` is written by `_tools/lab/promote_bid_visuals.py`** from the lab,
   with a canonical to `/`. Its title and description are the bid visuals
   page's own. Its two italic files are Google's EB Garamond italic, not the
@@ -126,8 +128,11 @@ What it costs, stated rather than buried:
   standards for Nordic manufacturers. It now carries the bid visuals title
   and a description that still names the old hero (`ITT or mémoire
   technique`). Search engines take weeks to settle both addresses.
+  **History since 14 December**: the description is the new hero's; see
+  *Six headlines of the owner's* in the bid visuals section.
 - **`/` has no social image.** It shares as text only, where it showed
-  `assets/og.png`, which was stale anyway.
+  `assets/og.png`, which was stale anyway. **History since 14
+  December**: it shares `assets/og-home-1.jpg`; see *The social cards*.
 - **Nothing on `/` leads to the offer page.** Its footer links `/brand/`
   and `/video/` only. The offer page is reached from those two pages'
   footers.
@@ -289,7 +294,10 @@ buyer meets the studio, never blended into one crowded headline:
   offer 01 alone, `Turn dense pages into diagrams buyers understand in
   seconds.` One quiet section near the footer, `Beyond single
   documents`, introduces the full identity system to companies ready to
-  bring their entire brand up to the same standard.
+  bring their entire brand up to the same standard. **Since 14 December
+  the hero reads `Make your data glow in the dark.`, at the owner's
+  word**, so the landing page no longer carries this line. The brand
+  book still quotes it as the landing page's hero.
 - **The studio homepage and LinkedIn**: the positioning first, then two
   doors, `Fix one decisive document` (the 48-hour diagram pack) and
   `Elevate the whole company` (the full identity system).
@@ -326,7 +334,8 @@ sees the whole studio without confusion.
 - **Offer 01 is `/`.** The page calls it the `48-Hour Bid Visuals
   Pack`: Starter, three diagrams, €550 or CHF 500; Full, five diagrams,
   €850 or CHF 775; before either, one test page free in 24 hours. Its
-  hero is already the line the map asks for.
+  hero was the line the map asks for until 14 December, when the owner
+  gave it his own: `Make your data glow in the dark.`
 - **Offer 02 has no page.** The nearest thing on sale is the €2,400
   document standard on `/bid-visuals/`. The scope differs: PowerPoint,
   a diagram language and capability packs are new, and the pipeline
@@ -405,13 +414,13 @@ live in `/`, in `/brand/` and in `/video/`, each hand-written. That is the cost
 the promotion bought. It is the first thing to check when the pages stop
 looking like one site.
 
-**The offer page's social card is stale and is a rendered image, so a page
-edit does not update it.** `assets/_og/index.html` reads `Stop losing points
-you already earned.` against a page whose line is now `Written once. Right
-every time.`, and it is set in Cinzel and Playfair, which is the identity
-the site retired. `assets/_og/render.sh` redraws it and needs Chrome plus a
-Google Fonts request. **`/brand/`'s card was redrawn on 14 December** on the
-page's own interface; see *`/brand/` on the owner's draft*.
+**Every live page has its own social card since 14 December**, on one
+design; see *The social cards*. A card is a rendered image, so a page
+edit does not update it: change the line in `assets/_og/` and redraw.
+**`assets/og.png` is still stale and is `reference/`'s alone.**
+`assets/_og/index.html` reads `Stop losing points you already earned.`,
+in Cinzel and Playfair, the identity the site retired, and redrawing it
+needs a Google Fonts request.
 
 **`/brand/`'s rail drew no numbers and no markers until 14 December.**
 Since then, at the owner's word, it is the home page's rail: each word in
@@ -2448,7 +2457,8 @@ way across:
   restate. The theme file still carries `#5A6B63` for decks and annexes.
 - **The social cards are staler than before**: `assets/og.png` and
   `og-video.png` show the old identity and the old pages. They are
-  rendered images, so redrawing them is a separate job.
+  rendered images, so redrawing them is a separate job. **History since
+  14 December**: every live page has a new card; see *The social cards*.
 
 Verified on the real paths at 1440, 1180, 820 and 390: no horizontal
 scroll and no page errors on either page; folds measure `[1,1,1,1,1]` and
@@ -4065,13 +4075,17 @@ the owner's word.** The title stays, because it exists for search.
   with the italic `see`. Centred so a square crop keeps the headline.
   Measured with the type hidden, the brightest 2 per cent under each
   line: headline 8.71:1, label 6.92, name 14.24, address 6.16.
+  **History since the same evening**: the card is on the site's one card
+  design, under the same name, and the label, the address and the
+  three-line headline are gone; see *The social cards*. It never went
+  live in this version.
 - **It is a JPEG, 96 KB**, where the same card as a PNG is 861 KB,
   because it is a photograph. `og:image:type` and `og:image:alt` are in
   the head. A new name, because a new picture gets one; the old
   `og-brand.png` is deleted, since nothing else used it.
 - **`assets/_og/brand.html` loads the site's own fonts**, so it needs no
   outside request, and it no longer uses `card.css` or the editorial
-  theme. `render.sh` takes the cards to draw as arguments, writes a
+  theme. Since the same evening it does so through `card-2.css`. `render.sh` takes the cards to draw as arguments, writes a
   `.jpg` through Pillow or `sips`, and runs here with
   `CHROME=/opt/pw-browsers/chromium sh assets/_og/render.sh
   brand.html:og-brand-2.jpg`.
@@ -5249,14 +5263,16 @@ and `rebuild it into` over the session's suggestions.
 
 - **Eyebrow**: `01 · FOR PROPOSALS, REPORTS & PUBLIC TENDERS`. The `01 ·`
   is the page's numbered spine, kept.
-- **Headline**: `Turn dense pages into diagrams` / `buyers understand in
+- **Headline, history since 14 December**: see *Six headlines of the
+  owner's* below. It read `Turn dense pages into diagrams` / `buyers understand in
   seconds.`, broken by hand. **The one italic is the word `seconds`**,
   at his word on the evening of 13 December, and the full stop after it
   is upright. Until then the whole second line was italic, full stop
   included. It is EB Garamond's own italic, checked loaded, not a
   slanted upright.
 - **On a phone the headline is larger and on four lines, since the
-  evening of 13 December, at his word.** It was 36px below 640px and
+  evening of 13 December, at his word.** History since 14 December, when
+  the new hero went to two lines at every width. It was 36px below 640px and
   wrapped on its own into four ragged lines, with `diagrams` and
   `seconds.` each alone on one. Below 768px it is now broken by hand
   as `Turn dense pages` / `into diagrams` / `buyers understand` / `in
@@ -5407,7 +5423,8 @@ did not. In the hero only the strip moved (above).
   glance`, and every em dash became a comma or a colon. The pack buttons
   hold `(3 Diagrams)` together with a no-break space.
 - **The Proof fold, shortened at his word on the evening of 13
-  December.** Its headline reads `What actually changes.`, one line,
+  December.** Its headline read `What actually changes.` until 14
+  December (see *Six headlines of the owner's*), one line,
   from `What one rebuilt page` / `actually changes.`; the italic
   `changes` stays. Each sample card's corner label is the arrow `↗`
   alone, from `Inspect before & after ↗`, and it is `aria-hidden`, so a
@@ -5723,6 +5740,9 @@ could go. It went.
   (four phone lines) and `--h1d` (two desktop lines) per language. The
   English classes are untouched. Finnish breaks in a different place on
   a desktop than on a phone, with `<br class="hidden md:inline" />`.
+  History since 14 December: every language's hero is two lines at
+  every width, so `--h1k` and `--h1d` are the same figure and Finnish
+  has no desktop-only break.
 - **Three terms were cut to fit a 320px phone.** Norwegian reads
   `INGENTING TIL AI` for `NO AI UPLOADS`, because `INGEN AI-OPPLASTING`
   ran 21px past its cell; it keeps the settled meaning that no client
@@ -5754,6 +5774,71 @@ Verified on `/` and on the lab, in all three languages:
 - the breeze clears every word, moving and still, at every desktop size;
 - the folds, rail, form, inspector, switch and data tab checks pass as
   before, and there are no page errors.
+
+**Six headlines of the owner's, since 14 December.** He sent the hero,
+four section headlines and the close's line, and asked for them on the
+home page. The English is his as sent, in all three languages:
+
+| fold | was | is |
+|---|---|---|
+| 01, the hero | `Turn dense pages into diagrams` / `buyers understand in *seconds*.` | `Make your data` / `*glow* in the dark.` |
+| 02 · Proof | `What actually *changes*.` | `Same numbers.` / `*Unfairly* easier to read.` |
+| 03 · The pipeline | `From rough draft to clear visual` / `in *48 hours*.` | `From raw mess to high-voltage clarity` / `in *48 hours*.` |
+| 04 · Pricing | `Flat fee. Zero *retainers*.` | `One flat fee. No monthly *leash*.` |
+| 05 · Questions | `Common *questions*.` | `Everything you're about to *ask*.` |
+| the close | `See it on your own` / `*work* first.` | `Watch your own work` / `*light up* first.` |
+
+- **His line for `04 · Why not AI` is not on the page**: `Real deals
+  eat generic-AI for breakfast.` That section left on 13 December.
+  Asked, he said leave it off, so Pricing stays 04 and Questions 05.
+- **The close's line is what he called the CTA.** The buttons did not
+  change.
+- **Chosen here, not by him**: the hero's full stop, since every
+  headline carries one; the line breaks; and the one italic in each,
+  the page's rule of one italic word or phrase to a headline: `glow`,
+  `Unfairly`, `48 hours` (kept), `leash`, `ask` and `light up`.
+- **The hero is two lines at every width**, hand-broken, with no phone
+  break. Below 640px its size follows the screen,
+  `min(3.5rem, (100vw − 2rem) / 6.3)`, so the widest line, `glow in
+  the dark.` at 5.87em, fills the column: 45.7px at 320, 52 at 360, 56
+  from about 390. From 640px it is 60px. Norwegian and Finnish take 6.6
+  and 6.7 for both `--h1k` and `--h1d`.
+- **The section headlines balance their lines**, `text-balance`. On a
+  phone the pipeline's first line left `clarity` alone and the price
+  left `leash.`. Measured, Chromium balanced the text before a `<br>`
+  and not the text after it, so no-break spaces hold `One flat fee.`
+  and `No monthly leash.` whole, and the Finnish `helpompi lukea`.
+- **The Proof headline's column no longer shrinks for the hint beside
+  it** (`sm:shrink-0`): at 640 it set `read.` alone on a third line.
+  From 640 to about 700px the hint `Click any card to inspect before &
+  after` takes two lines instead.
+- **The search description is the new hero's**: `Make your data glow
+  in the dark: dense pages rebuilt as clear diagrams your writers can
+  edit, in 48 hours from €550. Test one page free in 24 hours.` It is
+  148 characters, in the lab's head, which the promote script reads.
+  The title did not change. `/` shares a card now; see *The social
+  cards*.
+- **The Norwegian and Finnish are a session's**, the standing caveat.
+  `Få dataene dine / til å lyse i mørket.`, `Samme tall. / Urettferdig
+  lettere å lese.`, `Fra rått rot til høyspent klarhet / på 48
+  timer.`, `Én fast pris. Ingen månedsbinding.`, `Alt du er i ferd med å
+  spørre om.`, `Se ditt eget arbeid / lyse opp først.`; `Anna datasi /
+  hehkua pimeässä.`, `Samat luvut. / Epäreilusti helpompi lukea.`,
+  `Raa'asta sotkusta säkenöivään selkeyteen / 48 tunnissa.`, `Yksi
+  kiinteä hinta. Ei kuukausisitoumusta.`, `Kaikki, mitä olet juuri
+  kysymässä.`, `Katso oman työsi / syttyvän ensin.` Most worth a native
+  eye: `Urettferdig` and `Epäreilusti` for `Unfairly`, `høyspent` and
+  `säkenöivään` for `high-voltage`, and the two words for the leash.
+- **The brand book still quotes the old hero** as the landing page's
+  line, in *The message*. It was not asked, so it was left.
+
+Measured at fourteen sizes from 320 to 1920, in three languages: the
+hero on two lines with its italic loaded; every fold at least one
+screen, and the last with its footer at 1.00; no sideways scroll; no
+page error. Fold heights moved by about a tenth of a screen at most, on
+the smallest phones. The breeze draws under no word at six desktop
+sizes, and the compiled page matches the lab to the pixel at 1440 and
+390.
 
 **What waits for the owner before it is shown to anyone:**
 
@@ -6283,6 +6368,60 @@ nowhere. They go live only with the client's permission. Eliria
 copied from. `brand/book/` and `eliria/` are stubs that forward to the
 two books' old paths, hash included. Delete one only when nothing says
 the old link is still held.
+
+## The social cards
+
+**Since 14 December every live page shares its own card, on one design,
+at the owner's word**: the mark large and centred, `ARVOREALTA` under it
+in spaced mono, and the page's own line under that, on one line and
+smaller.
+
+| page | card | ground | line |
+|---|---|---|---|
+| `/` | `assets/og-home-1.jpg` | forest `#102F27`, one soft amber glow behind the mark | `Make your data glow in the dark.` |
+| `/brand/` | `assets/og-brand-2.jpg` | the hero's water | `Competence everyone can see.` |
+| `/video/` | `assets/og-video-2.jpg` | the open's water, mirrored | `Cut for the scroll. Built to survive it.` |
+| `/bid-visuals/` | `assets/og-bid-visuals-1.jpg` | the hero's photograph | `Written once. Right every time.` |
+
+- **One stylesheet, `assets/_og/card-2.css`.** Each card's file names
+  only its ground and its line. The mark is 340px wide, from the 1200px
+  file. The name is Geist Mono 600 at 20px with .42em of tracking. The
+  line is EB Garamond at 44px, with its page's one italic word kept. The
+  faces are the site's own, so a render makes no outside request.
+- **Every line stays inside the middle 630px**, so a square crop keeps
+  it. The longest, `/video/`'s, runs from 307 to 893.
+- **`/` is the one dark card for a light page.** The page is on paper.
+  The card is forest because its line is about the dark, and the gold
+  mark reads best there: on paper it measures 1.35:1 at its median.
+- **The office photograph is drawn 24 per cent larger from its left
+  edge**, so the man's white shirt, its one bright object, sits right of
+  the line and not behind it. Behind it, the line's brightest 2 per cent
+  measured 4.39:1; beside it, 8.46.
+- **Measured with the type hidden**, the brightest 2 per cent under each
+  line:
+
+  | card | name | line |
+  |---|---|---|
+  | `/` | 10.36:1 | 11.19 |
+  | `/brand/` | 12.51 | 10.11 |
+  | `/video/` | 12.51 | 10.26 |
+  | `/bid-visuals/` | 5.93 | 8.46 |
+
+- **JPEGs of 32 to 95 KB**, with `og:image:type`, width, height and alt
+  on all four pages. `/`'s tags are written by `HEAD_LIVE` in the
+  promote script, and its `twitter:card` is `summary_large_image` now.
+- **`/video/` and `/bid-visuals/` keep their descriptions**, which still
+  describe the pages.
+- **`assets/og-video.png` is deleted**; nothing else used it.
+  **`assets/og.png`, `assets/_og/index.html` and `card.css` stay for
+  `reference/` alone**, in the retired Cinzel and Playfair, with the old
+  offer page's line.
+- **Redraw** with `CHROME=/opt/pw-browsers/chromium sh
+  assets/_og/render.sh`, which draws all five, or name the pairs to draw
+  one. The Chrome render matches Playwright's to under 1.2 of 255. A
+  new picture gets a new name.
+- **Platforms keep a card they have fetched.** LinkedIn's Post
+  Inspector and Facebook's Sharing Debugger fetch it again on request.
 
 ## The favicon
 
