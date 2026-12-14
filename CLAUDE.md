@@ -405,13 +405,13 @@ live in `/`, in `/brand/` and in `/video/`, each hand-written. That is the cost
 the promotion bought. It is the first thing to check when the pages stop
 looking like one site.
 
-**Both social cards are stale and are rendered images, so a page edit does
-not update them.** `assets/_og/index.html` reads `Stop losing points you
-already earned.` against a page whose line is now `Written once. Right every
-time.`, and `assets/_og/brand.html` reads `Twelve marks, three grounds`
-against a page that shows **seventeen**. Both are set in Cinzel and Playfair,
-which is the identity the site retired. `assets/_og/render.sh` redraws them
-and needs Chrome plus a Google Fonts request.
+**The offer page's social card is stale and is a rendered image, so a page
+edit does not update it.** `assets/_og/index.html` reads `Stop losing points
+you already earned.` against a page whose line is now `Written once. Right
+every time.`, and it is set in Cinzel and Playfair, which is the identity
+the site retired. `assets/_og/render.sh` redraws it and needs Chrome plus a
+Google Fonts request. **`/brand/`'s card was redrawn on 14 December** on the
+page's own interface; see *`/brand/` on the owner's draft*.
 
 **`/brand/`'s rail drew no numbers and no markers until 14 December.**
 Since then, at the owner's word, it is the home page's rail: each word in
@@ -4046,10 +4046,37 @@ inherited:**
   page's 50 Basin submissions a month, with `kind=brand audit`.
 - **`15+ years` is his statement**; the gallery's earliest dated
   project is 2014.
-- **The search head describes the old page.** `Eighteen identities,
-  shown the way they were made` still holds for the gallery, but the
-  page now leads on competence and an offer. `assets/og-brand.png` is
-  stale as before. Changing either is the owner's call.
+- **The search head described the old page.** History since the same
+  evening: see the next paragraph.
+
+**The search description and the card were redone the same evening, at
+the owner's word.** The title stays, because it exists for search.
+
+- **The description**, in both `description` and `og:description`, is
+  `Identity systems above your market's visual standard, for companies
+  whose work is ahead of how it is seen. Four weeks, fixed fee. Start
+  with a 48-hour audit.` It is 157 characters, under the length search
+  shows. It is the page's offer, term and first step, with the owner's
+  positioning line in the middle. **It does not call the audit free**,
+  because the page does not.
+- **The card is `assets/og-brand-2.jpg`**, on the page's interface: the
+  hero's water ground, the mark and spaced name, `Brand identity
+  systems`, and `Competence everyone can see.` centred in EB Garamond
+  with the italic `see`. Centred so a square crop keeps the headline.
+  Measured with the type hidden, the brightest 2 per cent under each
+  line: headline 8.71:1, label 6.92, name 14.24, address 6.16.
+- **It is a JPEG, 96 KB**, where the same card as a PNG is 861 KB,
+  because it is a photograph. `og:image:type` and `og:image:alt` are in
+  the head. A new name, because a new picture gets one; the old
+  `og-brand.png` is deleted, since nothing else used it.
+- **`assets/_og/brand.html` loads the site's own fonts**, so it needs no
+  outside request, and it no longer uses `card.css` or the editorial
+  theme. `render.sh` takes the cards to draw as arguments, writes a
+  `.jpg` through Pillow or `sips`, and runs here with
+  `CHROME=/opt/pw-browsers/chromium sh assets/_og/render.sh
+  brand.html:og-brand-2.jpg`.
+- **Platforms keep a card they have fetched.** LinkedIn's Post
+  Inspector and Facebook's Sharing Debugger fetch it again on request.
 
 **The owner sent a full draft of the brand page's copy** and asked for a
 lab: a copy of `/brand/` carrying it, ignoring what does not match, such
