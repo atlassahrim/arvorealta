@@ -850,43 +850,61 @@ html.rv [data-rv].in{opacity:1;transform:none}
   .tele b{grid-row:span 2;padding-top:3px}
 }
 
-/* ── Architecture: four layers, one open at a time, its cell lit ─────── */
+/* ── Architecture: four names, their pictures filling the media half ───
+   At the owner's word the pictures take the fold's whole media side, top
+   to bottom, where they took about a quarter of it: the lockup across the
+   top, the type roles and the proportion side by side, the printed card
+   across the foot at its own 16:9 so nothing in it is cropped. The media
+   side is the wider of the two. The four names carry no description and
+   no toggle mark. At rest every picture shows at full strength; a name
+   picked, hovered or focused lights its own picture and quietens the
+   rest, the way the award bar isolates a segment. */
 .duo-text h2 em,.galhead h2 em,.void h2 em,.inv-head h2 em,.sheet h2 em{font-style:italic}
-.rules.lx{--rx:clamp(14px,2vw,22px)}
+.spec{--spt:clamp(84px,11svh,130px);--spb:clamp(26px,5svh,90px)}
 .rules.lx li{display:block;padding:0;background:var(--ink-2);transition:background-color .3s var(--ease)}
 .rules.lx li.on{background:var(--ink-3)}
-.rules.lx button{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:14px;align-items:baseline;
-  width:100%;text-align:left;padding:clamp(10px,1.5vh,15px) var(--rx)}
-.rules.lx button::after{content:"+";font-family:"Geist Mono",ui-monospace,monospace;font-size:14px;
-  line-height:1;color:var(--bone-faint);transition:transform .35s var(--ease)}
-.rules.lx li.on button::after{transform:rotate(45deg)}
+.rules.lx button{display:grid;grid-template-columns:22px minmax(0,1fr);gap:14px;align-items:baseline;
+  width:100%;text-align:left;padding:clamp(11px,1.8vh,18px) clamp(14px,2vw,22px)}
+.rules.lx button:focus-visible{outline:2px solid var(--bone);outline-offset:-2px}
 .rules.lx b{color:var(--bone-faint);transition:color .3s var(--ease)}
 .rules.lx li.on b{color:var(--amber)}
-.rules.lx i{opacity:.66;transition:opacity .3s var(--ease)}
-.rules.lx li.on i,.rules.lx button:hover i{opacity:1}
-.rules.lx p{margin:0;padding:0 var(--rx) clamp(12px,1.8vh,18px) calc(var(--rx) + 36px);
-  font-size:14.5px;line-height:1.55;color:rgba(239,236,231,.74);max-width:none}
-.quad.lx .q{cursor:pointer;opacity:.32;outline:1px solid transparent;outline-offset:3px;
+.rules.lx i{transition:opacity .3s var(--ease)}
+.rules.lx:has(li.on) li:not(.on) i{opacity:.55}
+.quad.lx{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(6px,.8vw,12px)}
+.quad.lx .q{aspect-ratio:auto;height:auto;min-height:0;cursor:pointer;
+  outline:1px solid transparent;outline-offset:3px;
   transition:opacity .45s var(--ease),outline-color .45s var(--ease)}
-.quad.lx .q.on{opacity:1;outline-color:rgba(239,236,231,.45)}
-.q.type{display:grid;align-content:center;gap:6px;padding:clamp(12px,1.8vw,24px);background:var(--ink-3)}
-.q.type .ta{font-family:"EB Garamond",Georgia,serif;font-size:clamp(24px,2.6vw,40px);line-height:1;
+.quad.lx .q[data-q="0"],.quad.lx .q[data-q="3"]{grid-column:1/-1}
+.quad.lx .q[data-q="3"]{aspect-ratio:16/9}
+.quad.lx.iso .q{opacity:.3}
+.quad.lx.iso .q.on{opacity:1;outline-color:rgba(239,236,231,.45)}
+/* the lockup is placed in its own box rather than sized by a percentage
+   height, which an fr row would leave indefinite */
+.quad.lx .q.paper{padding:0}
+.quad.lx .q.paper img{position:absolute;inset:0;margin:auto;width:76%;height:58%;object-fit:contain}
+.quad.lx .q.type{container-type:inline-size;display:grid;align-content:center;gap:clamp(4px,.7vw,12px);
+  padding:clamp(14px,2.4vw,40px);background:var(--ink-3)}
+.q.type .ta{font-family:"EB Garamond",Georgia,serif;font-size:clamp(26px,15cqi,64px);line-height:1;
   letter-spacing:-.02em}
-.q.type .tb{font-size:clamp(11px,.95vw,14px);line-height:1.4;color:var(--bone-dim)}
-.q.type .tc{font-family:"Geist Mono",ui-monospace,monospace;font-size:9.5px;font-weight:600;
+.q.type .tb{font-size:clamp(11px,5.4cqi,17px);line-height:1.4;color:var(--bone-dim)}
+.q.type .tc{font-family:"Geist Mono",ui-monospace,monospace;font-size:clamp(8.5px,3.6cqi,11px);font-weight:600;
   letter-spacing:.2em;text-transform:uppercase;color:var(--amber)}
-/* below 980px there is no lock, so the cells keep their shape rather than
-   the squeezes /brand/ needs to fit a phone screen */
-@media (max-width:979px){
-  .q{aspect-ratio:16/9;height:auto}
-  .quad{grid-template-columns:1fr 1fr;gap:6px}
-  .q.paper{padding:clamp(10px,2.4vw,24px)}
+@media (min-width:980px){
+  .spec{padding-block:var(--spt) var(--spb)}
+  .spec .duo-in{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(40px,5vw,96px)}
+  .spec .duo-text h2{max-width:none}
+  .quad.lx{height:calc(100svh - var(--spt) - var(--spb));
+    grid-template-rows:minmax(0,.62fr) minmax(0,1fr) auto}
 }
-@media (max-width:600px){.q.type{gap:3px;padding:10px}.q.type .tb{display:none}}
+@media (max-width:979px){
+  .quad.lx{gap:6px}
+  .quad.lx .q[data-q="0"]{aspect-ratio:3/1}
+  .quad.lx .q[data-q="1"],.quad.lx .q[data-q="2"]{aspect-ratio:1/1}
+}
+@media (max-width:420px){.q.type .tb{display:none}}
 
 /* ── The standard: three tiers on the dew, the pull line under them ──── */
 .void{gap:clamp(14px,2.6vh,32px);padding-block:clamp(84px,11vh,140px) clamp(28px,5vh,80px)}
-@media (min-width:1100px){.void{padding-inline:calc(var(--pad) + 150px)}}
 .void h2{max-width:17ch}
 .void .tiers{list-style:none;margin:clamp(2px,.8vh,10px) 0;padding:0;display:grid;
   grid-template-columns:repeat(3,minmax(0,1fr));width:min(100%,64rem);text-align:left;
@@ -909,14 +927,18 @@ html.rv [data-rv].in{opacity:1;transform:none}
   .void .tiers li+li{border-left:0}
 }
 
-/* ── Investment: the owner's two tracks ──────────────────────────────── */
+/* ── Investment: one fee, the identity system, centred ────────────────
+   At the owner's word the only price on the page is the identity
+   system's, the ladder's own figure. The fold is centred, the figure the
+   largest object in it, and the card is the offer: what it is, its fee
+   and term, the currency, who it is for and the action on the left, what
+   it includes on the right. */
 .inv{background:var(--ink-2);min-height:100svh;display:grid;align-content:center;
   padding:clamp(84px,11vh,130px) var(--pad) clamp(28px,5vh,64px);border-top:1px solid var(--rule)}
-@media (min-width:1100px){.inv{padding-right:calc(var(--pad) + 86px)}}
-.inv-in{width:100%;max-width:var(--col);margin-inline:auto;display:grid;gap:clamp(18px,3vh,34px)}
-.inv-head{display:grid;gap:clamp(10px,1.6vh,18px) clamp(24px,4vw,64px);align-items:end}
-@media (min-width:980px){.inv-head{grid-template-columns:auto minmax(0,1fr) auto}}
-.inv-head h2{margin:8px 0 0;font-size:var(--t-head);line-height:1.04}
+.inv-in{width:100%;max-width:60rem;margin-inline:auto;display:grid;gap:clamp(22px,4vh,44px)}
+.inv-head{display:grid;justify-items:center;text-align:center;gap:clamp(10px,1.6vh,18px)}
+.inv-head .eyebrow{margin:0}
+.inv-head h2{margin:0;font-size:var(--t-head);line-height:1.04}
 .inv-head .say{margin:0;max-width:44ch;color:var(--bone-dim)}
 .cur{display:flex;gap:2px;justify-self:start}
 .cur button{font-family:"Geist Mono",ui-monospace,monospace;font-size:10px;font-weight:600;
@@ -924,29 +946,44 @@ html.rv [data-rv].in{opacity:1;transform:none}
   opacity:.5;transition:opacity .3s var(--ease),background-color .3s var(--ease)}
 .cur button:hover{opacity:.85}
 .cur button[aria-pressed="true"]{opacity:1;background:color-mix(in srgb,currentColor 12%,transparent)}
-.tracks{display:grid;gap:clamp(12px,1.6vw,20px)}
-@media (min-width:980px){.tracks{grid-template-columns:minmax(0,1fr) minmax(0,1.12fr)}}
-.track{display:flex;flex-direction:column;gap:clamp(8px,1.3vh,14px);
-  padding:clamp(18px,2.6vh,30px) clamp(18px,2vw,30px);border:1px solid var(--rule);border-radius:3px;
-  background:var(--ink)}
-.track.lead{border-color:rgba(239,236,231,.42);background:var(--ink-3)}
+.track{display:grid;gap:clamp(20px,3vh,32px) clamp(28px,4vw,56px);
+  padding:clamp(20px,3.4vh,40px) clamp(20px,3vw,44px);border:1px solid rgba(239,236,231,.42);
+  border-radius:3px;background:var(--ink-3)}
+@media (min-width:860px){.track{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}}
+.tk-main{display:grid;justify-items:start;gap:clamp(8px,1.4vh,14px)}
 .track .tk{margin:0;font-family:"Geist Mono",ui-monospace,monospace;font-size:10.5px;font-weight:600;
   letter-spacing:.2em;text-transform:uppercase;color:var(--amber)}
 .track h3{margin:0;font-family:"EB Garamond",Georgia,serif;font-weight:400;font-size:var(--t-sub);
   line-height:1.1;letter-spacing:-.015em}
 .track .price{margin:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}
-.track .fig{font-family:"EB Garamond",Georgia,serif;font-size:var(--t-value);line-height:1;
+.track .fig{font-family:"EB Garamond",Georgia,serif;font-size:var(--t-figure);line-height:1;
   letter-spacing:-.02em;white-space:nowrap}
 .track .term{font-family:"Geist Mono",ui-monospace,monospace;font-size:10.5px;font-weight:600;
   letter-spacing:.18em;text-transform:uppercase;color:var(--bone-dim)}
+.track .cur{margin-left:-12px}
 .track .best{margin:0;font-size:14.5px;line-height:1.5;color:var(--bone-dim)}
 .track .best b{font-family:"Geist Mono",ui-monospace,monospace;font-size:10px;font-weight:600;
   letter-spacing:.2em;text-transform:uppercase;color:var(--bone);margin-right:6px}
+.track .act{margin-top:clamp(4px,1vh,10px)}
 .track .inc{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
-.track .inc li{font-size:14px;line-height:1.45;padding:7px 0;border-bottom:1px solid var(--rule);
-  color:rgba(239,236,231,.86)}
-.track .act{align-self:flex-start;margin-top:auto}
-.track .inc{margin-bottom:clamp(4px,1vh,10px)}
+.track .inc li{font-size:14.5px;line-height:1.45;padding:clamp(9px,1.5vh,14px) 0;
+  border-bottom:1px solid var(--rule);color:rgba(239,236,231,.86)}
+
+/* ── a centred fold stays on the screen's centre line ─────────────────
+   At the owner's word: /brand/ gives the rail its room on the right only,
+   which put the alignment test 43px left of the screen's centre at 1440.
+   A centred fold takes the rail's room on both sides instead, so it keeps
+   its centre and the rail fits around it, as on the home page. A
+   left-anchored fold keeps its left edge on the bar's mark and stops short
+   of the rail on the right, which moves nothing off a centre. The room is
+   the rail's widest row when current, plus its own offset from the edge,
+   so it no longer grows with the column's margin on a wide screen. */
+:root{--railroom:calc(max(18px,2vw) + 165px)}
+@media (min-width:980px){.align{padding-inline:var(--pad)}}
+@media (min-width:1101px){
+  .duo,.gal{padding-right:max(var(--pad),var(--railroom))}
+  .align,.void,.inv{padding-inline:max(var(--pad),var(--railroom))}
+}
 
 /* ── the close's headline is two lines now, so on a short screen the
    headline and the signature size by the height as well as the width,
@@ -956,11 +993,6 @@ html.rv [data-rv].in{opacity:1;transform:none}
 .sig img{width:clamp(150px,min(27vw,32svh),400px)}
 .close footer{margin-top:clamp(22px,5vh,90px)}
 
-/* the system fold carries a layer's text as well as its title: on a short
-   desktop it gives back air under it, which the bar does not need */
-@media (min-width:980px){
-  .spec{padding-block:clamp(86px,12vh,150px) clamp(26px,5vh,110px)}
-}
 /* short desktops and tablets on their side, 780px tall and under: the
    system's standfirst a step smaller and the close's gaps tighter, which
    is what fits both at 1133 x 700 and 1280 x 720 */
@@ -1091,7 +1123,7 @@ html.rv [data-rv].in{opacity:1;transform:none}
     <p class="micro" data-t="micro">Written diagnostic in 48 hours &middot; No pitch deck &middot; NDA-ready</p>
   </div>
   <ul class="tele" data-rv>
-    <li><b data-t="t1f">70/20/10</b><span data-t="t1l">Fixed colour proportion</span><i data-t="t1n">Built to govern every surface</i></li>
+    <li><b data-t="t1f">17</b><span data-t="t1l">Identities designed since 2014</span><i data-t="t1n">Every one in the work below</i></li>
     <li><b data-t="t2f">4-6 wks</b><span data-t="t2l">Concept to live toolkit</span><i data-t="t2n">Actionable files, not shelf manuals</i></li>
     <li><b data-t="t3f">100%</b><span data-t="t3l">Native Office &amp; web ready</span><i data-t="t3n">Your team owns every source file</i></li>
   </ul>
@@ -1147,24 +1179,21 @@ html.rv [data-rv].in{opacity:1;transform:none}
       <h2 class="disp" data-rv data-t="h4a">A system your team can <em>actually</em> run.</h2>
       <p class="say" data-rv data-t="sysSay">Most brand guidelines die in a PDF folder because they ignore how serious companies operate. We engineer four disciplined layers that hold their authority from a boardroom cover to a technical submission.</p>
       <ol class="rules lx" id="layers" data-rv>
-        <li class="on" data-q="0"><button type="button" aria-expanded="true" aria-controls="lb0"><b>A</b><i data-t="p1t">Mark &amp; proportion grid</i></button>
-          <p id="lb0" data-t="p1b">A geometric emblem built on strict mathematical proportion so it reads with weight at 12mm on a contract header or across a physical sign.</p></li>
-        <li data-q="1"><button type="button" aria-expanded="false" aria-controls="lb1"><b>B</b><i data-t="p2t">Typographic hierarchy</i></button>
-          <p id="lb1" data-t="p2b" hidden>Three open-licensed typefaces, one for headlines and figures, one for dense reading, one for technical labels, eliminating licensing friction for staff and partners.</p></li>
-        <li data-q="2"><button type="button" aria-expanded="false" aria-controls="lb2"><b>C</b><i data-t="p3t">Controlled colour ratio</i></button>
-          <p id="lb2" data-t="p3b" hidden>A fixed dominant-ground palette engineered for contrast and calm. One dark ground, one light ground, and restrained accents: zero visual noise.</p></li>
-        <li data-q="3"><button type="button" aria-expanded="false" aria-controls="lb3"><b>D</b><i data-t="p4t">Document &amp; digital kit</i></button>
-          <p id="lb3" data-t="p4b" hidden>Locked Word, PowerPoint, and capability templates paired with web tokens so every proposal, report, and email carries the same precision without a designer.</p></li>
+        <li data-q="0"><button type="button" aria-pressed="false" aria-controls="cells"><b>A</b><i data-t="p1t">Mark &amp; proportion grid</i></button></li>
+        <li data-q="1"><button type="button" aria-pressed="false" aria-controls="cells"><b>B</b><i data-t="p2t">Typographic hierarchy</i></button></li>
+        <li data-q="2"><button type="button" aria-pressed="false" aria-controls="cells"><b>C</b><i data-t="p3t">Controlled colour ratio</i></button></li>
+        <li data-q="3"><button type="button" aria-pressed="false" aria-controls="cells"><b>D</b><i data-t="p4t">Document &amp; digital kit</i></button></li>
       </ol>
     </div>
     <div class="duo-media">
-      <!-- four cells, one per layer, in the layers' order. A lights with
-           its layer: the lockup, the three type roles, the proportion
-           at ten, twenty, seventy, and the mark carried onto a printed card. -->
+      <!-- four cells, one per layer, in the layers' order, filling the
+           fold's media half: the lockup across the top, the three type
+           roles and the proportion at ten, twenty, seventy side by side,
+           and the mark carried onto a printed card across the foot. -->
       <div class="quad lx" id="cells" data-rv>
-        <figure class="q paper on" data-q="0">
+        <figure class="q paper" data-q="0">
           <img src="/assets/img/turva-new-3-1400.webp" width="1400" height="250" loading="lazy"
-               sizes="(min-width:980px) 22vw, 43vw"
+               sizes="(min-width:980px) 34vw, 86vw"
                srcset="/assets/img/turva-new-3-700.webp 700w, /assets/img/turva-new-3-1400.webp 1400w"
                alt="The Turvatikas lockup on its own stock">
         </figure>
@@ -1176,7 +1205,7 @@ html.rv [data-rv].in{opacity:1;transform:none}
         </figure>
         <figure class="q" data-q="3">
           <img src="/assets/land/turvatikas-p-1-1400.webp" width="1400" height="788" loading="lazy"
-               sizes="(min-width:980px) 22vw, 43vw" alt="The Turvatikas card on bare paper">
+               sizes="(min-width:980px) 40vw, 86vw" alt="The Turvatikas card on bare paper">
         </figure>
       </div>
     </div>
@@ -1228,49 +1257,34 @@ html.rv [data-rv].in{opacity:1;transform:none}
   </div>
 </section>
 
-<!-- LAB ─ INVESTMENT. the owner's two tracks, side by side ──────────── -->
+<!-- LAB ─ INVESTMENT. one fee: the identity system, centred ────────── -->
 <section class="inv" id="investment" aria-labelledby="invH">
   <div class="inv-in">
     <header class="inv-head" data-rv>
-      <div>
-        <p class="eyebrow" data-t="e7">Investment</p>
-        <h2 class="disp" id="invH" data-t="invH">Clear scope. Fixed <em>fee</em>.</h2>
-      </div>
-      <p class="say" data-t="invSay">Start with one decisive document to verify our precision, or commission the complete identity system.</p>
-      <div class="cur" id="cur" role="group" aria-label="Currency" data-ta="invCur">
-        <button type="button" data-cur="eur" aria-pressed="true">EUR (&euro;)</button>
-        <button type="button" data-cur="chf" aria-pressed="false">CHF</button>
-      </div>
+      <p class="eyebrow" data-t="e7">Investment</p>
+      <h2 class="disp" id="invH" data-t="invH">Clear scope. Fixed <em>fee</em>.</h2>
+      <p class="say" data-t="invSay">The complete identity system, at one fixed fee agreed before the work starts.</p>
     </header>
-    <div class="tracks" data-rv>
-      <article class="track">
-        <p class="tk" data-t="k1">Track 01 &middot; Entry proof</p>
-        <h3 data-t="k1n">Decision Diagrams</h3>
-        <p class="price"><span class="fig" data-eur="&euro;850" data-chf="CHF&nbsp;775">&euro;850</span><span class="term" data-t="k1term">48-hour turnaround</span></p>
-        <p class="best"><b data-t="bestL">Best for</b> <span data-t="k1best">Teams with an immediate proposal, report, or tender deadline who want to test our discipline on live work.</span></p>
-        <ul class="inc">
-          <li data-t="k1i1">5 custom brand-matched diagrams engineered to exact A4 footprints</li>
-          <li data-t="k1i2">Editable native PowerPoint text boxes &amp; linked Excel charts</li>
-          <li data-t="k1i3">Zero third-party AI uploads, NDA-safe</li>
-          <li data-t="k1i4">Full fee credited toward an Identity System commissioned within 60 days</li>
-        </ul>
-        <button type="button" class="act arw" data-cta data-track="test" data-t="k1cta">Test 1 Page Free (24h) &rarr;</button>
-      </article>
-      <article class="track lead">
-        <p class="tk" data-t="k2">Track 02 &middot; Core commission</p>
+    <article class="track lead" data-rv>
+      <div class="tk-main">
+        <p class="tk" data-t="k2">Core commission</p>
         <h3 data-t="k2n">Full Identity System</h3>
-        <p class="price"><span class="fig" data-eur="&euro;9,500" data-chf="CHF&nbsp;8,700">&euro;9,500</span><span class="term" data-t="k2term">4-6 weeks</span></p>
+        <p class="price"><span class="fig" data-eur="&euro;8,000" data-chf="CHF&nbsp;7,325">&euro;8,000</span><span class="term" data-t="k2term">4-6 weeks</span></p>
+        <div class="cur" id="cur" role="group" aria-label="Currency" data-ta="invCur">
+          <button type="button" data-cur="eur" aria-pressed="true">EUR (&euro;)</button>
+          <button type="button" data-cur="chf" aria-pressed="false">CHF</button>
+        </div>
         <p class="best"><b data-t="bestL">Best for</b> <span data-t="k2best">Established companies ready to bring how they are seen in line with the calibre of their work.</span></p>
-        <ul class="inc">
-          <li data-t="k2i1">Primary mark, construction grid &amp; usage proportions</li>
-          <li data-t="k2i2">Fixed colour ratio &amp; open-licensed typographic architecture</li>
-          <li data-t="k2i3">Interactive web brand book + downloadable specification kit</li>
-          <li data-t="k2i4">Locked Word, PowerPoint &amp; capability document templates</li>
-          <li data-t="k2i5">Complete intellectual property transfer &amp; master source files</li>
-        </ul>
         <button type="button" class="act arw" data-cta data-track="identity" data-t="k2cta">Request a 48h Visual Audit &rarr;</button>
-      </article>
-    </div>
+      </div>
+      <ul class="inc">
+        <li data-t="k2i1">Primary mark, construction grid &amp; usage proportions</li>
+        <li data-t="k2i2">Fixed colour ratio &amp; open-licensed typographic architecture</li>
+        <li data-t="k2i3">Interactive web brand book + downloadable specification kit</li>
+        <li data-t="k2i4">Locked Word, PowerPoint &amp; capability document templates</li>
+        <li data-t="k2i5">Complete intellectual property transfer &amp; master source files</li>
+      </ul>
+    </article>
   </div>
 </section>
 
@@ -1818,20 +1832,16 @@ const LAB = {
   hqL:"Work email or company URL",
   hqB:"Request a 48h Visual Audit &rarr;",
   micro:"Written diagnostic in 48 hours &middot; No pitch deck &middot; NDA-ready",
-  t1f:"70/20/10", t1l:"Fixed colour proportion", t1n:"Built to govern every surface",
+  t1f:"17", t1l:"Identities designed since 2014", t1n:"Every one in the work below",
   t2f:"4-6 wks", t2l:"Concept to live toolkit", t2n:"Actionable files, not shelf manuals",
   t3f:"100%", t3l:"Native Office &amp; web ready", t3n:"Your team owns every source file",
   e4:"Architecture",
   h4a:"A system your team can <em>actually</em> run.",
   sysSay:"Most brand guidelines die in a PDF folder because they ignore how serious companies operate. We engineer four disciplined layers that hold their authority from a boardroom cover to a technical submission.",
   p1t:"Mark &amp; proportion grid",
-  p1b:"A geometric emblem built on strict mathematical proportion so it reads with weight at 12mm on a contract header or across a physical sign.",
   p2t:"Typographic hierarchy",
-  p2b:"Three open-licensed typefaces, one for headlines and figures, one for dense reading, one for technical labels, eliminating licensing friction for staff and partners.",
   p3t:"Controlled colour ratio",
-  p3b:"A fixed dominant-ground palette engineered for contrast and calm. One dark ground, one light ground, and restrained accents: zero visual noise.",
   p4t:"Document &amp; digital kit",
-  p4b:"Locked Word, PowerPoint, and capability templates paired with web tokens so every proposal, report, and email carries the same precision without a designer.",
   e3:"The standard",
   h3a:"Above the ceiling of your <em>sector</em>.",
   dirSay:"In technical, industrial, and advisory markets, competitors default to stock templates and safe clichés. Raising your visual discipline changes who takes your call, and how quickly trust forms.",
@@ -1846,17 +1856,10 @@ const LAB = {
   more:"Built for companies that <em>deliver</em>.",
   e7:"Investment",
   invH:"Clear scope. Fixed <em>fee</em>.",
-  invSay:"Start with one decisive document to verify our precision, or commission the complete identity system.",
+  invSay:"The complete identity system, at one fixed fee agreed before the work starts.",
   invCur:"Currency",
-  k1:"Track 01 &middot; Entry proof", k1n:"Decision Diagrams", k1term:"48-hour turnaround",
   bestL:"Best for",
-  k1best:"Teams with an immediate proposal, report, or tender deadline who want to test our discipline on live work.",
-  k1i1:"5 custom brand-matched diagrams engineered to exact A4 footprints",
-  k1i2:"Editable native PowerPoint text boxes &amp; linked Excel charts",
-  k1i3:"Zero third-party AI uploads, NDA-safe",
-  k1i4:"Full fee credited toward an Identity System commissioned within 60 days",
-  k1cta:"Test 1 Page Free (24h) &rarr;",
-  k2:"Track 02 &middot; Core commission", k2n:"Full Identity System", k2term:"4-6 weeks",
+  k2:"Core commission", k2n:"Full Identity System", k2term:"4-6 weeks",
   k2best:"Established companies ready to bring how they are seen in line with the calibre of their work.",
   k2i1:"Primary mark, construction grid &amp; usage proportions",
   k2i2:"Fixed colour ratio &amp; open-licensed typographic architecture",
@@ -1886,23 +1889,37 @@ const LAB = {
 };
 for (const c of LCODES) Object.assign(LANG[c], LAB);
 
-/* the four layers: one open at a time, and its cell lit. The buttons are
-   the control; a click on a cell picks its layer too. */
+/* the four layers: at rest every picture shows at full strength. A name
+   picked, or hovered where there is a pointer, or focused from the
+   keyboard, lights its own picture and quietens the other three; picking
+   it again lets them all back. A click on a picture picks its layer too. */
 (() => {
   const list = document.getElementById("layers"), cells = document.getElementById("cells");
   if (!list || !cells) return;
   const items = [...list.children];
-  const pick = q => {
+  const fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
+  let pick = null, hot = null;
+  const show = () => {
+    const q = hot != null ? hot : pick;
+    cells.classList.toggle("iso", q != null);
     for (const li of items) {
-      const on = li.dataset.q === q;
-      li.classList.toggle("on", on);
-      li.querySelector("button").setAttribute("aria-expanded", on ? "true" : "false");
-      li.querySelector("p").hidden = !on;
+      li.classList.toggle("on", li.dataset.q === q);
+      li.querySelector("button").setAttribute("aria-pressed", li.dataset.q === pick ? "true" : "false");
     }
     for (const c of cells.children) c.classList.toggle("on", c.dataset.q === q);
   };
-  list.addEventListener("click", e => { const b = e.target.closest("button"); if (b) pick(b.parentElement.dataset.q); });
-  cells.addEventListener("click", e => { const c = e.target.closest("[data-q]"); if (c) pick(c.dataset.q); });
+  const toggle = q => { pick = pick === q ? null : q; show(); };
+  list.addEventListener("click", e => { const b = e.target.closest("button"); if (b) toggle(b.parentElement.dataset.q); });
+  cells.addEventListener("click", e => { const c = e.target.closest("[data-q]"); if (c) toggle(c.dataset.q); });
+  if (fine) for (const li of items) {
+    li.addEventListener("pointerenter", () => { hot = li.dataset.q; show(); });
+    li.addEventListener("pointerleave", () => { hot = null; show(); });
+  }
+  list.addEventListener("focusin", e => {
+    const li = e.target.closest("li");
+    if (li && e.target.matches(":focus-visible")) { hot = li.dataset.q; show(); }
+  });
+  list.addEventListener("focusout", () => { if (!list.matches(":hover")) { hot = null; show(); } });
 })();
 
 /* the currency: each figure is stated in the markup, never converted here */

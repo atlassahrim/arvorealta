@@ -71,43 +71,61 @@
   .tele b{grid-row:span 2;padding-top:3px}
 }
 
-/* ── Architecture: four layers, one open at a time, its cell lit ─────── */
+/* ── Architecture: four names, their pictures filling the media half ───
+   At the owner's word the pictures take the fold's whole media side, top
+   to bottom, where they took about a quarter of it: the lockup across the
+   top, the type roles and the proportion side by side, the printed card
+   across the foot at its own 16:9 so nothing in it is cropped. The media
+   side is the wider of the two. The four names carry no description and
+   no toggle mark. At rest every picture shows at full strength; a name
+   picked, hovered or focused lights its own picture and quietens the
+   rest, the way the award bar isolates a segment. */
 .duo-text h2 em,.galhead h2 em,.void h2 em,.inv-head h2 em,.sheet h2 em{font-style:italic}
-.rules.lx{--rx:clamp(14px,2vw,22px)}
+.spec{--spt:clamp(84px,11svh,130px);--spb:clamp(26px,5svh,90px)}
 .rules.lx li{display:block;padding:0;background:var(--ink-2);transition:background-color .3s var(--ease)}
 .rules.lx li.on{background:var(--ink-3)}
-.rules.lx button{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:14px;align-items:baseline;
-  width:100%;text-align:left;padding:clamp(10px,1.5vh,15px) var(--rx)}
-.rules.lx button::after{content:"+";font-family:"Geist Mono",ui-monospace,monospace;font-size:14px;
-  line-height:1;color:var(--bone-faint);transition:transform .35s var(--ease)}
-.rules.lx li.on button::after{transform:rotate(45deg)}
+.rules.lx button{display:grid;grid-template-columns:22px minmax(0,1fr);gap:14px;align-items:baseline;
+  width:100%;text-align:left;padding:clamp(11px,1.8vh,18px) clamp(14px,2vw,22px)}
+.rules.lx button:focus-visible{outline:2px solid var(--bone);outline-offset:-2px}
 .rules.lx b{color:var(--bone-faint);transition:color .3s var(--ease)}
 .rules.lx li.on b{color:var(--amber)}
-.rules.lx i{opacity:.66;transition:opacity .3s var(--ease)}
-.rules.lx li.on i,.rules.lx button:hover i{opacity:1}
-.rules.lx p{margin:0;padding:0 var(--rx) clamp(12px,1.8vh,18px) calc(var(--rx) + 36px);
-  font-size:14.5px;line-height:1.55;color:rgba(239,236,231,.74);max-width:none}
-.quad.lx .q{cursor:pointer;opacity:.32;outline:1px solid transparent;outline-offset:3px;
+.rules.lx i{transition:opacity .3s var(--ease)}
+.rules.lx:has(li.on) li:not(.on) i{opacity:.55}
+.quad.lx{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(6px,.8vw,12px)}
+.quad.lx .q{aspect-ratio:auto;height:auto;min-height:0;cursor:pointer;
+  outline:1px solid transparent;outline-offset:3px;
   transition:opacity .45s var(--ease),outline-color .45s var(--ease)}
-.quad.lx .q.on{opacity:1;outline-color:rgba(239,236,231,.45)}
-.q.type{display:grid;align-content:center;gap:6px;padding:clamp(12px,1.8vw,24px);background:var(--ink-3)}
-.q.type .ta{font-family:"EB Garamond",Georgia,serif;font-size:clamp(24px,2.6vw,40px);line-height:1;
+.quad.lx .q[data-q="0"],.quad.lx .q[data-q="3"]{grid-column:1/-1}
+.quad.lx .q[data-q="3"]{aspect-ratio:16/9}
+.quad.lx.iso .q{opacity:.3}
+.quad.lx.iso .q.on{opacity:1;outline-color:rgba(239,236,231,.45)}
+/* the lockup is placed in its own box rather than sized by a percentage
+   height, which an fr row would leave indefinite */
+.quad.lx .q.paper{padding:0}
+.quad.lx .q.paper img{position:absolute;inset:0;margin:auto;width:76%;height:58%;object-fit:contain}
+.quad.lx .q.type{container-type:inline-size;display:grid;align-content:center;gap:clamp(4px,.7vw,12px);
+  padding:clamp(14px,2.4vw,40px);background:var(--ink-3)}
+.q.type .ta{font-family:"EB Garamond",Georgia,serif;font-size:clamp(26px,15cqi,64px);line-height:1;
   letter-spacing:-.02em}
-.q.type .tb{font-size:clamp(11px,.95vw,14px);line-height:1.4;color:var(--bone-dim)}
-.q.type .tc{font-family:"Geist Mono",ui-monospace,monospace;font-size:9.5px;font-weight:600;
+.q.type .tb{font-size:clamp(11px,5.4cqi,17px);line-height:1.4;color:var(--bone-dim)}
+.q.type .tc{font-family:"Geist Mono",ui-monospace,monospace;font-size:clamp(8.5px,3.6cqi,11px);font-weight:600;
   letter-spacing:.2em;text-transform:uppercase;color:var(--amber)}
-/* below 980px there is no lock, so the cells keep their shape rather than
-   the squeezes /brand/ needs to fit a phone screen */
-@media (max-width:979px){
-  .q{aspect-ratio:16/9;height:auto}
-  .quad{grid-template-columns:1fr 1fr;gap:6px}
-  .q.paper{padding:clamp(10px,2.4vw,24px)}
+@media (min-width:980px){
+  .spec{padding-block:var(--spt) var(--spb)}
+  .spec .duo-in{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(40px,5vw,96px)}
+  .spec .duo-text h2{max-width:none}
+  .quad.lx{height:calc(100svh - var(--spt) - var(--spb));
+    grid-template-rows:minmax(0,.62fr) minmax(0,1fr) auto}
 }
-@media (max-width:600px){.q.type{gap:3px;padding:10px}.q.type .tb{display:none}}
+@media (max-width:979px){
+  .quad.lx{gap:6px}
+  .quad.lx .q[data-q="0"]{aspect-ratio:3/1}
+  .quad.lx .q[data-q="1"],.quad.lx .q[data-q="2"]{aspect-ratio:1/1}
+}
+@media (max-width:420px){.q.type .tb{display:none}}
 
 /* ── The standard: three tiers on the dew, the pull line under them ──── */
 .void{gap:clamp(14px,2.6vh,32px);padding-block:clamp(84px,11vh,140px) clamp(28px,5vh,80px)}
-@media (min-width:1100px){.void{padding-inline:calc(var(--pad) + 150px)}}
 .void h2{max-width:17ch}
 .void .tiers{list-style:none;margin:clamp(2px,.8vh,10px) 0;padding:0;display:grid;
   grid-template-columns:repeat(3,minmax(0,1fr));width:min(100%,64rem);text-align:left;
@@ -130,14 +148,18 @@
   .void .tiers li+li{border-left:0}
 }
 
-/* ── Investment: the owner's two tracks ──────────────────────────────── */
+/* ── Investment: one fee, the identity system, centred ────────────────
+   At the owner's word the only price on the page is the identity
+   system's, the ladder's own figure. The fold is centred, the figure the
+   largest object in it, and the card is the offer: what it is, its fee
+   and term, the currency, who it is for and the action on the left, what
+   it includes on the right. */
 .inv{background:var(--ink-2);min-height:100svh;display:grid;align-content:center;
   padding:clamp(84px,11vh,130px) var(--pad) clamp(28px,5vh,64px);border-top:1px solid var(--rule)}
-@media (min-width:1100px){.inv{padding-right:calc(var(--pad) + 86px)}}
-.inv-in{width:100%;max-width:var(--col);margin-inline:auto;display:grid;gap:clamp(18px,3vh,34px)}
-.inv-head{display:grid;gap:clamp(10px,1.6vh,18px) clamp(24px,4vw,64px);align-items:end}
-@media (min-width:980px){.inv-head{grid-template-columns:auto minmax(0,1fr) auto}}
-.inv-head h2{margin:8px 0 0;font-size:var(--t-head);line-height:1.04}
+.inv-in{width:100%;max-width:60rem;margin-inline:auto;display:grid;gap:clamp(22px,4vh,44px)}
+.inv-head{display:grid;justify-items:center;text-align:center;gap:clamp(10px,1.6vh,18px)}
+.inv-head .eyebrow{margin:0}
+.inv-head h2{margin:0;font-size:var(--t-head);line-height:1.04}
 .inv-head .say{margin:0;max-width:44ch;color:var(--bone-dim)}
 .cur{display:flex;gap:2px;justify-self:start}
 .cur button{font-family:"Geist Mono",ui-monospace,monospace;font-size:10px;font-weight:600;
@@ -145,29 +167,44 @@
   opacity:.5;transition:opacity .3s var(--ease),background-color .3s var(--ease)}
 .cur button:hover{opacity:.85}
 .cur button[aria-pressed="true"]{opacity:1;background:color-mix(in srgb,currentColor 12%,transparent)}
-.tracks{display:grid;gap:clamp(12px,1.6vw,20px)}
-@media (min-width:980px){.tracks{grid-template-columns:minmax(0,1fr) minmax(0,1.12fr)}}
-.track{display:flex;flex-direction:column;gap:clamp(8px,1.3vh,14px);
-  padding:clamp(18px,2.6vh,30px) clamp(18px,2vw,30px);border:1px solid var(--rule);border-radius:3px;
-  background:var(--ink)}
-.track.lead{border-color:rgba(239,236,231,.42);background:var(--ink-3)}
+.track{display:grid;gap:clamp(20px,3vh,32px) clamp(28px,4vw,56px);
+  padding:clamp(20px,3.4vh,40px) clamp(20px,3vw,44px);border:1px solid rgba(239,236,231,.42);
+  border-radius:3px;background:var(--ink-3)}
+@media (min-width:860px){.track{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}}
+.tk-main{display:grid;justify-items:start;gap:clamp(8px,1.4vh,14px)}
 .track .tk{margin:0;font-family:"Geist Mono",ui-monospace,monospace;font-size:10.5px;font-weight:600;
   letter-spacing:.2em;text-transform:uppercase;color:var(--amber)}
 .track h3{margin:0;font-family:"EB Garamond",Georgia,serif;font-weight:400;font-size:var(--t-sub);
   line-height:1.1;letter-spacing:-.015em}
 .track .price{margin:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}
-.track .fig{font-family:"EB Garamond",Georgia,serif;font-size:var(--t-value);line-height:1;
+.track .fig{font-family:"EB Garamond",Georgia,serif;font-size:var(--t-figure);line-height:1;
   letter-spacing:-.02em;white-space:nowrap}
 .track .term{font-family:"Geist Mono",ui-monospace,monospace;font-size:10.5px;font-weight:600;
   letter-spacing:.18em;text-transform:uppercase;color:var(--bone-dim)}
+.track .cur{margin-left:-12px}
 .track .best{margin:0;font-size:14.5px;line-height:1.5;color:var(--bone-dim)}
 .track .best b{font-family:"Geist Mono",ui-monospace,monospace;font-size:10px;font-weight:600;
   letter-spacing:.2em;text-transform:uppercase;color:var(--bone);margin-right:6px}
+.track .act{margin-top:clamp(4px,1vh,10px)}
 .track .inc{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
-.track .inc li{font-size:14px;line-height:1.45;padding:7px 0;border-bottom:1px solid var(--rule);
-  color:rgba(239,236,231,.86)}
-.track .act{align-self:flex-start;margin-top:auto}
-.track .inc{margin-bottom:clamp(4px,1vh,10px)}
+.track .inc li{font-size:14.5px;line-height:1.45;padding:clamp(9px,1.5vh,14px) 0;
+  border-bottom:1px solid var(--rule);color:rgba(239,236,231,.86)}
+
+/* ── a centred fold stays on the screen's centre line ─────────────────
+   At the owner's word: /brand/ gives the rail its room on the right only,
+   which put the alignment test 43px left of the screen's centre at 1440.
+   A centred fold takes the rail's room on both sides instead, so it keeps
+   its centre and the rail fits around it, as on the home page. A
+   left-anchored fold keeps its left edge on the bar's mark and stops short
+   of the rail on the right, which moves nothing off a centre. The room is
+   the rail's widest row when current, plus its own offset from the edge,
+   so it no longer grows with the column's margin on a wide screen. */
+:root{--railroom:calc(max(18px,2vw) + 165px)}
+@media (min-width:980px){.align{padding-inline:var(--pad)}}
+@media (min-width:1101px){
+  .duo,.gal{padding-right:max(var(--pad),var(--railroom))}
+  .align,.void,.inv{padding-inline:max(var(--pad),var(--railroom))}
+}
 
 /* ── the close's headline is two lines now, so on a short screen the
    headline and the signature size by the height as well as the width,
@@ -177,11 +214,6 @@
 .sig img{width:clamp(150px,min(27vw,32svh),400px)}
 .close footer{margin-top:clamp(22px,5vh,90px)}
 
-/* the system fold carries a layer's text as well as its title: on a short
-   desktop it gives back air under it, which the bar does not need */
-@media (min-width:980px){
-  .spec{padding-block:clamp(86px,12vh,150px) clamp(26px,5vh,110px)}
-}
 /* short desktops and tablets on their side, 780px tall and under: the
    system's standfirst a step smaller and the close's gaps tighter, which
    is what fits both at 1133 x 700 and 1280 x 720 */

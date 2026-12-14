@@ -4021,25 +4021,27 @@ the draft's words fill them:
 - **The hero** takes the draft's eyebrow, its two-line headline, its
   standfirst, the single-bar field with its note, and the three-figure
   strip on the hero's floor. The headline's widest line fills the column
-  from 761px up, as on the home page.
+  from 761px up, as on the home page. **The strip's first figure is the
+  record's own count since the owner's first pass**: see below.
 - **The alignment fold is unchanged.** The draft has no counterpart, so
   it keeps its copy and its three languages.
-- **The system fold is `Architecture`.** The four layers are one list,
-  one open at a time, and the open one lights its cell. The cells are
-  the lockup, three type roles, the 10/20/70 band and the Turvatikas
-  card. The water frame left to make room for the type cell. The
-  type cell names no typeface.
+- **The system fold is `Architecture`.** The four layers are one list
+  of names, and the pictures beside them are the lockup, three type
+  roles, the 10/20/70 band and the Turvatikas card. The water frame left
+  to make room for the type cell. The type cell names no typeface.
 - **The result fold is `The standard`**: the three tiers on a dark glass
   panel over the dew, and the pull line under them.
 - **The gallery is `Selected work`** with the draft's headline. The
   gallery itself is unchanged.
-- **A new fold, `Investment`**, holds the two tracks side by side with a
-  EUR and CHF switch.
+- **A new fold, `Investment`**, holds one offer, the identity system,
+  with a EUR and CHF switch. It held the draft's two tracks for its
+  first hour.
 - **The close is `Start with evidence`.** The footer is unchanged.
 - **The intake is the audit request.** It has a track (identity system,
   document system, free diagram test), name, work email, website, the
   gap, and the NDA line. The hero's field carries an email or a web
-  address into it. Each track's button opens it on its own track.
+  address into it. The identity system's button opens it on that
+  track.
 - **The bar's action reads `Request brand audit`.** The rail is seven
   rows: Open, Alignment, Architecture, Standard, Work, Investment, Start.
 
@@ -4067,24 +4069,63 @@ the draft's words fill them:
 (`calibre`, `recognise`), sentence case for the layer titles, and
 `4-6` for the ranges.
 
-**Three things that differ from the rest of the site, and wait for the
-owner before any of this is promoted:**
+**The owner's first pass, the same day.** Four changes, at his word:
 
-- **The identity system is €9,500 here and €8,000 on `/bid-visuals/`**,
-  where every credit "never expires". Here the diagram pack's fee
-  credits within 60 days. The term is 4 to 6 weeks here and 14 days
-  there. See *The pricing ladder*: a price is not a copy edit.
-- **`CHF 8,700` is computed, not his.** It is €9,500 at about 0.915,
-  rounded to the nearest 25, which is the home page's own rule. The
-  diagram pack's `CHF 775` is the home page's figure.
+- **The only price on the page is €8,000**, the identity system's, which
+  is the ladder's own figure on `/bid-visuals/`. The draft's €9,500 is
+  gone, and so is the diagram pack's track with its €850, its `CHF 775`
+  and its 60-day credit. **`CHF 7,325` is computed, not his**: €8,000 at
+  about 0.915, rounded to the nearest 25, the home page's own rule. The
+  fold is centred, the figure at `--t-figure`, and the card holds the
+  offer on the left and its five inclusions on the right. Its line under
+  the headline, `The complete identity system, at one fixed fee agreed
+  before the work starts.`, is a session's, because the draft's line
+  offered two tracks. The build fails if `9,500`, `850`, `775`, `8,700`
+  or `60 days` reach the page.
+- **A centred fold is not moved off centre for the rail.** `/brand/`
+  gives the rail its room on the right only, which put the alignment
+  test 43px left of the screen's centre at 1440, and live `/brand/`
+  still does. In the lab every centred fold (the alignment test, the
+  standard and the investment) takes the rail's room on both sides, so
+  its centre is the screen's. A left-anchored fold (Architecture and the
+  gallery) keeps its left edge on the bar's mark and stops short of the
+  rail on the right. The room is one token, `--railroom`: the rail's
+  offset plus 165px, its widest row when current, so it no longer grows
+  with the column's margin on a wide screen.
+- **The Architecture pictures fill the fold's media side, top to
+  bottom.** They measured 540 × 345px at 1440 × 900 and measure
+  647 × 756 now: 45 per cent of the screen's width and 38 per cent of
+  its area, where the owner read a quarter. The lockup runs across the
+  top, the type roles and the proportion sit side by side, and the
+  printed card runs across the foot at its own 16:9, so nothing in it is
+  cropped. The media column is the wider of the two, 1.2 to the text's
+  0.8. **The four layer names carry no description and no toggle
+  mark**, and the four descriptions are deleted from `lab.js`; git has
+  them. At rest every picture shows at full strength. A name picked,
+  hovered or focused lights its own picture and dims the other three to
+  30 per cent; picking it again lets them all back.
+- **The hero's first figure is `17`, `Identities designed since 2014`,
+  `Every one in the work below`**, in place of `70/20/10`, which the
+  Architecture fold already shows. The build reads both numbers from
+  `/brand/`'s `GALLERY`: the projects in the field, Arvorealta's own
+  mark left out because it signs the close, and the earliest year among
+  them. So a project added to the record moves the figure on the next
+  build. The wording is a session's.
+
+**What still differs from the rest of the site:**
+
+- **The term is 4 to 6 weeks here and 14 days on `/bid-visuals/`.**
 - **The page promises a written audit in 48 hours**, a new free step.
+- **The form still offers three tracks**, the identity system, the
+  document system and the free diagram test, with no price on any.
 
 **The lock holds from 980px up only.** The draft carries about twice
 the words of `/brand/`, and a phone cannot show them one screen per fold
 without hiding some. So below 980px the folds scroll freely, as the
 first home lab did. Every fold measures 1.00 from 1024 × 700 to
-1920 × 1080, with any layer open. The exception is 1024 × 600, where
-`/brand/` itself runs over.
+1920 × 1080, with any layer picked. The exception is 1024 × 600, where
+`/brand/` itself runs over: the hero, the standard and the close there,
+as before; Architecture and Investment fit now.
 
 **The new copy is English in all three languages** until it is approved.
 The alignment fold and the footer keep their translations.
@@ -4095,7 +4136,10 @@ audit`, so it draws on the same 50 a month.
 Verified at 1440 × 900 and across the sizes above:
 
 - every rail jump lands on the pixel with the snap back on;
-- the rail clears every fold from 1101 to 1920;
+- the rail clears every fold from 1101 to 1920 with any row current,
+  in English and Finnish;
+- the alignment test, the standard and the investment are centred on the
+  screen to the pixel at 1440;
 - there is no sideways scroll from 320 up;
 - the CHF switch, the field's hand-off and each track's button work;
 - a bad email is marked on its own field;

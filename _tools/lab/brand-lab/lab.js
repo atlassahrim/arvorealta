@@ -13,20 +13,16 @@ const LAB = {
   hqL:"Work email or company URL",
   hqB:"Request a 48h Visual Audit &rarr;",
   micro:"Written diagnostic in 48 hours &middot; No pitch deck &middot; NDA-ready",
-  t1f:"70/20/10", t1l:"Fixed colour proportion", t1n:"Built to govern every surface",
+  t1f:"{{IDS}}", t1l:"Identities designed since {{SINCE}}", t1n:"Every one in the work below",
   t2f:"4-6 wks", t2l:"Concept to live toolkit", t2n:"Actionable files, not shelf manuals",
   t3f:"100%", t3l:"Native Office &amp; web ready", t3n:"Your team owns every source file",
   e4:"Architecture",
   h4a:"A system your team can <em>actually</em> run.",
   sysSay:"Most brand guidelines die in a PDF folder because they ignore how serious companies operate. We engineer four disciplined layers that hold their authority from a boardroom cover to a technical submission.",
   p1t:"Mark &amp; proportion grid",
-  p1b:"A geometric emblem built on strict mathematical proportion so it reads with weight at 12mm on a contract header or across a physical sign.",
   p2t:"Typographic hierarchy",
-  p2b:"Three open-licensed typefaces, one for headlines and figures, one for dense reading, one for technical labels, eliminating licensing friction for staff and partners.",
   p3t:"Controlled colour ratio",
-  p3b:"A fixed dominant-ground palette engineered for contrast and calm. One dark ground, one light ground, and restrained accents: zero visual noise.",
   p4t:"Document &amp; digital kit",
-  p4b:"Locked Word, PowerPoint, and capability templates paired with web tokens so every proposal, report, and email carries the same precision without a designer.",
   e3:"The standard",
   h3a:"Above the ceiling of your <em>sector</em>.",
   dirSay:"In technical, industrial, and advisory markets, competitors default to stock templates and safe clichés. Raising your visual discipline changes who takes your call, and how quickly trust forms.",
@@ -41,17 +37,10 @@ const LAB = {
   more:"Built for companies that <em>deliver</em>.",
   e7:"Investment",
   invH:"Clear scope. Fixed <em>fee</em>.",
-  invSay:"Start with one decisive document to verify our precision, or commission the complete identity system.",
+  invSay:"The complete identity system, at one fixed fee agreed before the work starts.",
   invCur:"Currency",
-  k1:"Track 01 &middot; Entry proof", k1n:"Decision Diagrams", k1term:"48-hour turnaround",
   bestL:"Best for",
-  k1best:"Teams with an immediate proposal, report, or tender deadline who want to test our discipline on live work.",
-  k1i1:"5 custom brand-matched diagrams engineered to exact A4 footprints",
-  k1i2:"Editable native PowerPoint text boxes &amp; linked Excel charts",
-  k1i3:"Zero third-party AI uploads, NDA-safe",
-  k1i4:"Full fee credited toward an Identity System commissioned within 60 days",
-  k1cta:"Test 1 Page Free (24h) &rarr;",
-  k2:"Track 02 &middot; Core commission", k2n:"Full Identity System", k2term:"4-6 weeks",
+  k2:"Core commission", k2n:"Full Identity System", k2term:"4-6 weeks",
   k2best:"Established companies ready to bring how they are seen in line with the calibre of their work.",
   k2i1:"Primary mark, construction grid &amp; usage proportions",
   k2i2:"Fixed colour ratio &amp; open-licensed typographic architecture",
@@ -81,23 +70,37 @@ const LAB = {
 };
 for (const c of LCODES) Object.assign(LANG[c], LAB);
 
-/* the four layers: one open at a time, and its cell lit. The buttons are
-   the control; a click on a cell picks its layer too. */
+/* the four layers: at rest every picture shows at full strength. A name
+   picked, or hovered where there is a pointer, or focused from the
+   keyboard, lights its own picture and quietens the other three; picking
+   it again lets them all back. A click on a picture picks its layer too. */
 (() => {
   const list = document.getElementById("layers"), cells = document.getElementById("cells");
   if (!list || !cells) return;
   const items = [...list.children];
-  const pick = q => {
+  const fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
+  let pick = null, hot = null;
+  const show = () => {
+    const q = hot != null ? hot : pick;
+    cells.classList.toggle("iso", q != null);
     for (const li of items) {
-      const on = li.dataset.q === q;
-      li.classList.toggle("on", on);
-      li.querySelector("button").setAttribute("aria-expanded", on ? "true" : "false");
-      li.querySelector("p").hidden = !on;
+      li.classList.toggle("on", li.dataset.q === q);
+      li.querySelector("button").setAttribute("aria-pressed", li.dataset.q === pick ? "true" : "false");
     }
     for (const c of cells.children) c.classList.toggle("on", c.dataset.q === q);
   };
-  list.addEventListener("click", e => { const b = e.target.closest("button"); if (b) pick(b.parentElement.dataset.q); });
-  cells.addEventListener("click", e => { const c = e.target.closest("[data-q]"); if (c) pick(c.dataset.q); });
+  const toggle = q => { pick = pick === q ? null : q; show(); };
+  list.addEventListener("click", e => { const b = e.target.closest("button"); if (b) toggle(b.parentElement.dataset.q); });
+  cells.addEventListener("click", e => { const c = e.target.closest("[data-q]"); if (c) toggle(c.dataset.q); });
+  if (fine) for (const li of items) {
+    li.addEventListener("pointerenter", () => { hot = li.dataset.q; show(); });
+    li.addEventListener("pointerleave", () => { hot = null; show(); });
+  }
+  list.addEventListener("focusin", e => {
+    const li = e.target.closest("li");
+    if (li && e.target.matches(":focus-visible")) { hot = li.dataset.q; show(); }
+  });
+  list.addEventListener("focusout", () => { if (!list.matches(":hover")) { hot = null; show(); } });
 })();
 
 /* the currency: each figure is stated in the markup, never converted here */

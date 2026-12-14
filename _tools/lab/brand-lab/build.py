@@ -51,6 +51,18 @@ between('<nav class="rail" aria-label="Sections">', "</nav>",
 """)
 
 # ── hero ────────────────────────────────────────────────────────────────
+# The first figure is the gallery's own count and its earliest year, read
+# from /brand/'s GALLERY here rather than typed, so a project added to the
+# record moves the figure on the next build. Arvorealta's own mark signs the
+# close and is not in the field, so it is not counted.
+gal = s[s.index("const GALLERY = ["):]
+gal = gal[:gal.index("];")]
+rows = re.findall(r'\["([a-z]+)","[^"]*","[^"]*","([^"]*)"\]', gal)
+IDS = str(sum(1 for slug, _ in rows if slug != "arvorealta"))
+SINCE = str(min(int(y) for slug, y in rows if slug != "arvorealta" and y.isdigit()))
+if int(IDS) < 10:
+    sys.exit("the gallery count looks wrong: " + IDS)
+
 between('  <div class="inner">\n    <p class="lbl" data-t="kicker">', "</section>",
 """  <div class="inner">
     <p class="lbl" data-t="kicker">Brand identity systems</p>
@@ -66,13 +78,13 @@ between('  <div class="inner">\n    <p class="lbl" data-t="kicker">', "</section
     <p class="micro" data-t="micro">Written diagnostic in 48 hours &middot; No pitch deck &middot; NDA-ready</p>
   </div>
   <ul class="tele" data-rv>
-    <li><b data-t="t1f">70/20/10</b><span data-t="t1l">Fixed colour proportion</span><i data-t="t1n">Built to govern every surface</i></li>
+    <li><b data-t="t1f">{{IDS}}</b><span data-t="t1l">Identities designed since {{SINCE}}</span><i data-t="t1n">Every one in the work below</i></li>
     <li><b data-t="t2f">4-6 wks</b><span data-t="t2l">Concept to live toolkit</span><i data-t="t2n">Actionable files, not shelf manuals</i></li>
     <li><b data-t="t3f">100%</b><span data-t="t3l">Native Office &amp; web ready</span><i data-t="t3n">Your team owns every source file</i></li>
   </ul>
-""")
+""".replace("{{IDS}}", IDS).replace("{{SINCE}}", SINCE))
 
-# ── the system, now Architecture: four layers, one open at a time ───────
+# ── the system, now Architecture: four layers, their pictures beside them ─
 between('<section class="spec duo flip" id="system" aria-label="The system">', "</section>",
 """<section class="spec duo flip" id="system" aria-label="Architecture" data-ta="e4">
   <div class="duo-in">
@@ -81,24 +93,21 @@ between('<section class="spec duo flip" id="system" aria-label="The system">', "
       <h2 class="disp" data-rv data-t="h4a">A system your team can <em>actually</em> run.</h2>
       <p class="say" data-rv data-t="sysSay">Most brand guidelines die in a PDF folder because they ignore how serious companies operate. We engineer four disciplined layers that hold their authority from a boardroom cover to a technical submission.</p>
       <ol class="rules lx" id="layers" data-rv>
-        <li class="on" data-q="0"><button type="button" aria-expanded="true" aria-controls="lb0"><b>A</b><i data-t="p1t">Mark &amp; proportion grid</i></button>
-          <p id="lb0" data-t="p1b">A geometric emblem built on strict mathematical proportion so it reads with weight at 12mm on a contract header or across a physical sign.</p></li>
-        <li data-q="1"><button type="button" aria-expanded="false" aria-controls="lb1"><b>B</b><i data-t="p2t">Typographic hierarchy</i></button>
-          <p id="lb1" data-t="p2b" hidden>Three open-licensed typefaces, one for headlines and figures, one for dense reading, one for technical labels, eliminating licensing friction for staff and partners.</p></li>
-        <li data-q="2"><button type="button" aria-expanded="false" aria-controls="lb2"><b>C</b><i data-t="p3t">Controlled colour ratio</i></button>
-          <p id="lb2" data-t="p3b" hidden>A fixed dominant-ground palette engineered for contrast and calm. One dark ground, one light ground, and restrained accents: zero visual noise.</p></li>
-        <li data-q="3"><button type="button" aria-expanded="false" aria-controls="lb3"><b>D</b><i data-t="p4t">Document &amp; digital kit</i></button>
-          <p id="lb3" data-t="p4b" hidden>Locked Word, PowerPoint, and capability templates paired with web tokens so every proposal, report, and email carries the same precision without a designer.</p></li>
+        <li data-q="0"><button type="button" aria-pressed="false" aria-controls="cells"><b>A</b><i data-t="p1t">Mark &amp; proportion grid</i></button></li>
+        <li data-q="1"><button type="button" aria-pressed="false" aria-controls="cells"><b>B</b><i data-t="p2t">Typographic hierarchy</i></button></li>
+        <li data-q="2"><button type="button" aria-pressed="false" aria-controls="cells"><b>C</b><i data-t="p3t">Controlled colour ratio</i></button></li>
+        <li data-q="3"><button type="button" aria-pressed="false" aria-controls="cells"><b>D</b><i data-t="p4t">Document &amp; digital kit</i></button></li>
       </ol>
     </div>
     <div class="duo-media">
-      <!-- four cells, one per layer, in the layers' order. A lights with
-           its layer: the lockup, the three type roles, the proportion
-           at ten, twenty, seventy, and the mark carried onto a printed card. -->
+      <!-- four cells, one per layer, in the layers' order, filling the
+           fold's media half: the lockup across the top, the three type
+           roles and the proportion at ten, twenty, seventy side by side,
+           and the mark carried onto a printed card across the foot. -->
       <div class="quad lx" id="cells" data-rv>
-        <figure class="q paper on" data-q="0">
+        <figure class="q paper" data-q="0">
           <img src="/assets/img/turva-new-3-1400.webp" width="1400" height="250" loading="lazy"
-               sizes="(min-width:980px) 22vw, 43vw"
+               sizes="(min-width:980px) 34vw, 86vw"
                srcset="/assets/img/turva-new-3-700.webp 700w, /assets/img/turva-new-3-1400.webp 1400w"
                alt="The Turvatikas lockup on its own stock">
         </figure>
@@ -110,7 +119,7 @@ between('<section class="spec duo flip" id="system" aria-label="The system">', "
         </figure>
         <figure class="q" data-q="3">
           <img src="/assets/land/turvatikas-p-1-1400.webp" width="1400" height="788" loading="lazy"
-               sizes="(min-width:980px) 22vw, 43vw" alt="The Turvatikas card on bare paper">
+               sizes="(min-width:980px) 40vw, 86vw" alt="The Turvatikas card on bare paper">
         </figure>
       </div>
     </div>
@@ -136,49 +145,34 @@ between('  <p class="lbl" data-rv data-t="e3">The result</p>', "</section>",
 once('<p class="eyebrow" data-rv data-t="e5">The record</p>\n      <h2 class="disp" data-rv data-t="more">Each one of a kind.</h2>',
      '<p class="eyebrow" data-rv data-t="e5">Selected work</p>\n      <h2 class="disp" data-rv data-t="more">Built for companies that <em>deliver</em>.</h2>')
 
-INVEST = """<!-- LAB ─ INVESTMENT. the owner's two tracks, side by side ──────────── -->
+INVEST = """<!-- LAB ─ INVESTMENT. one fee: the identity system, centred ────────── -->
 <section class="inv" id="investment" aria-labelledby="invH">
   <div class="inv-in">
     <header class="inv-head" data-rv>
-      <div>
-        <p class="eyebrow" data-t="e7">Investment</p>
-        <h2 class="disp" id="invH" data-t="invH">Clear scope. Fixed <em>fee</em>.</h2>
-      </div>
-      <p class="say" data-t="invSay">Start with one decisive document to verify our precision, or commission the complete identity system.</p>
-      <div class="cur" id="cur" role="group" aria-label="Currency" data-ta="invCur">
-        <button type="button" data-cur="eur" aria-pressed="true">EUR (&euro;)</button>
-        <button type="button" data-cur="chf" aria-pressed="false">CHF</button>
-      </div>
+      <p class="eyebrow" data-t="e7">Investment</p>
+      <h2 class="disp" id="invH" data-t="invH">Clear scope. Fixed <em>fee</em>.</h2>
+      <p class="say" data-t="invSay">The complete identity system, at one fixed fee agreed before the work starts.</p>
     </header>
-    <div class="tracks" data-rv>
-      <article class="track">
-        <p class="tk" data-t="k1">Track 01 &middot; Entry proof</p>
-        <h3 data-t="k1n">Decision Diagrams</h3>
-        <p class="price"><span class="fig" data-eur="&euro;850" data-chf="CHF&nbsp;775">&euro;850</span><span class="term" data-t="k1term">48-hour turnaround</span></p>
-        <p class="best"><b data-t="bestL">Best for</b> <span data-t="k1best">Teams with an immediate proposal, report, or tender deadline who want to test our discipline on live work.</span></p>
-        <ul class="inc">
-          <li data-t="k1i1">5 custom brand-matched diagrams engineered to exact A4 footprints</li>
-          <li data-t="k1i2">Editable native PowerPoint text boxes &amp; linked Excel charts</li>
-          <li data-t="k1i3">Zero third-party AI uploads, NDA-safe</li>
-          <li data-t="k1i4">Full fee credited toward an Identity System commissioned within 60 days</li>
-        </ul>
-        <button type="button" class="act arw" data-cta data-track="test" data-t="k1cta">Test 1 Page Free (24h) &rarr;</button>
-      </article>
-      <article class="track lead">
-        <p class="tk" data-t="k2">Track 02 &middot; Core commission</p>
+    <article class="track lead" data-rv>
+      <div class="tk-main">
+        <p class="tk" data-t="k2">Core commission</p>
         <h3 data-t="k2n">Full Identity System</h3>
-        <p class="price"><span class="fig" data-eur="&euro;9,500" data-chf="CHF&nbsp;8,700">&euro;9,500</span><span class="term" data-t="k2term">4-6 weeks</span></p>
+        <p class="price"><span class="fig" data-eur="&euro;8,000" data-chf="CHF&nbsp;7,325">&euro;8,000</span><span class="term" data-t="k2term">4-6 weeks</span></p>
+        <div class="cur" id="cur" role="group" aria-label="Currency" data-ta="invCur">
+          <button type="button" data-cur="eur" aria-pressed="true">EUR (&euro;)</button>
+          <button type="button" data-cur="chf" aria-pressed="false">CHF</button>
+        </div>
         <p class="best"><b data-t="bestL">Best for</b> <span data-t="k2best">Established companies ready to bring how they are seen in line with the calibre of their work.</span></p>
-        <ul class="inc">
-          <li data-t="k2i1">Primary mark, construction grid &amp; usage proportions</li>
-          <li data-t="k2i2">Fixed colour ratio &amp; open-licensed typographic architecture</li>
-          <li data-t="k2i3">Interactive web brand book + downloadable specification kit</li>
-          <li data-t="k2i4">Locked Word, PowerPoint &amp; capability document templates</li>
-          <li data-t="k2i5">Complete intellectual property transfer &amp; master source files</li>
-        </ul>
         <button type="button" class="act arw" data-cta data-track="identity" data-t="k2cta">Request a 48h Visual Audit &rarr;</button>
-      </article>
-    </div>
+      </div>
+      <ul class="inc">
+        <li data-t="k2i1">Primary mark, construction grid &amp; usage proportions</li>
+        <li data-t="k2i2">Fixed colour ratio &amp; open-licensed typographic architecture</li>
+        <li data-t="k2i3">Interactive web brand book + downloadable specification kit</li>
+        <li data-t="k2i4">Locked Word, PowerPoint &amp; capability document templates</li>
+        <li data-t="k2i5">Complete intellectual property transfer &amp; master source files</li>
+      </ul>
+    </article>
   </div>
 </section>
 
@@ -246,6 +240,7 @@ once("</style>\n</head>", css + "</style>\n</head>")
 
 # ── script: the draft's strings, in English in all three languages ──────
 lab = pathlib.Path(__file__).with_name("lab.js").read_text(encoding="utf-8")
+lab = lab.replace("{{IDS}}", IDS).replace("{{SINCE}}", SINCE)
 once('const LCODES = ["en","nb","fi"];', 'const LCODES = ["en","nb","fi"];\n' + lab)
 
 # placeholders and accessible names, which innerHTML cannot reach
@@ -317,6 +312,9 @@ for d in ("—", "–"):
     if d in visible:
         i = visible.index(d)
         sys.exit("a dash in the page's markup: " + visible[max(0, i-60):i+20])
+for stray in ("{{", "9,500", "8,700", "850", "775", "60 days"):
+    if stray in visible or stray in lab:
+        sys.exit("a figure that should not be on the page: " + stray)
 if 'name="robots" content="noindex, nofollow"' not in s or 'rel="canonical"' in s.split("</head>")[0]:
     sys.exit("lab head is wrong")
 out = ROOT / "lab" / "brand" / "index.html"
