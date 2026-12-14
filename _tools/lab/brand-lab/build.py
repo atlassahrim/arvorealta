@@ -87,9 +87,9 @@ between('  <div class="inner">\n    <p class="lbl" data-t="kicker">', "</section
       <input id="hqIn" name="q" type="text" autocomplete="email" inputmode="email" data-tp="hqL" placeholder="Work email or company URL">
       <button type="submit" data-t="hqB">Request a 48h Visual Audit &rarr;</button>
     </form>
-    <p class="micro" data-t="micro">Written diagnostic in 48 hours &middot; No pitch deck &middot; NDA-ready</p>
+    <p class="micro" data-t="micro">Written&nbsp;diagnostic&nbsp;in&nbsp;48&nbsp;hours&nbsp;&middot; No&nbsp;pitch&nbsp;deck&nbsp;&middot; NDA-ready</p>
   </div>
-  <ul class="tele" data-rv>
+  <ul class="tele">
     <li><b data-t="t1f">15+ years</b><span data-t="t1l">Identity systems</span><i data-t="t1n">Check portfolio below</i></li>
     <li><b data-t="t2f">4 wks</b><span data-t="t2l">Concept to live toolkit</span><i data-t="t2n">Actionable files, not shelf manuals</i></li>
     <li><b data-t="t3f">100%</b><span data-t="t3l">Native Office &amp; web ready</span><i data-t="t3n">Your team owns every source file</i></li>

@@ -4025,7 +4025,8 @@ the draft's words fill them:
   single-bar field with its note, and the three-figure strip on the
   hero's floor. **Its headline is `/brand/`'s own since the owner's
   second pass**, and the strip's first figure is his own since his
-  third: see below.
+  third: see below. **It is centred since his fifth pass**, where
+  `/brand/`'s hero is held to the left half.
 - **The alignment fold is unchanged.** The draft has no counterpart, so
   it keeps its copy and its three languages.
 - **The system fold is `Architecture`.** The four layers are one list
@@ -4254,6 +4255,57 @@ and 1024px, the home page's `sm` and `lg`.
   currency switch, the form and the viewer work as before. The only
   font files requested are the home page's four, with no failed request
   and no page error.
+
+**The owner's fifth pass, the same day: the hero is centred.** Every
+object in it sits on the screen's centre line: the eyebrow, the three
+hand-set lines, the standfirst, the field, its note and the strip of
+three. All of it is in the last block of `lab.css`, *The hero, centred*.
+
+- **It takes the rail's room on both sides from 1101px up**, like the
+  lab's other centred folds, so its centre is the screen's and the rail
+  fits around it. Measured in three languages from 320 to 1920: every
+  line of the headline and every other object within half a pixel of the
+  centre; the nearest word 60px clear of the rail at 1101, 100px at
+  1440.
+- **The inner box states its width**, `min(100%, 52rem)`, because a
+  centred grid item shrinks to its content.
+- **Each item of the strip is centred in its own cell.** On a phone the
+  figure and its label share a line and the note sits under them, so
+  each item keeps the two rows it had.
+- **The note under the field breaks only after one of its dots**: the
+  spaces inside each item, and the one before each dot, are no-break
+  spaces in the string, and the line is balanced. Centred, it broke as
+  `No pitch` / `deck` on a phone.
+- **`/brand/` holds its hero to the left half so the type never meets
+  the brightest part of the water.** Centred, it was measured over the
+  water instead, with the type hidden so the strips sample the picture,
+  bone over the poster frame at 1920, 1440, 1280, 820, 390 and 320. The
+  brightest 2 per cent, against the left-aligned hero at 1440, 1280, 820
+  and 390:
+
+  | | centred | on the left |
+  |---|---|---|
+  | headline, full bone | 6.34 to 8.27 | 7.11 to 10.06 |
+  | eyebrow, bone at 85% | 5.81 to 7.87 | 5.52 to 9.62 |
+  | standfirst, bone at 60% | 3.18 to 3.67 | 3.28 to 3.84 |
+  | note, bone at 75% | 4.86 to 7.08 | 4.86 to 7.33 |
+  | strip, all three lines | 6.68 and up | 6.68 and up |
+
+  The headline loses about a quarter of its margin and still clears the
+  3:1 display type needs by double. **The standfirst was already under
+  4.5:1 at its brightest 2 per cent on the left**, and is about the
+  same centred; its median is 4.29 to 5.06. If it needs more, bone at
+  80 per cent is the step this file takes for quiet lines over a
+  photograph.
+- **The strip carries no reveal now.** It sits on the hero's floor,
+  under the reveal sweep's gate on a tall screen, so at 1440 × 900 and
+  1920 × 1080 it stayed at opacity 0 until the four-second deadline.
+  That was there before the centring: the gate trap this file records
+  for the tender record row.
+- Measured after, in three languages: every fold the same height as
+  before at 21 sizes, 1.00 from 1024 × 700 to 1920 × 1080; no sideways
+  scroll; the rail jumps, the layers, the currency switch, the form and
+  its hand-off work, with no page error and no failed request.
 
 **What still differs from the rest of the site:**
 

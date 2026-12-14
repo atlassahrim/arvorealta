@@ -11,7 +11,7 @@ const LAB = {
   sub:"Beauty is never decoration. It is what appears when excellence is given disciplined form. We build identity systems above your market’s visual standard, closing the gap between your actual calibre and first-impression trust.",
   hqL:"Work email or company URL",
   hqB:"Request a 48h Visual Audit &rarr;",
-  micro:"Written diagnostic in 48 hours &middot; No pitch deck &middot; NDA-ready",
+  micro:"Written&nbsp;diagnostic&nbsp;in&nbsp;48&nbsp;hours&nbsp;&middot; No&nbsp;pitch&nbsp;deck&nbsp;&middot; NDA-ready",
   t1f:"15+ years", t1l:"Identity systems", t1n:"Check portfolio below",
   t2f:"4 wks", t2l:"Concept to live toolkit", t2n:"Actionable files, not shelf manuals",
   t3f:"100%", t3l:"Native Office &amp; web ready", t3n:"Your team owns every source file",

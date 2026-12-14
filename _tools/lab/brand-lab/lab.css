@@ -364,3 +364,31 @@ section .act,.hq button{font-family:Montserrat,system-ui,-apple-system,sans-seri
   .hq button{font-size:12px}
   .trk span{font-size:13px}
 }
+
+/* ══ THE HERO, CENTRED ═════════════════════════════════════════════════
+   At the owner's word, 14 December: every object in the hero sits on the
+   screen's centre line, the eyebrow, the three hand-set lines, the
+   standfirst, the field, its note and the strip of three. /brand/ holds
+   its hero to the left half, so the type never meets the brightest part
+   of the frame; centred, it was measured over the water instead, and the
+   figures are in CLAUDE.md. Like the other centred folds, it takes the
+   rail's room on both sides from 1101px up, so its centre is the screen's
+   and the rail fits around it. The inner box states its width, because a
+   centred grid item shrinks to its content.
+   The strip carries no reveal. It sits on the hero's floor, under the
+   sweep's gate on a tall screen, so it waited for the four-second
+   deadline at 1440 x 900 and 1920 x 1080: the gate trap in CLAUDE.md. */
+.open .inner{justify-self:center;width:min(100%,52rem);justify-items:center;text-align:center}
+.open h1,.open .sub{margin-inline:auto}
+.open .foot{justify-content:center}
+/* the note breaks only after one of its dots, never inside an item */
+.micro{text-wrap:balance}
+.tele li,.tele li:first-child{justify-items:center;text-align:center;padding-inline:clamp(14px,2.2vw,30px)}
+@media (min-width:1101px){.open{padding-inline:max(var(--pad),var(--railroom))}}
+/* on a phone the figure and its label share a line and the note sits
+   under them, so each item keeps the two rows it had */
+@media (max-width:760px){
+  .tele li,.tele li:first-child{grid-template-columns:auto auto;justify-content:center;column-gap:10px;padding-inline:0}
+  .tele b{grid-row:auto;padding-top:0}
+  .tele i{grid-column:1/-1}
+}

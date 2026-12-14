@@ -1163,6 +1163,34 @@ section .act,.hq button{font-family:Montserrat,system-ui,-apple-system,sans-seri
   .hq button{font-size:12px}
   .trk span{font-size:13px}
 }
+
+/* ══ THE HERO, CENTRED ═════════════════════════════════════════════════
+   At the owner's word, 14 December: every object in the hero sits on the
+   screen's centre line, the eyebrow, the three hand-set lines, the
+   standfirst, the field, its note and the strip of three. /brand/ holds
+   its hero to the left half, so the type never meets the brightest part
+   of the frame; centred, it was measured over the water instead, and the
+   figures are in CLAUDE.md. Like the other centred folds, it takes the
+   rail's room on both sides from 1101px up, so its centre is the screen's
+   and the rail fits around it. The inner box states its width, because a
+   centred grid item shrinks to its content.
+   The strip carries no reveal. It sits on the hero's floor, under the
+   sweep's gate on a tall screen, so it waited for the four-second
+   deadline at 1440 x 900 and 1920 x 1080: the gate trap in CLAUDE.md. */
+.open .inner{justify-self:center;width:min(100%,52rem);justify-items:center;text-align:center}
+.open h1,.open .sub{margin-inline:auto}
+.open .foot{justify-content:center}
+/* the note breaks only after one of its dots, never inside an item */
+.micro{text-wrap:balance}
+.tele li,.tele li:first-child{justify-items:center;text-align:center;padding-inline:clamp(14px,2.2vw,30px)}
+@media (min-width:1101px){.open{padding-inline:max(var(--pad),var(--railroom))}}
+/* on a phone the figure and its label share a line and the note sits
+   under them, so each item keeps the two rows it had */
+@media (max-width:760px){
+  .tele li,.tele li:first-child{grid-template-columns:auto auto;justify-content:center;column-gap:10px;padding-inline:0}
+  .tele b{grid-row:auto;padding-top:0}
+  .tele i{grid-column:1/-1}
+}
 </style>
 </head>
 <body>
@@ -1261,9 +1289,9 @@ section .act,.hq button{font-family:Montserrat,system-ui,-apple-system,sans-seri
       <input id="hqIn" name="q" type="text" autocomplete="email" inputmode="email" data-tp="hqL" placeholder="Work email or company URL">
       <button type="submit" data-t="hqB">Request a 48h Visual Audit &rarr;</button>
     </form>
-    <p class="micro" data-t="micro">Written diagnostic in 48 hours &middot; No pitch deck &middot; NDA-ready</p>
+    <p class="micro" data-t="micro">Written&nbsp;diagnostic&nbsp;in&nbsp;48&nbsp;hours&nbsp;&middot; No&nbsp;pitch&nbsp;deck&nbsp;&middot; NDA-ready</p>
   </div>
-  <ul class="tele" data-rv>
+  <ul class="tele">
     <li><b data-t="t1f">15+ years</b><span data-t="t1l">Identity systems</span><i data-t="t1n">Check portfolio below</i></li>
     <li><b data-t="t2f">4 wks</b><span data-t="t2l">Concept to live toolkit</span><i data-t="t2n">Actionable files, not shelf manuals</i></li>
     <li><b data-t="t3f">100%</b><span data-t="t3l">Native Office &amp; web ready</span><i data-t="t3n">Your team owns every source file</i></li>
@@ -1972,7 +2000,7 @@ const LAB = {
   sub:"Beauty is never decoration. It is what appears when excellence is given disciplined form. We build identity systems above your market’s visual standard, closing the gap between your actual calibre and first-impression trust.",
   hqL:"Work email or company URL",
   hqB:"Request a 48h Visual Audit &rarr;",
-  micro:"Written diagnostic in 48 hours &middot; No pitch deck &middot; NDA-ready",
+  micro:"Written&nbsp;diagnostic&nbsp;in&nbsp;48&nbsp;hours&nbsp;&middot; No&nbsp;pitch&nbsp;deck&nbsp;&middot; NDA-ready",
   t1f:"15+ years", t1l:"Identity systems", t1n:"Check portfolio below",
   t2f:"4 wks", t2l:"Concept to live toolkit", t2n:"Actionable files, not shelf manuals",
   t3f:"100%", t3l:"Native Office &amp; web ready", t3n:"Your team owns every source file",
