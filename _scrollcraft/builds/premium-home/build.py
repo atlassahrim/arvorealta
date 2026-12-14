@@ -1,4 +1,4 @@
-"""Write lab/premium/index.html from page.html with the scroll-craft engine
+"""Write _lab/premium/index.html from page.html with the scroll-craft engine
 inlined, so the sandbox is one self-contained file. Run from anywhere:
 
     python3 _scrollcraft/builds/premium-home/build.py
@@ -26,7 +26,9 @@ for block in re.findall(r"<style>(.*?)</style>", out, re.S):
 if "—" in out.split("<script>")[0] or "—" in re.sub(r"<script>.*?</script>", "", out, flags=re.S):
     sys.exit("an em dash is in the page")
 
-dest = root / "lab" / "premium" / "index.html"
+# Behind the underscore since 14 December, when lab/premium/ came off the
+# site at the owner's word: a rerun never publishes it again.
+dest = root / "_lab" / "premium" / "index.html"
 dest.parent.mkdir(parents=True, exist_ok=True)
 dest.write_text(out)
 print(f"wrote {dest.relative_to(root)}  {len(out.encode()):,} bytes")

@@ -36,7 +36,7 @@ home/index.html         redirect to the root      → arvorealta.com/home
 reference/index.html    the first offer page      → arvorealta.com/reference/
 deck/<slug>/index.html  a deck, 1920 × 1080       → arvorealta.com/deck/<slug>/
 annex/<slug>/index.html an A4 annex               → arvorealta.com/annex/<slug>/
-lab/<name>/             sandboxes, noindex        → arvorealta.com/lab/<name>/
+_lab/bid-visuals/       the home page's source    ← private, never published
 assets/themes/*.css     colour + type values      ← change these
 assets/system.css       layout + structure        ← rarely touched
 assets/deck.css         slide geometry + print
@@ -51,7 +51,8 @@ label, not a lock. See CLAUDE.md.
 ## The one build step
 
 The home page is the only page with a build step. It is written from its
-lab, so edit `lab/bid-visuals/index.html`, never the root `index.html`, then:
+source, so edit `_lab/bid-visuals/index.html`, never the root `index.html`,
+then:
 
 ```sh
 python3 -I _tools/lab/promote_bid_visuals.py
@@ -59,7 +60,10 @@ python3 -I _tools/lab/promote_bid_visuals.py
 
 It writes the root `index.html` with a live head and compiles the page's
 Tailwind classes into it, so the live page loads nothing from a third party.
-Commit the lab and the page together.
+Commit the source and the page together. The source is behind the
+underscore, so it is never published; to preview it, run
+`python3 -m http.server` from the repo root and open
+`localhost:8000/_lab/bid-visuals/`.
 
 Every other page is plain HTML and CSS with nothing to run. The Tailwind
 build for the old offer page, `_build-css.sh`, is deleted.
@@ -70,8 +74,10 @@ build for the old offer page, `_build-css.sh`, is deleted.
 system, `assets/themes/technical.css` for decks and annexes. They are nothing
 but values. Every page that loads them follows.
 
-**Words on the home page** → `lab/bid-visuals/index.html`, then the build
-step. English only.
+**Words on the home page** → `_lab/bid-visuals/index.html`, then the build
+step. The English is in the markup; the Norwegian and Finnish are in the
+script block headed *THREE LANGUAGES*, and a sentence changed in English
+wants changing there too.
 
 **Words on the offer page at `/bid-visuals/`** → `bid-visuals/index.html`, in
 the `STR` object near the top. Three languages live side by side there, so a

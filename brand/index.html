@@ -162,7 +162,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .disp{font-family:"EB Garamond",Georgia,serif;font-weight:400;letter-spacing:-.022em}
 
 .skip{position:fixed;left:-999px;top:0;z-index:200;background:var(--bone);color:var(--ink);
-  padding:12px 18px;font-size:var(--t-body)}
+  font-family:"Geist Mono",ui-monospace,monospace;font-size:11px;font-weight:600;
+  letter-spacing:.16em;text-transform:uppercase;padding:10px 14px;border-radius:999px}
 .skip:focus{left:12px;top:12px}
 
 /* ══ CHROME ════════════════════════════════════════════════════════════
@@ -171,11 +172,17 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
    fold the bar can be on paper while the rail is on ink. The dim opacity
    moves with the colour — ink at 34% on paper measures 1.70:1 and the
    same token on ink is right.                                          */
-.bar{position:fixed;inset:0 0 auto;z-index:80;display:flex;align-items:center;gap:clamp(10px,2vw,28px);
-  padding:20px var(--pad);pointer-events:none;
+/* Since 14 December, at the owner's word, the bar and the rail take the
+   home page's design, value for value: the same spaced name, the pill
+   language chips set off from the mark, the outline action with its
+   tinted hover, the same phone steps, and the rail as words with a line
+   after each, small until hovered or current. The colours stay this
+   page's two states, below, because the grounds are this page's. */
+.bar{position:fixed;inset:0 0 auto;z-index:80;display:flex;align-items:center;gap:14px;
+  padding:18px var(--pad);pointer-events:none;
   color:var(--chrome,var(--bone));transition:color .5s var(--ease)}
 .bar>*{pointer-events:auto}
-.bar .wm{font-family:"Geist Mono",ui-monospace,monospace;font-size:10.5px;font-weight:500;
+.bar .wm{font-family:"Geist Mono",ui-monospace,monospace;font-size:10.5px;font-weight:600;
   letter-spacing:.3em;text-transform:uppercase;text-decoration:none;color:inherit;
   display:inline-flex;align-items:center;gap:10px;min-height:24px}
 /* the mark in the bar, as the offer page carries it since 2 December and
@@ -184,25 +191,21 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
    chrome, so it stays gold over the ink folds and the paper ones alike.
    The 4 KB 132px copy, because it is above the fold on every visit.
    At 600px and under the mark stands alone and the name stays for screen
-   readers, at the offer page's own steps. Here that GIVES the bar room:
-   the name ran 68px at 9px and the mark is 32 to 38, and at 320 the gap
-   before the action had been at its 7px floor in all three languages. */
+   readers. */
 .bar .wm img{width:44px;height:auto;flex:none}
 @media (max-width:600px){
   .bar .wm span{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;
     clip:rect(0 0 0 0);white-space:nowrap}
-  .bar .wm{margin-right:10px}   /* 7px of gap left the mark on the EN chip */
 }
-@media (max-width:560px){.bar .wm img{width:38px}}
-@media (max-width:400px){.bar .wm img{width:36px}}
-@media (max-width:359px){.bar .wm img{width:32px}}
-.langs{display:flex;gap:1px;margin-right:auto}
+.langs{display:flex;align-items:center;gap:2px;margin-right:auto;margin-left:clamp(14px,3vw,40px)}
 .langs button{font-family:"Geist Mono",ui-monospace,monospace;font-size:10px;font-weight:600;
-  letter-spacing:.16em;text-transform:uppercase;padding:8px 9px;border-radius:2px;
+  letter-spacing:.16em;text-transform:uppercase;padding:9px 10px;border-radius:999px;min-height:24px;
   opacity:var(--bar-dim,.45);transition:opacity .3s var(--ease),background .3s var(--ease)}
 .langs button:hover{opacity:.85}
 .langs button[aria-pressed="true"]{opacity:1;
   background:color-mix(in srgb,currentColor 12%,transparent)}
+/* .act is also the close's action and the dialog's, so the bar's own is
+   stated in full here and they keep theirs */
 .act{display:inline-flex;align-items:center;gap:10px;
   font-family:"Geist Mono",ui-monospace,monospace;font-size:10.5px;font-weight:600;
   letter-spacing:.2em;text-transform:uppercase;padding:11px 20px;border-radius:999px;
@@ -211,27 +214,59 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .act:hover{background:currentColor}
 .act:hover span{mix-blend-mode:normal}
 .act::after{content:"";width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.55}
+.bar .act{justify-content:center;gap:10px;white-space:nowrap;min-height:24px;
+  padding:11px 20px;font-size:10.5px;letter-spacing:.2em;
+  transition:color .45s var(--ease),background-color .25s ease,transform .12s ease}
+.bar .act::after{width:5px;height:5px;display:block}
+.bar .act:hover{background:color-mix(in srgb,currentColor 12%,transparent)}
+.bar .act:active{transform:scale(.975)}
 
-/* the rail. wayfinding, and the only numbered device on the page */
-.rail{position:fixed;right:max(16px,1.6vw);top:50%;transform:translateY(-50%);z-index:78;
-  display:grid;gap:3px;justify-items:end;
+/* the rail: wayfinding. Each label sits in its own span, so a language
+   switch writes the word and leaves the line after it alone. */
+.rail{position:fixed;right:max(18px,2vw);top:50%;transform:translateY(-50%);z-index:78;
+  display:grid;gap:14px;justify-items:end;
   color:var(--chrome-rail,var(--bone));transition:color .5s var(--ease)}
-.rail a{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:10px;
-  font-family:"Geist Mono",ui-monospace,monospace;font-size:9px;font-weight:600;
+.rail a{display:flex;align-items:center;gap:9px;min-height:24px;
+  font-family:"Geist Mono",ui-monospace,monospace;font-size:7.5px;font-weight:600;
   letter-spacing:.2em;text-transform:uppercase;text-decoration:none;color:inherit;
-  padding:6px 0;opacity:var(--rail-dim,.36);transition:opacity .4s var(--ease)}
-.rail a em{font-style:normal;font-size:8.5px;opacity:.7;font-variant-numeric:tabular-nums}
-.rail a i{display:block;width:14px;height:1px;background:currentColor;
-  transition:width .5s var(--ease);justify-self:end}
+  opacity:var(--rail-dim,.34);transition:opacity .45s var(--ease),font-size .3s var(--ease)}
+.rail a i{display:block;width:16px;height:1px;background:currentColor;transition:width .45s var(--ease)}
+.rail a:hover{opacity:max(.7,var(--rail-dim,.34))}
+.rail a:hover,.rail a:focus-visible,.rail a[aria-current="true"]{font-size:9.5px}
 .rail a[aria-current="true"]{opacity:1}
-.rail a[aria-current="true"] i{width:40px}
+.rail a[aria-current="true"] i{width:38px}
 @media (max-width:1100px){.rail{display:none}}
+.bar a:focus-visible,.bar button:focus-visible,.rail a:focus-visible{
+  outline-style:solid;outline-width:3px;outline-color:currentColor;outline-offset:2px}
+
+/* the home page's steps for the bar on a phone */
 @media (max-width:620px){
-  .bar{padding:16px var(--gut);gap:7px}
-  .bar .wm{font-size:9px;letter-spacing:.16em}
-  .langs button{padding:8px 5px;letter-spacing:.04em;font-size:9.5px}
   .act{font-size:9px;letter-spacing:.1em;padding:10px 13px;gap:7px}
   .act::after{width:4px;height:4px}
+}
+@media (max-width:600px){.langs{margin-left:10px}}
+@media (max-width:560px){
+  .bar{gap:10px;padding:16px var(--gut)}
+  .bar .wm img{width:38px}
+  .bar .act{padding:9px 12px;font-size:9.5px;letter-spacing:.14em}
+  .langs{margin-left:8px}
+  .langs button{padding:9px 5px;letter-spacing:.06em;font-size:9.5px}
+}
+@media (max-width:400px){
+  .bar .wm img{width:36px}
+  .bar .act{letter-spacing:.08em}
+}
+@media (max-width:359px){
+  .bar{gap:8px;padding:14px var(--gut)}
+  .bar .wm img{width:32px}
+  .bar .act{padding:9px 10px;letter-spacing:.04em}
+  .bar .act::after{display:none}
+  .langs{margin-left:4px;gap:0}
+  .langs button{padding:9px 5px;letter-spacing:.02em}
+}
+@media (prefers-reduced-motion:reduce){
+  .bar,.rail,.bar .act,.rail a,.rail a i,.langs button{transition:none}
+  .bar .act:active{transform:none}
 }
 
 /* ══ ARRIVAL ═══════════════════════════════════════════════════════════
@@ -824,12 +859,12 @@ html.rv [data-rv].in{opacity:1;transform:none}
 </header>
 
 <nav class="rail" aria-label="Sections">
-  <a href="#open"      data-rail data-t="r0"><em>01</em> Open <i></i></a>
-  <a href="#alignment" data-rail data-t="r1"><em>02</em> Alignment <i></i></a>
-  <a href="#system"    data-rail data-t="r3"><em>03</em> System <i></i></a>
-  <a href="#direction" data-rail data-t="r2"><em>04</em> Result <i></i></a>
-  <a href="#marks"     data-rail data-t="r4"><em>05</em> Record <i></i></a>
-  <a href="#start"     data-rail data-t="r5"><em>06</em> Start <i></i></a>
+  <a href="#open" data-rail><span data-t="r0">Open</span><i></i></a>
+  <a href="#alignment" data-rail><span data-t="r1">Alignment</span><i></i></a>
+  <a href="#system" data-rail><span data-t="r3">System</span><i></i></a>
+  <a href="#direction" data-rail><span data-t="r2">Result</span><i></i></a>
+  <a href="#marks" data-rail><span data-t="r4">Record</span><i></i></a>
+  <a href="#start" data-rail><span data-t="r5">Start</span><i></i></a>
 </nav>
 
 <!-- ACT I ─ OPEN ─────────────────────────────────────────────────────── -->
@@ -1541,7 +1576,8 @@ langBox.addEventListener("click", e => {
    than a cursor painted over the page.                                 */
 const fine = matchMedia("(hover:hover) and (pointer:fine)").matches;
 const pt = { x: innerWidth / 2, y: innerHeight / 2 };
-const mags = fine ? [...document.querySelectorAll("[data-cta], .act")] : [];
+/* the bar's action is left out: it stays put, as on the home page */
+const mags = fine ? [...document.querySelectorAll("[data-cta], .act")].filter(m => !m.closest(".bar")) : [];
 if (fine) addEventListener("pointermove", e => { pt.x = e.clientX; pt.y = e.clientY; },
   { passive: true });
 
@@ -1697,7 +1733,7 @@ function setBar(light){
   barLight = light;
   const r = document.documentElement.style;
   r.setProperty("--chrome", light ? INK_CHROME : BONE_CHROME);
-  r.setProperty("--bar-dim", light ? ".75" : ".42");
+  r.setProperty("--bar-dim", light ? ".75" : ".45");
 }
 function setRail(light){
   if (light === railLight) return;

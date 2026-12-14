@@ -69,7 +69,8 @@ true of `video/index.html` too**, so no page on the site uses Tailwind any
 more. `_tw.src.css`, `_build-css.sh` and `assets/tw-430c50f5.css` are
 deleted with the last page that needed them; git has all three.
 **The home page is the exception since 13 December**: it is written in
-Tailwind classes. Its lab, `lab/bid-visuals/`, loads the Tailwind Play
+Tailwind classes. Its lab, `_lab/bid-visuals/` (private since 14
+December), loads the Tailwind Play
 CDN at runtime, pinned to 3.4.17. `/` does not, since the evening of
 13 December: the promote script compiles the same classes with the same
 version and writes the CSS into the page. See *The home page compiles
@@ -111,7 +112,7 @@ What moved:
   on `/video/` and `reference/`, and the offer page's own bar mark. So the
   offer page's mark now leaves it for the bid visuals page.
 - **`_tools/lab/build_home.py` reads `bid-visuals/index.html`.** It rebuilt
-  `lab/home/` byte for byte the same.
+  `lab/home/` byte for byte the same. Both are deleted since 14 December.
 - **`home/` still redirects `/home/` to `/`**, which is now the bid visuals
   page.
 
@@ -409,10 +410,10 @@ against a page that shows **seventeen**. Both are set in Cinzel and Playfair,
 which is the identity the site retired. `assets/_og/render.sh` redraws them
 and needs Chrome plus a Google Fonts request.
 
-**`/brand/`'s rail draws no numbers and no markers**, and never has. Six
-`.rail a`, zero `.rail a i`. The fix is three characters and it changes how
-the rail reads, which is why it is the owner's and not a repair. The offer
-page's rail is built the other way and measures five of each.
+**`/brand/`'s rail drew no numbers and no markers until 14 December.**
+Since then, at the owner's word, it is the home page's rail: each word in
+its own span, a line after it, and no numbers. Six `.rail a`, six
+`.rail a i`. See *`/brand/`'s bar and rail are the home page's*.
 
 **Every headline stop on `/brand/` is the owner's now.** `You are the
 compass` was the last one he wrote without a stop, and that line left the
@@ -532,9 +533,19 @@ alone.** Checked against every published page's own tag:
 | `home/` | `noindex, follow` | a stub redirecting `/home/` to `/` |
 | `proposta-motorhome/` | `noindex` | a Portuguese offer page, its own prices |
 | `templates/` | `noindex` | belt and braces: it is also swept by `pages.yml` |
-| `lab/home/` | `noindex, nofollow` | the homepage sandbox of 2 December, rebuilt on 3 December to the owner's sketches, then to the design assessment, then as one sky with the offer solved; built by `_tools/lab/build_home.py` |
-| `lab/premium/` | `noindex, nofollow` | the garden sandbox of 12 December, a premium homepage drawn in code in pixels and walked in first person; built by `_scrollcraft/builds/premium-home/build.py` |
-| `lab/bid-visuals/` | `noindex, nofollow` | the owner's 48-hour bid visuals landing page, 13 December, live at `/bid-visuals/` and then at `/` since the same day, and kept as the place to edit it; see its section |
+
+**No lab is published since 14 December, at the owner's word.** The table
+carried three until then, and all three answer 404 now:
+
+- **`lab/home/` and `lab/premium/` are deleted.** So are
+  `_tools/lab/build_home.py` and `_tools/lab/home.css`, which wrote the
+  first; git has all of it. The garden's build,
+  `_scrollcraft/builds/premium-home/build.py`, now writes `_lab/premium/`,
+  so a rerun stays off the site.
+- **`lab/bid-visuals/` moved to `_lab/bid-visuals/`.** It is the home
+  page's source and still the place to edit it, but behind the underscore
+  it never reaches the site. Preview it with `python3 -m http.server` from
+  the repo root, at `/_lab/bid-visuals/`.
 
 `reference/` is the near-copy, so without the label it would be a second
 `index.html` bidding against the first for the same terms.
@@ -2046,6 +2057,11 @@ page's rail has always been built the other way, with the label in its own
 `<span data-t>`, and measures five anchors and five markers. **Two rails,
 one three-character difference, and only one of them draws what its
 stylesheet describes.**
+
+**Fixed on 14 December, at the owner's word**, when the rail took the home
+page's design: each label is a `<span data-t>`, the line follows it, and
+the numbers are gone, because the home page's rail has none. Everything
+above in this section is history.
 
 ### What the owner's copy changed, and the fan at twice the rate
 
@@ -3897,7 +3913,9 @@ its bar is the one that differs.
   its full gutter at every one, with no sideways scroll.
 - **`/brand/`'s language chips are 22px wide at 620px and under**, under
   the 24px target, and were before the mark. The offer page's chips clear
-  it. Not changed here, because it was not asked.
+  it. Not changed here, because it was not asked. **History since 14
+  December**: the chips are the home page's now, 34px wide from 561px up
+  and 22 to 23px at 560 and under, the same as on `/`.
 
 - **At 600px and under the mark stands alone.** The name stays in the link
   for screen readers. Mark, name, languages and action measured 409px
@@ -3926,7 +3944,63 @@ its bar is the one that differs.
   they read as a header logo and a signature rather than as two
   signatures. That is a judgement, not a measurement.
 
+### `/brand/`'s bar and rail are the home page's, 14 December
+
+**At the owner's word, `/brand/`'s navigation takes the home page's
+design**, value for value. Two things stay `/brand/`'s own. The colours
+are its two chrome states, bone over ink and warm black over paper,
+because the grounds are its own. And the bar keeps the page's column,
+`--pad`, so the mark still sits on the headline's left edge.
+
+- **The bar.** 18px of air above and below, from 20, and 14px between its
+  parts. The name is set at weight 600, from 500.
+- **The language chips are pills**, set `clamp(14px,3vw,40px)` off the
+  mark. They were square tabs 28px off it.
+- **The action's hover is a 12 per cent tint** of its own colour, where
+  it filled solid, and it presses to 97.5 per cent.
+- **The action no longer leans toward the pointer.** The magnet stays on
+  the page's other actions.
+- **The phone steps are the home page's.** At 600px and under the name
+  hides and the chips sit 10px off the mark. At 560, 400 and 359 the
+  mark, the chips and the action step down as on `/`.
+- **`.act` is also the close's action and the dialog's**, so the bar's
+  own is stated as `.bar .act`, and those two are unchanged.
+- **The rail is words with a line after each.** The words are 7.5px
+  until hovered, focused or current, then 9.5px with a 38px line.
+- **A language switch no longer wipes the lines.** Each word is in its
+  own `<span data-t>`, which fixes the bug in *The rail's numbers and
+  marker lines have never once rendered*.
+- **The numbers 01 to 06 are gone**, because the home page's rail has
+  none. They had never rendered anyway.
+- **The rail still shows from 1101px**, where the page's folds give back
+  its room. It keeps its two colour states, and its dim moves with them,
+  so its hover is `max(.7, the dim)`.
+- **The skip link is the home page's pill**, in bone and ink.
+
+Verified at twenty sizes from 320 × 568 to 1920 × 1080, in three
+languages:
+
+- the action keeps its full gutter, nothing in the bar touches, and there
+  is no sideways scroll;
+- the rail, with any row current, clears every word and picture on all
+  six folds from 1101 to 1920;
+- six rail jumps land on the pixel with the snap back on `y mandatory`,
+  and the bar and the rail turn ink over the two paper folds;
+- the Finnish rail keeps all six lines after a switch;
+- there are no page errors.
+
+**Unchanged, and the same before**:
+
+- the chips are 22 to 23px wide at 560px and under, under the 24px
+  target, as on the home page;
+- the system fold measures 1.02 and 1.03 at 600 and 620 × 900;
+- the close measures 1.06 at 320 × 568.
+
 ### `lab/home/` — the homepage with the nine fixes, a sandbox (2 December)
+
+**Deleted on 14 December, at the owner's word**, with
+`_tools/lab/build_home.py` and `_tools/lab/home.css`. This section and the
+four after it about `lab/home/` are history; git has the files.
 
 **The owner asked for every item of the 2 December assessment built into a
 lab.** It is a sandbox, so nothing here binds it and nothing in it is
@@ -4517,6 +4591,10 @@ Verified:
 
 ### `lab/premium/`, the homepage as a garden walk, a sandbox (12 December)
 
+**Off the site since 14 December, at the owner's word.** `lab/premium/`
+is deleted, and its build now writes `_lab/premium/`, behind the
+underscore, so a rerun stays private. The section is history.
+
 **The owner ran `/scroll-craft` for a more premium homepage** and answered
 its eight questions one at a time. His answers, verbatim, and every
 decision built on them are in `_scrollcraft/builds/premium-home/BRIEF.md`.
@@ -4595,9 +4673,17 @@ it replaced is at `/bid-visuals/`; see *The home page and `/bid-visuals/`
 exchanged places* near the top. Where this section says `/bid-visuals/`
 or *the live page*, read `/`. The procedure is the same: edit the lab,
 then run `python3 -I _tools/lab/promote_bid_visuals.py`, which now writes
-the root `index.html`, compiles the page's Tailwind into it, and puts the
-italic files in `assets/fonts/` as `ebgaramond-italic-google-*`. **It never touches `bid-visuals/index.html`,
-which is the hand-written offer page now.**
+the root `index.html` and compiles the page's Tailwind into it. **It never
+touches `bid-visuals/index.html`, which is the hand-written offer page
+now.**
+
+**Since 14 December the lab is `_lab/bid-visuals/`, behind the
+underscore**, at the owner's word, so it is never published. Read
+`lab/bid-visuals/` below as that path. Preview it with `python3 -m
+http.server` from the repo root. It loads its two italic files from
+`assets/fonts/` as `ebgaramond-italic-google-*`, the same files the home
+page loads, so the script no longer copies them and the lab's `fonts/`
+folder is deleted.
 
 **The owner supplied a finished landing page and asked for it at a lab
 URL with the logo and links made to work.** It is his page, not a copy
@@ -5887,13 +5973,17 @@ document agreed before the work starts, not listed on the page.
 
 ```
 index.html              the home page since 13 December: the 48-hour bid
-                        visuals offer, written from lab/bid-visuals/ by
+                        visuals offer, written from _lab/bid-visuals/ by
                         _tools/lab/promote_bid_visuals.py, with its two
                         italic fonts in assets/fonts/ as
                         ebgaramond-italic-google-*. Tailwind classes
                         with the CSS compiled in by the same script, no
                         CDN; edit the lab, never this file. English,
                         Norwegian and Finnish since 14 December
+_lab/bid-visuals/index.html
+                        the home page's source, private since
+                        14 December: Tailwind from its CDN, previewed
+                        with python3 -m http.server from the repo root
 brand/index.html        brand portfolio. Same shape of file. Dark, with a
                         paper close. Six folds locked to the viewport by
                         scroll snap, three languages
@@ -7307,7 +7397,8 @@ and would publish. It ranks with the vendored seven: this file and
 harness are worth using. Its kie.ai generation is not, for anything that
 would read as a client's delivered work. **It asks its eight questions one
 at a time**, a local change at the owner's word, recorded in
-`VENDORED.md`. Its first build is `lab/premium/`, and its fingerprint row
+`VENDORED.md`. Its first build was `lab/premium/`, off the site since
+14 December and written to `_lab/premium/` now, and its fingerprint row
 is in `_scrollcraft/FINGERPRINTS.md`.
 
 **`midjourney` is also in the owner's claude.ai account, since
