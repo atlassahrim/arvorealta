@@ -1,0 +1,213 @@
+
+/* ══ LAB: the owner's draft copy, 14 December ══════════════════════════
+   A copy of /brand/ carrying the words of the owner's draft. This block
+   is everything the lab adds, appended last so it wins at the same
+   specificity. What it changes, in the page's order:
+
+   THE LOCK HOLDS FROM 980PX UP. Below it the folds scroll freely. The
+   draft carries about twice the words of /brand/, and a phone cannot show
+   them one screen per fold without hiding some; a mandatory snap on a fold
+   taller than the screen traps the reader, so there is no snap there. */
+@media (max-width:979px){html{scroll-snap-type:none}}
+
+.vh{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;
+  overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* an action that carries the draft's arrow does not carry the dot too */
+.act.arw::after{display:none}
+
+/* ── the hero: two hand-set lines, the field, the strip ────────────────
+   The headline's widest line fills the column from 761px up, as the home
+   page's does; on a phone it wraps, balanced. The strip sits on the
+   hero's floor, the field and its note under the standfirst. */
+.open{grid-template-rows:minmax(0,1fr) auto;align-content:stretch;
+  row-gap:clamp(18px,3vh,36px);padding-bottom:clamp(22px,4.5vh,48px)}
+.open .inner{align-self:center;max-width:min(100%,52rem);container-type:inline-size;
+  gap:clamp(14px,2.2vh,26px)}
+.open h1{max-width:none;text-wrap:balance}
+@media (min-width:761px){
+  .open h1{font-size:min(var(--t-display),calc(100cqw / var(--h1w,10)));text-wrap:nowrap}
+}
+.open .sub{max-width:48ch}
+.open .foot{margin-top:clamp(2px,1vh,12px)}
+.hq{display:flex;align-items:center;gap:6px;width:100%;max-width:36rem;
+  padding:5px 5px 5px 22px;border:1px solid rgba(239,236,231,.34);border-radius:999px;
+  background:rgba(7,13,11,.42);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  transition:border-color .3s var(--ease)}
+.hq:focus-within{border-color:rgba(239,236,231,.72)}
+.hq:has(input:focus-visible){outline:2px solid var(--bone);outline-offset:3px}
+/* 16px, or iOS zooms the page into the field */
+.hq input{flex:1 1 auto;min-width:0;width:0;border:0;background:none;color:var(--bone);
+  font:inherit;font-size:16px;padding:11px 0}
+.hq input::placeholder{color:rgba(239,236,231,.62)}
+.hq input:focus-visible{outline:none}
+.hq button{flex:none;white-space:nowrap;border-radius:999px;background:var(--bone);color:var(--ink);
+  padding:14px 20px;font-family:"Geist Mono",ui-monospace,monospace;font-size:10.5px;font-weight:600;
+  letter-spacing:.16em;text-transform:uppercase;transition:background-color .25s ease,transform .12s ease}
+.hq button:hover{background:#fff}
+.hq button:active{transform:scale(.975)}
+.micro{margin:0;font-family:"Geist Mono",ui-monospace,monospace;font-size:10px;font-weight:600;
+  letter-spacing:.18em;text-transform:uppercase;line-height:1.7;color:rgba(239,236,231,.68)}
+@media (max-width:600px){
+  .hq{flex-direction:column;align-items:stretch;gap:10px;padding:0;border:0;background:none;
+    -webkit-backdrop-filter:none;backdrop-filter:none}
+  .hq:has(input:focus-visible){outline:none}
+  .hq input{width:100%;padding:15px 20px;border:1px solid rgba(239,236,231,.34);border-radius:999px;
+    background:rgba(7,13,11,.42)}
+  .hq input:focus-visible{outline:2px solid var(--bone);outline-offset:3px}
+  .hq button{padding:16px 20px}
+}
+.tele{list-style:none;margin:0;padding:clamp(12px,2vh,20px) 0 0;display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--rule);width:100%}
+.tele li{display:grid;align-content:start;gap:2px;padding:0 clamp(14px,2.2vw,30px);
+  border-left:1px solid var(--rule)}
+.tele li:first-child{padding-left:0;border-left:0}
+.tele b{font-family:"Geist Mono",ui-monospace,monospace;font-size:11px;font-weight:600;
+  letter-spacing:.2em;text-transform:uppercase;color:var(--amber)}
+.tele span{font-size:14px;line-height:1.4;color:rgba(239,236,231,.9)}
+.tele i{font-family:"EB Garamond",Georgia,serif;font-size:15.5px;line-height:1.3;color:rgba(239,236,231,.7)}
+@media (max-width:760px){
+  .tele{grid-template-columns:1fr;gap:12px}
+  .tele li{grid-template-columns:5.6rem minmax(0,1fr);column-gap:12px;row-gap:0;padding:0;border:0}
+  .tele b{grid-row:span 2;padding-top:3px}
+}
+
+/* ── Architecture: four layers, one open at a time, its cell lit ─────── */
+.duo-text h2 em,.galhead h2 em,.void h2 em,.inv-head h2 em,.sheet h2 em{font-style:italic}
+.rules.lx{--rx:clamp(14px,2vw,22px)}
+.rules.lx li{display:block;padding:0;background:var(--ink-2);transition:background-color .3s var(--ease)}
+.rules.lx li.on{background:var(--ink-3)}
+.rules.lx button{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:14px;align-items:baseline;
+  width:100%;text-align:left;padding:clamp(10px,1.5vh,15px) var(--rx)}
+.rules.lx button::after{content:"+";font-family:"Geist Mono",ui-monospace,monospace;font-size:14px;
+  line-height:1;color:var(--bone-faint);transition:transform .35s var(--ease)}
+.rules.lx li.on button::after{transform:rotate(45deg)}
+.rules.lx b{color:var(--bone-faint);transition:color .3s var(--ease)}
+.rules.lx li.on b{color:var(--amber)}
+.rules.lx i{opacity:.66;transition:opacity .3s var(--ease)}
+.rules.lx li.on i,.rules.lx button:hover i{opacity:1}
+.rules.lx p{margin:0;padding:0 var(--rx) clamp(12px,1.8vh,18px) calc(var(--rx) + 36px);
+  font-size:14.5px;line-height:1.55;color:rgba(239,236,231,.74);max-width:none}
+.quad.lx .q{cursor:pointer;opacity:.32;outline:1px solid transparent;outline-offset:3px;
+  transition:opacity .45s var(--ease),outline-color .45s var(--ease)}
+.quad.lx .q.on{opacity:1;outline-color:rgba(239,236,231,.45)}
+.q.type{display:grid;align-content:center;gap:6px;padding:clamp(12px,1.8vw,24px);background:var(--ink-3)}
+.q.type .ta{font-family:"EB Garamond",Georgia,serif;font-size:clamp(24px,2.6vw,40px);line-height:1;
+  letter-spacing:-.02em}
+.q.type .tb{font-size:clamp(11px,.95vw,14px);line-height:1.4;color:var(--bone-dim)}
+.q.type .tc{font-family:"Geist Mono",ui-monospace,monospace;font-size:9.5px;font-weight:600;
+  letter-spacing:.2em;text-transform:uppercase;color:var(--amber)}
+/* below 980px there is no lock, so the cells keep their shape rather than
+   the squeezes /brand/ needs to fit a phone screen */
+@media (max-width:979px){
+  .q{aspect-ratio:16/9;height:auto}
+  .quad{grid-template-columns:1fr 1fr;gap:6px}
+  .q.paper{padding:clamp(10px,2.4vw,24px)}
+}
+@media (max-width:600px){.q.type{gap:3px;padding:10px}.q.type .tb{display:none}}
+
+/* ── The standard: three tiers on the dew, the pull line under them ──── */
+.void{gap:clamp(14px,2.6vh,32px);padding-block:clamp(84px,11vh,140px) clamp(28px,5vh,80px)}
+@media (min-width:1100px){.void{padding-inline:calc(var(--pad) + 150px)}}
+.void h2{max-width:17ch}
+.void .tiers{list-style:none;margin:clamp(2px,.8vh,10px) 0;padding:0;display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));width:min(100%,64rem);text-align:left;
+  border-radius:3px;overflow:hidden;background:rgba(7,13,11,.5);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.void .tiers li{display:grid;align-content:start;gap:8px;
+  padding:clamp(14px,2.2vh,24px) clamp(16px,1.8vw,26px);border-top:2px solid rgba(239,236,231,.2)}
+.void .tiers li+li{border-left:1px solid var(--rule)}
+.void .tiers li:nth-child(2){border-top-color:rgba(239,236,231,.48)}
+.void .tiers li.top{border-top-color:var(--amber)}
+.void .tiers b{font-family:"Geist Mono",ui-monospace,monospace;font-size:10.5px;font-weight:600;
+  letter-spacing:.2em;text-transform:uppercase;color:rgba(239,236,231,.74)}
+.void .tiers li.top b{color:var(--amber)}
+.void .tiers span{font-size:14.5px;line-height:1.55;color:rgba(239,236,231,.84)}
+.void .tiers li.top span{color:var(--bone)}
+.void p.pull{font-family:"EB Garamond",Georgia,serif;font-style:italic;font-size:var(--t-sub);
+  line-height:1.25;max-width:38ch;color:var(--bone)}
+@media (max-width:760px){
+  .void .tiers{grid-template-columns:1fr}
+  .void .tiers li+li{border-left:0}
+}
+
+/* ── Investment: the owner's two tracks ──────────────────────────────── */
+.inv{background:var(--ink-2);min-height:100svh;display:grid;align-content:center;
+  padding:clamp(84px,11vh,130px) var(--pad) clamp(28px,5vh,64px);border-top:1px solid var(--rule)}
+@media (min-width:1100px){.inv{padding-right:calc(var(--pad) + 86px)}}
+.inv-in{width:100%;max-width:var(--col);margin-inline:auto;display:grid;gap:clamp(18px,3vh,34px)}
+.inv-head{display:grid;gap:clamp(10px,1.6vh,18px) clamp(24px,4vw,64px);align-items:end}
+@media (min-width:980px){.inv-head{grid-template-columns:auto minmax(0,1fr) auto}}
+.inv-head h2{margin:8px 0 0;font-size:var(--t-head);line-height:1.04}
+.inv-head .say{margin:0;max-width:44ch;color:var(--bone-dim)}
+.cur{display:flex;gap:2px;justify-self:start}
+.cur button{font-family:"Geist Mono",ui-monospace,monospace;font-size:10px;font-weight:600;
+  letter-spacing:.16em;text-transform:uppercase;padding:9px 12px;border-radius:999px;min-height:24px;
+  opacity:.5;transition:opacity .3s var(--ease),background-color .3s var(--ease)}
+.cur button:hover{opacity:.85}
+.cur button[aria-pressed="true"]{opacity:1;background:color-mix(in srgb,currentColor 12%,transparent)}
+.tracks{display:grid;gap:clamp(12px,1.6vw,20px)}
+@media (min-width:980px){.tracks{grid-template-columns:minmax(0,1fr) minmax(0,1.12fr)}}
+.track{display:flex;flex-direction:column;gap:clamp(8px,1.3vh,14px);
+  padding:clamp(18px,2.6vh,30px) clamp(18px,2vw,30px);border:1px solid var(--rule);border-radius:3px;
+  background:var(--ink)}
+.track.lead{border-color:rgba(239,236,231,.42);background:var(--ink-3)}
+.track .tk{margin:0;font-family:"Geist Mono",ui-monospace,monospace;font-size:10.5px;font-weight:600;
+  letter-spacing:.2em;text-transform:uppercase;color:var(--amber)}
+.track h3{margin:0;font-family:"EB Garamond",Georgia,serif;font-weight:400;font-size:var(--t-sub);
+  line-height:1.1;letter-spacing:-.015em}
+.track .price{margin:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}
+.track .fig{font-family:"EB Garamond",Georgia,serif;font-size:var(--t-value);line-height:1;
+  letter-spacing:-.02em;white-space:nowrap}
+.track .term{font-family:"Geist Mono",ui-monospace,monospace;font-size:10.5px;font-weight:600;
+  letter-spacing:.18em;text-transform:uppercase;color:var(--bone-dim)}
+.track .best{margin:0;font-size:14.5px;line-height:1.5;color:var(--bone-dim)}
+.track .best b{font-family:"Geist Mono",ui-monospace,monospace;font-size:10px;font-weight:600;
+  letter-spacing:.2em;text-transform:uppercase;color:var(--bone);margin-right:6px}
+.track .inc{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+.track .inc li{font-size:14px;line-height:1.45;padding:7px 0;border-bottom:1px solid var(--rule);
+  color:rgba(239,236,231,.86)}
+.track .act{align-self:flex-start;margin-top:auto}
+.track .inc{margin-bottom:clamp(4px,1vh,10px)}
+
+/* ── the close's headline is two lines now, so on a short screen the
+   headline and the signature size by the height as well as the width,
+   and the footer comes up. Measured over one screen at 1280 x 720 (1.14)
+   before this. */
+.close h2{max-width:20ch;font-size:min(var(--t-display),10.5svh)}
+.sig img{width:clamp(150px,min(27vw,32svh),400px)}
+.close footer{margin-top:clamp(22px,5vh,90px)}
+
+/* the system fold carries a layer's text as well as its title: on a short
+   desktop it gives back air under it, which the bar does not need */
+@media (min-width:980px){
+  .spec{padding-block:clamp(86px,12vh,150px) clamp(26px,5vh,110px)}
+}
+/* short desktops and tablets on their side, 780px tall and under: the
+   system's standfirst a step smaller and the close's gaps tighter, which
+   is what fits both at 1133 x 700 and 1280 x 720 */
+@media (min-width:980px) and (max-height:780px){
+  .spec .duo-text .say{font-size:15.5px;line-height:1.55}
+  .close .inner{gap:12px}
+}
+
+/* ── the intake: the draft's track, its fields and its NDA line ──────── */
+.sheet{overflow-y:auto;gap:16px}
+.sheet .ttl{display:grid;gap:8px}
+#dlgBody{display:grid;gap:14px}
+.trk{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.trk label{position:relative;cursor:pointer}
+.trk input{position:absolute;inset:0;margin:0;opacity:0;cursor:pointer}
+.trk span{display:inline-flex;align-items:center;min-height:32px;padding:7px 12px;
+  border:1px solid var(--rule);border-radius:999px;font-family:"Geist Mono",ui-monospace,monospace;
+  font-size:9.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--bone-dim);
+  transition:background-color .25s ease,color .25s ease,border-color .25s ease}
+.trk label:hover span{border-color:rgba(239,236,231,.42);color:var(--bone)}
+.trk input:checked+span{background:var(--bone);color:var(--ink);border-color:var(--bone)}
+.trk input:focus-visible+span{outline:2px solid var(--bone);outline-offset:2px}
+.fld textarea{font:inherit;font-size:16px;color:var(--bone);background:rgba(239,236,231,.05);
+  border:1px solid var(--rule);border-radius:2px;padding:12px 13px;width:100%;min-height:76px;resize:vertical}
+.fld textarea:focus-visible{outline:2px solid var(--bone);outline-offset:2px;border-color:transparent}
+.fld input[aria-invalid="true"]{border-color:#E9A09A}
+.nda{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start;cursor:pointer;
+  font-size:13.5px;line-height:1.5;color:var(--bone-dim)}
+.nda input{width:16px;height:16px;margin:2px 0 0;accent-color:var(--amber)}

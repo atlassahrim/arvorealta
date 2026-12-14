@@ -533,6 +533,7 @@ alone.** Checked against every published page's own tag:
 | `home/` | `noindex, follow` | a stub redirecting `/home/` to `/` |
 | `proposta-motorhome/` | `noindex` | a Portuguese offer page, its own prices |
 | `templates/` | `noindex` | belt and braces: it is also swept by `pages.yml` |
+| `lab/brand/` | `noindex, nofollow` | `/brand/` carrying the owner's draft copy of 14 December, with a pricing fold; built by `_tools/lab/brand-lab/build.py`; see its section |
 
 **No lab is published since 14 December, at the owner's word.** The table
 carried three until then, and all three answer 404 now:
@@ -546,6 +547,9 @@ carried three until then, and all three answer 404 now:
   page's source and still the place to edit it, but behind the underscore
   it never reaches the site. Preview it with `python3 -m http.server` from
   the repo root, at `/_lab/bid-visuals/`.
+
+**`lab/brand/` went up later the same day, at the owner's word**, so one
+lab is published again; it is in the table above.
 
 `reference/` is the near-copy, so without the label it would be a second
 `index.html` bidding against the first for the same terms.
@@ -3996,6 +4000,108 @@ languages:
 - the system fold measures 1.02 and 1.03 at 600 and 620 × 900;
 - the close measures 1.06 at 320 × 568.
 
+### `lab/brand/` — `/brand/` with the owner's draft copy, a sandbox (14 December)
+
+**The owner sent a full draft of the brand page's copy** and asked for a
+lab: a copy of `/brand/` carrying it, ignoring what does not match, such
+as the wrong email and the draft's navigation. It is a sandbox, so
+nothing here binds it, and nothing in it is evidence that `/brand/`
+should change until he promotes it.
+
+**It is written by `_tools/lab/brand-lab/build.py`, never edited by
+hand.** The script copies `brand/index.html` and applies each change as
+a replacement that must match exactly once. It appends `lab.css` last
+and puts `lab.js` after the language table. Rerun it after a change to
+`/brand/` that the lab should carry. It also checks the comments, the
+braces and the dashes, and that the head is a sandbox's.
+
+**Where the draft went.** `/brand/`'s design and fold order are kept, and
+the draft's words fill them:
+
+- **The hero** takes the draft's eyebrow, its two-line headline, its
+  standfirst, the single-bar field with its note, and the three-figure
+  strip on the hero's floor. The headline's widest line fills the column
+  from 761px up, as on the home page.
+- **The alignment fold is unchanged.** The draft has no counterpart, so
+  it keeps its copy and its three languages.
+- **The system fold is `Architecture`.** The four layers are one list,
+  one open at a time, and the open one lights its cell. The cells are
+  the lockup, three type roles, the 10/20/70 band and the Turvatikas
+  card. The water frame left to make room for the type cell. The
+  type cell names no typeface.
+- **The result fold is `The standard`**: the three tiers on a dark glass
+  panel over the dew, and the pull line under them.
+- **The gallery is `Selected work`** with the draft's headline. The
+  gallery itself is unchanged.
+- **A new fold, `Investment`**, holds the two tracks side by side with a
+  EUR and CHF switch.
+- **The close is `Start with evidence`.** The footer is unchanged.
+- **The intake is the audit request.** It has a track (identity system,
+  document system, free diagram test), name, work email, website, the
+  gap, and the NDA line. The hero's field carries an email or a web
+  address into it. Each track's button opens it on its own track.
+- **The bar's action reads `Request brand audit`.** The rail is seven
+  rows: Open, Alignment, Architecture, Standard, Work, Investment, Start.
+
+**What was left out, and why:**
+
+- **The three case studies**, `Verdant Infrastructure`, `Kallio
+  Precision` and `Sorenson & Vance`, with their outcomes. They are not
+  clients, and a named client with a result that did not happen is the
+  invented proof this file says cannot be recalled. The real gallery
+  stands in their place under the draft's headline.
+- **`ISO 27001`**, for the reason recorded on the home page: a reader
+  takes it as a claim of certification.
+- **`encrypted queue`**, because nothing here can show it, the same
+  reason `encrypted EU storage` left the home page.
+- **GBP and the UK.** The currency switch is EUR and CHF, as on the home
+  page. `hello@` is `atlas@`. The draft's navigation links and footer are
+  not taken.
+- **The diagnostic reticle and the proportion-grid toggle.** The first
+  labels a graphic the page does not have. The second would draw a
+  construction grid over clients' marks that nobody has measured.
+- **The section numbers in the eyebrows**, because the alignment fold
+  sits between the hero and `Architecture`.
+
+**Edited only where this file's rules ask**: no dashes, British spelling
+(`calibre`, `recognise`), sentence case for the layer titles, and
+`4-6` for the ranges.
+
+**Three things that differ from the rest of the site, and wait for the
+owner before any of this is promoted:**
+
+- **The identity system is €9,500 here and €8,000 on `/bid-visuals/`**,
+  where every credit "never expires". Here the diagram pack's fee
+  credits within 60 days. The term is 4 to 6 weeks here and 14 days
+  there. See *The pricing ladder*: a price is not a copy edit.
+- **`CHF 8,700` is computed, not his.** It is €9,500 at about 0.915,
+  rounded to the nearest 25, which is the home page's own rule. The
+  diagram pack's `CHF 775` is the home page's figure.
+- **The page promises a written audit in 48 hours**, a new free step.
+
+**The lock holds from 980px up only.** The draft carries about twice
+the words of `/brand/`, and a phone cannot show them one screen per fold
+without hiding some. So below 980px the folds scroll freely, as the
+first home lab did. Every fold measures 1.00 from 1024 × 700 to
+1920 × 1080, with any layer open. The exception is 1024 × 600, where
+`/brand/` itself runs over.
+
+**The new copy is English in all three languages** until it is approved.
+The alignment fold and the footer keep their translations.
+
+**The intake posts to the offer page's Basin form**, with `kind=brand
+audit`, so it draws on the same 50 a month.
+
+Verified at 1440 × 900 and across the sizes above:
+
+- every rail jump lands on the pixel with the snap back on;
+- the rail clears every fold from 1101 to 1920;
+- there is no sideways scroll from 320 up;
+- the CHF switch, the field's hand-off and each track's button work;
+- a bad email is marked on its own field;
+- a full form posts every field and shows the thanks;
+- there are no page errors and no failed requests.
+
 ### `lab/home/` — the homepage with the nine fixes, a sandbox (2 December)
 
 **Deleted on 14 December, at the owner's word**, with
@@ -5980,6 +6086,9 @@ index.html              the home page since 13 December: the 48-hour bid
                         with the CSS compiled in by the same script, no
                         CDN; edit the lab, never this file. English,
                         Norwegian and Finnish since 14 December
+lab/brand/index.html    a sandbox: /brand/ carrying the owner's draft
+                        copy, noindex, written by
+                        _tools/lab/brand-lab/build.py; never by hand
 _lab/bid-visuals/index.html
                         the home page's source, private since
                         14 December: Tailwind from its CDN, previewed
