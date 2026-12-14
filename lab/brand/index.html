@@ -1014,6 +1014,10 @@ html.rv [data-rv].in{opacity:1;transform:none}
   .track{padding-block:clamp(18px,2.8svh,40px)}
   .track .inc li{padding-block:clamp(6px,1.1svh,14px)}
   .inv-in{gap:clamp(14px,2.6svh,44px)}
+  /* the fixed term wraps under the fee in a card under about 360px
+     wide: 1.03 screens at 1133 x 700 before these */
+  .tk-main{gap:clamp(6px,1.1svh,14px)}
+  .track .credit,.track .best{line-height:1.42}
 }
 
 /* ── the intake: the draft's track, its fields and its NDA line ──────── */
@@ -1138,8 +1142,8 @@ html.rv [data-rv].in{opacity:1;transform:none}
     <p class="micro" data-t="micro">Written diagnostic in 48 hours &middot; No pitch deck &middot; NDA-ready</p>
   </div>
   <ul class="tele" data-rv>
-    <li><b data-t="t1f">17</b><span data-t="t1l">Identities designed since 2014</span><i data-t="t1n">Every one in the work below</i></li>
-    <li><b data-t="t2f">4-6 wks</b><span data-t="t2l">Concept to live toolkit</span><i data-t="t2n">Actionable files, not shelf manuals</i></li>
+    <li><b data-t="t1f">15+ years</b><span data-t="t1l">Identity systems</span><i data-t="t1n">Check portfolio below</i></li>
+    <li><b data-t="t2f">4 wks</b><span data-t="t2l">Concept to live toolkit</span><i data-t="t2n">Actionable files, not shelf manuals</i></li>
     <li><b data-t="t3f">100%</b><span data-t="t3l">Native Office &amp; web ready</span><i data-t="t3n">Your team owns every source file</i></li>
   </ul>
 </section>
@@ -1284,7 +1288,7 @@ html.rv [data-rv].in{opacity:1;transform:none}
       <div class="tk-main">
         <p class="tk" data-t="k2">Core commission</p>
         <h3 data-t="k2n">Full Identity System</h3>
-        <p class="price"><span class="fig" data-eur="&euro;8,000" data-chf="CHF&nbsp;7,325">&euro;8,000</span><span class="term" data-t="k2term">4-6 weeks</span></p>
+        <p class="price"><span class="fig" data-eur="&euro;8,000" data-chf="CHF&nbsp;7,325">&euro;8,000</span><span class="term" data-t="k2term">4 weeks &middot; fixed deadline</span></p>
         <div class="cur" id="cur" role="group" aria-label="Currency" data-ta="invCur">
           <button type="button" data-cur="eur" aria-pressed="true">EUR (&euro;)</button>
           <button type="button" data-cur="chf" aria-pressed="false">CHF</button>
@@ -1847,8 +1851,8 @@ const LAB = {
   hqL:"Work email or company URL",
   hqB:"Request a 48h Visual Audit &rarr;",
   micro:"Written diagnostic in 48 hours &middot; No pitch deck &middot; NDA-ready",
-  t1f:"17", t1l:"Identities designed since 2014", t1n:"Every one in the work below",
-  t2f:"4-6 wks", t2l:"Concept to live toolkit", t2n:"Actionable files, not shelf manuals",
+  t1f:"15+ years", t1l:"Identity systems", t1n:"Check portfolio below",
+  t2f:"4 wks", t2l:"Concept to live toolkit", t2n:"Actionable files, not shelf manuals",
   t3f:"100%", t3l:"Native Office &amp; web ready", t3n:"Your team owns every source file",
   e4:"Architecture",
   h4a:"A system your team can <em>actually</em> run.",
@@ -1875,7 +1879,7 @@ const LAB = {
   invCur:"Currency",
   bestL:"Best for",
   k2cr:"Fees already paid for a diagram pack or a document standard are credited in full. Credits never expire.",
-  k2:"Core commission", k2n:"Full Identity System", k2term:"4-6 weeks",
+  k2:"Core commission", k2n:"Full Identity System", k2term:"4 weeks &middot; fixed deadline",
   k2best:"Established companies ready to bring how they are seen in line with the calibre of their work.",
   k2i1:"Primary mark, construction grid &amp; usage proportions",
   k2i2:"Fixed colour ratio &amp; open-licensed typographic architecture",

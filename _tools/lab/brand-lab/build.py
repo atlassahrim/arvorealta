@@ -51,17 +51,9 @@ between('<nav class="rail" aria-label="Sections">', "</nav>",
 """)
 
 # ── hero ────────────────────────────────────────────────────────────────
-# The first figure is the gallery's own count and its earliest year, read
-# from /brand/'s GALLERY here rather than typed, so a project added to the
-# record moves the figure on the next build. Arvorealta's own mark signs the
-# close and is not in the field, so it is not counted.
-gal = s[s.index("const GALLERY = ["):]
-gal = gal[:gal.index("];")]
-rows = re.findall(r'\["([a-z]+)","[^"]*","[^"]*","([^"]*)"\]', gal)
-IDS = str(sum(1 for slug, _ in rows if slug != "arvorealta"))
-SINCE = str(min(int(y) for slug, y in rows if slug != "arvorealta" and y.isdigit()))
-if int(IDS) < 10:
-    sys.exit("the gallery count looks wrong: " + IDS)
+# The first figure is the owner's, since 14 December: fifteen years and
+# more of identity systems. It was the gallery's own count and earliest
+# year, read from /brand/'s GALLERY; git has that version.
 
 # The headline is /brand/'s own, at the owner's word: copied from the source,
 # so its three languages and its hand breaks come with it.
@@ -81,11 +73,11 @@ between('  <div class="inner">\n    <p class="lbl" data-t="kicker">', "</section
     <p class="micro" data-t="micro">Written diagnostic in 48 hours &middot; No pitch deck &middot; NDA-ready</p>
   </div>
   <ul class="tele" data-rv>
-    <li><b data-t="t1f">{{IDS}}</b><span data-t="t1l">Identities designed since {{SINCE}}</span><i data-t="t1n">Every one in the work below</i></li>
-    <li><b data-t="t2f">4-6 wks</b><span data-t="t2l">Concept to live toolkit</span><i data-t="t2n">Actionable files, not shelf manuals</i></li>
+    <li><b data-t="t1f">15+ years</b><span data-t="t1l">Identity systems</span><i data-t="t1n">Check portfolio below</i></li>
+    <li><b data-t="t2f">4 wks</b><span data-t="t2l">Concept to live toolkit</span><i data-t="t2n">Actionable files, not shelf manuals</i></li>
     <li><b data-t="t3f">100%</b><span data-t="t3l">Native Office &amp; web ready</span><i data-t="t3n">Your team owns every source file</i></li>
   </ul>
-""".replace("{{IDS}}", IDS).replace("{{SINCE}}", SINCE).replace("{{H1}}", H1))
+""".replace("{{H1}}", H1))
 
 # ── the system, now Architecture: four layers, their pictures beside them ─
 between('<section class="spec duo flip" id="system" aria-label="The system">', "</section>",
@@ -160,7 +152,7 @@ INVEST = """<!-- LAB ─ INVESTMENT. one fee: the identity system, centred ─�
       <div class="tk-main">
         <p class="tk" data-t="k2">Core commission</p>
         <h3 data-t="k2n">Full Identity System</h3>
-        <p class="price"><span class="fig" data-eur="&euro;8,000" data-chf="CHF&nbsp;7,325">&euro;8,000</span><span class="term" data-t="k2term">4-6 weeks</span></p>
+        <p class="price"><span class="fig" data-eur="&euro;8,000" data-chf="CHF&nbsp;7,325">&euro;8,000</span><span class="term" data-t="k2term">4 weeks &middot; fixed deadline</span></p>
         <div class="cur" id="cur" role="group" aria-label="Currency" data-ta="invCur">
           <button type="button" data-cur="eur" aria-pressed="true">EUR (&euro;)</button>
           <button type="button" data-cur="chf" aria-pressed="false">CHF</button>
@@ -244,7 +236,6 @@ once("</style>\n</head>", css + "</style>\n</head>")
 
 # ── script: the draft's strings, in English in all three languages ──────
 lab = pathlib.Path(__file__).with_name("lab.js").read_text(encoding="utf-8")
-lab = lab.replace("{{IDS}}", IDS).replace("{{SINCE}}", SINCE)
 once('const LCODES = ["en","nb","fi"];', 'const LCODES = ["en","nb","fi"];\n' + lab)
 
 # placeholders and accessible names, which innerHTML cannot reach
@@ -325,7 +316,7 @@ for d in ("—", "–"):
     if d in visible:
         i = visible.index(d)
         sys.exit("a dash in the page's markup: " + visible[max(0, i-60):i+20])
-for stray in ("{{", "When your work", "9,500", "8,700", "850", "775", "60 days"):
+for stray in ("{{", "4-6", "When your work", "9,500", "8,700", "850", "775", "60 days"):
     if stray in visible or stray in lab:
         sys.exit("a figure that should not be on the page: " + stray)
 if 'name="robots" content="noindex, nofollow"' not in s or 'rel="canonical"' in s.split("</head>")[0]:

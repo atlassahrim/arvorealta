@@ -4024,8 +4024,8 @@ the draft's words fill them:
 - **The hero** takes the draft's eyebrow, its standfirst, the
   single-bar field with its note, and the three-figure strip on the
   hero's floor. **Its headline is `/brand/`'s own since the owner's
-  second pass**, and the strip's first figure is the record's own count
-  since his first: see below.
+  second pass**, and the strip's first figure is his own since his
+  third: see below.
 - **The alignment fold is unchanged.** The draft has no counterpart, so
   it keeps its copy and its three languages.
 - **The system fold is `Architecture`.** The four layers are one list
@@ -4113,7 +4113,8 @@ the draft's words fill them:
   `/brand/`'s `GALLERY`: the projects in the field, Arvorealta's own
   mark left out because it signs the close, and the earliest year among
   them. So a project added to the record moves the figure on the next
-  build. The wording is a session's.
+  build. The wording is a session's. **History since his third pass**,
+  which replaced it with his own words.
 
 **The owner's second pass, the same day.** His words: credits never
 expire; he will fix the English himself before it is translated; the
@@ -4151,9 +4152,29 @@ of thumbnails.
   swipe and now takes the trackpad's stroke too. All of it is in
   `lab.js`; `/brand/`'s gallery code is unchanged.
 
+**The owner's third pass, the same day.** Two changes, at his word:
+
+- **The identity system's term is 4 weeks, a fixed deadline,
+  everywhere.** In the lab the strip reads `4 wks` and the price card
+  `4 weeks · fixed deadline`, where both said 4 to 6. **The same term
+  replaced `14 days` on the live pages that sell the identity system**:
+  `/bid-visuals/` in its three languages (`4 weeks`, `4 uker`,
+  `4 viikkoa`), `reference/`, and the brand book's price columns. See
+  *The pricing ladder*. The build now fails if `4-6` reaches the lab.
+- **The hero's first figure is his own**: `15+ years`, `Identity
+  systems`, `Check portfolio below`. The build no longer counts the
+  gallery. **The note invites a check the record does not fully
+  answer**: the earliest dated project in the gallery is 2014, twelve
+  years back. The figure is his statement about his own practice, so it
+  stands; a dated project before 2012 in the gallery would back it.
+- **The card's fixed term wraps under the fee** where the card's left
+  column is under about 360px wide, which put Investment at 1.03
+  screens at 1133 × 700. The short-screen trim tightens the card's
+  rows, and every fold measures 1.00 from 1024 × 700 to 1920 × 1080
+  again, in three languages.
+
 **What still differs from the rest of the site:**
 
-- **The term is 4 to 6 weeks here and 14 days on `/bid-visuals/`.**
 - **The page promises a written audit in 48 hours**, a new free step.
 - **The form still offers three tracks**, the identity system, the
   document system and the free diagram test, with no price on any.
@@ -6147,11 +6168,19 @@ crosses the threshold. Break the credit and the price logic goes with it.
 Do not simplify the mechanic and do not round the numbers. If a price looks
 wrong, say so and give the reasoning. Changing one is not a copy edit.
 
-**The terms are 3 days, 7 days and 14 days**, at the owner's word on
-15 November, in place of `3 to 4 days`, `two weeks` and `six weeks`. They
-changed on `index.html`, the lab and `reference/index.html` together,
-in all three languages: `3 dager` / `7 dager` / `14 dager` and `3 päivää`
-/ `7 päivää` / `14 päivää`.
+**The terms are 3 days, 7 days and 4 weeks.** They were 3, 7 and 14
+days, at the owner's word on 15 November, in place of `3 to 4 days`,
+`two weeks` and `six weeks`. They changed on `index.html`, the lab and
+`reference/index.html` together, in all three languages: `3 dager` /
+`7 dager` / `14 dager` and `3 päivää` / `7 päivää` / `14 päivää`.
+
+**Since 14 December the identity system's term is 4 weeks, a fixed
+deadline, at the owner's word**: `4 weeks`, `4 uker` and `4 viikkoa` on
+`/bid-visuals/`, `4 weeks` on `reference/` and on the brand book's
+price columns, and `4 weeks · fixed deadline` on `lab/brand/`. He said
+to substitute it everywhere the brand's deadline is stated. The brand
+book's Geist Mono specimen, `What it costs · 14 days · Option 01`, is
+sample text and was left. The other two terms did not move.
 
 **Since 15 November the ladder's lists are the owner's**, and `One
 revision round` is no longer on the €2,400 card; the term below still

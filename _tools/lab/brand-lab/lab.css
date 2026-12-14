@@ -235,6 +235,10 @@
   .track{padding-block:clamp(18px,2.8svh,40px)}
   .track .inc li{padding-block:clamp(6px,1.1svh,14px)}
   .inv-in{gap:clamp(14px,2.6svh,44px)}
+  /* the fixed term wraps under the fee in a card under about 360px
+     wide: 1.03 screens at 1133 x 700 before these */
+  .tk-main{gap:clamp(6px,1.1svh,14px)}
+  .track .credit,.track .best{line-height:1.42}
 }
 
 /* ── the intake: the draft's track, its fields and its NDA line ──────── */
