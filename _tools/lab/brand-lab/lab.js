@@ -8,7 +8,6 @@ const LAB = {
   cta:"Request brand audit",
   r0:"Open", r1:"Alignment", r3:"Architecture", r2:"Standard", r4:"Work", r7:"Investment", r5:"Start",
   kicker:"Brand identity systems",
-  h1a:"When your work is ahead<br>of how it is <em>seen</em>.",
   sub:"Beauty is never decoration. It is what appears when excellence is given disciplined form. We build identity systems above your market’s visual standard, closing the gap between your actual calibre and first-impression trust.",
   hqL:"Work email or company URL",
   hqB:"Request a 48h Visual Audit &rarr;",
@@ -40,6 +39,7 @@ const LAB = {
   invSay:"The complete identity system, at one fixed fee agreed before the work starts.",
   invCur:"Currency",
   bestL:"Best for",
+  k2cr:"Fees already paid for a diagram pack or a document standard are credited in full. Credits never expire.",
   k2:"Core commission", k2n:"Full Identity System", k2term:"4-6 weeks",
   k2best:"Established companies ready to bring how they are seen in line with the calibre of their work.",
   k2i1:"Primary mark, construction grid &amp; usage proportions",
@@ -113,4 +113,71 @@ for (const c of LCODES) Object.assign(LANG[c], LAB);
     for (const x of box.children) x.setAttribute("aria-pressed", x === b ? "true" : "false");
     for (const f of document.querySelectorAll(".track .fig")) f.textContent = f.dataset[b.dataset.cur];
   });
+})();
+
+/* the gallery: swipe the picture to change it, as well as the row of
+   thumbnails under it. A touch or a pen swipes, a mouse drags, a
+   trackpad's sideways stroke counts once per stroke, and the arrow keys
+   work while the picture has focus. It wraps at both ends. A swipe never
+   opens the viewer; a tap on the picture still does. The viewer takes the
+   trackpad's stroke too; it already took a touch swipe. */
+(() => {
+  const stage = document.getElementById("cloud");
+  if (!stage || !CELLS.length) return;
+  const n = CELLS.length;
+  const step = d => {
+    const at0 = CELLS.findIndex(c => c.i === litK);
+    const c = CELLS[(at0 + d + n) % n];
+    const had = stage.contains(document.activeElement);
+    lit(c.i);
+    const f = cloudCells.find(el => +el.dataset.k === c.i);
+    if (had && f) f.focus({ preventScroll:true });
+  };
+  let x0 = null, y0 = 0, pid = null, moved = false, swiped = false, fr = null;
+  const settle = () => { if (fr) { fr.style.transition = ""; fr.style.transform = ""; } stage.classList.remove("swiping"); };
+  stage.addEventListener("pointerdown", e => {
+    if (e.button !== 0) return;
+    x0 = e.clientX; y0 = e.clientY; pid = e.pointerId; moved = false; swiped = false;
+    fr = stage.querySelector(".fr.lit");
+  });
+  stage.addEventListener("pointermove", e => {
+    if (x0 === null || e.pointerId !== pid) return;
+    const dx = e.clientX - x0, dy = e.clientY - y0;
+    if (!moved && Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy)) {
+      moved = true; stage.classList.add("swiping");
+      try { stage.setPointerCapture(pid); } catch (err) {}
+    }
+    if (moved && fr && !reduce) { fr.style.transition = "none"; fr.style.transform = "translateX(" + (dx * .25).toFixed(1) + "px)"; }
+  });
+  stage.addEventListener("pointerup", e => {
+    if (x0 === null || e.pointerId !== pid) return;
+    const dx = e.clientX - x0, dy = e.clientY - y0; x0 = null;
+    settle();
+    if (moved) { swiped = true; if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.2) step(dx < 0 ? 1 : -1); }
+  });
+  stage.addEventListener("pointercancel", () => { x0 = null; settle(); });
+  stage.addEventListener("click", e => { if (swiped) { swiped = false; e.stopPropagation(); e.preventDefault(); } }, true);
+  stage.addEventListener("dragstart", e => e.preventDefault());
+  stage.addEventListener("keydown", e => {
+    if (e.key === "ArrowRight") { e.preventDefault(); step(1); }
+    else if (e.key === "ArrowLeft") { e.preventDefault(); step(-1); }
+  });
+  /* one step per sideways stroke: a trackpad keeps sending events through
+     its momentum, so the stroke is spent until the events pause */
+  const stroke = go => {
+    let acc = 0, last = 0, spent = false;
+    return e => {
+      if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+      e.preventDefault();
+      const t = performance.now();
+      if (t - last > 220) { acc = 0; spent = false; }
+      last = t;
+      if (spent) return;
+      acc += e.deltaX;
+      if (Math.abs(acc) > 50) { spent = true; go(acc > 0 ? 1 : -1); }
+    };
+  };
+  stage.addEventListener("wheel", stroke(step), { passive:false });
+  const vw = document.getElementById("view");
+  if (vw) vw.addEventListener("wheel", stroke(d => show(at + d)), { passive:false });
 })();

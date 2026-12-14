@@ -10,7 +10,7 @@
    taller than the screen traps the reader, so there is no snap there. */
 @media (max-width:979px){html{scroll-snap-type:none}}
 
-.vh{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;
   overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 /* an action that carries the draft's arrow does not carry the dot too */
 .act.arw::after{display:none}
@@ -23,10 +23,9 @@
   row-gap:clamp(18px,3vh,36px);padding-bottom:clamp(22px,4.5vh,48px)}
 .open .inner{align-self:center;max-width:min(100%,52rem);container-type:inline-size;
   gap:clamp(14px,2.2vh,26px)}
-.open h1{max-width:none;text-wrap:balance}
-@media (min-width:761px){
-  .open h1{font-size:min(var(--t-display),calc(100cqw / var(--h1w,10)));text-wrap:nowrap}
-}
+/* the headline is /brand/'s own, three hand-set lines; on a short screen
+   it sizes by the height as well, so the field and the strip still fit */
+.open h1{font-size:min(var(--t-display),10.5svh)}
 .open .sub{max-width:48ch}
 .open .foot{margin-top:clamp(2px,1vh,12px)}
 .hq{display:flex;align-items:center;gap:6px;width:100%;max-width:36rem;
@@ -182,6 +181,8 @@
 .track .term{font-family:"Geist Mono",ui-monospace,monospace;font-size:10.5px;font-weight:600;
   letter-spacing:.18em;text-transform:uppercase;color:var(--bone-dim)}
 .track .cur{margin-left:-12px}
+.track .credit{margin:0;max-width:40ch;font-size:13.5px;line-height:1.5;color:var(--bone);
+  padding-left:12px;border-left:1px solid var(--amber)}
 .track .best{margin:0;font-size:14.5px;line-height:1.5;color:var(--bone-dim)}
 .track .best b{font-family:"Geist Mono",ui-monospace,monospace;font-size:10px;font-weight:600;
   letter-spacing:.2em;text-transform:uppercase;color:var(--bone);margin-right:6px}
@@ -189,6 +190,12 @@
 .track .inc{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
 .track .inc li{font-size:14.5px;line-height:1.45;padding:clamp(9px,1.5vh,14px) 0;
   border-bottom:1px solid var(--rule);color:rgba(239,236,231,.86)}
+
+/* ── the gallery: the picture follows a swipe a little, then settles ─── */
+.shot{touch-action:pan-y}
+.shot .fr{transition:opacity .6s var(--ease),transform .45s var(--ease);-webkit-user-select:none;user-select:none}
+.shot.swiping .fr{cursor:grabbing}
+.shot img{-webkit-user-drag:none}
 
 /* ── a centred fold stays on the screen's centre line ─────────────────
    At the owner's word: /brand/ gives the rail its room on the right only,
@@ -220,6 +227,14 @@
 @media (min-width:980px) and (max-height:780px){
   .spec .duo-text .say{font-size:15.5px;line-height:1.55}
   .close .inner{gap:12px}
+  /* the hero's three-line headline, and the investment card's credit
+     line: measured 1.01 to 1.04 screens there before these */
+  .open{padding-top:clamp(84px,12.5svh,150px)}
+  .open .inner{gap:clamp(10px,1.6svh,26px)}
+  .open h1{font-size:min(var(--t-display),9.8svh)}
+  .track{padding-block:clamp(18px,2.8svh,40px)}
+  .track .inc li{padding-block:clamp(6px,1.1svh,14px)}
+  .inv-in{gap:clamp(14px,2.6svh,44px)}
 }
 
 /* ── the intake: the draft's track, its fields and its NDA line ──────── */

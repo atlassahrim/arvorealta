@@ -349,7 +349,10 @@ own initiative. Each is a decision for the owner.
 - **Offers 02 and 03 carry no price.** The credit mechanic in *The
   pricing ladder* is written for €600, €2,400 and €8,000. Whether the
   diagram pack credits into the document system is not stated. Do not
-  invent it.
+  invent it. **Since 14 December the brand lab says the diagram pack's
+  fee credits in full toward the identity system**, from the owner's
+  draft, and that credits never expire, at his word. The home page does
+  not say it.
 - **Names.** Offer 01 is `Decision Diagrams` in the table, `48-Hour
   Diagram Pack` in the map and `48-Hour Bid Visuals Pack` in its own
   page's title. Offer 03 is `Identity System Above Market Standard` and
@@ -4018,11 +4021,11 @@ braces and the dashes, and that the head is a sandbox's.
 **Where the draft went.** `/brand/`'s design and fold order are kept, and
 the draft's words fill them:
 
-- **The hero** takes the draft's eyebrow, its two-line headline, its
-  standfirst, the single-bar field with its note, and the three-figure
-  strip on the hero's floor. The headline's widest line fills the column
-  from 761px up, as on the home page. **The strip's first figure is the
-  record's own count since the owner's first pass**: see below.
+- **The hero** takes the draft's eyebrow, its standfirst, the
+  single-bar field with its note, and the three-figure strip on the
+  hero's floor. **Its headline is `/brand/`'s own since the owner's
+  second pass**, and the strip's first figure is the record's own count
+  since his first: see below.
 - **The alignment fold is unchanged.** The draft has no counterpart, so
   it keeps its copy and its three languages.
 - **The system fold is `Architecture`.** The four layers are one list
@@ -4112,6 +4115,42 @@ the draft's words fill them:
   them. So a project added to the record moves the figure on the next
   build. The wording is a session's.
 
+**The owner's second pass, the same day.** His words: credits never
+expire; he will fix the English himself before it is translated; the
+hero's headline is `Competence everyone can see`; the gallery did not
+work; and he wants to change the picture by swiping, not only by the row
+of thumbnails.
+
+- **The credit is on the card**, under the fee: `Fees already paid for a
+  diagram pack or a document standard are credited in full. Credits
+  never expire.` The diagram pack's credit is his draft's, which said
+  within 60 days; the never is his. The document standard's is the
+  ladder's own. The wording is a session's. **The home page sells the
+  diagram pack and does not mention the credit.**
+- **The headline is copied from `/brand/` by the build**, with its hand
+  breaks, its italic `see` and its Norwegian and Finnish, so it follows
+  the live page. It sets at the display size and, on a short screen,
+  at 10.5 per cent of the height, 9.8 at 780px tall and under, where the
+  hero's air and the price card's rows tighten too. Every fold measures
+  1.00 from 1024 × 700 to 1920 × 1080 in all three languages.
+- **The gallery's viewer was broken in the lab, and live `/brand/` was
+  not.** The lab's visually hidden helper was called `.vh`, and `.vh` is
+  also the viewer's header row on `/brand/`. So opening a picture hid
+  its title and close button, and the strip of thumbnails filled the
+  screen as tall slices. On a tablet nothing could close it. **It is
+  the fifth time on this page that one class name has meant two
+  things**, and the first in a lab. The helper is `.sr-only` now, and
+  the build refuses any class the lab brings that `/brand/` already
+  uses.
+- **The picture changes by swiping.** A touch or a pen swipes it, a
+  mouse drags it, one sideways stroke on a trackpad moves it one step,
+  and the arrow keys work while it has focus. It wraps at both ends and
+  follows the finger a little before it settles. A swipe never opens the
+  viewer; a tap still does. The stage takes `touch-action: pan-y`, so a
+  vertical swipe still scrolls the page. The viewer already took a touch
+  swipe and now takes the trackpad's stroke too. All of it is in
+  `lab.js`; `/brand/`'s gallery code is unchanged.
+
 **What still differs from the rest of the site:**
 
 - **The term is 4 to 6 weeks here and 14 days on `/bid-visuals/`.**
@@ -4140,6 +4179,10 @@ Verified at 1440 × 900 and across the sizes above:
   in English and Finnish;
 - the alignment test, the standard and the investment are centred on the
   screen to the pixel at 1440;
+- on an iPad and a phone, touch swipes step the picture both ways and
+  wrap, a short one does nothing, a tap opens the viewer and its close
+  button closes it; a mouse drag, a trackpad stroke and the arrow keys
+  each move one step, and a full wheel still scrolls to the next fold;
 - there is no sideways scroll from 320 up;
 - the CHF switch, the field's hand-off and each track's button work;
 - a bad email is marked on its own field;

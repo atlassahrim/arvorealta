@@ -789,7 +789,7 @@ html.rv [data-rv].in{opacity:1;transform:none}
    taller than the screen traps the reader, so there is no snap there. */
 @media (max-width:979px){html{scroll-snap-type:none}}
 
-.vh{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;
   overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 /* an action that carries the draft's arrow does not carry the dot too */
 .act.arw::after{display:none}
@@ -802,10 +802,9 @@ html.rv [data-rv].in{opacity:1;transform:none}
   row-gap:clamp(18px,3vh,36px);padding-bottom:clamp(22px,4.5vh,48px)}
 .open .inner{align-self:center;max-width:min(100%,52rem);container-type:inline-size;
   gap:clamp(14px,2.2vh,26px)}
-.open h1{max-width:none;text-wrap:balance}
-@media (min-width:761px){
-  .open h1{font-size:min(var(--t-display),calc(100cqw / var(--h1w,10)));text-wrap:nowrap}
-}
+/* the headline is /brand/'s own, three hand-set lines; on a short screen
+   it sizes by the height as well, so the field and the strip still fit */
+.open h1{font-size:min(var(--t-display),10.5svh)}
 .open .sub{max-width:48ch}
 .open .foot{margin-top:clamp(2px,1vh,12px)}
 .hq{display:flex;align-items:center;gap:6px;width:100%;max-width:36rem;
@@ -961,6 +960,8 @@ html.rv [data-rv].in{opacity:1;transform:none}
 .track .term{font-family:"Geist Mono",ui-monospace,monospace;font-size:10.5px;font-weight:600;
   letter-spacing:.18em;text-transform:uppercase;color:var(--bone-dim)}
 .track .cur{margin-left:-12px}
+.track .credit{margin:0;max-width:40ch;font-size:13.5px;line-height:1.5;color:var(--bone);
+  padding-left:12px;border-left:1px solid var(--amber)}
 .track .best{margin:0;font-size:14.5px;line-height:1.5;color:var(--bone-dim)}
 .track .best b{font-family:"Geist Mono",ui-monospace,monospace;font-size:10px;font-weight:600;
   letter-spacing:.2em;text-transform:uppercase;color:var(--bone);margin-right:6px}
@@ -968,6 +969,12 @@ html.rv [data-rv].in{opacity:1;transform:none}
 .track .inc{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
 .track .inc li{font-size:14.5px;line-height:1.45;padding:clamp(9px,1.5vh,14px) 0;
   border-bottom:1px solid var(--rule);color:rgba(239,236,231,.86)}
+
+/* ── the gallery: the picture follows a swipe a little, then settles ─── */
+.shot{touch-action:pan-y}
+.shot .fr{transition:opacity .6s var(--ease),transform .45s var(--ease);-webkit-user-select:none;user-select:none}
+.shot.swiping .fr{cursor:grabbing}
+.shot img{-webkit-user-drag:none}
 
 /* ── a centred fold stays on the screen's centre line ─────────────────
    At the owner's word: /brand/ gives the rail its room on the right only,
@@ -999,6 +1006,14 @@ html.rv [data-rv].in{opacity:1;transform:none}
 @media (min-width:980px) and (max-height:780px){
   .spec .duo-text .say{font-size:15.5px;line-height:1.55}
   .close .inner{gap:12px}
+  /* the hero's three-line headline, and the investment card's credit
+     line: measured 1.01 to 1.04 screens there before these */
+  .open{padding-top:clamp(84px,12.5svh,150px)}
+  .open .inner{gap:clamp(10px,1.6svh,26px)}
+  .open h1{font-size:min(var(--t-display),9.8svh)}
+  .track{padding-block:clamp(18px,2.8svh,40px)}
+  .track .inc li{padding-block:clamp(6px,1.1svh,14px)}
+  .inv-in{gap:clamp(14px,2.6svh,44px)}
 }
 
 /* ── the intake: the draft's track, its fields and its NDA line ──────── */
@@ -1111,12 +1126,12 @@ html.rv [data-rv].in{opacity:1;transform:none}
   </div>
   <div class="inner">
     <p class="lbl" data-t="kicker">Brand identity systems</p>
-    <h1 class="disp"><span data-t="h1a">When your work is ahead<br>of how it is <em>seen</em>.</span></h1>
+    <h1 class="disp"><span data-t="h1a">Competence<br>everyone<br>can <em>see</em>.</span></h1>
     <div class="foot">
       <p class="sub" data-t="sub">Beauty is never decoration. It is what appears when excellence is given disciplined form. We build identity systems above your market&rsquo;s visual standard, closing the gap between your actual calibre and first-impression trust.</p>
     </div>
     <form class="hq" id="hq" novalidate>
-      <label class="vh" for="hqIn" data-t="hqL">Work email or company URL</label>
+      <label class="sr-only" for="hqIn" data-t="hqL">Work email or company URL</label>
       <input id="hqIn" name="q" type="text" autocomplete="email" inputmode="email" data-tp="hqL" placeholder="Work email or company URL">
       <button type="submit" data-t="hqB">Request a 48h Visual Audit &rarr;</button>
     </form>
@@ -1274,6 +1289,7 @@ html.rv [data-rv].in{opacity:1;transform:none}
           <button type="button" data-cur="eur" aria-pressed="true">EUR (&euro;)</button>
           <button type="button" data-cur="chf" aria-pressed="false">CHF</button>
         </div>
+        <p class="credit" data-t="k2cr">Fees already paid for a diagram pack or a document standard are credited in full. Credits never expire.</p>
         <p class="best"><b data-t="bestL">Best for</b> <span data-t="k2best">Established companies ready to bring how they are seen in line with the calibre of their work.</span></p>
         <button type="button" class="act arw" data-cta data-track="identity" data-t="k2cta">Request a 48h Visual Audit &rarr;</button>
       </div>
@@ -1331,7 +1347,7 @@ html.rv [data-rv].in{opacity:1;transform:none}
     </div>
     <div id="dlgBody">
       <fieldset class="trk">
-        <legend class="vh" data-t="fTrk">Track</legend>
+        <legend class="sr-only" data-t="fTrk">Track</legend>
         <label><input type="radio" name="track" value="identity" checked><span data-t="fT1">Full Identity System</span></label>
         <label><input type="radio" name="track" value="document"><span data-t="fT2">Document System</span></label>
         <label><input type="radio" name="track" value="test"><span data-t="fT3">24h Free Diagram Test</span></label>
@@ -1827,7 +1843,6 @@ const LAB = {
   cta:"Request brand audit",
   r0:"Open", r1:"Alignment", r3:"Architecture", r2:"Standard", r4:"Work", r7:"Investment", r5:"Start",
   kicker:"Brand identity systems",
-  h1a:"When your work is ahead<br>of how it is <em>seen</em>.",
   sub:"Beauty is never decoration. It is what appears when excellence is given disciplined form. We build identity systems above your market’s visual standard, closing the gap between your actual calibre and first-impression trust.",
   hqL:"Work email or company URL",
   hqB:"Request a 48h Visual Audit &rarr;",
@@ -1859,6 +1874,7 @@ const LAB = {
   invSay:"The complete identity system, at one fixed fee agreed before the work starts.",
   invCur:"Currency",
   bestL:"Best for",
+  k2cr:"Fees already paid for a diagram pack or a document standard are credited in full. Credits never expire.",
   k2:"Core commission", k2n:"Full Identity System", k2term:"4-6 weeks",
   k2best:"Established companies ready to bring how they are seen in line with the calibre of their work.",
   k2i1:"Primary mark, construction grid &amp; usage proportions",
@@ -1932,6 +1948,73 @@ for (const c of LCODES) Object.assign(LANG[c], LAB);
     for (const x of box.children) x.setAttribute("aria-pressed", x === b ? "true" : "false");
     for (const f of document.querySelectorAll(".track .fig")) f.textContent = f.dataset[b.dataset.cur];
   });
+})();
+
+/* the gallery: swipe the picture to change it, as well as the row of
+   thumbnails under it. A touch or a pen swipes, a mouse drags, a
+   trackpad's sideways stroke counts once per stroke, and the arrow keys
+   work while the picture has focus. It wraps at both ends. A swipe never
+   opens the viewer; a tap on the picture still does. The viewer takes the
+   trackpad's stroke too; it already took a touch swipe. */
+(() => {
+  const stage = document.getElementById("cloud");
+  if (!stage || !CELLS.length) return;
+  const n = CELLS.length;
+  const step = d => {
+    const at0 = CELLS.findIndex(c => c.i === litK);
+    const c = CELLS[(at0 + d + n) % n];
+    const had = stage.contains(document.activeElement);
+    lit(c.i);
+    const f = cloudCells.find(el => +el.dataset.k === c.i);
+    if (had && f) f.focus({ preventScroll:true });
+  };
+  let x0 = null, y0 = 0, pid = null, moved = false, swiped = false, fr = null;
+  const settle = () => { if (fr) { fr.style.transition = ""; fr.style.transform = ""; } stage.classList.remove("swiping"); };
+  stage.addEventListener("pointerdown", e => {
+    if (e.button !== 0) return;
+    x0 = e.clientX; y0 = e.clientY; pid = e.pointerId; moved = false; swiped = false;
+    fr = stage.querySelector(".fr.lit");
+  });
+  stage.addEventListener("pointermove", e => {
+    if (x0 === null || e.pointerId !== pid) return;
+    const dx = e.clientX - x0, dy = e.clientY - y0;
+    if (!moved && Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy)) {
+      moved = true; stage.classList.add("swiping");
+      try { stage.setPointerCapture(pid); } catch (err) {}
+    }
+    if (moved && fr && !reduce) { fr.style.transition = "none"; fr.style.transform = "translateX(" + (dx * .25).toFixed(1) + "px)"; }
+  });
+  stage.addEventListener("pointerup", e => {
+    if (x0 === null || e.pointerId !== pid) return;
+    const dx = e.clientX - x0, dy = e.clientY - y0; x0 = null;
+    settle();
+    if (moved) { swiped = true; if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.2) step(dx < 0 ? 1 : -1); }
+  });
+  stage.addEventListener("pointercancel", () => { x0 = null; settle(); });
+  stage.addEventListener("click", e => { if (swiped) { swiped = false; e.stopPropagation(); e.preventDefault(); } }, true);
+  stage.addEventListener("dragstart", e => e.preventDefault());
+  stage.addEventListener("keydown", e => {
+    if (e.key === "ArrowRight") { e.preventDefault(); step(1); }
+    else if (e.key === "ArrowLeft") { e.preventDefault(); step(-1); }
+  });
+  /* one step per sideways stroke: a trackpad keeps sending events through
+     its momentum, so the stroke is spent until the events pause */
+  const stroke = go => {
+    let acc = 0, last = 0, spent = false;
+    return e => {
+      if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+      e.preventDefault();
+      const t = performance.now();
+      if (t - last > 220) { acc = 0; spent = false; }
+      last = t;
+      if (spent) return;
+      acc += e.deltaX;
+      if (Math.abs(acc) > 50) { spent = true; go(acc > 0 ? 1 : -1); }
+    };
+  };
+  stage.addEventListener("wheel", stroke(step), { passive:false });
+  const vw = document.getElementById("view");
+  if (vw) vw.addEventListener("wheel", stroke(d => show(at + d)), { passive:false });
 })();
 
 const langBox = $("#langs");

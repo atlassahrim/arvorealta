@@ -63,15 +63,18 @@ SINCE = str(min(int(y) for slug, y in rows if slug != "arvorealta" and y.isdigit
 if int(IDS) < 10:
     sys.exit("the gallery count looks wrong: " + IDS)
 
+# The headline is /brand/'s own, at the owner's word: copied from the source,
+# so its three languages and its hand breaks come with it.
+H1 = re.search(r'    <h1 class="disp"><span data-t="h1a">.*?</h1>\n', s).group(0)
+
 between('  <div class="inner">\n    <p class="lbl" data-t="kicker">', "</section>",
 """  <div class="inner">
     <p class="lbl" data-t="kicker">Brand identity systems</p>
-    <h1 class="disp"><span data-t="h1a">When your work is ahead<br>of how it is <em>seen</em>.</span></h1>
-    <div class="foot">
+{{H1}}    <div class="foot">
       <p class="sub" data-t="sub">Beauty is never decoration. It is what appears when excellence is given disciplined form. We build identity systems above your market&rsquo;s visual standard, closing the gap between your actual calibre and first-impression trust.</p>
     </div>
     <form class="hq" id="hq" novalidate>
-      <label class="vh" for="hqIn" data-t="hqL">Work email or company URL</label>
+      <label class="sr-only" for="hqIn" data-t="hqL">Work email or company URL</label>
       <input id="hqIn" name="q" type="text" autocomplete="email" inputmode="email" data-tp="hqL" placeholder="Work email or company URL">
       <button type="submit" data-t="hqB">Request a 48h Visual Audit &rarr;</button>
     </form>
@@ -82,7 +85,7 @@ between('  <div class="inner">\n    <p class="lbl" data-t="kicker">', "</section
     <li><b data-t="t2f">4-6 wks</b><span data-t="t2l">Concept to live toolkit</span><i data-t="t2n">Actionable files, not shelf manuals</i></li>
     <li><b data-t="t3f">100%</b><span data-t="t3l">Native Office &amp; web ready</span><i data-t="t3n">Your team owns every source file</i></li>
   </ul>
-""".replace("{{IDS}}", IDS).replace("{{SINCE}}", SINCE))
+""".replace("{{IDS}}", IDS).replace("{{SINCE}}", SINCE).replace("{{H1}}", H1))
 
 # ── the system, now Architecture: four layers, their pictures beside them ─
 between('<section class="spec duo flip" id="system" aria-label="The system">', "</section>",
@@ -162,6 +165,7 @@ INVEST = """<!-- LAB ─ INVESTMENT. one fee: the identity system, centred ─�
           <button type="button" data-cur="eur" aria-pressed="true">EUR (&euro;)</button>
           <button type="button" data-cur="chf" aria-pressed="false">CHF</button>
         </div>
+        <p class="credit" data-t="k2cr">Fees already paid for a diagram pack or a document standard are credited in full. Credits never expire.</p>
         <p class="best"><b data-t="bestL">Best for</b> <span data-t="k2best">Established companies ready to bring how they are seen in line with the calibre of their work.</span></p>
         <button type="button" class="act arw" data-cta data-track="identity" data-t="k2cta">Request a 48h Visual Audit &rarr;</button>
       </div>
@@ -202,7 +206,7 @@ between('<dialog id="dlg" aria-labelledby="dlgT">', "</dialog>",
     </div>
     <div id="dlgBody">
       <fieldset class="trk">
-        <legend class="vh" data-t="fTrk">Track</legend>
+        <legend class="sr-only" data-t="fTrk">Track</legend>
         <label><input type="radio" name="track" value="identity" checked><span data-t="fT1">Full Identity System</span></label>
         <label><input type="radio" name="track" value="document"><span data-t="fT2">Document System</span></label>
         <label><input type="radio" name="track" value="test"><span data-t="fT3">24h Free Diagram Test</span></label>
@@ -299,6 +303,15 @@ once("""    sending = false; btn.disabled = false; btn.textContent = t.fS;""",
      """    sending = false; btn.disabled = false; btn.innerHTML = t.fS;""")
 
 # ── checks ──────────────────────────────────────────────────────────────
+# Every class the lab brings must be new to /brand/. `.vh` was the lab's
+# visually-hidden helper and /brand/'s viewer header, so the lab hid the
+# viewer's title and close button and broke its layout: the fifth time on
+# this page a class name has meant two things.
+SRC = (ROOT / "brand" / "index.html").read_text(encoding="utf-8")
+for name in ("sr-only", "hq", "micro", "tele", "tiers", "pull", "inv", "inv-in", "inv-head",
+             "cur", "track", "tk-main", "credit", "trk", "nda", "arw", "lx", "iso", "swiping"):
+    if re.search(r"\." + re.escape(name) + r"(?![\w-])", SRC) or re.search(r'class="[^"]*\b' + re.escape(name) + r'\b', SRC):
+        sys.exit("the lab's class ." + name + " already means something on /brand/")
 for block in re.findall(r"<style>(.*?)</style>", s, re.S):
     rest = re.sub(r"/\*.*?\*/", "", block, flags=re.S)
     if "/*" in rest or "*/" in rest or rest.count("{") != rest.count("}"):
@@ -312,7 +325,7 @@ for d in ("—", "–"):
     if d in visible:
         i = visible.index(d)
         sys.exit("a dash in the page's markup: " + visible[max(0, i-60):i+20])
-for stray in ("{{", "9,500", "8,700", "850", "775", "60 days"):
+for stray in ("{{", "When your work", "9,500", "8,700", "850", "775", "60 days"):
     if stray in visible or stray in lab:
         sys.exit("a figure that should not be on the page: " + stray)
 if 'name="robots" content="noindex, nofollow"' not in s or 'rel="canonical"' in s.split("</head>")[0]:
