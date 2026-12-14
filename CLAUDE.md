@@ -51,7 +51,7 @@ front of the figures. Promoting one is that decision, and the owner makes it.
 
 | URL | File |
 |---|---|
-| arvorealta.com | `index.html` — the 48-hour bid visuals offer, written from its lab. The home page since 13 December |
+| arvorealta.com | `index.html` — the 48-hour bid visuals offer, written from its lab, in English, Norwegian and Finnish since 14 December. The home page since 13 December |
 | arvorealta.com/brand/ | `brand/index.html` — brand portfolio |
 | arvorealta.com/video/ | `video/index.html` — video portfolio |
 | arvorealta.com/deck/`<slug>`/ | decks — 1920 × 1080, for presenting |
@@ -4506,7 +4506,9 @@ changed:
   `DAYS 01-30`), the site's own rule for ranges.
 - **The home page's navigation.** His sticky paper header is gone. In
   its place is `/`'s bar: transparent, fixed, the mark and the spaced
-  name, his CET clock where `/` carries its languages, and his action
+  name, his CET clock where `/` carries its languages (the three
+  languages themselves since 14 December, and no clock; see *Three
+  languages, and no clock* below), and his action
   (`24H TEST`, `Test 1 page free` since his second page, below) as `/`'s
   outline pill with a dot. It uses `/`'s sizes and steps down to 320px.
   His three section links became `/`'s rail from 980px up (from 1180px
@@ -4743,7 +4745,8 @@ did not. In the hero only the strip moved (above).
   - Folds measured after: six, each at least one screen, the last with
     its footer at 1.00 from 320 to 1920. Every rail jump lands within
     1px.
-- **The bar reads `LIVE STUDIO QUEUE · 48H SLA`** and drops the date, as
+- **History since 14 December, when the clock left the bar: the bar
+  read `LIVE STUDIO QUEUE · 48H SLA`** and dropped the date, as
   his header does. The longer line wrapped at 768px, so the clock shows
   from 820px, where it clears the action by 56px.
 - **Where his copy had a line the layout had no slot for, the line was
@@ -5047,6 +5050,77 @@ Verified against the lab, which still runs the CDN:
 - the home page makes no request to `cdn.tailwindcss.com`, and every
   home test passes: folds, rail, bar, form, fonts, the hero field and the
   card titles.
+
+**Three languages, and no clock, since 14 December, at the owner's
+word.** He asked for the language options in the header and the copy
+translated, and asked whether `/brand/` needed the clock or whether it
+could go. It went.
+
+- **The bar carries `/brand/`'s three languages**, `EN · NO · FI`, where
+  the CET clock stood: mark, name, languages, action, as on `/brand/`.
+  The chips are the offer page's own, at its sizes and phone steps. The
+  choice is stored under the key `/brand/` and the offer page use,
+  `arvo-lang`, so a reader arrives in the language they last chose. On a
+  first visit the browser's language decides.
+- **The clock is gone, markup, styles and script.** Its line read `LIVE
+  STUDIO QUEUE · 48H SLA`. That belongs to this offer, so on `/brand/` it
+  would say nothing, and `live studio queue` claims a queue the page
+  cannot show. It is in git at `09b806b` if it is wanted back.
+- **The English stays in the markup and is the source.** Each string
+  carries `data-t`, and an attribute `data-ta`. The script reads the
+  English off the page once and writes Norwegian or Finnish over it;
+  switching back restores the page exactly. A pasted English section
+  works unchanged and stays English in all three until it gets keys.
+  **A copy change to the English needs the same change in the `nb` and
+  `fi` strings**, in the script block headed *THREE LANGUAGES*.
+- **What the scripts write follows the language too**: the price and the
+  pack line, an open sample's title and subtitle, the file's label, a
+  showing error, the sending label and the mail subject. Finnish puts the
+  currency after the figure, `850 €` and `775 CHF`; English and Norwegian
+  before it, `€850` and `CHF 775`, as the offer page did. Norwegian and
+  Finnish take a no-break space before a per cent sign, `−60 %`, and a
+  decimal comma, `0,4`.
+- **The sample drawings stay English in every language.** They are
+  exhibits of a client's document, and a quotation does not move
+  language. Their titles, subtitles, tabs and panel labels are
+  translated. Translating the drawings is a decision, not a fix.
+- **Each language's headline sizes itself the way the English does**:
+  its own hand-set breaks, its widest line filling the hero's column, at
+  most 60px. The widths are measured in EB Garamond and set as `--h1k`
+  (four phone lines) and `--h1d` (two desktop lines) per language. The
+  English classes are untouched. Finnish breaks in a different place on
+  a desktop than on a phone, with `<br class="hidden md:inline" />`.
+- **Three terms were cut to fit a 320px phone.** Norwegian reads
+  `INGENTING TIL AI` for `NO AI UPLOADS`, because `INGEN AI-OPPLASTING`
+  ran 21px past its cell; it keeps the settled meaning that no client
+  file goes into an AI tool. Finnish reads `TARKKA A4-MITTA` for `EXACT
+  A4 FIT`, and its bar action reads `Ilmainen testisivu`, free test page.
+- **The pack pills wrap to two rows from 640 to about 670px in
+  Norwegian and from 640 to 649px in Finnish**, where English keeps one
+  row from 640. The wrapped layout is the one phones already show.
+- **The breeze measures again on a switch**, so its dots clear the new
+  words.
+- **The Norwegian and Finnish are a session's, not a native speaker's**,
+  the standing caveat. Procurement terms come from the offer page where
+  it had them (`kapasitetsbeskrivelse`, `kapasiteettikuvaus`, `Merkevare
+  og design`). The phrases most worth a native eye are `tekstvegger` and
+  `tekstimuurit` for walls of text, and `Ingen binding` and `Ei
+  sitoumuksia` for `Zero retainers`. The dialog's example names are
+  `Ingrid Hansen` and `Aino Virtanen`.
+
+Verified on `/` and on the lab, in all three languages:
+
+- at fourteen sizes from 320 to 1920: no sideways scroll; the headline
+  on four lines below 768px and two from there; no strip term past its
+  cell; no timeline labels touching; the bar's action keeps its gutter;
+  every fold at least one screen, and the last with its footer at 1.00;
+- the chips switch every string, and the price, an open sample, a
+  showing error and the thanks follow; the address in the thanks
+  survives a switch; English comes back exactly; the choice holds on the
+  next visit;
+- the breeze clears every word, moving and still, at every desktop size;
+- the folds, rail, form, inspector, switch and data tab checks pass as
+  before, and there are no page errors.
 
 **What waits for the owner before it is shown to anyone:**
 
@@ -5678,7 +5752,8 @@ index.html              the home page since 13 December: the 48-hour bid
                         italic fonts in assets/fonts/ as
                         ebgaramond-italic-google-*. Tailwind classes
                         with the CSS compiled in by the same script, no
-                        CDN; edit the lab, never this file
+                        CDN; edit the lab, never this file. English,
+                        Norwegian and Finnish since 14 December
 brand/index.html        brand portfolio. Same shape of file. Dark, with a
                         paper close. Six folds locked to the viewport by
                         scroll snap, three languages
@@ -7036,6 +7111,11 @@ happened twice in the award fold, the second time in the sentence warning
 about the first.
 
 ## Three languages on the offer page
+
+**The home page carries the same three since 14 December**, with the
+same control and the same stored choice, built another way: its English
+stays in the markup. See *Three languages, and no clock* in the bid
+visuals section.
 
 English, Norwegian Bokmål and Finnish, in one object in `index.html`, with a
 three-letter control in the nav. The page is small enough that shipping all
