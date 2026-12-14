@@ -51,7 +51,7 @@ front of the figures. Promoting one is that decision, and the owner makes it.
 
 | URL | File |
 |---|---|
-| arvorealta.com | `index.html` — the 48-hour bid visuals offer, written from its lab, in English, Norwegian and Finnish since 14 December. The home page since 13 December |
+| arvorealta.com | `index.html` — the 48-hour bid visuals offer, written from its lab, in English, Norwegian and Finnish since 14 December. The home page since 13 December, and offer 01 of three; see *The offers and the three lines* |
 | arvorealta.com/brand/ | `brand/index.html` — brand portfolio |
 | arvorealta.com/video/ | `video/index.html` — video portfolio |
 | arvorealta.com/deck/`<slug>`/ | decks — 1920 × 1080, for presenting |
@@ -247,6 +247,132 @@ It outranks any skill's defaults.
 - **The footer:** organisation number, VAT number and address.
 - **The proof folds:** they stay empty until a client says yes. One real
   scored page is worth more than twelve quotes.
+
+## The offers and the three lines (13 December)
+
+**At the owner's word, the studio sells three offers in a fixed order,
+and three lines say what it believes, what it does and how the offers
+meet.** He sent them as three screenshots on 13 December and asked for
+the brand book and the rest of the documentation to carry them. The
+wording below is his, as sent. The brand book sets it in the site's
+British spelling, `recognise`, `calibre` and `colour`, and his word
+changes that.
+
+**The three offers:**
+
+| Stage | Offer | What it solves | Role in the business |
+|---|---|---|---|
+| 01 · Entry wedge | Decision Diagrams (24h Free Test → 48h Pack) | Turns dense, high-stakes pages into clear, editable diagrams buyers understand in seconds. | Zero-friction proof. Wins trust fast, requires no committee approval, and proves your precision on live material. |
+| 02 · The bridge | The Document System | Master Word/PowerPoint architecture, diagram language, and capability packs so every bid or report looks consistent without a designer. | Natural expansion. Turns a one-off pack into a higher-ticket system for teams that submit proposals regularly. |
+| 03 · Flagship | Identity System Above Market Standard | Full visual identity (mark, typography, color rules, document standards, and digital foundation) engineered above the sector's visual ceiling. | High-margin core. Elevates the whole company to match its real operational standard and win larger partners and clients faster. |
+
+**The three lines, each with its place:**
+
+- **The principle**, for the brand manifesto and the About page:
+  `Beauty is never decoration. It is what appears when real excellence
+  is given disciplined form.`
+- **The positioning**, for the main site, LinkedIn and partner pitches:
+  `When the quality of your work is ahead of how it is seen, I restore
+  the balance. I build visual and identity systems above your market's
+  standard so partners and buyers recognize your caliber before the
+  first meeting.` Its first sentence is what the screenshots call *the
+  concept*.
+- **The bridge**, connecting the diagrams and the identity: `Whether on
+  one decisive document or across an entire company identity, I make
+  existing competence unmistakable at first glance.`
+
+**Where each message lives.** The messages are kept apart by where the
+buyer meets the studio, never blended into one crowded headline:
+
+- **The cold-outreach landing page**, the bid visuals page: the hero is
+  offer 01 alone, `Turn dense pages into diagrams buyers understand in
+  seconds.` One quiet section near the footer, `Beyond single
+  documents`, introduces the full identity system to companies ready to
+  bring their entire brand up to the same standard.
+- **The studio homepage and LinkedIn**: the positioning first, then two
+  doors, `Fix one decisive document` (the 48-hour diagram pack) and
+  `Elevate the whole company` (the full identity system).
+
+The reasoning is his: a bid director in a rush gets an immediate,
+obvious answer, and a founder stepping up to a higher tier of clients
+sees the whole studio without confusion.
+
+**Where it is recorded:**
+
+- **The brand book**, changed in place at his word, on a branch rather
+  than through a lab. Nothing reaches the site until the branch is
+  merged into `main`, which is the review a lab would give.
+  - *The message* opens on the principle, then the positioning and the
+    bridge, each with where it is used. Then one line per page:
+    Decision Diagrams, Documents and tenders, Brand identity. Then where
+    each message lives. `Written once. Right every time.` stays, as the
+    documents line and as the promise on page one.
+  - Page one's card for Rule 1 reads `One line per surface` / `The
+    principle, the positioning, the bridge.`, and the rule that a
+    surface carries one message reads `never two`, from `never both`.
+  - *The offers* is a new section 03, so every section after it is one
+    number up: the mark is 04 and the files 13.
+  - **The role column is not on the book.** The book is sent to whoever
+    asks, and `High-margin core` and `higher-ticket` are the studio's own
+    reasoning. It is in this file instead. Say the word and it goes on.
+- **`README.md`**, whose map now says what each page sells, and points
+  at the promote script rather than the deleted Tailwind build.
+- **This file**: here, the Live table, the brand book section and the
+  pricing ladder.
+
+**How it meets the site as it stands:**
+
+- **Offer 01 is `/`.** The page calls it the `48-Hour Bid Visuals
+  Pack`: Starter, three diagrams, €550 or CHF 500; Full, five diagrams,
+  €850 or CHF 775; before either, one test page free in 24 hours. Its
+  hero is already the line the map asks for.
+- **Offer 02 has no page.** The nearest thing on sale is the €2,400
+  document standard on `/bid-visuals/`. The scope differs: PowerPoint,
+  a diagram language and capability packs are new, and the pipeline
+  plan is not named.
+- **Offer 03 is the €8,000 identity system** on `/bid-visuals/`, and the
+  work on `/brand/`.
+- **The €600 `One document` rung has no stage of its own.** Offer 01 now
+  does its job, one decisive document, at €550 and €850.
+
+**What it leaves open.** None of these is a fix to make on a session's
+own initiative. Each is a decision for the owner.
+
+- **The map wants two front doors and the site has one.** It gives the
+  outreach landing page and the studio homepage different leads. Since
+  13 December `/` *is* the landing page, so the studio homepage the map
+  describes does not exist. Either `/` stays the landing page and the
+  studio homepage is built at another path, or the landing page moves
+  off `/` again, which needs a stub where it was.
+- **`Beyond single documents` is not built** on the landing page.
+- **Offers 02 and 03 carry no price.** The credit mechanic in *The
+  pricing ladder* is written for €600, €2,400 and €8,000. Whether the
+  diagram pack credits into the document system is not stated. Do not
+  invent it.
+- **Names.** Offer 01 is `Decision Diagrams` in the table, `48-Hour
+  Diagram Pack` in the map and `48-Hour Bid Visuals Pack` in its own
+  page's title. Offer 03 is `Identity System Above Market Standard` and
+  `Full Identity System`. `The Document System` sits beside the ladder's
+  `document standard`, which the book's *Voice* lists as a word we say.
+  And `the bridge` names both stage 02 and the third line. The book uses
+  the table's names, and sets the map's two in lower case as
+  descriptions.
+- **Voice.** The lines say `I`. The site and the book say `we`, and
+  `/brand/` defines `we` as the client and the partners around the work.
+  The book quotes the lines as written.
+- **LinkedIn** takes the positioning by his own hand. Nothing here can
+  change it.
+- **The go-to-market notes in `Professional` do not have this yet.** The
+  session that wrote it had this repository only, so
+  `outreach-system.md` still describes the offers as they were.
+- **The book's price-columns component** still shows the euro ladder,
+  which is what `/bid-visuals/` sells.
+
+Verified on the book from 320 to 1920, sixteen widths: no page error and
+no failed request; the principle on three lines at 560px and up and
+four on a phone, with no word alone on a line; the three page lines on one top
+edge from 901px up; the side index reaching *The offers*. The 2px
+sideways scroll at 320 is the book's own and was there before.
 
 ## What is open, and what this file would still get wrong
 
@@ -5624,6 +5750,13 @@ colours. Brick `#8E4A45` and bronze sit 1.01 apart in luminance and
 both clear 4.5:1 on paper, so they do the same job and read as one
 family; nothing new is made in brick.
 
+**Since 13 December the book carries the three lines and the three
+offers**, at the owner's word; see *The offers and the three lines* near
+the top. *The message* opens on the principle, *The offers* is a new
+section 03, and every section after it moved one number up. It was
+changed in place on a branch, not through a lab, and reaches the site
+when the branch is merged.
+
 ## Client brand books
 
 **Client brand books have their own pipeline, and it lives outside this
@@ -5681,11 +5814,18 @@ script a browser gets the dark pair.
 
 ## The pricing ladder
 
-**There are two ladders on this domain and this section is the euro one.**
+**There are three ladders on this domain and this section is the euro
+one, which sells on `/bid-visuals/` since 13 December.**
 `/proposta-motorhome/` carries a separate four-tier ladder in BRL for a
 different market; it shares the credit-walks-up mechanic and shares no
-figure. Changing one does not change the other, and nothing checks them
-against each other.
+figure. The home page sells the diagram pack at €550 and €850, CHF 500
+and CHF 775, and states no credit. Changing one does not change the
+others, and nothing checks them against each other.
+
+**Since 13 December the studio's offers are three stages**: the diagram
+pack, the document system and the identity system. They carry no prices,
+and this ladder has not been reconciled with them. The mapping and what
+is open are in *The offers and the three lines*, near the top.
 
 Three tiers on `index.html` and a free step that is not one.
 **Free** one page scored · **€600** one document · **€2,400** the full
