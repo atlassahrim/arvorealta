@@ -12,11 +12,31 @@
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 
 <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/ebgaramond-latin.woff2" crossorigin>
-<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/ebgaramond-italic-latin.woff2" crossorigin>
-<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/geist-latin.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/ebgaramond-italic-google-latin.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/montserrat-latin.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/geist-mono-latin.woff2" crossorigin>
-<link rel="stylesheet" href="/assets/fonts/ebgaramond.css">
-<link rel="stylesheet" href="/assets/fonts/geist.css">
+<style>
+@font-face{font-family:'EB Garamond';font-style:italic;font-weight:400;font-display:swap;src:url(/assets/fonts/ebgaramond-italic-google-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'EB Garamond';font-style:italic;font-weight:400;font-display:swap;src:url(/assets/fonts/ebgaramond-italic-google-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'EB Garamond';font-style:italic;font-weight:500;font-display:swap;src:url(/assets/fonts/ebgaramond-italic-google-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'EB Garamond';font-style:italic;font-weight:500;font-display:swap;src:url(/assets/fonts/ebgaramond-italic-google-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'EB Garamond';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/ebgaramond-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'EB Garamond';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/ebgaramond-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'EB Garamond';font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/ebgaramond-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'EB Garamond';font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/ebgaramond-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Geist Mono';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/geist-mono-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Geist Mono';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/geist-mono-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Geist Mono';font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/geist-mono-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Geist Mono';font-style:normal;font-weight:600;font-display:swap;src:url(/assets/fonts/geist-mono-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Geist Mono';font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/geist-mono-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Geist Mono';font-style:normal;font-weight:600;font-display:swap;src:url(/assets/fonts/geist-mono-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Montserrat';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/montserrat-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Montserrat';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/montserrat-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Montserrat';font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/montserrat-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Montserrat';font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/montserrat-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Montserrat';font-style:normal;font-weight:600;font-display:swap;src:url(/assets/fonts/montserrat-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Montserrat';font-style:normal;font-weight:600;font-display:swap;src:url(/assets/fonts/montserrat-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+</style>
 <link rel="preload" as="image" href="/assets/video/ground-water-2-720.jpg" fetchpriority="high">
 
 <style>
@@ -1018,6 +1038,9 @@ html.rv [data-rv].in{opacity:1;transform:none}
      wide: 1.03 screens at 1133 x 700 before these */
   .tk-main{gap:clamp(6px,1.1svh,14px)}
   .track .credit,.track .best{line-height:1.42}
+  /* the 72px fee and the Montserrat lines: the offer's column takes the
+     wider share, so its sentences wrap less and the card fits */
+  .track{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr)}
 }
 
 /* ── the intake: the draft's track, its fields and its NDA line ──────── */
@@ -1041,6 +1064,105 @@ html.rv [data-rv].in{opacity:1;transform:none}
 .nda{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start;cursor:pointer;
   font-size:13.5px;line-height:1.5;color:var(--bone-dim)}
 .nda input{width:16px;height:16px;margin:2px 0 0;accent-color:var(--amber)}
+
+/* ══ TYPE, ON THE HOME PAGE'S RULES ═══════════════════════════════════
+   At the owner's word, 14 December: the lab's type follows the home
+   page's, value for value, read off the home page's own classes. Last in
+   the sheet, so it wins over /brand/'s rules and the lab's above.
+   Three faces, each with one job: EB Garamond at 400 displays, with one
+   italic word to a headline; Montserrat reads; Geist Mono labels, at 400,
+   with 600 kept for the bar and the rail as on the home page. Two steps,
+   640px and 1024px, the home page's sm and lg.                          */
+:root{--bronze:#7A5530}
+body{font-family:Montserrat,system-ui,-apple-system,sans-serif;font-weight:400;
+  font-size:14px;line-height:1.625}
+@media (min-width:1024px){body{font-size:15px}}
+
+/* display: the hero 60px, set on its own lines; on a phone the widest
+   line fills the column, at most 3.5rem, as the home page's does */
+.open h1{font-size:min(3.5rem,calc((100vw - 2 * var(--gut)) / var(--h1k)));
+  line-height:1.08;letter-spacing:-.02em;--h1k:5.03}
+/* the widest line in ems, plus 7 per cent: Competence 4.70,
+   Kompetanse 4.62, jonka kaikki 4.37 */
+html:lang(nb) .open h1{--h1k:4.94}
+html:lang(fi) .open h1{--h1k:4.68}
+/* section headings 30 then 36, the close 30 then 48 */
+.duo .duo-text h2,.align .lp-head h2,.void h2,.gal .galhead h2,.inv .inv-head h2{
+  font-size:30px;line-height:1.12;letter-spacing:-.015em}
+.close h2{font-size:30px;line-height:1.12;letter-spacing:-.02em}
+/* titles 24 then 26; the dialog's and the viewer's stay 24 */
+.rules.lx i,.track h3,.void p.pull{font-family:"EB Garamond",Georgia,serif;font-weight:400;
+  font-style:normal;font-size:24px;line-height:1.15;letter-spacing:-.01em}
+.sheet h2,.view .vh h3{font-size:24px;line-height:1.15;letter-spacing:-.01em}
+/* the price 48 then 72, no tracking */
+.track .fig{font-weight:400;font-size:48px;line-height:1;letter-spacing:0}
+.q.type .ta{font-weight:400}
+@media (min-width:640px){
+  .open h1{font-size:60px;line-height:1}
+  .duo .duo-text h2,.align .lp-head h2,.void h2,.gal .galhead h2,.inv .inv-head h2{font-size:36px}
+  .close h2{font-size:48px;line-height:1}
+  .track .fig{font-size:72px}
+}
+@media (min-width:1024px){.rules.lx i,.track h3,.void p.pull{font-size:26px}}
+
+/* reading: the lede under a headline 14 then 16; body 14 then 15, the
+   body's own step; small 12 then 14; the finest 12 */
+.open .foot .sub,.duo .duo-text .say,.align .lp-head .lp-sub,.void p[data-t="dirSay"],
+.inv .inv-head .say,.close .say{font-size:14px;line-height:1.625}
+.void .tiers span,.track .inc li{font-size:inherit;line-height:1.625}
+.align .lp .note,.track .credit,.track .best,.sheet .intro,.sheet .err,.nda{font-size:12px;line-height:1.625}
+.tele i,.fld .hint,.sheet .alt{font-family:inherit;font-style:normal;font-size:12px;line-height:1.625}
+.q.type .tb{font-family:inherit;font-weight:400}
+@media (min-width:640px){
+  .open .foot .sub,.duo .duo-text .say,.align .lp-head .lp-sub,.void p[data-t="dirSay"],
+  .inv .inv-head .say,.close .say{font-size:16px}
+  .align .lp .note,.track .credit,.track .best,.sheet .intro,.sheet .err,.nda{font-size:14px}
+}
+
+/* labels: Geist Mono at 400, tracked capitals. The eyebrow is 11px at
+   .14em, numbered as the home page's are, in amber on a dark ground and
+   bronze on paper; amber is never text on paper. */
+.eyebrow,.lbl,.micro,.tele b,.tele span,.rules.lx b,.void .tiers b,.q.type .tc{
+  font-family:"Geist Mono",ui-monospace,monospace;font-size:11px;font-weight:400;
+  letter-spacing:.14em;text-transform:uppercase}
+.tele span{line-height:1.5}
+.q.type .tc{font-size:clamp(8.5px,3.6cqi,11px)}
+.duo-text .eyebrow,.galhead .eyebrow,.inv-head .eyebrow{color:var(--amber)}
+.align .eyebrow,.close .lbl,.close .eyebrow{color:var(--bronze)}
+/* Over a photograph a label takes bone, this site's rule for type on a
+   picture: amber measured 3.47:1 at its median under the hero's eyebrow
+   on a phone and 2.21 on the dew, against 6.66 and 5.41 in bone. */
+.open .lbl{color:rgba(239,236,231,.85)}
+.void .lbl{color:var(--bone)}
+.tele b{color:var(--bone)}
+.tele span{color:rgba(239,236,231,.72)}
+.micro{color:rgba(239,236,231,.75)}
+[data-n]::before{content:attr(data-n) " · "}
+.track .tk,.track .term{font-family:"Geist Mono",ui-monospace,monospace;font-size:11px;font-weight:400;
+  letter-spacing:.16em;color:var(--amber)}
+.track .best b,.fld label,.shotcap{font-size:10px;font-weight:400;letter-spacing:.12em}
+.shotcap b{font-weight:500}
+.op-act,.lp-opts .verdict p{letter-spacing:.12em}
+.cur button{font-size:11px;font-weight:400;letter-spacing:.1em}
+.cur button[aria-pressed="true"]{font-weight:500}
+.close footer{font-size:10px;font-weight:400;letter-spacing:.14em}
+.close footer a[href^="mailto:"]{font-size:11px;letter-spacing:0;text-transform:none}
+
+/* actions: Montserrat at 500 in sentence case, .025em, 12 then 14; the
+   hero's pill 14 then 12, and the dialog's send 12 at 600, as on the
+   home page. The bar's action stays mono, as it is there. */
+section .act,.hq button{font-family:Montserrat,system-ui,-apple-system,sans-serif;font-weight:500;
+  font-size:12px;letter-spacing:.025em;text-transform:none}
+.hq button{font-size:14px}
+.sheet .act{font-family:Montserrat,system-ui,-apple-system,sans-serif;font-weight:600;
+  font-size:12px;letter-spacing:.025em;text-transform:none}
+.trk span{font-family:inherit;font-size:12px;font-weight:400;letter-spacing:0;text-transform:none}
+.trk input:checked+span{font-weight:500}
+@media (min-width:640px){
+  section .act{font-size:14px}
+  .hq button{font-size:12px}
+  .trk span{font-size:13px}
+}
 </style>
 </head>
 <body>
@@ -1129,7 +1251,7 @@ html.rv [data-rv].in{opacity:1;transform:none}
     </video>
   </div>
   <div class="inner">
-    <p class="lbl" data-t="kicker">Brand identity systems</p>
+    <p class="lbl" data-t="kicker" data-n="01">Brand identity systems</p>
     <h1 class="disp"><span data-t="h1a">Competence<br>everyone<br>can <em>see</em>.</span></h1>
     <div class="foot">
       <p class="sub" data-t="sub">Beauty is never decoration. It is what appears when excellence is given disciplined form. We build identity systems above your market&rsquo;s visual standard, closing the gap between your actual calibre and first-impression trust.</p>
@@ -1159,7 +1281,7 @@ html.rv [data-rv].in{opacity:1;transform:none}
   <div class="lp">
     <header class="lp-head" data-rv>
       <div>
-        <p class="eyebrow" data-t="e2">Alignment</p>
+        <p class="eyebrow" data-t="e2" data-n="02">Alignment</p>
         <h2 class="disp" id="alignQ" data-t="h2a">Can you see the difference?</h2>
         <p class="lp-sub" data-t="aAsk">Select the best one below.</p>
       </div>
@@ -1194,7 +1316,7 @@ html.rv [data-rv].in{opacity:1;transform:none}
 <section class="spec duo flip" id="system" aria-label="Architecture" data-ta="e4">
   <div class="duo-in">
     <div class="duo-text">
-      <p class="eyebrow" data-rv data-t="e4">Architecture</p>
+      <p class="eyebrow" data-rv data-t="e4" data-n="03">Architecture</p>
       <h2 class="disp" data-rv data-t="h4a">A system your team can <em>actually</em> run.</h2>
       <p class="say" data-rv data-t="sysSay">Most brand guidelines die in a PDF folder because they ignore how serious companies operate. We engineer four disciplined layers that hold their authority from a boardroom cover to a technical submission.</p>
       <ol class="rules lx" id="layers" data-rv>
@@ -1239,7 +1361,7 @@ html.rv [data-rv].in{opacity:1;transform:none}
       <source src="/assets/video/ground-dew-1-720.mp4" type="video/mp4">
     </video>
   </div>
-  <p class="lbl" data-rv data-t="e3">The standard</p>
+  <p class="lbl" data-rv data-t="e3" data-n="04">The standard</p>
   <h2 class="disp" data-rv data-t="h3a">Above the ceiling of your <em>sector</em>.</h2>
   <p data-rv data-t="dirSay">In technical, industrial, and advisory markets, competitors default to stock templates and safe clich&eacute;s. Raising your visual discipline changes who takes your call, and how quickly trust forms.</p>
   <ol class="tiers" data-rv>
@@ -1257,7 +1379,7 @@ html.rv [data-rv].in{opacity:1;transform:none}
 <section class="work" id="marks">
   <div class="gal">
     <div class="galhead">
-      <p class="eyebrow" data-rv data-t="e5">Selected work</p>
+      <p class="eyebrow" data-rv data-t="e5" data-n="05">Selected work</p>
       <h2 class="disp" data-rv data-t="more">Built for companies that <em>deliver</em>.</h2>
     </div>
     <div class="shot" id="cloud"></div>
@@ -1280,7 +1402,7 @@ html.rv [data-rv].in{opacity:1;transform:none}
 <section class="inv" id="investment" aria-labelledby="invH">
   <div class="inv-in">
     <header class="inv-head" data-rv>
-      <p class="eyebrow" data-t="e7">Investment</p>
+      <p class="eyebrow" data-t="e7" data-n="06">Investment</p>
       <h2 class="disp" id="invH" data-t="invH">Clear scope. Fixed <em>fee</em>.</h2>
       <p class="say" data-t="invSay">The complete identity system, at one fixed fee agreed before the work starts.</p>
     </header>
@@ -1323,7 +1445,7 @@ html.rv [data-rv].in{opacity:1;transform:none}
            srcset="/assets/img/arvo-mark-1-600.webp 600w, /assets/img/arvo-mark-1-1200.webp 1200w"
            alt="The Arvorealta mark">
     </div>
-    <p class="lbl" data-rv data-t="e6">Start with evidence</p>
+    <p class="lbl" data-rv data-t="e6" data-n="07">Start with evidence</p>
     <h2 class="disp" data-rv data-t="closeH">See the gap before you <em>commit</em>.</h2>
     <p class="say" data-rv data-t="closeB">Send us your website and one recent client document. Within 48 hours we return a concise, confidential visual audit showing exactly where perception lags behind your standard.</p>
     <button type="button" class="act arw" data-rv data-cta data-track="identity" data-t="cta2">Request Your 48h Visual Audit &rarr;</button>

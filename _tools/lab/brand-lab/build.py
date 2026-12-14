@@ -36,6 +36,23 @@ between("<!-- The title keeps the previous brand page's", '<meta name="theme-col
 <meta name="robots" content="noindex, nofollow">
 """)
 
+# ── fonts: the home page's own ──────────────────────────────────────────
+# At the owner's word the lab's type follows the home page's rules, so it
+# loads the home page's faces the way the home page does: its @font-face
+# rules, read from the home page's source, so a change there arrives here
+# on the next build. Montserrat reads, EB Garamond displays with Google's
+# italic, Geist Mono labels. /brand/'s Geist is not loaded.
+HOME = (ROOT / "_lab" / "bid-visuals" / "index.html").read_text(encoding="utf-8")
+FACES = re.findall(r"@font-face\{[^}]*\}", HOME.split("</head>")[0])
+if len(FACES) < 16 or not any("Montserrat" in f for f in FACES):
+    sys.exit("the home page's font declarations were not found")
+once('<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/ebgaramond-italic-latin.woff2" crossorigin>',
+     '<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/ebgaramond-italic-google-latin.woff2" crossorigin>')
+once('<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/geist-latin.woff2" crossorigin>',
+     '<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/montserrat-latin.woff2" crossorigin>')
+once('<link rel="stylesheet" href="/assets/fonts/ebgaramond.css">\n<link rel="stylesheet" href="/assets/fonts/geist.css">',
+     '<style>\n' + "\n".join(FACES) + '\n</style>')
+
 # ── bar and rail ────────────────────────────────────────────────────────
 once('<button type="button" class="act" data-cta data-t="cta">Start a project</button>\n</header>',
      '<button type="button" class="act" data-cta data-track="identity" data-t="cta">Request brand audit</button>\n</header>')
@@ -292,6 +309,19 @@ once("""    $("#dlgBody").innerHTML =
       '<p class="eyebrow" style="margin-bottom:10px">' + esc(t.fDoneT) + '</p><p class="intro">' + esc(t.fDoneB) + '</p>';""")
 once("""    sending = false; btn.disabled = false; btn.textContent = t.fS;""",
      """    sending = false; btn.disabled = false; btn.innerHTML = t.fS;""")
+
+# ── the numbered spine ──────────────────────────────────────────────────
+# Every fold's eyebrow carries its number, as every fold's does on the home
+# page. The number is an attribute and CSS writes it, because setLang
+# rewrites the eyebrow's text and would take a number in the markup with it.
+for n, tag in enumerate(('<p class="lbl" data-t="kicker">',
+                         '<p class="eyebrow" data-t="e2">',
+                         '<p class="eyebrow" data-rv data-t="e4">',
+                         '<p class="lbl" data-rv data-t="e3">',
+                         '<p class="eyebrow" data-rv data-t="e5">',
+                         '<p class="eyebrow" data-t="e7">',
+                         '<p class="lbl" data-rv data-t="e6">'), 1):
+    once(tag, tag[:-1] + ' data-n="0' + str(n) + '">')
 
 # ── checks ──────────────────────────────────────────────────────────────
 # Every class the lab brings must be new to /brand/. `.vh` was the lab's

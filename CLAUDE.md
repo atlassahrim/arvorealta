@@ -4066,7 +4066,9 @@ the draft's words fill them:
   labels a graphic the page does not have. The second would draw a
   construction grid over clients' marks that nobody has measured.
 - **The section numbers in the eyebrows**, because the alignment fold
-  sits between the hero and `Architecture`.
+  sits between the hero and `Architecture`. **History since his fourth
+  pass**: every fold is numbered now, the alignment fold included, as on
+  the home page.
 
 **Edited only where this file's rules ask**: no dashes, British spelling
 (`calibre`, `recognise`), sentence case for the layer titles, and
@@ -4172,6 +4174,86 @@ of thumbnails.
   screens at 1133 × 700. The short-screen trim tightens the card's
   rows, and every fold measures 1.00 from 1024 × 700 to 1920 × 1080
   again, in three languages.
+
+**The owner's fourth pass, the same day: the lab's type follows the
+home page's rules.** Every value below was read off the home page's own
+classes and its rendered styles at 1440, then stated last in `lab.css`,
+in one block headed *Type, on the home page's rules*. Two steps, 640px
+and 1024px, the home page's `sm` and `lg`.
+
+- **The faces are the home page's, loaded the home page's way.** The
+  build copies the `@font-face` rules out of `_lab/bid-visuals/index.html`
+  in place of `/brand/`'s two font stylesheets. **Montserrat** reads,
+  at 400 and 500. **EB Garamond** displays at 400, with Google's italic,
+  which is the home page's, on one word to a headline. **Geist Mono**
+  labels at 400. 600 stays on the bar, the rail and the skip link, as on
+  the home page. Geist is no longer loaded.
+- **The display sizes are the home page's:**
+  - the hero 60px, on its three hand-set lines, with a line height of 1;
+  - section headings 36px, and 30px under 640;
+  - the close 48px, and 30px under 640;
+  - titles 26px, and 24px under 1024: the four layer names, the card's
+    name and the pull line under the tiers. The pull line is upright
+    now, because the home page spends italic on one word in a headline
+    and nowhere else;
+  - the fee 72px, and 48px under 640.
+  - On a phone the hero's widest line fills the column, at most 3.5rem,
+    the way the home page sizes its own: 56px from 320 up.
+- **The reading sizes are the home page's:**
+  - the line under a headline 16px, and 14px under 640;
+  - body 15px, and 14px under 1024: the tiers and the inclusions;
+  - small 14px, and 12px under 640: the credit, `Best for`, the
+    alignment note, the dialog's intro and the NDA line;
+  - the finest 12px: the strip's notes and the dialog's hints;
+  - every line at 1.625.
+- **Every label is Geist Mono at 400 in tracked capitals.**
+  - **Eyebrows** are 11px at .14em.
+  - **The price card's labels** are 11px at .16em, in amber.
+  - **The finest labels** are 10px at .12em: the gallery caption, the
+    form's labels and `Best for`.
+  - **The currency pills** are 11px at .1em, 500 when chosen.
+  - **The footer** is 10px at .14em, and its mail address is not in
+    capitals.
+- **The eyebrows are a numbered spine, 01 to 07**, as the home page's
+  are. The number is a `data-n` attribute written by CSS, because
+  `setLang` rewrites the eyebrow and would take a number in the text
+  with it.
+- **Every action in the page's body is Montserrat at 500 in sentence
+  case**, at .025em: 14px, and 12px under 640. The hero's pill is 12px
+  from 640, 14px under. The dialog's send is 12px at 600. The bar's
+  action stays mono, as on the home page.
+- **Label colours follow the home page's rule on a flat ground**: amber
+  on ink, bronze `#7A5530` on paper.
+  - **The close's eyebrow was amber on paper**, which measures 2.4:1
+    and which the brand book bars. It is bronze now. The alignment
+    fold's took bronze from the brick, which is the darker of the two.
+  - **Over a photograph a label takes bone**, this site's rule for type
+    on a picture. Amber measured 3.47:1 at its median under the hero's
+    eyebrow on a phone, and 2.21 under the dew fold's. Bone measures
+    6.66 and 5.41. So the hero's eyebrow is bone at 85 per cent, the
+    strip's figures full bone and its labels bone at 72 per cent. The
+    dew fold's eyebrow is full bone. That eyebrow still reads 2.37:1 on
+    a phone, where the dew's sun sits behind it, which is the cost
+    recorded for that fold.
+- **Not changed:**
+  - the bar and the rail, which were the home page's already;
+  - the answer `They look the same`, sized to the lockups beside it;
+  - the specimen in the Architecture fold, which sizes itself to its
+    cell, though its reading line is Montserrat now.
+- **One owner decision this reverses, in the lab only**: `/brand/`'s
+  hero line height of .88, his of 15 November. The home page sets its
+  hero at 1, and the lab follows it.
+- **The fee at 72px and Montserrat's wider lines** put Investment at
+  1.04 screens at 1133 × 700. On short screens the card's offer column
+  takes 1.2 of the width to the list's .8, and the fold fits again.
+- Measured after, in three languages: every fold 1.00 from 1024 × 700
+  to 1920 × 1080. At 1024 × 600, the recorded exception, the hero is
+  1.08, the standard 1.06, Investment 1.10 and the close 1.02. On a
+  phone the hero runs 1.08 screens at 390 × 844, where it was 1.02;
+  the folds scroll freely there. The rail jumps, the layers, the
+  currency switch, the form and the viewer work as before. The only
+  font files requested are the home page's four, with no failed request
+  and no page error.
 
 **What still differs from the rest of the site:**
 
@@ -6022,7 +6104,9 @@ Cormorant / Montserrat pairing as decided against; that was a skill's
 suggestion, and this is the owner's decision. EB Garamond and Geist Mono
 are unchanged. **It is in the brand books and on the business card only.
 `/`, `/brand/` and `/video/` keep Geist, by the owner's decision on
-18 November, for convenience.** The owner's mark files are in Drive,
+18 November, for convenience.** **History since 13 December**: `/` is
+the bid visuals page now and reads in Montserrat, and `lab/brand/`
+follows it since 14 December. `/brand/` and `/video/` keep Geist. The owner's mark files are in Drive,
 `Arvorealta Brand/01 Mark`: the flat symbol (nine rays from one point),
 the lockup with a spaced wordmark, and the one-colour set. **The
 business card is 85 × 45 mm**, the owner's height, and paper on both
