@@ -421,7 +421,9 @@ them:
     wording `one document, however many pages` over `3 pages`.
   - `/brand/`: all three. The €8,000 identity system leads; the €600 one
     document (48 hours) and the €2,400 document standard (7 days) sit
-    under it as the card's own foot. One currency switch above all
+    under it as the card's own foot (since the same evening, a strip
+    under the card; see *The price card, quieter*). One currency switch
+    above all
     three: CHF 7,325, 550 and 2,200, computed at about 0.915 and rounded
     to the nearest 25. The standfirst under the headline went to make
     room.
@@ -515,6 +517,13 @@ the 3 pages we have to the 3 languages.*
 page's values one for one, read off its Tailwind classes. `/video/` has
 no form, and `/bid-visuals/` is legacy and keeps its own.
 
+- **History since the same evening: the hero field is back on its own
+  transparent glass**, at his word, as it was before this change: ink at
+  42 per cent with a blur, a bone hairline and a bone pill, splitting
+  into two pills at 600px. It keeps one thing from the evening: on a
+  phone the button may take two lines, for the Norwegian and Finnish.
+  The audit card below stays the home page's. What the bullet that
+  follows describes lasted one evening.
 - **The hero field is a paperlight capsule with a forest pill** from
   640px, and two 52px pills below it, as on `/`. Over the water a lone
   forest pill loses its edge, so on a phone it keeps a hairline of paper
@@ -573,6 +582,29 @@ edge, `border-t border-forest/12`, and all five are gone from the lab
 and so from `/`. The page's faint background grid stays, and so does
 the footer's own hairline, because the footer is not a fold. Nothing
 else moved: fold heights, the rail and the form measure as before.
+
+**The price card, quieter, the same evening, at his word**, on
+`/brand/`'s Investment fold. He asked for it fixed on the live page.
+
+- **The card has no stroke.** Its bone hairline at 42 per cent is gone.
+- **Its fill is half as far from the fold's ground**: `#0E1915` on
+  `--ink-2` `#0B1512`, where it was `--ink-3` `#121D19`. So the card is
+  a tone, not a box.
+- **The two smaller steps left the card** and sit under it on the
+  fold's own ground, set as the hero's strip is, from his picture of it:
+  small and transparent, centred, a hairline above and one between.
+  Each is its fee, its name, its note and `Start by email`. On a phone
+  the fee and the name share a line, as the strip's do.
+- **The fees there are in Geist Mono, which crosses the rule that a
+  price is never mono.** The rule's reason is that the mono comma takes
+  a full cell, so `€2,400` draws as `€2 , 400` at display size. Here the
+  fee is the strip's 11px with .14em of tracking, where every glyph is
+  spaced and the comma reads as one more. If it reads wrong, the fee
+  takes Montserrat in the same rule and nothing else moves.
+- **On screens 780px tall or less from 980px wide the strip has less
+  air**, because English at 1133 × 700 measured 1.01 screens with it,
+  which the snap turns into a trap. Every fold measures 1.00 from
+  1024 × 700 to 1920 × 1080 in three languages.
 
 **Faults fixed on the way, present in English before:**
 
@@ -7975,7 +8007,10 @@ together.
 
 **Prices are set in the sans and the serif, never the mono.** Geist Mono
 gives the comma a full advance, so `€2,400` draws as `€2 , 400`. The page's
-other large figures carry no separators and stay mono.
+other large figures carry no separators and stay mono. **One exception
+since 15 December, at the owner's word**: `/brand/`'s two smaller fees,
+set as the hero's strip at 11px with tracking; see *The price card,
+quieter*.
 
 A fold showing the free template's own five scored blocks stood here for a
 day. It was accurate and nobody could tell what it was for from its heading,

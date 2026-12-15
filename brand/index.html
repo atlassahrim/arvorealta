@@ -868,7 +868,9 @@ html.rv [data-rv].in{opacity:1;transform:none}
   .hq input{width:100%;padding:15px 20px;border:1px solid rgba(239,236,231,.34);border-radius:999px;
     background:rgba(7,13,11,.42)}
   .hq input:focus-visible{outline:2px solid var(--bone);outline-offset:3px}
-  .hq button{padding:16px 20px}
+  /* it may take two lines: the Norwegian and Finnish labels are wider than
+     a 320px column, and a label that cannot wrap widens the whole hero */
+  .hq button{padding:16px 20px;white-space:normal;line-height:1.35}
 }
 .tele{list-style:none;margin:0;padding:clamp(12px,2vh,20px) 0 0;display:grid;
   grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--rule);width:100%}
@@ -982,9 +984,11 @@ html.rv [data-rv].in{opacity:1;transform:none}
   opacity:.5;transition:opacity .3s var(--ease),background-color .3s var(--ease)}
 .cur button:hover{opacity:.85}
 .cur button[aria-pressed="true"]{opacity:1;background:color-mix(in srgb,currentColor 12%,transparent)}
+/* no stroke, and a fill half as far from the fold's ground as --ink-3,
+   at the owner's word on 15 December: the card is a tone, not a box */
 .track{display:grid;gap:clamp(20px,3vh,32px) clamp(28px,4vw,56px);
-  padding:clamp(20px,3.4vh,40px) clamp(20px,3vw,44px);border:1px solid rgba(239,236,231,.42);
-  border-radius:3px;background:var(--ink-3)}
+  padding:clamp(20px,3.4vh,40px) clamp(20px,3vw,44px);border:0;
+  border-radius:3px;background:#0E1915}
 @media (min-width:860px){.track{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}}
 .tk-main{display:grid;justify-items:start;gap:clamp(8px,1.4vh,14px)}
 .track .tk{margin:0;font-family:"Geist Mono",ui-monospace,monospace;font-size:10.5px;font-weight:600;
@@ -1012,20 +1016,30 @@ html.rv [data-rv].in{opacity:1;transform:none}
   text-decoration-color:rgba(239,236,231,.4);text-underline-offset:5px;padding-block:6px;
   transition:text-decoration-color .3s var(--ease)}
 .mailgo:hover{text-decoration-color:currentColor}
-/* the two smaller steps, at the owner's word on 15 December: the card's
-   own foot, across both columns, each a name and its fee over its term and
-   its email. Side by side from 860px, one above the other below it. They
-   are smaller than the card's fee on purpose: the identity system leads
-   this page. */
-.steps{list-style:none;margin:0;padding:clamp(12px,2vh,22px) 0 0;border-top:1px solid var(--rule);
-  display:grid;gap:14px clamp(28px,4vw,56px)}
-@media (min-width:860px){.steps{grid-column:1/-1;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
-.step{display:grid;gap:6px}
-.step p{margin:0;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 16px}
-.step b{font-family:"EB Garamond",Georgia,serif;font-weight:400;font-size:21px;line-height:1.1;letter-spacing:-.01em}
-.track .step .fig{font-size:28px;line-height:1;letter-spacing:0}
-.step .st-term{font-family:"Geist Mono",ui-monospace,monospace;font-size:10.5px;font-weight:600;
-  letter-spacing:.18em;text-transform:uppercase;color:var(--bone-dim)}
+/* the two smaller steps, at the owner's word on 15 December, under the
+   card on the fold's own ground, set as the hero's strip is: small and
+   transparent, centred, a hairline above and one between. Each is its
+   figure, its name, its note and the email that starts it. The figure is
+   mono like the strip's, at the strip's 11px and its tracking, so the
+   comma takes a full cell there as every other glyph does. On a phone
+   the figure and the name share a line, as the strip's do. */
+.steps{list-style:none;margin:0;padding:clamp(12px,2vh,20px) 0 0;display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--rule);width:100%}
+.step{display:grid;align-content:start;justify-items:center;text-align:center;gap:2px;
+  padding-inline:clamp(14px,2.2vw,30px);border-left:1px solid var(--rule)}
+.step:first-child{border-left:0}
+.step .fig,.step span{font-family:"Geist Mono",ui-monospace,monospace;font-size:11px;font-weight:400;
+  letter-spacing:.14em;text-transform:uppercase;line-height:1.5}
+.step .fig{color:var(--bone);white-space:nowrap}
+.step span{color:rgba(239,236,231,.72)}
+.step i{font-style:normal;font-size:12px;line-height:1.625;color:rgba(239,236,231,.7)}
+.step .mailgo{margin-top:2px;font-size:10px;font-weight:400;padding-block:4px}
+@media (max-width:760px){
+  .steps{grid-template-columns:1fr;gap:12px}
+  .step{grid-template-columns:auto auto;justify-content:center;column-gap:10px;row-gap:0;
+    padding-inline:0;border:0}
+  .step i,.step .mailgo{grid-column:1/-1;justify-self:center}
+}
 /* one document, the audit's upload */
 .fld input[type="file"]{font-size:13px;padding:10px 12px;cursor:pointer}
 .fld input[type="file"]::file-selector-button{font-family:"Geist Mono",ui-monospace,monospace;font-size:10px;
@@ -1257,48 +1271,24 @@ section .act,.hq button{font-family:Montserrat,system-ui,-apple-system,sans-seri
   .track .tk-main .fig{font-size:60px}
   .track{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}
   .inv{padding-bottom:20px}
+  /* the strip under the card: its own air, on the short screens only */
+  .steps{padding-top:8px}
+  .step i{line-height:1.45}
+  .step .mailgo{padding-block:2px}
 }
 
-/* ══ THE FORMS, ON THE HOME PAGE'S ═════════════════════════════════════
-   Since 15 December, at the owner's word: one style for every form on the
-   site. The hero field and the audit card take the home page's values one
-   for one, read off its Tailwind classes: a paperlight capsule with a
-   forest pill, and a paperlight card with a forest badge, mono bronze
-   labels, a dashed drop zone and one full-width forest button. The colours
-   are the home page's and are scoped here, because this page's own ink and
-   bone are not. Below 640px the capsule splits into two 52px pills, and
-   every field is 16px there, because iOS zooms the page into anything
-   smaller. Last in the sheet, because each rule here beats one above it at
-   the same specificity.                                                 */
-.hq,#dlg{--fo:#102F27;--pl:#F6F2EA;--pa:#EFEAE1;--br:#7A5530;--am:#BD9059}
-.hq{align-items:stretch;gap:0;padding:6px;border:1px solid rgba(16,47,39,.25);border-radius:999px;
-  background:var(--pl);-webkit-backdrop-filter:none;backdrop-filter:none;
-  box-shadow:0 24px 60px -16px rgba(16,47,39,.10);transition:border-color .15s ease}
-.hq:focus-within{border-color:var(--fo)}
-.hq input{color:var(--fo);font-family:Montserrat,system-ui,-apple-system,sans-serif;
-  font-size:14px;line-height:20px;padding:10px 16px}
-.hq input::placeholder{color:rgba(122,85,48,.75)}
-.hq button{background:var(--fo);color:var(--pa);padding:10px 24px;border-radius:999px;
-  font-family:Montserrat,system-ui,-apple-system,sans-serif;font-size:12px;line-height:16px;
-  font-weight:500;letter-spacing:.025em;text-transform:none;transition:background-color .15s ease}
-.hq button:hover{background:rgba(16,47,39,.9)}
-.hq button:active{transform:none}
-.hq button:focus-visible{outline:2px solid var(--bone);outline-offset:3px}
-@media (max-width:639px){
-  .hq{flex-direction:column;gap:10px;padding:0;border:0;background:none;box-shadow:none}
-  .hq:has(input:focus-visible){outline:none}
-  .hq input{flex:none;width:100%;height:52px;padding:0 20px;font-size:16px;background:var(--pl);
-    border:1px solid rgba(16,47,39,.25);border-radius:999px;box-shadow:0 24px 60px -16px rgba(16,47,39,.10)}
-  .hq input:focus{border-color:var(--fo)}
-  .hq input:focus-visible{outline:2px solid var(--bone);outline-offset:3px}
-  /* on its own over the water a forest pill loses its edge, so it keeps a
-     hairline of paper there; the home page's sits on paper and needs none.
-     It may take two lines: the Norwegian and Finnish labels are wider than
-     a 320px column, and a label that cannot wrap widens the whole hero. */
-  .hq button{height:auto;min-height:52px;padding:12px 24px;font-size:14px;line-height:1.35;
-    white-space:normal;box-shadow:inset 0 0 0 1px rgba(239,234,225,.24)}
-}
-
+/* ══ THE AUDIT CARD, ON THE HOME PAGE'S ════════════════════════════════
+   Since 15 December, at the owner's word: the audit card takes the home
+   page's test card one for one, read off its Tailwind classes: paperlight,
+   a forest badge, mono bronze labels, a dashed drop zone and one
+   full-width forest button. The colours are the home page's and are
+   scoped here, because this page's own ink and bone are not. Its fields
+   are 16px under 640px, because iOS zooms the page into anything smaller.
+   The hero field took the home page's capsule for an evening and is back
+   on its own transparent glass, at his word: see the rules above. Last in
+   the sheet, because each rule here beats one above it at the same
+   specificity.                                                          */
+#dlg{--fo:#102F27;--pl:#F6F2EA;--pa:#EFEAE1;--br:#7A5530;--am:#BD9059}
 #dlg{max-width:min(calc(100vw - 32px),28rem);color:var(--fo)}
 #dlg::backdrop{background:rgba(16,47,39,.45);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
 #dlg .sheet{position:relative;display:block;background:var(--pl);border:1px solid rgba(16,47,39,.2);
@@ -1628,19 +1618,23 @@ section .act,.hq button{font-family:Montserrat,system-ui,-apple-system,sans-seri
         </ul>
         <a class="mailgo" data-mailto="identity" data-t="startMail" href="mailto:atlas@arvorealta.com?subject=Start%3A%20Identity%20system%2C%20%E2%82%AC8%2C000&amp;body=Hi%2C%20I%20would%20like%20to%20start%20an%20identity%20system.%20Thanks.">Start by email &rarr;</a>
       </div>
-      <ul class="steps" aria-label="Smaller first steps" data-ta="stepsL">
-        <li class="step">
-          <p><b data-t="stOneN">One document</b><span class="fig" data-eur="&euro;600" data-chf="CHF&nbsp;550">&euro;600</span></p>
-          <p><span class="st-term" data-t="stOneT">Any length &middot; 48 hours</span>
-            <a class="mailgo" data-mailto="one" data-t="startMail" href="mailto:atlas@arvorealta.com?subject=Start%3A%20One%20document%2C%20%E2%82%AC600&amp;body=Hi%2C%20here%20is%20the%20document%20I%20want%20rebuilt.%20File%20attached.%20Thanks.">Start by email &rarr;</a></p>
-        </li>
-        <li class="step">
-          <p><b data-t="stStdN">Document standard</b><span class="fig" data-eur="&euro;2,400" data-chf="CHF&nbsp;2,200">&euro;2,400</span></p>
-          <p><span class="st-term" data-t="stStdT">Bid documents &middot; 7 days</span>
-            <a class="mailgo" data-mailto="standard" data-t="startMail" href="mailto:atlas@arvorealta.com?subject=Start%3A%20Document%20standard%2C%20%E2%82%AC2%2C400&amp;body=Hi%2C%20I%20would%20like%20to%20start%20a%20document%20standard.%20Thanks.">Start by email &rarr;</a></p>
-        </li>
-      </ul>
     </article>
+    <!-- the two smaller steps, under the card as the hero's strip is under
+         the hero: a figure, a name, a note, and the email that starts it -->
+    <ul class="steps" aria-label="Smaller first steps" data-ta="stepsL">
+      <li class="step">
+        <b class="fig" data-eur="&euro;600" data-chf="CHF&nbsp;550">&euro;600</b>
+        <span data-t="stOneN">One document</span>
+        <i data-t="stOneT">Any length &middot; 48 hours</i>
+        <a class="mailgo" data-mailto="one" data-t="startMail" href="mailto:atlas@arvorealta.com?subject=Start%3A%20One%20document%2C%20%E2%82%AC600&amp;body=Hi%2C%20here%20is%20the%20document%20I%20want%20rebuilt.%20File%20attached.%20Thanks.">Start by email &rarr;</a>
+      </li>
+      <li class="step">
+        <b class="fig" data-eur="&euro;2,400" data-chf="CHF&nbsp;2,200">&euro;2,400</b>
+        <span data-t="stStdN">Document standard</span>
+        <i data-t="stStdT">Bid documents &middot; 7 days</i>
+        <a class="mailgo" data-mailto="standard" data-t="startMail" href="mailto:atlas@arvorealta.com?subject=Start%3A%20Document%20standard%2C%20%E2%82%AC2%2C400&amp;body=Hi%2C%20I%20would%20like%20to%20start%20a%20document%20standard.%20Thanks.">Start by email &rarr;</a>
+      </li>
+    </ul>
   </div>
 </section>
 
