@@ -53,7 +53,7 @@ front of the figures. Promoting one is that decision, and the owner makes it.
 |---|---|
 | arvorealta.com | `index.html` — the 48-hour bid visuals offer, written from its lab, in English, Norwegian and Finnish since 14 December. The home page since 13 December, and offer 01 of three; see *The offers and the three lines* |
 | arvorealta.com/brand/ | `brand/index.html` — brand identity: the work and offer 03, the identity system, on the owner's draft copy since 14 December; see *`/brand/` on the owner's draft* |
-| arvorealta.com/video/ | `video/index.html` — video portfolio |
+| arvorealta.com/video/ | `video/index.html` — video portfolio, in English, Norwegian and Finnish since 15 December |
 | arvorealta.com/deck/`<slug>`/ | decks — 1920 × 1080, for presenting |
 | arvorealta.com/annex/`<slug>`/ | annexes — A4, for submitting |
 | arvorealta.com/bid-visuals/ | `bid-visuals/index.html` — the offer page for tender documents, which was the home page until 13 December. **Legacy since 15 December**: `noindex`, linked from nowhere on the site, kept for anyone holding the link; see *The offer, settled on 15 December* |
@@ -438,7 +438,9 @@ them:
   the document I want rebuilt. File attached. Thanks.` and `Hi, I would
   like to start a document standard / an identity system. Thanks.` On
   `/` the body follows the reader's language; on `/brand/` it is English,
-  like the rest of the draft copy there.
+  like the rest of the draft copy there. **History since the same day**:
+  `/brand/` is translated and its bodies follow the reader too; see *One
+  form, three languages*.
 - **The forms ask for two things: the work email and one file**, with
   `or send it to atlas@arvorealta.com` under the button as the other way
   in, at his word. The address carries the subject `Free test page` or
@@ -501,6 +503,102 @@ currency moving all three fees and all three subjects, the hero's email
 carried into the dialog with focus on the file, the form posting its
 fields, no page errors anywhere.
 
+## One form, three languages, 15 December
+
+**At the owner's word: every form on the site in the home page's style,
+the three live pages in all three languages, and all of it live**, with
+the offer review of the same day. His words: *Make every page form
+designed like the one at the homepage. One style. Push live. Translate
+the 3 pages we have to the 3 languages.*
+
+**The forms.** `/brand/`'s hero field and its audit card take the home
+page's values one for one, read off its Tailwind classes. `/video/` has
+no form, and `/bid-visuals/` is legacy and keeps its own.
+
+- **The hero field is a paperlight capsule with a forest pill** from
+  640px, and two 52px pills below it, as on `/`. Over the water a lone
+  forest pill loses its edge, so on a phone it keeps a hairline of paper
+  at 24 per cent; the home page's sits on paper and needs none. **It may
+  take two lines on a phone**: the Norwegian and Finnish labels are wider
+  than a 320px column, and a label that cannot wrap widened the whole
+  hero.
+- **The audit card is the home page's test card**: paperlight, 8px
+  corners, the forest shadow, a forest badge in amber mono, the serif
+  title, a 12px intro, mono bronze labels with an asterisk, a dashed drop
+  zone in place of the browser's file button, the bronze error box, one
+  full-width forest button and `or send it to` under it. The Close button
+  is gone: the round X, Escape and a click on the backdrop close it. On
+  success the form gives way to the home page's check, chip and Close
+  pill, and the next open starts from an empty form.
+- **It is still a native `<dialog>`**, with `showModal`, the hand-moved
+  focus, `visualViewport` and the same Basin post (`kind`, `email`,
+  `file`, `page`, `language`). Only the look moved.
+- **Three new strings**, each in three languages: the intro is the
+  second sentence of the close's own paragraph, the drop label and the
+  example address are the home page's. `Or send it to` is lower case
+  now, as on `/`.
+- **Every field is 16px below 640px**, on both pages, because iOS zooms
+  the page into anything smaller. The home card's email field was 14px.
+
+**The translations.**
+
+- **`/brand/`'s draft copy is in Norwegian and Finnish.** `LAB` is one
+  object per language. The mail subjects stay English, so the owner's
+  inbox reads the same; the one-line bodies follow the reader. The fees
+  follow the language as on `/`: `€8,000`, `€8 000`, `8 000 €`. The
+  gallery's sectors, the viewer's line, the type specimen and every
+  accessible name and alt text are translated. Project names are not.
+- **Nordic lines were shortened to fit**, because a mandatory snap turns
+  a fold taller than the screen into a trap. Several are tighter than
+  the English: the Finnish credit line drops `one`, the step terms read
+  `Fri lengde` and `Vapaa pituus · 48 h`, and the tier names read
+  `Konkurransenivå` and `Kilpailijoiden taso`.
+- **`/`'s three sample drawings are translated**, at his word, which
+  reverses the note that a quotation does not move language. A table of
+  literal English pieces is applied when a sample opens, so a drawing
+  changed in English and not in the table shows the English. The three
+  tiles' small labels have keys. The truncated task IDs in the 90-day
+  sample still truncate, as in English.
+- **`/video/` has the three chips**, value for value `/brand/`'s, and the
+  same stored choice, `arvo-lang`. The reel titles are the works' own
+  names: `VSL — Magna Cúrcuma` stays, and only the descriptive word in
+  `Reel — Brand` and `Reel — Fashion Industry` moves. The hero headline
+  lost its 14ch measure, because it is broken by hand and the Nordic
+  lines broke into four at 14ch.
+- **The Norwegian and Finnish are a session's**, the standing caveat.
+
+**The home page's folds have no line between them**, at his word the
+same day. Each section after the hero carried a hairline on its top
+edge, `border-t border-forest/12`, and all five are gone from the lab
+and so from `/`. The page's faint background grid stays, and so does
+the footer's own hairline, because the footer is not a fold. Nothing
+else moved: fold heights, the rail and the form measure as before.
+
+**Faults fixed on the way, present in English before:**
+
+- **`/brand/`'s hero ran 1px past a 320px screen**, because the first
+  item of the line under the field could not break. It breaks before
+  `in 48 hours` now.
+- **`/video/`'s close ran 1.05 screens at 1280 × 720 and 1.02 at
+  1180 × 720.** On screens 800px tall or less from 980px wide, the
+  signature is smaller and the close has less air.
+
+Verified before going live:
+
+- **Every fold on `/brand/` and `/video/` measures 1.00** from 1024 × 700
+  to 1920 × 1080 in all three languages. `/`'s folds are as before.
+- **No sideways scroll and nothing past the screen** from 320 to 1440 in
+  three languages on all three pages. The bar's action keeps its gutter.
+  The rail clears every word from 1101px.
+- **Both forms post.** On `/brand/`, an empty file and a bad email are
+  marked, the hero's email is carried in, and a full form posts its five
+  fields and shows the check. A dropped file names itself, and a
+  language switch relabels the drop zone. On `/` the test form posts as
+  before.
+- **What stays English in Norwegian and Finnish** is names, addresses,
+  file types and currency codes.
+- **No page errors.**
+
 ## What is open, and what this file would still get wrong
 
 Swept on 31 October 2026 by reading the repo rather than the file. Eleven
@@ -556,9 +654,10 @@ first. **`assets/land/` looks unreferenced to a plain grep and is not**:
 document plates `assets/img/doc-*` stay, kept on purpose for the paused
 fold. The history still carries all of it, so the pack is about 25 MB.
 
-**The Nordic prose is not a native speaker's and is now indexed on two
-pages.** The procurement vocabulary on `/` came off the page it replaced and
-is the safe half; everything on `/brand/` was written here.
+**The Nordic prose is not a native speaker's and is indexed on all three
+pages since 15 December.** The procurement vocabulary on `/` came off the
+page it replaced and is the safe half; everything on `/brand/` and `/video/`
+was written here, and so were the words inside `/`'s three sample drawings.
 
 **Three things cannot be verified from this container, and never could.**
 Vimeo on `/video/` and the Basin endpoint both fail on the proxy's
@@ -687,7 +786,9 @@ head swapped, written by a session's script from the branch's
 `index.html` and `brand/index.html`: change the pages, not the labs,
 and write the labs again. A form sent from either posts to Basin with
 the lab's address in `page`, on the same 50 a month. **Delete both when
-the change goes live or is dropped.**
+the change goes live or is dropped.** **History: both are deleted**, the
+same day, when the change went live at the owner's word, so `/lab/home/`
+and `/lab/brand/` answer 404 and no lab is published.
 
 `reference/` is the near-copy, so without the label it would be a second
 `index.html` bidding against the first for the same terms.
@@ -3597,6 +3698,9 @@ having checked before the page is used in an approach.
 **A project's role line is never translated.** `Advice`, `Negócios
 imobiliários` and the rest are what the lockup itself states, and a quotation
 does not move language — the same rule the annex editions already carry.
+**Since 15 December the gallery's second line is the owner's own sector, in
+English, and it follows the reader's language**; a line the lockup itself
+states, `Advogadas associadas`, still stays as drawn.
 
 **`lab/max-home/` is LIGHT first, and that is the argument.** `lab/max-brand` is
 dark because a brand portfolio is a dark room with pictures in it. The offer
@@ -4205,7 +4309,8 @@ inherited:**
   where the owner set .88 on 15 November. Both follow the home page.
 - **The new copy is English in Norwegian and Finnish** until the owner
   has settled the English. The alignment fold and the footer keep their
-  translations.
+  translations. **History since 15 December**: translated, at his word;
+  see *One form, three languages*.
 - **The page now sells**: €8,000 or CHF 7,325, the credit line, and a
   written audit in 48 hours. The CHF figure is computed, and the
   investment line and the credit's wording are a session's.
@@ -4570,7 +4675,8 @@ first home lab did. Every fold measures 1.00 from 1024 × 700 to
 as before; Architecture and Investment fit now.
 
 **The new copy is English in all three languages** until it is approved.
-The alignment fold and the footer keep their translations.
+The alignment fold and the footer keep their translations. **History
+since 15 December**: translated.
 
 **The intake posts to the offer page's Basin form**, with `kind=brand
 audit`, so it draws on the same 50 a month.
@@ -5898,6 +6004,8 @@ could go. It went.
   exhibits of a client's document, and a quotation does not move
   language. Their titles, subtitles, tabs and panel labels are
   translated. Translating the drawings is a decision, not a fix.
+  **History since 15 December**: the owner made it, and the drawings
+  follow the language; see *One form, three languages*.
 - **Each language's headline sizes itself the way the English does**:
   its own hand-set breaks, its widest line filling the hero's column, at
   most 60px. The widths are measured in EB Garamond and set as `--h1k`
@@ -6746,8 +6854,8 @@ brand/index.html        brand identity: the work and the identity system
                         offer, on the owner's draft since 14 December.
                         One self-contained file, edited by hand. Dark,
                         with a paper close. Seven folds, locked by scroll
-                        snap from 980px up; the new copy is English in
-                        all three languages for now
+                        snap from 980px up. English, Norwegian and
+                        Finnish since 15 December
 brand/book-eli/index.html
                         a client's brand book, Eliria, noindex, nofollow,
                         linked from nowhere. Portuguese
@@ -6764,7 +6872,8 @@ proposta-motorhome/index.html
                         theme, noindex, with its own four-tier BRL ladder.
                         Not the same file as annex/proposta-motorhome/
 video/index.html        video portfolio. One self-contained file on
-                        /brand/'s interface since 6 November; English only
+                        /brand/'s interface since 6 November; English,
+                        Norwegian and Finnish since 15 December
 bid-visuals/index.html  the offer page, the home page until 13 December.
                         One self-contained file, hand-written CSS, vanilla
                         JS, no build step and no Tailwind. On /brand/'s

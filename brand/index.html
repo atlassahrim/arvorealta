@@ -1258,6 +1258,109 @@ section .act,.hq button{font-family:Montserrat,system-ui,-apple-system,sans-seri
   .track{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}
   .inv{padding-bottom:20px}
 }
+
+/* ══ THE FORMS, ON THE HOME PAGE'S ═════════════════════════════════════
+   Since 15 December, at the owner's word: one style for every form on the
+   site. The hero field and the audit card take the home page's values one
+   for one, read off its Tailwind classes: a paperlight capsule with a
+   forest pill, and a paperlight card with a forest badge, mono bronze
+   labels, a dashed drop zone and one full-width forest button. The colours
+   are the home page's and are scoped here, because this page's own ink and
+   bone are not. Below 640px the capsule splits into two 52px pills, and
+   every field is 16px there, because iOS zooms the page into anything
+   smaller. Last in the sheet, because each rule here beats one above it at
+   the same specificity.                                                 */
+.hq,#dlg{--fo:#102F27;--pl:#F6F2EA;--pa:#EFEAE1;--br:#7A5530;--am:#BD9059}
+.hq{align-items:stretch;gap:0;padding:6px;border:1px solid rgba(16,47,39,.25);border-radius:999px;
+  background:var(--pl);-webkit-backdrop-filter:none;backdrop-filter:none;
+  box-shadow:0 24px 60px -16px rgba(16,47,39,.10);transition:border-color .15s ease}
+.hq:focus-within{border-color:var(--fo)}
+.hq input{color:var(--fo);font-family:Montserrat,system-ui,-apple-system,sans-serif;
+  font-size:14px;line-height:20px;padding:10px 16px}
+.hq input::placeholder{color:rgba(122,85,48,.75)}
+.hq button{background:var(--fo);color:var(--pa);padding:10px 24px;border-radius:999px;
+  font-family:Montserrat,system-ui,-apple-system,sans-serif;font-size:12px;line-height:16px;
+  font-weight:500;letter-spacing:.025em;text-transform:none;transition:background-color .15s ease}
+.hq button:hover{background:rgba(16,47,39,.9)}
+.hq button:active{transform:none}
+.hq button:focus-visible{outline:2px solid var(--bone);outline-offset:3px}
+@media (max-width:639px){
+  .hq{flex-direction:column;gap:10px;padding:0;border:0;background:none;box-shadow:none}
+  .hq:has(input:focus-visible){outline:none}
+  .hq input{flex:none;width:100%;height:52px;padding:0 20px;font-size:16px;background:var(--pl);
+    border:1px solid rgba(16,47,39,.25);border-radius:999px;box-shadow:0 24px 60px -16px rgba(16,47,39,.10)}
+  .hq input:focus{border-color:var(--fo)}
+  .hq input:focus-visible{outline:2px solid var(--bone);outline-offset:3px}
+  /* on its own over the water a forest pill loses its edge, so it keeps a
+     hairline of paper there; the home page's sits on paper and needs none.
+     It may take two lines: the Norwegian and Finnish labels are wider than
+     a 320px column, and a label that cannot wrap widens the whole hero. */
+  .hq button{height:auto;min-height:52px;padding:12px 24px;font-size:14px;line-height:1.35;
+    white-space:normal;box-shadow:inset 0 0 0 1px rgba(239,234,225,.24)}
+}
+
+#dlg{max-width:min(calc(100vw - 32px),28rem);color:var(--fo)}
+#dlg::backdrop{background:rgba(16,47,39,.45);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+#dlg .sheet{position:relative;display:block;background:var(--pl);border:1px solid rgba(16,47,39,.2);
+  border-radius:8px;box-shadow:0 28px 64px -16px rgba(16,47,39,.28);padding:24px;overflow-y:auto;
+  font-family:Montserrat,system-ui,-apple-system,sans-serif;color:var(--fo)}
+#dlg .x{position:absolute;top:16px;right:16px;width:32px;height:32px;margin:0;padding:0;
+  display:flex;align-items:center;justify-content:center;border-radius:999px;color:var(--br);
+  transition:background-color .15s ease,color .15s ease}
+#dlg .x:hover{background:rgba(16,47,39,.1);color:var(--fo)}
+#dlg .x svg{width:16px;height:16px}
+#dlg .badge{display:inline-block;margin:0 0 12px;padding:2px 10px;border-radius:999px;background:var(--fo);
+  color:var(--am);font-family:"Geist Mono",ui-monospace,monospace;font-size:10px;line-height:15px;
+  font-weight:400;letter-spacing:.12em;text-transform:uppercase}
+#dlg h2{margin:0 0 4px;padding-right:36px;font-family:"EB Garamond",Georgia,serif;font-weight:400;
+  font-size:24px;line-height:32px;letter-spacing:0;color:var(--fo)}
+#dlg .intro{margin:0 0 20px;font-size:12px;line-height:16px;color:rgba(16,47,39,.75)}
+#dlgBody{display:grid;gap:14px;margin-bottom:14px}
+#dlg .fld{display:block}
+#dlg .fld>label:not(.dropz),#dlg .flbl{display:block;margin:0 0 4px;font-family:"Geist Mono",ui-monospace,monospace;
+  font-size:10px;line-height:15px;font-weight:400;letter-spacing:.12em;text-transform:uppercase;color:var(--br)}
+#dlg .fld>label:not(.dropz)::after,#dlg .flbl::after{content:" *"}
+#dlg .fld input[type="email"]{width:100%;border-radius:4px;background:var(--pa);border:1px solid rgba(16,47,39,.2);
+  padding:8px 12px;font-family:inherit;font-size:14px;line-height:20px;color:var(--fo)}
+#dlg .fld input[type="email"]:focus,#dlg .fld input[type="email"]:focus-visible{outline:none;border-color:var(--fo)}
+#dlg .fld input[aria-invalid="true"]{border-color:var(--br)}
+#dlg .dropz{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border-radius:4px;
+  border:1px dashed rgba(16,47,39,.3);background:var(--pa);padding:20px 12px;cursor:pointer;
+  font-size:12px;line-height:16px;color:var(--fo);transition:background-color .15s ease}
+#dlg .dropz:hover{background:rgba(16,47,39,.04)}
+#dlg .dropz.on{border-color:var(--fo);background:rgba(16,47,39,.06)}
+#dlg .dropz:has(input:focus-visible){outline:2px solid var(--fo);outline-offset:2px}
+#dlg .dropz:has(input[aria-invalid="true"]){border-color:var(--br)}
+#dlg .dropz{font-family:inherit;text-transform:none;letter-spacing:0;font-weight:400}
+#dlg .fld input[type="email"]::placeholder{color:rgba(122,85,48,.6)}
+#dlg .dropz svg{width:16px;height:16px;flex:none;color:var(--br)}
+#dlg .dropz span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500}
+#dlg .err{margin:0;border-radius:4px;background:rgba(122,85,48,.15);border:1px solid rgba(122,85,48,.4);
+  padding:8px 12px;font-size:12px;line-height:16px;color:var(--fo)}
+#dlg .send{display:block;width:100%;padding:12px 16px;border-radius:999px;background:var(--fo);color:var(--pa);
+  font-size:12px;line-height:16px;font-weight:600;letter-spacing:.025em;transition:background-color .15s ease}
+#dlg .send:hover{background:rgba(16,47,39,.9)}
+#dlg .send[disabled]{opacity:.6;cursor:default}
+#dlg .send:focus-visible,#dlg .okx:focus-visible,#dlg .x:focus-visible{outline:2px solid var(--fo);outline-offset:2px}
+#dlg .alt{margin:14px 0 0;padding:4px 0 0;border:0;text-align:center;font-size:12px;line-height:16px;
+  color:rgba(16,47,39,.75)}
+#dlg .alt a{color:var(--fo);font-weight:500;text-decoration:underline;text-underline-offset:4px;
+  text-decoration-color:rgba(16,47,39,.3);transition:text-decoration-color .15s ease}
+#dlg .alt a:hover{text-decoration-color:var(--fo)}
+#dlgDone{display:grid;justify-items:center;gap:12px;padding:24px 0;text-align:center}
+#dlg .chk{width:40px;height:40px;border-radius:999px;background:var(--fo);color:var(--am);
+  display:flex;align-items:center;justify-content:center}
+#dlg .chk svg{width:20px;height:20px}
+#dlg .okc{margin:0;font-family:"Geist Mono",ui-monospace,monospace;font-size:10px;line-height:15px;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--br)}
+#dlgDone .intro{margin:0;line-height:1.625;color:rgba(16,47,39,.8)}
+#dlg .okx{margin-top:8px;padding:10px 24px;border-radius:999px;background:var(--fo);color:var(--pa);
+  font-family:"Geist Mono",ui-monospace,monospace;font-size:10px;line-height:15px;letter-spacing:.14em;
+  text-transform:uppercase;transition:background-color .15s ease}
+#dlg .okx:hover{background:rgba(16,47,39,.9)}
+@media (max-width:639px){
+  #dlg .fld input[type="email"]{font-size:16px}
+}
 </style>
 </head>
 <body>
@@ -1319,15 +1422,15 @@ section .act,.hq button{font-family:Montserrat,system-ui,-apple-system,sans-seri
    setTimeout(function(){h.classList.remove('rv')},4000);}})();
 </script>
 
-<a class="skip" href="#open">Skip to content</a>
+<a class="skip" href="#open" data-t="skip">Skip to content</a>
 
 <header class="bar">
   <a class="wm" href="#open"><img src="/assets/img/arvo-mark-1-132.webp" alt="" width="132" height="49"><span>Arvorealta</span></a>
-  <div class="langs" id="langs" role="group" aria-label="Language"></div>
+  <div class="langs" id="langs" role="group" aria-label="Language" data-ta="lLang"></div>
   <button type="button" class="act" data-cta data-track="identity" data-t="cta">Request brand audit</button>
 </header>
 
-<nav class="rail" aria-label="Sections">
+<nav class="rail" aria-label="Sections" data-ta="lSec">
   <a href="#open" data-rail><span data-t="r0">Open</span><i></i></a>
   <a href="#alignment" data-rail><span data-t="r1">Alignment</span><i></i></a>
   <a href="#system" data-rail><span data-t="r3">Architecture</span><i></i></a>
@@ -1356,7 +1459,7 @@ section .act,.hq button{font-family:Montserrat,system-ui,-apple-system,sans-seri
       <input id="hqIn" name="q" type="text" autocomplete="email" inputmode="email" data-tp="hqL" placeholder="Work email">
       <button type="submit" data-t="hqB">Request a Free 48h Visual Audit &rarr;</button>
     </form>
-    <p class="micro" data-t="micro">Free&nbsp;written&nbsp;diagnostic&nbsp;in&nbsp;48&nbsp;hours&nbsp;&middot; No&nbsp;pitch&nbsp;deck&nbsp;&middot; NDA&nbsp;on&nbsp;request</p>
+    <p class="micro" data-t="micro">Free&nbsp;written&nbsp;diagnostic in&nbsp;48&nbsp;hours&nbsp;&middot; No&nbsp;pitch&nbsp;deck&nbsp;&middot; NDA&nbsp;on&nbsp;request</p>
   </div>
   <ul class="tele">
     <li><b data-t="t1f">15+ years</b><span data-t="t1l">Identity systems</span><i data-t="t1n">Check portfolio below</i></li>
@@ -1431,17 +1534,17 @@ section .act,.hq button{font-family:Montserrat,system-ui,-apple-system,sans-seri
           <img src="/assets/img/turva-new-3-1400.webp" width="1400" height="250" loading="lazy"
                sizes="(min-width:980px) 34vw, 86vw"
                srcset="/assets/img/turva-new-3-700.webp 700w, /assets/img/turva-new-3-1400.webp 1400w"
-               alt="The Turvatikas lockup on its own stock">
+               alt="The Turvatikas lockup on its own stock" data-talt="altLock">
         </figure>
         <figure class="q type" data-q="1" aria-hidden="true">
-          <span class="ta">Headline</span><span class="tb">Reading text, set for long passages.</span><span class="tc">Label &middot; 01</span>
+          <span class="ta" data-t="spA">Headline</span><span class="tb" data-t="spB">Reading text, set for long passages.</span><span class="tc" data-t="spC">Label &middot; 01</span>
         </figure>
-        <figure class="q band" data-q="2" aria-label="Ten, twenty, seventy">
+        <figure class="q band" data-q="2" aria-label="Ten, twenty, seventy" data-ta="qBand">
           <span class="s1"></span><span class="s2"></span><span class="s3"></span>
         </figure>
         <figure class="q" data-q="3">
           <img src="/assets/land/turvatikas-p-1-1400.webp" width="1400" height="788" loading="lazy"
-               sizes="(min-width:980px) 40vw, 86vw" alt="The Turvatikas card on bare paper">
+               sizes="(min-width:980px) 40vw, 86vw" alt="The Turvatikas card on bare paper" data-talt="altCard">
         </figure>
       </div>
     </div>
@@ -1488,7 +1591,7 @@ section .act,.hq button{font-family:Montserrat,system-ui,-apple-system,sans-seri
         <span id="capYear">&#8212;</span>
         <span id="capRole"></span>
       </p>
-      <div class="thumbs" id="namerail" role="group" aria-label="All marks"></div>
+      <div class="thumbs" id="namerail" role="group" aria-label="All marks" data-ta="lAll"></div>
     </div>
   </div>
 </section>
@@ -1554,7 +1657,7 @@ section .act,.hq button{font-family:Montserrat,system-ui,-apple-system,sans-seri
       <img src="/assets/img/arvo-mark-1-1200.webp" width="1200" height="443" loading="lazy"
            sizes="(min-width:1100px) 400px, 44vw"
            srcset="/assets/img/arvo-mark-1-600.webp 600w, /assets/img/arvo-mark-1-1200.webp 1200w"
-           alt="The Arvorealta mark">
+           alt="The Arvorealta mark" data-talt="altMark">
     </div>
     <p class="lbl" data-rv data-t="e6" data-n="07">Start with evidence</p>
     <h2 class="disp" data-rv data-t="closeH">See the gap before you <em>commit</em>.</h2>
@@ -1574,49 +1677,59 @@ section .act,.hq button{font-family:Montserrat,system-ui,-apple-system,sans-seri
   </div>
 </section>
 <dialog id="dlg" aria-labelledby="dlgT">
+  <!-- The home page's intake card, value for value since 15 December, at
+       the owner's word: one style for every form on the site. -->
   <form method="dialog" class="sheet" id="sheet" novalidate>
-    <div class="top">
-      <div class="ttl">
-        <p class="eyebrow" data-t="fE">Free diagnostic &middot; 48h</p>
-        <h2 id="dlgT" data-t="fT">Request a visual <em>audit</em>.</h2>
+    <button type="button" class="x" id="dlgX" aria-label="Close" data-ta="fC">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+    </button>
+    <div id="dlgForm">
+      <p class="badge" data-t="fE">Free diagnostic &middot; 48h</p>
+      <h2 id="dlgT" data-t="fT">Request a visual <em>audit</em>.</h2>
+      <p class="intro" data-t="fIntro">Within 48 hours we return a free, concise visual audit showing exactly where perception lags behind your standard.</p>
+      <div id="dlgBody">
+        <div class="fld">
+          <label for="fem" data-t="fEm">Work email</label>
+          <input type="email" id="fem" name="email" autocomplete="email" inputmode="email" required aria-describedby="dlgErr" placeholder="claire@company.eu" data-tp="fEmPh">
+        </div>
+        <div class="fld">
+          <span class="flbl" id="ffileL" data-t="fFile">One document you have sent to a client</span>
+          <label class="dropz" id="dropz" for="ffile">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+            <span id="ffileN">Drop PDF, DOCX, PPTX, or PNG</span>
+            <input type="file" id="ffile" name="file" class="sr-only" aria-labelledby="ffileL ffileN" accept=".pdf,.doc,.docx,.ppt,.pptx,.png,.jpg,.jpeg">
+          </label>
+        </div>
+        <p class="err" id="dlgErr" role="alert" hidden></p>
       </div>
-      <button type="button" class="x" id="dlgX" aria-label="Close">&#10005;</button>
+      <button type="button" class="send" id="dlgSend" data-t="fS">Submit Audit Request &rarr;</button>
+      <p class="alt" id="dlgAlt"></p>
     </div>
-    <div id="dlgBody">
-      <div class="fld">
-        <label for="fem" data-t="fEm">Work email</label>
-        <input type="email" id="fem" name="email" autocomplete="email" inputmode="email" required aria-describedby="dlgErr">
-      </div>
-      <div class="fld">
-        <label for="ffile" data-t="fFile">One document you have sent to a client</label>
-        <input type="file" id="ffile" name="file" accept=".pdf,.doc,.docx,.ppt,.pptx,.png,.jpg,.jpeg">
-      </div>
-      <p class="err" id="dlgErr" role="alert" hidden></p>
+    <div id="dlgDone" hidden>
+      <span class="chk" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+      <p class="okc" data-t="fDoneT">Logged &middot; Response within 48 hours</p>
+      <p class="intro" data-t="fDoneB">Your request is in.</p>
+      <button type="button" class="okx" id="dlgOk" data-t="fC">Close</button>
     </div>
-    <div class="row" id="dlgActs">
-      <button type="button" class="act arw" id="dlgSend" data-t="fS">Submit Audit Request &rarr;</button>
-      <button type="button" class="act" id="dlgCancel" data-t="fC">Close</button>
-    </div>
-    <p class="alt" id="dlgAlt"></p>
   </form>
 </dialog>
 
 <!-- the viewer ──────────────────────────────────────────────────────── -->
-<div class="view" id="view" role="dialog" aria-modal="false" aria-label="Frame viewer">
+<div class="view" id="view" role="dialog" aria-modal="false" aria-label="Frame viewer" data-ta="vLab">
   <div class="vh">
     <div>
-      <p class="mono" style="font-size:10px;color:var(--bone-faint)"><span id="vn">1</span> of <span id="vtot">54</span></p>
+      <p class="mono" style="font-size:10px;color:var(--bone-faint)"><span id="vn">1</span> <span data-t="vOf">of</span> <span id="vtot">54</span></p>
       <h3 id="vt">&nbsp;</h3>
       <p class="mono" style="font-size:9.5px;color:var(--bone-dim)" id="vr">&nbsp;</p>
     </div>
-    <button class="vclose" id="vclose" aria-label="Close">&#10005;</button>
+    <button class="vclose" id="vclose" aria-label="Close" data-ta="fC">&#10005;</button>
   </div>
   <div class="vstage" id="vstage">
     <img id="vimg" alt="" width="1400" height="788">
-    <button class="varrow p" id="vprev" aria-label="Previous">&#8249;</button>
-    <button class="varrow n" id="vnext" aria-label="Next">&#8250;</button>
+    <button class="varrow p" id="vprev" aria-label="Previous" data-ta="vPrev">&#8249;</button>
+    <button class="varrow n" id="vnext" aria-label="Next" data-ta="vNext">&#8250;</button>
   </div>
-  <div class="vf" id="vf" aria-label="All frames"></div>
+  <div class="vf" id="vf" aria-label="All frames" data-ta="vAll"></div>
 </div>
 
 <noscript style="display:block;padding:6rem 1.5rem;max-width:40rem;margin:0 auto">
@@ -1795,6 +1908,23 @@ namerail.style.setProperty("--nh", Math.ceil(CLOUD.length / 2));
    where there is not, and the stage itself opens the viewer. That split
    matters: with hover and open both on the tile, one tap on a phone fired
    the hover and the open together. */
+/* The sector the owner gave each project, in the reader's language since
+   15 December. A project's name is never translated, and neither is a
+   line the lockup itself states, so Advogadas associadas stays as drawn.
+   galLang follows the language switch rather than reading curLang, which
+   is declared further down and cannot be read before then. */
+const SECT = {
+  nb: { "Jewellery":"Smykker", "Industrial manufacturers":"Industriprodusenter", "Healthcare":"Helse",
+        "Accounting":"Regnskap", "Real estate":"Eiendom", "Architecture":"Arkitektur",
+        "Lawyers":"Advokater", "Lawyer":"Advokat", "Personal":"Personlig", "Store":"Butikk",
+        "Software":"Programvare", "Branding":"Merkevare" },
+  fi: { "Jewellery":"Korut", "Industrial manufacturers":"Teollisuusvalmistajat", "Healthcare":"Terveydenhuolto",
+        "Accounting":"Kirjanpito", "Real estate":"Kiinteistöt", "Architecture":"Arkkitehtuuri",
+        "Lawyers":"Asianajajat", "Lawyer":"Asianajaja", "Personal":"Henkilökohtainen", "Store":"Kauppa",
+        "Software":"Ohjelmistot", "Branding":"Brändäys" }
+};
+let galLang = "en";
+const sector = r => (SECT[galLang] && SECT[galLang][r]) || r;
 const CELLS = CLOUD.map(([slug, name, role, year], i) => ({ slug, name, role, year, i }));
 
 /* Deep water only. The gallery used to rotate GROUNDS[i % 3], so a
@@ -1834,7 +1964,7 @@ function lit(k){
   /* Both are the owner's own now, and the two rows he has not supplied
      carry an em dash rather than a guess. */
   if (c && capYear) capYear.textContent = c.year;
-  if (c && capRole) capRole.textContent = c.role;
+  if (c && capRole) capRole.textContent = sector(c.role);
 }
 if (CELLS.length) lit(CELLS[0].i);
 
@@ -1857,12 +1987,12 @@ const vfb = [...vf.querySelectorAll("button")];
 function show(i){
   i = Math.max(0, Math.min(FRAMES.length - 1, i));
   at = i; const f = FRAMES[i];
-  vimg.src = f.full; vimg.alt = f.alt;
+  vimg.src = f.full; vimg.alt = galLang === "en" ? f.alt : gw("gOn", f);
   vt.textContent = f.name;
   /* year, sector, ground. The first two are the owner's own now; the two
      projects not in his list carry an em dash year, which is what says a
      field is unknown rather than inventing one. */
-  vr.textContent = f.year + "  ·  " + f.role + "  ·  " + f.gname;
+  vr.textContent = f.year + "  ·  " + sector(f.role) + "  ·  " + gground(f);
   vn.textContent = i + 1;
     vfb.forEach((b,k) => b.setAttribute("aria-current", k === i ? "true" : "false"));
   $("#vprev").disabled = i === 0; $("#vnext").disabled = i === FRAMES.length - 1;
@@ -1876,6 +2006,26 @@ function shut(){ view.classList.remove("on"); view.setAttribute("aria-modal","fa
   if (opener && opener.focus) opener.focus(); }
 
 vf.addEventListener("click", e => { const b = e.target.closest("button[data-i]"); if (b) show(+b.dataset.i); });
+
+/* the gallery's accessible names and the viewer's line, in the reader's
+   language. Run on every switch, and once at load when setLang announces
+   itself, by which time LANG exists. */
+function gground(f){ const t = LANG[galLang] || LANG.en; return t["g" + "wlp".indexOf(f.g)] || f.gname; }
+function gw(key, f){
+  const t = LANG[galLang] || LANG.en;
+  return t[key].replace("%n", f.name).replace("%g", f.g ? gground(f).toLowerCase() : "");
+}
+document.addEventListener("arvo:lang", e => {
+  galLang = e.detail || "en";
+  for (const el of cloudCells) {
+    const c = CELLS.find(x => x.i === +el.dataset.k);
+    el.setAttribute("aria-label", gw("gOpen", c));
+    el.querySelector("img").alt = gw("gMark", c);
+  }
+  vfb.forEach((b, i) => b.setAttribute("aria-label", FRAMES[i].name + ", " + gground(FRAMES[i])));
+  const k = litK; litK = -1; lit(k);
+  if (view.classList.contains("on")) show(at);
+});
 $("#vclose").addEventListener("click", shut);
 $("#vprev").addEventListener("click", () => show(at - 1));
 $("#vnext").addEventListener("click", () => show(at + 1));
@@ -2061,14 +2211,19 @@ const LCODES = ["en","nb","fi"];
    twice. The alignment fold and the footer keep their three languages.
    Edited from the draft only where this site's rules ask: no dashes,
    British spelling, and nothing that could not be shown to be true. */
+/* The draft copy, in three languages since 15 December, at the owner's
+   word. The Norwegian and Finnish are a session's, not a native
+   speaker's. The mail subject stays English in every language, so the
+   owner's inbox reads the same; the one-line bodies follow the reader. */
 const LAB = {
+ en: {
   cta:"Request brand audit",
   r0:"Open", r1:"Alignment", r3:"Architecture", r2:"Standard", r4:"Work", r7:"Investment", r5:"Start",
   kicker:"Brand identity systems",
   sub:"Beauty is never decoration. It is what appears when excellence is given disciplined form. We build identity systems above your market’s visual standard, closing the gap between your actual calibre and first-impression trust.",
   hqL:"Work email",
   hqB:"Request a 48h Visual Audit &rarr;",
-  micro:"Free&nbsp;written&nbsp;diagnostic&nbsp;in&nbsp;48&nbsp;hours&nbsp;&middot; No&nbsp;pitch&nbsp;deck&nbsp;&middot; NDA&nbsp;on&nbsp;request",
+  micro:"Free&nbsp;written&nbsp;diagnostic in&nbsp;48&nbsp;hours&nbsp;&middot; No&nbsp;pitch&nbsp;deck&nbsp;&middot; NDA&nbsp;on&nbsp;request",
   t1f:"15+ years", t1l:"Identity systems", t1n:"Check portfolio below",
   t2f:"4 wks", t2l:"Concept to live toolkit", t2n:"Actionable files, not shelf manuals",
   t3f:"100%", t3l:"Native Office &amp; web ready", t3n:"Your team owns every source file",
@@ -2126,11 +2281,180 @@ const LAB = {
   fDry:"Nothing was sent. The address below always works.",
   fDoneT:"Logged · Response within 48 hours",
   fDoneB:"Your request is in. We will review your current footprint and reply directly by email, with no automated follow-ups.",
-  fAlt:"Or send it to",
+  fAlt:"or send it to",
+  fIntro:"Within 48 hours we return a free, concise visual audit showing exactly where perception lags behind your standard.",
+  fDrop:"Drop PDF, DOCX, PPTX, or PNG", fAttached:"Attached: ",
+  fEmPh:"claire@company.eu",
   fMailS:"Free visual audit",
-  fMailB:"Hi, here is the document I want audited. File attached. Thanks."
+  fMailB:"Hi, here is the document I want audited. File attached. Thanks.",
+  skip:"Skip to content", lLang:"Language", lSec:"Sections", lAll:"All marks",
+  spA:"Headline", spB:"Reading text, set for long passages.", spC:"Label &middot; 01",
+  qBand:"Ten, twenty, seventy",
+  altLock:"The Turvatikas lockup on its own stock", altCard:"The Turvatikas card on bare paper",
+  altMark:"The Arvorealta mark",
+  vLab:"Frame viewer", vOf:"of", vPrev:"Previous", vNext:"Next", vAll:"All frames",
+  gOpen:"Open %n", gMark:"%n, the mark", gOn:"%n, the mark on %g"
+ },
+ nb: {
+  cta:"Bestill gjennomgang",
+  r0:"Åpning", r1:"Innretting", r3:"Arkitektur", r2:"Standard", r4:"Arbeid", r7:"Investering", r5:"Start",
+  kicker:"Systemer for merkevareidentitet",
+  sub:"Skjønnhet er aldri pynt. Den er det som viser seg når fremragende arbeid får en disiplinert form. Vi bygger identitetssystemer over markedets visuelle standard, og lukker gapet mellom det faktiske nivået ditt og tilliten du vekker ved første inntrykk.",
+  hqL:"Jobb-e-post",
+  hqB:"Få en visuell gjennomgang på 48&nbsp;t &rarr;",
+  micro:"Gratis&nbsp;skriftlig&nbsp;vurdering på&nbsp;48&nbsp;timer&nbsp;&middot; Ingen&nbsp;salgspresentasjon&nbsp;&middot; NDA&nbsp;ved&nbsp;forespørsel",
+  t1f:"15+ år", t1l:"Identitetssystemer", t1n:"Se porteføljen nedenfor",
+  t2f:"4 uker", t2l:"Fra konsept til bruk", t2n:"Brukbare filer, ikke hyllemanualer",
+  t3f:"100&nbsp;%", t3l:"Klar for Office og web", t3n:"Teamet ditt eier alle kildefilene",
+  e4:"Arkitektur",
+  h4a:"Et system teamet ditt <em>faktisk</em> kan bruke.",
+  sysSay:"De fleste merkevaremanualer dør i en PDF-mappe fordi de overser hvordan seriøse selskaper arbeider. Vi bygger fire disiplinerte lag som beholder autoriteten fra forsiden i styrerommet til et teknisk tilbud.",
+  p1t:"Merke og proporsjonsrutenett",
+  p2t:"Typografisk hierarki",
+  p3t:"Kontrollert fargeforhold",
+  p4t:"Dokument- og digitalsett",
+  e3:"Standarden",
+  h3a:"Over taket i <em>bransjen</em> din.",
+  dirSay:"I tekniske, industrielle og rådgivende markeder holder konkurrentene seg til standardmaler og trygge klisjeer. Visuell disiplin endrer hvem som tar telefonen, og hvor raskt tilliten oppstår.",
+  t1t:"Markedets grunnivå",
+  t1b:"Overfylte maler, sprikende presentasjoner og improviserte dokumenter. Kjøpere antar middels leveranse før første linje er lest.",
+  t2t:"Konkurransenivå",
+  t2b:"Byråprofil laget for annonser, som faller fra hverandre så snart egne team åpner Word eller PowerPoint under tidspress.",
+  t3t:"Arvorealta-standarden",
+  t3b:"Rolig, arkitektonisk orden i både identitet og arbeidsdokumenter. Partnere og kjøpere ser nivået ditt før det første møtet.",
+  pull:"Når standarden er presis, synes slurvete arbeid ved siden av den med en gang. Systemet løfter listen internt før det i det hele tatt når en kunde.",
+  e5:"Utvalgte arbeider",
+  more:"Laget for selskaper som <em>leverer</em>.",
+  e7:"Investering",
+  invH:"Tydelig omfang. Fast <em>pris</em>.",
+  invCur:"Valuta",
+  bestL:"Passer for",
+  k2cr:"Beløp betalt for ett dokument eller en dokumentstandard krediteres fullt ut. Kreditten utløper aldri.",
+  k2:"Kjerneoppdrag", k2n:"Fullt identitetssystem", k2term:"4 uker &middot; fast frist",
+  k2best:"Etablerte selskaper som vil at inntrykket skal matche nivået på arbeidet.",
+  k2i1:"Hovedmerke, konstruksjonsrutenett og proporsjoner",
+  k2i2:"Fast fargeforhold og typografi med åpen lisens",
+  k2i3:"Interaktiv merkevarebok på nett + spesifikasjonssett",
+  k2i4:"Låste maler for Word, PowerPoint og kapasitetsbeskrivelser",
+  k2i5:"Alle rettigheter og alle kildefiler overdras",
+  k2cta:"Få en gratis visuell gjennomgang på 48&nbsp;t &rarr;",
+  startMail:"Start på e-post &rarr;", stepsL:"Mindre første steg",
+  stOneN:"Ett dokument", stOneT:"Fri lengde &middot; 48 timer",
+  stStdN:"Dokumentstandard", stStdT:"Anbud &middot; 7 dager",
+  bId:"Hei, jeg vil gjerne starte et identitetssystem. Takk.",
+  bOne:"Hei, her er dokumentet jeg vil ha bygget om. Filen er vedlagt. Takk.",
+  bStd:"Hei, jeg vil gjerne starte en dokumentstandard. Takk.",
+  e6:"Start med bevis",
+  closeH:"Se gapet før du <em>binder</em> deg.",
+  closeB:"Send oss ett dokument du allerede har sendt til en kunde, fra jobb-e-posten din. Innen 48 timer får du en gratis, konsis visuell gjennomgang som viser nøyaktig hvor inntrykket henger etter standarden din.",
+  cta2:"Få din gratis visuelle gjennomgang på 48&nbsp;t &rarr;",
+  fE:"Gratis vurdering &middot; 48&nbsp;t",
+  fT:"Be om en visuell <em>gjennomgang</em>.",
+  fEm:"Jobb-e-post", fFile:"Ett dokument du har sendt til en kunde",
+  fS:"Send forespørselen &rarr;", fSending:"Sender", fC:"Lukk",
+  fErrEm:"Den e-postadressen ser ikke riktig ut.",
+  fErrFile:"Legg ved ett dokument.",
+  fErrType:"Send en PDF-, Word-, PowerPoint-, PNG- eller JPG-fil.",
+  fErrSize:"Filen er over 10 MB. Send en mindre fil.",
+  fErrSend:"Det ble ikke sendt. Adressen under virker alltid.",
+  fDry:"Ingenting ble sendt. Adressen under virker alltid.",
+  fDoneT:"Registrert &middot; Svar innen 48 timer",
+  fDoneB:"Forespørselen din er mottatt. Vi ser på hvordan dere fremstår i dag og svarer direkte på e-post, uten automatiske oppfølginger.",
+  fAlt:"eller send den til",
+  fIntro:"Innen 48 timer får du en gratis, konsis visuell gjennomgang som viser nøyaktig hvor inntrykket henger etter standarden din.",
+  fDrop:"Slipp PDF, DOCX, PPTX eller PNG her", fAttached:"Vedlagt: ",
+  fEmPh:"ingrid@firma.no",
+  fMailS:"Free visual audit",
+  fMailB:"Hei, her er dokumentet jeg vil ha gjennomgått. Filen er vedlagt. Takk.",
+  skip:"Hopp til innholdet", lLang:"Språk", lSec:"Seksjoner", lAll:"Alle merkene",
+  spA:"Overskrift", spB:"Brødtekst, satt for lange avsnitt.", spC:"Etikett &middot; 01",
+  qBand:"Ti, tjue, sytti",
+  altLock:"Turvatikas-logoen på sitt eget papir", altCard:"Turvatikas-kortet på bart papir",
+  altMark:"Arvorealta-merket",
+  vLab:"Bildeviser", vOf:"av", vPrev:"Forrige", vNext:"Neste", vAll:"Alle bilder",
+  gOpen:"Åpne %n", gMark:"%n, merket", gOn:"%n, merket på %g"
+ },
+ fi: {
+  cta:"Pyydä brändiarvio",
+  r0:"Avaus", r1:"Linjaus", r3:"Arkkitehtuuri", r2:"Taso", r4:"Työt", r7:"Investointi", r5:"Aloita",
+  kicker:"Brändi-identiteetin järjestelmät",
+  sub:"Kauneus ei ole koristelua. Se syntyy, kun erinomainen työ saa kurinalaisen muodon. Rakennamme identiteetin markkinanne visuaalisen tason yläpuolelle ja suljemme kuilun todellisen tasonne ja ensivaikutelman välillä.",
+  hqL:"Työsähköposti",
+  hqB:"Pyydä visuaalinen arvio 48&nbsp;tunnissa &rarr;",
+  micro:"Maksuton&nbsp;kirjallinen&nbsp;arvio 48&nbsp;tunnissa&nbsp;&middot; Ei&nbsp;myyntiesitystä&nbsp;&middot; NDA&nbsp;pyynnöstä",
+  t1f:"15+ vuotta", t1l:"Identiteettijärjestelmät", t1n:"Katso portfolio alempana",
+  t2f:"4 vk", t2l:"Konseptista käyttöön", t2n:"Käyttövalmiita tiedostoja, ei hyllyohjeita",
+  t3f:"100&nbsp;%", t3l:"Valmis Officeen ja verkkoon", t3n:"Tiimisi omistaa jokaisen lähdetiedoston",
+  e4:"Arkkitehtuuri",
+  h4a:"Järjestelmä, jota tiimisi <em>oikeasti</em> käyttää.",
+  sysSay:"Useimmat brändiohjeet kuolevat PDF-kansioon, koska ne sivuuttavat sen, miten vakavasti otettavat yritykset toimivat. Rakennamme neljä kurinalaista kerrosta, jotka säilyttävät arvovaltansa hallituksen kansilehdestä tekniseen tarjoukseen.",
+  p1t:"Merkki ja mittasuhderuudukko",
+  p2t:"Typografinen hierarkia",
+  p3t:"Hallittu värisuhde",
+  p4t:"Asiakirja- ja digipaketti",
+  e3:"Taso",
+  h3a:"<em>Toimialasi</em> katon yläpuolella.",
+  dirSay:"Teknisillä, teollisilla ja neuvonnan markkinoilla kilpailijat tyytyvät valmispohjiin ja turvallisiin kliseisiin. Visuaalinen kurinalaisuus muuttaa sen, kuka vastaa puheluusi ja kuinka nopeasti luottamus syntyy.",
+  t1t:"Markkinoiden perustaso",
+  t1b:"Ahdettuja pohjia, epäyhtenäisiä esityksiä ja improvisoituja asiakirjoja. Ostaja olettaa keskitason toimituksen ennen ensimmäistä riviä.",
+  t2t:"Kilpailijoiden taso",
+  t2b:"Mainoksiin tehty toimistobrändi, joka hajoaa, kun oma tiimi avaa Wordin tai PowerPointin kiireessä.",
+  t3t:"Arvorealta-taso",
+  t3b:"Hillittyä, arkkitehtonista järjestystä identiteetissä ja työasiakirjoissa. Kumppanit ja ostajat tunnistavat tasonne ennen ensimmäistä tapaamista.",
+  pull:"Kun taso on tarkka, huolimaton työ sen vieressä näkyy heti. Järjestelmä nostaa rimaa sisäisesti jo ennen kuin työ päätyy asiakkaalle.",
+  e5:"Valittuja töitä",
+  more:"Tehty yrityksille, jotka <em>toimittavat</em>.",
+  e7:"Investointi",
+  invH:"Selkeä laajuus. Kiinteä <em>hinta</em>.",
+  invCur:"Valuutta",
+  bestL:"Sopii",
+  k2cr:"Asiakirjasta tai standardista maksettu hinta hyvitetään kokonaan. Hyvitys ei vanhene.",
+  k2:"Päätoimeksianto", k2n:"Täysi identiteettijärjestelmä", k2term:"4 viikkoa &middot; kiinteä määräaika",
+  k2best:"Vakiintuneille yrityksille, jotka haluavat ulkoisen kuvansa työnsä tasolle.",
+  k2i1:"Päämerkki, rakenneruudukko ja mittasuhteet",
+  k2i2:"Kiinteä värisuhde ja avoimesti lisensoitu typografia",
+  k2i3:"Interaktiivinen brändikirja verkossa + määrittelypaketti",
+  k2i4:"Lukitut Word-, PowerPoint- ja kapasiteettikuvauspohjat",
+  k2i5:"Kaikki oikeudet ja lähdetiedostot siirtyvät teille",
+  k2cta:"Pyydä maksuton visuaalinen arvio 48&nbsp;tunnissa &rarr;",
+  startMail:"Aloita sähköpostilla &rarr;", stepsL:"Pienempiä ensiaskelia",
+  stOneN:"Yksi asiakirja", stOneT:"Vapaa pituus &middot; 48 h",
+  stStdN:"Asiakirjastandardi", stStdT:"Tarjoukset &middot; 7 pv",
+  bId:"Hei, haluaisin aloittaa identiteettijärjestelmän. Kiitos.",
+  bOne:"Hei, tässä asiakirja, jonka haluan uudistettavaksi. Tiedosto liitteenä. Kiitos.",
+  bStd:"Hei, haluaisin aloittaa asiakirjastandardin. Kiitos.",
+  e6:"Aloita näytöstä",
+  closeH:"Näe kuilu ennen kuin <em>sitoudut</em>.",
+  closeB:"Lähetä meille työsähköpostistasi yksi asiakirja, jonka olet jo lähettänyt asiakkaalle. 48 tunnin kuluessa saat maksuttoman, tiiviin visuaalisen arvion, joka näyttää tarkasti, missä mielikuva jää tasostasi jälkeen.",
+  cta2:"Pyydä maksuton visuaalinen arviosi 48&nbsp;tunnissa &rarr;",
+  fE:"Maksuton arvio &middot; 48&nbsp;h",
+  fT:"Pyydä visuaalinen <em>arvio</em>.",
+  fEm:"Työsähköposti", fFile:"Yksi asiakirja, jonka olet lähettänyt asiakkaalle",
+  fS:"Lähetä pyyntö &rarr;", fSending:"Lähetetään", fC:"Sulje",
+  fErrEm:"Tuo sähköpostiosoite ei näytä oikealta.",
+  fErrFile:"Liitä yksi asiakirja.",
+  fErrType:"Lähetä PDF-, Word-, PowerPoint-, PNG- tai JPG-tiedosto.",
+  fErrSize:"Tiedosto on yli 10 Mt. Lähetä pienempi tiedosto.",
+  fErrSend:"Lähetys ei onnistunut. Alla oleva osoite toimii aina.",
+  fDry:"Mitään ei lähetetty. Alla oleva osoite toimii aina.",
+  fDoneT:"Kirjattu &middot; Vastaus 48 tunnin kuluessa",
+  fDoneB:"Pyyntösi on perillä. Käymme läpi nykyisen ulkoisen kuvanne ja vastaamme suoraan sähköpostitse, ilman automaattisia muistutuksia.",
+  fAlt:"tai lähetä se osoitteeseen",
+  fIntro:"48 tunnin kuluessa saat maksuttoman, tiiviin visuaalisen arvion, joka näyttää tarkasti, missä mielikuva jää tasostasi jälkeen.",
+  fDrop:"Pudota PDF, DOCX, PPTX tai PNG", fAttached:"Liitetty: ",
+  fEmPh:"aino@yritys.fi",
+  fMailS:"Free visual audit",
+  fMailB:"Hei, tässä asiakirja, jonka haluan arvioitavaksi. Tiedosto liitteenä. Kiitos.",
+  skip:"Siirry sisältöön", lLang:"Kieli", lSec:"Osiot", lAll:"Kaikki merkit",
+  spA:"Otsikko", spB:"Leipäteksti, ladottu pitkiin jaksoihin.", spC:"Nimiö &middot; 01",
+  qBand:"Kymmenen, kaksikymmentä, seitsemänkymmentä",
+  altLock:"Turvatikas-logo omalla paperillaan", altCard:"Turvatikas-kortti paljaalla paperilla",
+  altMark:"Arvorealta-merkki",
+  vLab:"Kuvakatselin", vOf:"/", vPrev:"Edellinen", vNext:"Seuraava", vAll:"Kaikki kuvat",
+  gOpen:"Avaa %n", gMark:"%n, merkki", gOn:"%n, merkki. Tausta: %g"
+ }
 };
-for (const c of LCODES) Object.assign(LANG[c], LAB);
+for (const c of LCODES) Object.assign(LANG[c], LAB[c]);
 
 /* the four layers: at rest every picture shows at full strength. A name
    picked, or hovered where there is a pointer, or focused from the
@@ -2188,13 +2512,28 @@ for (const c of LCODES) Object.assign(LANG[c], LAB);
      before then throws. setLang announces itself once at load, which
      writes the links the first time. */
   let curNow = "eur";
-  document.addEventListener("arvo:lang", () => mail(curNow));
+  /* the figure on the page follows the reader's language, the way the home
+     page sets it: €8,000 in English, €8 000 in Norwegian, 8 000 € in
+     Finnish. The markup's own figure is the English one, and it is what
+     the subject line carries. */
+  const NB = "\u00a0";
+  const figs = () => {
+    const lang = curLang;
+    for (const f of document.querySelectorAll(".inv .fig")) {
+      const n = f.dataset[curNow].replace(/\D/g, "");
+      if (lang === "en") { f.textContent = f.dataset[curNow].replace(/&nbsp;/g, NB); continue; }
+      const g = n.replace(/\B(?=(\d{3})+(?!\d))/g, NB);
+      const sym = curNow === "eur" ? "€" : "CHF";
+      f.textContent = lang === "fi" ? g + NB + sym : (curNow === "eur" ? sym + g : sym + NB + g);
+    }
+  };
+  document.addEventListener("arvo:lang", () => { figs(); mail(curNow); });
   box.addEventListener("click", e => {
     const b = e.target.closest("button[data-cur]");
     if (!b) return;
     curNow = b.dataset.cur;
     for (const x of box.children) x.setAttribute("aria-pressed", x === b ? "true" : "false");
-    for (const f of document.querySelectorAll(".inv .fig")) f.textContent = f.dataset[curNow];
+    figs();
     mail(curNow);
   });
 })();
@@ -2281,6 +2620,10 @@ function setLang(code, remember){
   for (const el of document.querySelectorAll("[data-ta]")) {
     const v = t[el.dataset.ta];
     if (v != null) el.setAttribute("aria-label", v);
+  }
+  for (const el of document.querySelectorAll("[data-talt]")) {
+    const v = t[el.dataset.talt];
+    if (v != null) el.setAttribute("alt", v);
   }
   for (const el of document.querySelectorAll("[data-tp]")) {
     const v = t[el.dataset.tp];
@@ -2604,6 +2947,7 @@ const OK_EXT = ["pdf", "doc", "docx", "ppt", "pptx", "png", "jpg", "jpeg"];
 function openDlg(track, carry){
   if (!dlg.showModal) { location.href = mailto(); return; }
   if (carry && carry.indexOf("@") > -1) $("#fem").value = carry;
+  $("#dlgForm").hidden = false; $("#dlgDone").hidden = true;
   dlg.showModal();
   document.body.style.overflow = "hidden";
   /* by hand, through the node. Written as a lowercase `autofocus` attribute
@@ -2623,7 +2967,29 @@ $("#hq").addEventListener("submit", e => {
   openDlg("identity", $("#hqIn").value.trim());
 });
 $("#dlgX").addEventListener("click", closeDlg);
-$("#dlgCancel").addEventListener("click", closeDlg);
+$("#dlgOk").addEventListener("click", closeDlg);
+/* a click on the backdrop closes it, as on the home page: the dialog box
+   has no padding, so a click that lands on the dialog itself is outside
+   the card */
+dlg.addEventListener("click", e => { if (e.target === dlg) closeDlg(); });
+
+/* the drop zone: the file input is hidden and its label is the target,
+   so a click, a tap or a dropped file all land on the one input */
+const dropz = $("#dropz"), ffile = $("#ffile");
+function fileName(){
+  const t = LANG_T(), f = ffile.files && ffile.files[0];
+  $("#ffileN").textContent = f ? t.fAttached + f.name : t.fDrop;
+}
+ffile.addEventListener("change", () => { ffile.removeAttribute("aria-invalid"); fileName(); });
+for (const ev of ["dragenter", "dragover"])
+  dropz.addEventListener(ev, e => { e.preventDefault(); dropz.classList.add("on"); });
+for (const ev of ["dragleave", "drop"])
+  dropz.addEventListener(ev, e => { e.preventDefault(); dropz.classList.remove("on"); });
+dropz.addEventListener("drop", e => {
+  if (e.dataTransfer.files && e.dataTransfer.files.length) { ffile.files = e.dataTransfer.files; fileName(); }
+});
+document.addEventListener("arvo:lang", fileName);
+fileName();
 
 function mailto(){
   const t = LANG_T();
@@ -2671,13 +3037,12 @@ $("#dlgSend").addEventListener("click", async () => {
        boundary, and naming it by hand drops the boundary. */
     const res = await fetch(INTAKE, { method:"POST", body:fd, headers:{ Accept:"application/json" } });
     if (!res.ok) throw new Error("http " + res.status);
-    $("#dlgBody").innerHTML =
-      '<p class="eyebrow" style="margin-bottom:10px">' + esc(t.fDoneT) + '</p><p class="intro">' + esc(t.fDoneB) + '</p>';
-    $("#dlgActs").innerHTML = "";
-    const c = document.createElement("button");
-    c.type = "button"; c.className = "mag"; c.textContent = t.fC;
-    c.addEventListener("click", closeDlg);
-    $("#dlgActs").appendChild(c);
+    /* the home page's confirmation: the form goes, the check comes, and
+       the next open starts from an empty form */
+    $("#dlgForm").hidden = true; $("#dlgDone").hidden = false;
+    $("#dlgOk").focus({ preventScroll:true });
+    $("#fem").value = ""; ffile.value = ""; fileName();
+    sending = false; btn.disabled = false; btn.innerHTML = t.fS;
   } catch (err) {
     dlgErr(t.fErrSend);
     sending = false; btn.disabled = false; btn.innerHTML = t.fS;

@@ -443,7 +443,7 @@
     <!-- =====================================================================
          3. PROOF STRIP: 02 · PROOF (#samples)
          ===================================================================== -->
-    <section id="samples" class="py-16 sm:py-24 px-4 sm:px-6 border-t border-forest/12">
+    <section id="samples" class="py-16 sm:py-24 px-4 sm:px-6">
       <div class="max-w-5xl mx-auto">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
           <div class="sm:shrink-0">
@@ -482,15 +482,15 @@
                 <div class="grid grid-cols-4 gap-1.5 items-center">
                   <div class="bg-paperlight border border-forest/15 rounded-[2px] p-1.5 text-center">
                     <span class="block font-mono text-[8px] text-bronze">01</span>
-                    <span class="block font-sans text-[8px] font-semibold text-forest mt-0.5">AUDIT</span>
+                    <span class="block font-sans text-[8px] font-semibold text-forest mt-0.5" data-t="dAudit">AUDIT</span>
                   </div>
                   <div class="bg-paperlight border border-forest/15 rounded-[2px] p-1.5 text-center">
                     <span class="block font-mono text-[8px] text-bronze">02</span>
-                    <span class="block font-sans text-[8px] font-semibold text-forest mt-0.5">SETUP</span>
+                    <span class="block font-sans text-[8px] font-semibold text-forest mt-0.5" data-t="dSetup">SETUP</span>
                   </div>
                   <div class="bg-forest text-paper rounded-[2px] p-1.5 text-center">
                     <span class="block font-mono text-[8px] text-amber">03</span>
-                    <span class="block font-sans text-[8px] font-semibold mt-0.5">LIVE</span>
+                    <span class="block font-sans text-[8px] font-semibold mt-0.5" data-t="dLive">LIVE</span>
                   </div>
                   <div class="bg-paperlight border border-forest/15 rounded-[2px] p-1.5 text-center">
                     <span class="block font-mono text-[8px] text-bronze">04</span>
@@ -535,9 +535,9 @@
                   <div class="col-span-3 h-2 rounded-full bg-bronze"></div>
                 </div>
                 <div class="flex justify-between font-mono text-[8px] text-bronze pt-0.5">
-                  <span>DAY 01</span>
-                  <span>DAY 45 GATE</span>
-                  <span>DAY 90 LIVE</span>
+                  <span data-t="dDay1">DAY 01</span>
+                  <span data-t="dDay45">DAY 45 GATE</span>
+                  <span data-t="dDay90">DAY 90 LIVE</span>
                 </div>
               </div>
 
@@ -565,16 +565,16 @@
               <!-- Miniature 3-Tier SLA Reporting Hierarchy -->
               <div class="bg-paper border border-forest/12 rounded p-2.5 mb-5 space-y-1.5">
                 <div class="flex items-center justify-between bg-paperlight border border-forest/12 rounded-[2px] px-2 py-1 text-[9px]">
-                  <span class="font-sans font-medium text-forest">TIER 1 &middot; DELIVERY</span>
-                  <span class="font-mono text-bronze">4H RESPONSE</span>
+                  <span class="font-sans font-medium text-forest" data-t="dT1">TIER 1 &middot; DELIVERY</span>
+                  <span class="font-mono text-bronze" data-t="dT1r">4H RESPONSE</span>
                 </div>
                 <div class="flex items-center justify-between bg-paperlight border border-forest/12 rounded-[2px] px-2 py-1 text-[9px]">
-                  <span class="font-sans font-medium text-forest">TIER 2 &middot; DIRECTOR</span>
-                  <span class="font-mono text-bronze">24H RESPONSE</span>
+                  <span class="font-sans font-medium text-forest" data-t="dT2">TIER 2 &middot; DIRECTOR</span>
+                  <span class="font-mono text-bronze" data-t="dT2r">24H RESPONSE</span>
                 </div>
                 <div class="flex items-center justify-between bg-forest text-paper rounded-[2px] px-2 py-1 text-[9px]">
-                  <span class="font-sans font-medium">TIER 3 &middot; EXECUTIVE</span>
-                  <span class="font-mono text-amber">QUARTERLY</span>
+                  <span class="font-sans font-medium" data-t="dT3">TIER 3 &middot; EXECUTIVE</span>
+                  <span class="font-mono text-amber" data-t="dT3r">QUARTERLY</span>
                 </div>
               </div>
 
@@ -620,7 +620,7 @@
     <!-- =====================================================================
          4. COMPACT 4-STEP PIPELINE: 03 · THE PIPELINE
          ===================================================================== -->
-    <section id="workflow" class="py-16 sm:py-24 px-4 sm:px-6 border-t border-forest/12">
+    <section id="workflow" class="py-16 sm:py-24 px-4 sm:px-6">
       <div class="max-w-5xl mx-auto">
         <div class="mb-10">
           <p class="font-mono text-[11px] tracking-[0.14em] uppercase text-bronze mb-2" data-t="wEye">
@@ -720,7 +720,7 @@
     <!-- =====================================================================
          5. SINGLE CENTERED FLAT-FEE PRICING HUD PANEL: 04 · PRICING (#pricing)
          ===================================================================== -->
-    <section id="pricing" class="py-16 sm:py-24 px-4 sm:px-6 border-t border-forest/12">
+    <section id="pricing" class="py-16 sm:py-24 px-4 sm:px-6">
       <div class="max-w-2xl mx-auto">
         <div class="text-center mb-10">
           <p class="font-mono text-[11px] tracking-[0.14em] uppercase text-bronze mb-2" data-t="prEye">
@@ -809,7 +809,7 @@
     <!-- =====================================================================
          6. COMPACT FAQ ACCORDION: 05 · QUESTIONS (#faq)
          ===================================================================== -->
-    <section id="faq" class="py-16 sm:py-24 px-4 sm:px-6 border-t border-forest/12">
+    <section id="faq" class="py-16 sm:py-24 px-4 sm:px-6">
       <div class="max-w-2xl mx-auto">
         <div class="text-center mb-10">
           <p class="font-mono text-[11px] tracking-[0.14em] uppercase text-bronze mb-2" data-t="fEye">
@@ -892,7 +892,7 @@
     <!-- =====================================================================
          7. CLOSING CTA BAND & MINIMAL ARCHITECTURAL FOOTER
          ===================================================================== -->
-    <section id="start" class="py-16 sm:py-24 px-4 sm:px-6 border-t border-forest/12 text-center">
+    <section id="start" class="py-16 sm:py-24 px-4 sm:px-6 text-center">
       <div class="max-w-2xl mx-auto">
         <h2 class="font-serif text-3xl sm:text-5xl font-normal text-balance tracking-[-0.02em] text-forest leading-[1.12] mb-4" data-t="cH2">
           Watch your own work<br />
@@ -962,7 +962,7 @@
           <div>
             <label for="modal-email" class="block font-mono text-[10px] tracking-[0.12em] uppercase text-bronze mb-1" data-t="mEmail">WORK EMAIL *</label>
             <input type="email" id="modal-email" name="email" required placeholder="claire@company.eu" data-ta="placeholder:mEmailPh"
-              class="w-full rounded-[4px] bg-paper border border-forest/20 px-3 py-2 font-sans text-sm text-forest placeholder:text-bronze/60 focus:border-forest focus:outline-none" />
+              class="w-full rounded-[4px] bg-paper border border-forest/20 px-3 py-2 font-sans text-base sm:text-sm text-forest placeholder:text-bronze/60 focus:border-forest focus:outline-none" />
           </div>
 
           <div>
@@ -1191,6 +1191,11 @@
           eType: 'Send en PDF-, Word-, PowerPoint-, PNG- eller JPG-fil.',
           eSize: 'Den filen er over 10 MB. Send én side.',
           mOr: 'eller send den til',
+          dAudit: 'SJEKK', dSetup: 'OPPSETT', dLive: 'DRIFT',
+          dDay1: 'DAG 01', dDay45: 'DAG 45 KONTROLL', dDay90: 'DAG 90 I DRIFT',
+          dT1: 'NIVÅ 1 &middot; LEVERANSE', dT1r: 'SVAR 4 T',
+          dT2: 'NIVÅ 2 &middot; DIREKTØR', dT2r: 'SVAR 24 T',
+          dT3: 'NIVÅ 3 &middot; LEDELSE', dT3r: 'KVARTALSVIS',
           bTest: 'Hei, her er siden jeg vil ha vurdert. Filen er vedlagt. Takk.',
           bStart: 'Hei, her er dokumentet jeg vil ha bygget om. Filen er vedlagt. Takk.',
           eSend: 'Den ble ikke sendt. Prøv igjen, eller send e-post til atlas@arvorealta.com.',
@@ -1298,6 +1303,11 @@
           eType: 'Lähetä PDF-, Word-, PowerPoint-, PNG- tai JPG-tiedosto.',
           eSize: 'Tiedosto on yli 10 Mt. Lähetä yksi sivu.',
           mOr: 'tai lähetä se osoitteeseen',
+          dAudit: 'ARVIO', dSetup: 'ASETUS', dLive: 'KÄYTTÖ',
+          dDay1: 'PÄIVÄ 01', dDay45: 'PÄIVÄ 45 PORTTI', dDay90: 'PÄIVÄ 90 KÄYTÖSSÄ',
+          dT1: 'TASO 1 &middot; TOIMITUS', dT1r: 'VASTAUS 4 H',
+          dT2: 'TASO 2 &middot; JOHTAJA', dT2r: 'VASTAUS 24 H',
+          dT3: 'TASO 3 &middot; JOHTO', dT3r: 'KVARTAALEITTAIN',
           bTest: 'Hei, tässä sivu, jonka haluan arvioitavaksi. Tiedosto liitteenä. Kiitos.',
           bStart: 'Hei, tässä asiakirja, jonka haluan uudistettavaksi. Tiedosto liitteenä. Kiitos.',
           eSend: 'Lähetys ei onnistunut. Yritä uudelleen tai lähetä sähköpostia osoitteeseen atlas@arvorealta.com.',
@@ -1561,9 +1571,96 @@
       const afterPreviewBox = document.getElementById('after-preview-box');
       const toggleLayersBtn = document.getElementById('toggle-pptx-layers');
 
-      /* The titles and the subtitles follow the language. The two
-         drawings stay in English in every language: they are exhibits of
-         a client's document, and a quotation does not move language. */
+
+      /* The drawings in the reader's language, since 15 December, at the
+         owner's word: the page is translated whole. Each pair is a literal
+         piece of the English drawing, replaced where it stands, so a
+         drawing changed in English and not here simply shows the English.
+         The Norwegian and Finnish are a session's. */
+      const DRAW = {
+        nb: [
+          ['3.2 Delivery Methodology &amp; Quality Assurance', '3.2 Leveransemetodikk og kvalitetssikring'],
+          ['Following contract signature, our delivery lead will initiate a full baseline audit across all 14 regional sites during Weeks 1-2 to confirm asset readiness and agree measurable service targets with the client team...',
+           'Etter kontraktsignering starter leveranseansvarlig en full kartlegging av alle 14 regionale lokasjoner i uke 1-2, for å bekrefte at utstyret er klart og avtale målbare tjenestemål med kundens team...'],
+          ['During Weeks 3-6, we configure the reporting platform, complete staff onboarding, and run shadow operations. From Week 7 onward, field teams operate to a 4-hour critical response target with monthly quality scorecards reviewed at executive level...',
+           'I uke 3-6 konfigurerer vi rapporteringsplattformen, fullfører opplæringen av personalet og kjører skyggedrift. Fra uke 7 arbeider feltteamene mot 4 timers responstid på kritiske saker, med månedlige kvalitetsrapporter som gjennomgås på ledernivå...'],
+          ['>STAGE 0', '>TRINN 0'],
+          ['>14-Site Audit<', '>Kartlegging, 14 lokasjoner<'],
+          ['>Wk 1-2 baseline targets<', '>Uke 1-2, grunnmål<'],
+          ['>Platform &amp; Setup<', '>Plattform og oppsett<'],
+          ['>Wk 3-6 shadow launch<', '>Uke 3-6, skyggedrift<'],
+          ['>4h Critical SLA<', '>4 t kritisk SLA<'],
+          ['>99.2% target uptime<', '>Mål: 99,2&nbsp;% oppetid<'],
+          ['>Monthly KPI Review<', '>KPI hver måned<'],
+          ['>Executive scorecards<', '>Rapporter til ledelsen<'],
+          ['>Task_ID<', '>Oppgave_ID<'], ['>Owner<', '>Ansvarlig<'], ['>Due<', '>Frist<'],
+          ['>01_Kickoff_Aud...<', '>01_Oppstart_Kart...<'], ['>Ops_Lead<', '>Drift_Ldr<'],
+          ['>02_Staff_Onb...<', '>02_Opplæring_P...<'], ['>HR_Mgr<', '>HR_Leder<'], ['>D45_TBC<', '>D45_UAVKL<'],
+          ['>03_Sys_Integ...<', '>03_Sys_Integ...<'], ['>IT_Lead<', '>IT_Leder<'], ['>D80_RISK<', '>D80_RISIKO<'],
+          ['>Team Onboarding<', '>Opplæring av team<'], ['&middot; HR Lead<', '&middot; HR-leder<'],
+          ['>Systems &amp; Launch<', '>Systemer og lansering<'], ['&middot; IT &amp; Ops<', '&middot; IT og drift<'],
+          ['>DAYS ', '>DAGER '],
+          ['>Briefings<', '>Orienteringer<'], ['>Training<', '>Opplæring<'], [' D75 GATE<', ' D75 KONTROLL<'],
+          ['>Spec<', '>Spes.<'], ['>Testing<', '>Testing<'], [' D90 LIVE<', ' D90 I DRIFT<'],
+          ['>Executive Sponsor / Account Lead<', '>Ledersponsor / Kundeansvarlig<'],
+          ['>Delivery Mgr<', '>Leveranseleder<'], ['>Quality Lead<', '>Kvalitetsleder<'], ['>Support<', '>Støtte<'],
+          ['>No response times &middot; Unclear escalation path<', '>Ingen responstider &middot; Uklar eskaleringsvei<'],
+          ['>Tier 1 &middot; Operational<', '>Nivå 1 &middot; Operativt<'],
+          ['>Delivery Manager &harr; Client Lead<', '>Leveranseleder &harr; Kundens kontaktperson<'],
+          ['>4H RESPONSE<', '>SVAR 4 T<'],
+          ['>Tier 2 &middot; Tactical<', '>Nivå 2 &middot; Taktisk<'],
+          ['>Operations Director &harr; Programme Mgr<', '>Driftsdirektør &harr; Programleder<'],
+          ['>24H RESPONSE<', '>SVAR 24 T<'],
+          ['>Tier 3 &middot; Executive<', '>Nivå 3 &middot; Ledelse<'],
+          ['>Managing Director &harr; Client Sponsor<', '>Administrerende direktør &harr; Kundens sponsor<'],
+          ['>QUARTERLY<', '>KVARTALSVIS<']
+        ],
+        fi: [
+          ['3.2 Delivery Methodology &amp; Quality Assurance', '3.2 Toimitusmenetelmä ja laadunvarmistus'],
+          ['Following contract signature, our delivery lead will initiate a full baseline audit across all 14 regional sites during Weeks 1-2 to confirm asset readiness and agree measurable service targets with the client team...',
+           'Sopimuksen allekirjoituksen jälkeen toimituspäällikkömme käynnistää kaikkien 14 alueellisen toimipisteen perusauditoinnin viikoilla 1-2 varmistaakseen laitteiden valmiuden ja sopiakseen mitattavat palvelutavoitteet asiakkaan tiimin kanssa...'],
+          ['During Weeks 3-6, we configure the reporting platform, complete staff onboarding, and run shadow operations. From Week 7 onward, field teams operate to a 4-hour critical response target with monthly quality scorecards reviewed at executive level...',
+           'Viikoilla 3-6 määritämme raportointialustan, perehdytämme henkilöstön ja ajamme varjotoimintaa. Viikosta 7 alkaen kenttätiimit toimivat 4 tunnin kriittisen vasteajan tavoitteella, ja kuukausittaiset laatuarviot käydään läpi johtotasolla...'],
+          ['>STAGE 0', '>VAIHE 0'],
+          ['>14-Site Audit<', '>14 toimipisteen auditointi<'],
+          ['>Wk 1-2 baseline targets<', '>Vk 1-2 perustavoitteet<'],
+          ['>Platform &amp; Setup<', '>Alusta ja valmistelu<'],
+          ['>Wk 3-6 shadow launch<', '>Vk 3-6 varjokäynnistys<'],
+          ['>4h Critical SLA<', '>4 h kriittinen SLA<'],
+          ['>99.2% target uptime<', '>Tavoite: 99,2&nbsp;% käytettävyys<'],
+          ['>Monthly KPI Review<', '>KPI-katsaus kuukausittain<'],
+          ['>Executive scorecards<', '>Johdon tuloskortit<'],
+          ['>Task_ID<', '>Tehtävä_ID<'], ['>Owner<', '>Vastuu<'], ['>Due<', '>Määräpäivä<'],
+          ['>01_Kickoff_Aud...<', '>01_Aloitus_Aud...<'], ['>Ops_Lead<', '>Oper_pääll<'],
+          ['>02_Staff_Onb...<', '>02_Henk_Pereh...<'], ['>HR_Mgr<', '>HR_pääll<'], ['>D45_TBC<', '>D45_AVOIN<'],
+          ['>03_Sys_Integ...<', '>03_Järj_Integ...<'], ['>IT_Lead<', '>IT_pääll<'], ['>D80_RISK<', '>D80_RISKI<'],
+          ['>Team Onboarding<', '>Tiimin perehdytys<'], ['&middot; HR Lead<', '&middot; HR-päällikkö<'],
+          ['>Systems &amp; Launch<', '>Järjestelmät ja käyttöönotto<'], ['&middot; IT &amp; Ops<', '&middot; IT ja operaatiot<'],
+          ['>DAYS ', '>PÄIVÄT '],
+          ['>Briefings<', '>Infot<'], ['>Training<', '>Koulutus<'], [' D75 GATE<', ' D75 PORTTI<'],
+          ['>Spec<', '>Speksi<'], ['>Testing<', '>Testaus<'], [' D90 LIVE<', ' D90 KÄYTÖSSÄ<'],
+          ['>Executive Sponsor / Account Lead<', '>Johdon sponsori / Asiakkuusvastaava<'],
+          ['>Delivery Mgr<', '>Toimituspääll.<'], ['>Quality Lead<', '>Laatuvastaava<'], ['>Support<', '>Tuki<'],
+          ['>No response times &middot; Unclear escalation path<', '>Ei vasteaikoja &middot; Epäselvä eskalointipolku<'],
+          ['>Tier 1 &middot; Operational<', '>Taso 1 &middot; Operatiivinen<'],
+          ['>Delivery Manager &harr; Client Lead<', '>Toimituspäällikkö &harr; Asiakkaan yhteyshenkilö<'],
+          ['>4H RESPONSE<', '>VASTAUS 4 H<'],
+          ['>Tier 2 &middot; Tactical<', '>Taso 2 &middot; Taktinen<'],
+          ['>Operations Director &harr; Programme Mgr<', '>Operatiivinen johtaja &harr; Ohjelmapäällikkö<'],
+          ['>24H RESPONSE<', '>VASTAUS 24 H<'],
+          ['>Tier 3 &middot; Executive<', '>Taso 3 &middot; Johto<'],
+          ['>Managing Director &harr; Client Sponsor<', '>Toimitusjohtaja &harr; Asiakkaan sponsori<'],
+          ['>QUARTERLY<', '>KVARTAALEITTAIN<']
+        ]
+      };
+      function trD(html) {
+        const list = DRAW[document.documentElement.lang];
+        if (!list) return html;
+        for (const [a, b] of list) html = html.split(a).join(b);
+        return html;
+      }
+
+      /* The titles, the subtitles and both drawings follow the language. */
       let currentSample = null;
       function renderSample(key) {
         const data = samples[key];
@@ -1571,8 +1668,8 @@
         currentSample = key;
         document.getElementById('sample-modal-title').innerHTML = T(data.title);
         document.getElementById('sample-modal-subtitle').innerHTML = T(data.subtitle);
-        document.getElementById('sample-before-content').innerHTML = data.before;
-        document.getElementById('sample-after-content').innerHTML = data.after;
+        document.getElementById('sample-before-content').innerHTML = trD(data.before);
+        document.getElementById('sample-after-content').innerHTML = trD(data.after);
 
         document.querySelectorAll('.sample-tab').forEach((tab) => {
           const isActive = tab.getAttribute('data-switch-sample') === key;
