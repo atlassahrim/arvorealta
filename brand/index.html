@@ -976,6 +976,7 @@ html.rv [data-rv].in{opacity:1;transform:none}
 .inv-head h2{margin:0;font-size:var(--t-head);line-height:1.04}
 .inv-head .say{margin:0;max-width:44ch;color:var(--bone-dim)}
 .cur{display:flex;gap:2px;justify-self:start}
+.inv-head .cur{justify-self:center}
 .cur button{font-family:"Geist Mono",ui-monospace,monospace;font-size:10px;font-weight:600;
   letter-spacing:.16em;text-transform:uppercase;padding:9px 12px;border-radius:999px;min-height:24px;
   opacity:.5;transition:opacity .3s var(--ease),background-color .3s var(--ease)}
@@ -1003,6 +1004,34 @@ html.rv [data-rv].in{opacity:1;transform:none}
   letter-spacing:.2em;text-transform:uppercase;color:var(--bone);margin-right:6px}
 .track .act{margin-top:clamp(4px,1vh,10px)}
 .track .inc{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+/* the fee started by email, at the foot of what it includes, since 15
+   December; the free audit stays the card's action on the left */
+.tk-side{display:grid;justify-items:start;gap:clamp(10px,1.6vh,16px)}
+.mailgo{font-family:"Geist Mono",ui-monospace,monospace;font-size:10.5px;font-weight:600;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--bone);text-decoration:underline;
+  text-decoration-color:rgba(239,236,231,.4);text-underline-offset:5px;padding-block:6px;
+  transition:text-decoration-color .3s var(--ease)}
+.mailgo:hover{text-decoration-color:currentColor}
+/* the two smaller steps, at the owner's word on 15 December: the card's
+   own foot, across both columns, each a name and its fee over its term and
+   its email. Side by side from 860px, one above the other below it. They
+   are smaller than the card's fee on purpose: the identity system leads
+   this page. */
+.steps{list-style:none;margin:0;padding:clamp(12px,2vh,22px) 0 0;border-top:1px solid var(--rule);
+  display:grid;gap:14px clamp(28px,4vw,56px)}
+@media (min-width:860px){.steps{grid-column:1/-1;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.step{display:grid;gap:6px}
+.step p{margin:0;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 16px}
+.step b{font-family:"EB Garamond",Georgia,serif;font-weight:400;font-size:21px;line-height:1.1;letter-spacing:-.01em}
+.track .step .fig{font-size:28px;line-height:1;letter-spacing:0}
+.step .st-term{font-family:"Geist Mono",ui-monospace,monospace;font-size:10.5px;font-weight:600;
+  letter-spacing:.18em;text-transform:uppercase;color:var(--bone-dim)}
+/* one document, the audit's upload */
+.fld input[type="file"]{font-size:13px;padding:10px 12px;cursor:pointer}
+.fld input[type="file"]::file-selector-button{font-family:"Geist Mono",ui-monospace,monospace;font-size:10px;
+  font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);background:var(--bone);
+  border:0;border-radius:999px;padding:8px 12px;margin-right:12px;cursor:pointer}
+.fld input[type="file"][aria-invalid="true"]{border-color:#E9A09A}
 .track .inc li{font-size:14.5px;line-height:1.45;padding:clamp(9px,1.5vh,14px) 0;
   border-bottom:1px solid var(--rule);color:rgba(239,236,231,.86)}
 
@@ -1207,6 +1236,28 @@ section .act,.hq button{font-family:Montserrat,system-ui,-apple-system,sans-seri
   .tele b{grid-row:auto;padding-top:0}
   .tele i{grid-column:1/-1}
 }
+/* the three fees in one fold, since 15 December: the card and its two
+   smaller steps have to fit one screen wherever the folds lock, from
+   980px wide. Last in the sheet, because the type block above sets the
+   inclusions' line height at the same specificity. Measured 1.02 to 1.12 screens from 1366 x 768 down to
+   1133 x 700 before these. Under 900px tall the inclusions and the gaps
+   tighten and the card's two columns share the width equally; under
+   780px the "Best for" line is not shown, the fee is 60px, and the
+   inclusions take the wider column. */
+@media (min-width:980px) and (max-height:900px){
+  .track .inc li{padding-block:clamp(5px,.9svh,12px);line-height:1.45}
+  .track{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .inv-in{gap:clamp(12px,2.2svh,32px)}
+  .inv-head{gap:clamp(6px,1.2svh,16px)}
+  .steps{padding-top:clamp(10px,1.6svh,20px)}
+  .tk-side{gap:6px}
+}
+@media (min-width:980px) and (max-height:780px){
+  .track .best{display:none}
+  .track .tk-main .fig{font-size:60px}
+  .track{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}
+  .inv{padding-bottom:20px}
+}
 </style>
 </head>
 <body>
@@ -1301,11 +1352,11 @@ section .act,.hq button{font-family:Montserrat,system-ui,-apple-system,sans-seri
       <p class="sub" data-t="sub">Beauty is never decoration. It is what appears when excellence is given disciplined form. We build identity systems above your market&rsquo;s visual standard, closing the gap between your actual calibre and first-impression trust.</p>
     </div>
     <form class="hq" id="hq" novalidate>
-      <label class="sr-only" for="hqIn" data-t="hqL">Work email or company URL</label>
-      <input id="hqIn" name="q" type="text" autocomplete="email" inputmode="email" data-tp="hqL" placeholder="Work email or company URL">
-      <button type="submit" data-t="hqB">Request a 48h Visual Audit &rarr;</button>
+      <label class="sr-only" for="hqIn" data-t="hqL">Work email</label>
+      <input id="hqIn" name="q" type="text" autocomplete="email" inputmode="email" data-tp="hqL" placeholder="Work email">
+      <button type="submit" data-t="hqB">Request a Free 48h Visual Audit &rarr;</button>
     </form>
-    <p class="micro" data-t="micro">Written&nbsp;diagnostic&nbsp;in&nbsp;48&nbsp;hours&nbsp;&middot; No&nbsp;pitch&nbsp;deck&nbsp;&middot; NDA-ready</p>
+    <p class="micro" data-t="micro">Free&nbsp;written&nbsp;diagnostic&nbsp;in&nbsp;48&nbsp;hours&nbsp;&middot; No&nbsp;pitch&nbsp;deck&nbsp;&middot; NDA&nbsp;on&nbsp;request</p>
   </div>
   <ul class="tele">
     <li><b data-t="t1f">15+ years</b><span data-t="t1l">Identity systems</span><i data-t="t1n">Check portfolio below</i></li>
@@ -1442,33 +1493,49 @@ section .act,.hq button{font-family:Montserrat,system-ui,-apple-system,sans-seri
   </div>
 </section>
 
-<!-- INVESTMENT. one fee: the identity system, centred ──────────────── -->
+<!-- INVESTMENT. the identity system leads, the two smaller steps under it ─ -->
 <section class="inv" id="investment" aria-labelledby="invH">
   <div class="inv-in">
     <header class="inv-head" data-rv>
       <p class="eyebrow" data-t="e7" data-n="06">Investment</p>
       <h2 class="disp" id="invH" data-t="invH">Clear scope. Fixed <em>fee</em>.</h2>
-      <p class="say" data-t="invSay">The complete identity system, at one fixed fee agreed before the work starts.</p>
+      <!-- one switch for all three fees, so it sits above them, where the
+           standfirst stood until 15 December -->
+      <div class="cur" id="cur" role="group" aria-label="Currency" data-ta="invCur">
+        <button type="button" data-cur="eur" aria-pressed="true">EUR (&euro;)</button>
+        <button type="button" data-cur="chf" aria-pressed="false">CHF</button>
+      </div>
     </header>
     <article class="track lead" data-rv>
       <div class="tk-main">
         <p class="tk" data-t="k2">Core commission</p>
         <h3 data-t="k2n">Full Identity System</h3>
         <p class="price"><span class="fig" data-eur="&euro;8,000" data-chf="CHF&nbsp;7,325">&euro;8,000</span><span class="term" data-t="k2term">4 weeks &middot; fixed deadline</span></p>
-        <div class="cur" id="cur" role="group" aria-label="Currency" data-ta="invCur">
-          <button type="button" data-cur="eur" aria-pressed="true">EUR (&euro;)</button>
-          <button type="button" data-cur="chf" aria-pressed="false">CHF</button>
-        </div>
-        <p class="credit" data-t="k2cr">Fees already paid for a diagram pack or a document standard are credited in full. Credits never expire.</p>
+        <p class="credit" data-t="k2cr">Fees already paid for one document or a document standard are credited in full. Credits never expire.</p>
         <p class="best"><b data-t="bestL">Best for</b> <span data-t="k2best">Established companies ready to bring how they are seen in line with the calibre of their work.</span></p>
-        <button type="button" class="act arw" data-cta data-track="identity" data-t="k2cta">Request a 48h Visual Audit &rarr;</button>
+        <button type="button" class="act arw" data-cta data-track="identity" data-t="k2cta">Request a Free 48h Visual Audit &rarr;</button>
       </div>
-      <ul class="inc">
-        <li data-t="k2i1">Primary mark, construction grid &amp; usage proportions</li>
-        <li data-t="k2i2">Fixed colour ratio &amp; open-licensed typographic architecture</li>
-        <li data-t="k2i3">Interactive web brand book + downloadable specification kit</li>
-        <li data-t="k2i4">Locked Word, PowerPoint &amp; capability document templates</li>
-        <li data-t="k2i5">Complete intellectual property transfer &amp; master source files</li>
+      <div class="tk-side">
+        <ul class="inc">
+          <li data-t="k2i1">Primary mark, construction grid &amp; usage proportions</li>
+          <li data-t="k2i2">Fixed colour ratio &amp; open-licensed typographic architecture</li>
+          <li data-t="k2i3">Interactive web brand book + downloadable specification kit</li>
+          <li data-t="k2i4">Locked Word, PowerPoint &amp; capability document templates</li>
+          <li data-t="k2i5">Complete intellectual property transfer &amp; master source files</li>
+        </ul>
+        <a class="mailgo" data-mailto="identity" data-t="startMail" href="mailto:atlas@arvorealta.com?subject=Start%3A%20Identity%20system%2C%20%E2%82%AC8%2C000&amp;body=Hi%2C%20I%20would%20like%20to%20start%20an%20identity%20system.%20Thanks.">Start by email &rarr;</a>
+      </div>
+      <ul class="steps" aria-label="Smaller first steps" data-ta="stepsL">
+        <li class="step">
+          <p><b data-t="stOneN">One document</b><span class="fig" data-eur="&euro;600" data-chf="CHF&nbsp;550">&euro;600</span></p>
+          <p><span class="st-term" data-t="stOneT">Any length &middot; 48 hours</span>
+            <a class="mailgo" data-mailto="one" data-t="startMail" href="mailto:atlas@arvorealta.com?subject=Start%3A%20One%20document%2C%20%E2%82%AC600&amp;body=Hi%2C%20here%20is%20the%20document%20I%20want%20rebuilt.%20File%20attached.%20Thanks.">Start by email &rarr;</a></p>
+        </li>
+        <li class="step">
+          <p><b data-t="stStdN">Document standard</b><span class="fig" data-eur="&euro;2,400" data-chf="CHF&nbsp;2,200">&euro;2,400</span></p>
+          <p><span class="st-term" data-t="stStdT">Bid documents &middot; 7 days</span>
+            <a class="mailgo" data-mailto="standard" data-t="startMail" href="mailto:atlas@arvorealta.com?subject=Start%3A%20Document%20standard%2C%20%E2%82%AC2%2C400&amp;body=Hi%2C%20I%20would%20like%20to%20start%20a%20document%20standard.%20Thanks.">Start by email &rarr;</a></p>
+        </li>
       </ul>
     </article>
   </div>
@@ -1491,8 +1558,8 @@ section .act,.hq button{font-family:Montserrat,system-ui,-apple-system,sans-seri
     </div>
     <p class="lbl" data-rv data-t="e6" data-n="07">Start with evidence</p>
     <h2 class="disp" data-rv data-t="closeH">See the gap before you <em>commit</em>.</h2>
-    <p class="say" data-rv data-t="closeB">Send us your website and one recent client document. Within 48 hours we return a concise, confidential visual audit showing exactly where perception lags behind your standard.</p>
-    <button type="button" class="act arw" data-rv data-cta data-track="identity" data-t="cta2">Request Your 48h Visual Audit &rarr;</button>
+    <p class="say" data-rv data-t="closeB">Send us one document you have already sent to a client, from your work email. Within 48 hours we return a free, concise visual audit showing exactly where perception lags behind your standard.</p>
+    <button type="button" class="act arw" data-rv data-cta data-track="identity" data-t="cta2">Request Your Free 48h Visual Audit &rarr;</button>
     <!-- The two links are to the OTHER pages of the site, not to this
          page's own sections: the offer page at `/` carries the same pair in the
          same place, pointing here and at the video page, so the three read
@@ -1510,35 +1577,20 @@ section .act,.hq button{font-family:Montserrat,system-ui,-apple-system,sans-seri
   <form method="dialog" class="sheet" id="sheet" novalidate>
     <div class="top">
       <div class="ttl">
-        <p class="eyebrow" data-t="fE">Confidential diagnostic &middot; 48h</p>
+        <p class="eyebrow" data-t="fE">Free diagnostic &middot; 48h</p>
         <h2 id="dlgT" data-t="fT">Request a visual <em>audit</em>.</h2>
       </div>
       <button type="button" class="x" id="dlgX" aria-label="Close">&#10005;</button>
     </div>
     <div id="dlgBody">
-      <fieldset class="trk">
-        <legend class="sr-only" data-t="fTrk">Track</legend>
-        <label><input type="radio" name="track" value="identity" checked><span data-t="fT1">Full Identity System</span></label>
-        <label><input type="radio" name="track" value="document"><span data-t="fT2">Document System</span></label>
-        <label><input type="radio" name="track" value="test"><span data-t="fT3">24h Free Diagram Test</span></label>
-      </fieldset>
-      <div class="fld">
-        <label for="fnm" data-t="fNm">Your name</label>
-        <input type="text" id="fnm" name="name" autocomplete="name">
-      </div>
       <div class="fld">
         <label for="fem" data-t="fEm">Work email</label>
         <input type="email" id="fem" name="email" autocomplete="email" inputmode="email" required aria-describedby="dlgErr">
       </div>
       <div class="fld">
-        <label for="furl" data-t="fUrl">Company website URL</label>
-        <input type="text" id="furl" name="url" autocomplete="url" inputmode="url">
+        <label for="ffile" data-t="fFile">One document you have sent to a client</label>
+        <input type="file" id="ffile" name="file" accept=".pdf,.doc,.docx,.ppt,.pptx,.png,.jpg,.jpeg">
       </div>
-      <div class="fld">
-        <label for="fgap" data-t="fGap">What gap are you trying to close? (Optional)</label>
-        <textarea id="fgap" name="gap" rows="3"></textarea>
-      </div>
-      <label class="nda"><input type="checkbox" id="fnda" name="nda"><span data-t="fNda">Send a mutual NDA before we share internal documents</span></label>
       <p class="err" id="dlgErr" role="alert" hidden></p>
     </div>
     <div class="row" id="dlgActs">
@@ -2014,9 +2066,9 @@ const LAB = {
   r0:"Open", r1:"Alignment", r3:"Architecture", r2:"Standard", r4:"Work", r7:"Investment", r5:"Start",
   kicker:"Brand identity systems",
   sub:"Beauty is never decoration. It is what appears when excellence is given disciplined form. We build identity systems above your market’s visual standard, closing the gap between your actual calibre and first-impression trust.",
-  hqL:"Work email or company URL",
+  hqL:"Work email",
   hqB:"Request a 48h Visual Audit &rarr;",
-  micro:"Written&nbsp;diagnostic&nbsp;in&nbsp;48&nbsp;hours&nbsp;&middot; No&nbsp;pitch&nbsp;deck&nbsp;&middot; NDA-ready",
+  micro:"Free&nbsp;written&nbsp;diagnostic&nbsp;in&nbsp;48&nbsp;hours&nbsp;&middot; No&nbsp;pitch&nbsp;deck&nbsp;&middot; NDA&nbsp;on&nbsp;request",
   t1f:"15+ years", t1l:"Identity systems", t1n:"Check portfolio below",
   t2f:"4 wks", t2l:"Concept to live toolkit", t2n:"Actionable files, not shelf manuals",
   t3f:"100%", t3l:"Native Office &amp; web ready", t3n:"Your team owns every source file",
@@ -2041,10 +2093,9 @@ const LAB = {
   more:"Built for companies that <em>deliver</em>.",
   e7:"Investment",
   invH:"Clear scope. Fixed <em>fee</em>.",
-  invSay:"The complete identity system, at one fixed fee agreed before the work starts.",
   invCur:"Currency",
   bestL:"Best for",
-  k2cr:"Fees already paid for a diagram pack or a document standard are credited in full. Credits never expire.",
+  k2cr:"Fees already paid for one document or a document standard are credited in full. Credits never expire.",
   k2:"Core commission", k2n:"Full Identity System", k2term:"4 weeks &middot; fixed deadline",
   k2best:"Established companies ready to bring how they are seen in line with the calibre of their work.",
   k2i1:"Primary mark, construction grid &amp; usage proportions",
@@ -2052,26 +2103,32 @@ const LAB = {
   k2i3:"Interactive web brand book + downloadable specification kit",
   k2i4:"Locked Word, PowerPoint &amp; capability document templates",
   k2i5:"Complete intellectual property transfer &amp; master source files",
-  k2cta:"Request a 48h Visual Audit &rarr;",
+  k2cta:"Request a Free 48h Visual Audit &rarr;",
+  startMail:"Start by email &rarr;", stepsL:"Smaller first steps",
+  stOneN:"One document", stOneT:"Any length &middot; 48 hours",
+  stStdN:"Document standard", stStdT:"Bid documents &middot; 7 days",
+  bId:"Hi, I would like to start an identity system. Thanks.",
+  bOne:"Hi, here is the document I want rebuilt. File attached. Thanks.",
+  bStd:"Hi, I would like to start a document standard. Thanks.",
   e6:"Start with evidence",
   closeH:"See the gap before you <em>commit</em>.",
-  closeB:"Send us your website and one recent client document. Within 48 hours we return a concise, confidential visual audit showing exactly where perception lags behind your standard.",
-  cta2:"Request Your 48h Visual Audit &rarr;",
-  fE:"Confidential diagnostic &middot; 48h",
+  closeB:"Send us one document you have already sent to a client, from your work email. Within 48 hours we return a free, concise visual audit showing exactly where perception lags behind your standard.",
+  cta2:"Request Your Free 48h Visual Audit &rarr;",
+  fE:"Free diagnostic &middot; 48h",
   fT:"Request a visual <em>audit</em>.",
-  fTrk:"Track", fT1:"Full Identity System", fT2:"Document System", fT3:"24h Free Diagram Test",
-  fNm:"Your name", fEm:"Work email", fUrl:"Company website URL",
-  fGap:"What gap are you trying to close? (Optional)",
-  fNda:"Send a mutual NDA before we share internal documents",
+  fEm:"Work email", fFile:"One document you have sent to a client",
   fS:"Submit Audit Request &rarr;", fSending:"Sending", fC:"Close",
   fErrEm:"That email address does not look right.",
+  fErrFile:"Please attach one document.",
+  fErrType:"Please send a PDF, Word, PowerPoint, PNG or JPG file.",
+  fErrSize:"That file is over 10 MB. Please send a smaller one.",
   fErrSend:"That did not send. The address below always works.",
   fDry:"Nothing was sent. The address below always works.",
   fDoneT:"Logged · Response within 48 hours",
   fDoneB:"Your request is in. We will review your current footprint and reply directly by email, with no automated follow-ups.",
-  fAlt:"Or write directly to",
-  fMailS:"A visual audit",
-  fMailB:"Hello Atlas,\n\nI would like a visual audit. Our website is:\n\n\nThe gap we are trying to close:\n\n\nThank you."
+  fAlt:"Or send it to",
+  fMailS:"Free visual audit",
+  fMailB:"Hi, here is the document I want audited. File attached. Thanks."
 };
 for (const c of LCODES) Object.assign(LANG[c], LAB);
 
@@ -2108,15 +2165,37 @@ for (const c of LCODES) Object.assign(LANG[c], LAB);
   list.addEventListener("focusout", () => { if (!list.matches(":hover")) { hot = null; show(); } });
 })();
 
-/* the currency: each figure is stated in the markup, never converted here */
+/* the currency: each figure is stated in the markup, never converted here.
+   It moves all three fees, and the Start emails with them: the subject is
+   always English, so the owner's inbox reads the same in every language,
+   and names the scope and the fee in the currency the reader picked. */
 (() => {
   const box = document.getElementById("cur");
   if (!box) return;
+  const SCOPE = { identity: ["Identity system", ".tk-main .fig", "bId"],
+                  one: ["One document", ".step:nth-child(1) .fig", "bOne"],
+                  standard: ["Document standard", ".step:nth-child(2) .fig", "bStd"] };
+  const mail = cur => {
+    const t = LANG[curLang] || LANG.en;
+    for (const a of document.querySelectorAll("[data-mailto]")) {
+      const [name, sel, body] = SCOPE[a.dataset.mailto];
+      const fig = document.querySelector(sel).dataset[cur].replace(/\u00a0/g, " ");
+      a.href = "mailto:atlas@arvorealta.com?subject=" + encodeURIComponent("Start: " + name + ", " + fig) +
+               "&body=" + encodeURIComponent(t[body]);
+    }
+  };
+  /* not called here: curLang is declared further down, and reading it
+     before then throws. setLang announces itself once at load, which
+     writes the links the first time. */
+  let curNow = "eur";
+  document.addEventListener("arvo:lang", () => mail(curNow));
   box.addEventListener("click", e => {
     const b = e.target.closest("button[data-cur]");
     if (!b) return;
+    curNow = b.dataset.cur;
     for (const x of box.children) x.setAttribute("aria-pressed", x === b ? "true" : "false");
-    for (const f of document.querySelectorAll(".track .fig")) f.textContent = f.dataset[b.dataset.cur];
+    for (const f of document.querySelectorAll(".inv .fig")) f.textContent = f.dataset[curNow];
+    mail(curNow);
   });
 })();
 
@@ -2220,6 +2299,7 @@ function setLang(code, remember){
   }
   for (const b of langBox.children) b.setAttribute("aria-pressed", b.dataset.l === code ? "true" : "false");
   if (remember) { try { localStorage.setItem("arvo-lang", code) } catch (e) {} }
+  document.dispatchEvent(new CustomEvent("arvo:lang", { detail: curLang }));
 }
 
 langBox.innerHTML = LCODES.map(c =>
@@ -2517,10 +2597,13 @@ const dlg = $("#dlg"), sheet = $("#sheet");
 const esc = v => String(v).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 let sending = false;
 
+/* two fields since 15 December, at the owner's word: the work email and
+   one document, with the address under them as the other way in */
+const MAX_BYTES = 10 * 1024 * 1024;
+const OK_EXT = ["pdf", "doc", "docx", "ppt", "pptx", "png", "jpg", "jpeg"];
 function openDlg(track, carry){
   if (!dlg.showModal) { location.href = mailto(); return; }
-  if (track) { const r = sheet.querySelector('input[name="track"][value="' + track + '"]'); if (r) r.checked = true; }
-  if (carry) { if (carry.indexOf("@") > -1) $("#fem").value = carry; else $("#furl").value = carry; }
+  if (carry && carry.indexOf("@") > -1) $("#fem").value = carry;
   dlg.showModal();
   document.body.style.overflow = "hidden";
   /* by hand, through the node. Written as a lowercase `autofocus` attribute
@@ -2528,7 +2611,7 @@ function openDlg(track, carry){
      back to the first focusable thing in the dialog, which is the close
      button. There is no React here, but the lesson is the same: check the
      live property, never the markup. */
-  const first = [$("#fnm"), $("#fem"), $("#furl")].find(f => f && !f.value) || $("#fem");
+  const first = $("#fem").value ? $("#ffile") : $("#fem");
   first.focus({ preventScroll:true });
 }
 function closeDlg(){ if (dlg.open) dlg.close(); }
@@ -2559,6 +2642,14 @@ $("#dlgSend").addEventListener("click", async () => {
   if (!em || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) {
     $("#fem").setAttribute("aria-invalid", "true"); dlgErr(t.fErrEm); $("#fem").focus(); return; }
   $("#fem").removeAttribute("aria-invalid");
+  /* the cap and the extension are checked before any request, so nobody
+     waits for an upload the server would refuse */
+  const file = $("#ffile").files && $("#ffile").files[0];
+  const bad = !file ? t.fErrFile
+    : !OK_EXT.includes((file.name.split(".").pop() || "").toLowerCase()) ? t.fErrType
+    : file.size > MAX_BYTES ? t.fErrSize : "";
+  if (bad) { $("#ffile").setAttribute("aria-invalid", "true"); dlgErr(bad); $("#ffile").focus(); return; }
+  $("#ffile").removeAttribute("aria-invalid");
 
   /* kept on purpose: if the endpoint is ever unset the dialog says nothing
      was sent rather than faking a success */
@@ -2569,12 +2660,8 @@ $("#dlgSend").addEventListener("click", async () => {
   try {
     const fd = new FormData();
     fd.append("kind", "brand audit");
-    fd.append("track", (sheet.querySelector('input[name="track"]:checked') || {}).value || "");
-    fd.append("name", $("#fnm").value.trim());
     fd.append("email", em);
-    fd.append("url", $("#furl").value.trim());
-    fd.append("gap", $("#fgap").value.trim());
-    fd.append("nda", $("#fnda").checked ? "yes" : "no");
+    fd.append("file", file);
     fd.append("page", location.href);
     fd.append("language", curLang);
     /* Accept: application/json is not optional. Without it Basin answers a

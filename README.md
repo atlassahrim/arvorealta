@@ -10,14 +10,15 @@ the rules behind every value. This file is the map.
 
 Three offers, in the order a client meets them, since 13 December:
 
-1. **Decision Diagrams**: a free test page in 24 hours, then the 48-hour
-   diagram pack. This is `/`.
+1. **Decision Diagrams**: a free test page in 24 hours, then one
+   document, however many pages, for €600 in 48 hours. This is `/`.
 2. **The Document System**: Word and PowerPoint architecture, a diagram
    language and capability packs. It has no page of its own yet.
 3. **Identity System Above Market Standard**: the whole visual identity.
    `/brand/` shows the work and sells it, at €8,000 or CHF 7,325, with a
-   request for a written audit in 48 hours. `/bid-visuals/` still carries
-   it as the top rung of its ladder.
+   free written audit in 48 hours, and carries the €600 and €2,400 steps
+   under it. Every price starts by email. `/bid-visuals/` is legacy since
+   15 December: `noindex`, linked from nowhere.
 
 The three lines that go with them (the principle, the positioning and the
 bridge) and which surface carries which are in the brand book's *Message*
@@ -28,8 +29,8 @@ three lines*.
 
 ```
 index.html              the home page: offer 01   → arvorealta.com
-bid-visuals/index.html  the document standards    → arvorealta.com/bid-visuals/
-                        offer page and its ladder
+bid-visuals/index.html  the old offer page,      → arvorealta.com/bid-visuals/
+                        legacy and noindex
 brand/index.html        brand identity: the work  → arvorealta.com/brand/
                         and offer 03
 brand/book-arv/         the brand book            → arvorealta.com/brand/book-arv/

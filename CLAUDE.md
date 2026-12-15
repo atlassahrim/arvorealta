@@ -56,7 +56,7 @@ front of the figures. Promoting one is that decision, and the owner makes it.
 | arvorealta.com/video/ | `video/index.html` — video portfolio |
 | arvorealta.com/deck/`<slug>`/ | decks — 1920 × 1080, for presenting |
 | arvorealta.com/annex/`<slug>`/ | annexes — A4, for submitting |
-| arvorealta.com/bid-visuals/ | `bid-visuals/index.html` — the offer page for tender documents, which was the home page until 13 December |
+| arvorealta.com/bid-visuals/ | `bid-visuals/index.html` — the offer page for tender documents, which was the home page until 13 December. **Legacy since 15 December**: `noindex`, linked from nowhere on the site, kept for anyone holding the link; see *The offer, settled on 15 December* |
 
 All six are live and in use. **Do not restructure any of them without being
 asked.** Copy changes are fine; layout surgery is not.
@@ -110,6 +110,9 @@ What moved:
   home page, with their label unchanged. `/video/`'s `Documents` card
   still points at `/bid-visuals/`, and its address line reads
   `arvorealta.com/bid-visuals`, because it is not in a footer.
+  **History since 15 December**: the card points at `/` and reads
+  `dense bid pages rebuilt as clear diagrams` and `arvorealta.com`,
+  because `/bid-visuals/` is legacy now.
 - **Links to the site's front door stay on `/`.** These are the wordmarks
   on `/video/` and `reference/`, and the offer page's own bar mark. So the
   offer page's mark now leaves it for the bid visuals page.
@@ -336,6 +339,9 @@ sees the whole studio without confusion.
   €850 or CHF 775; before either, one test page free in 24 hours. Its
   hero was the line the map asks for until 14 December, when the owner
   gave it his own: `Make your data glow in the dark.`
+  **History since 15 December**: the two packs are gone. `/` sells one
+  price, `One document`, however many pages, €600 or CHF 550, in 48
+  hours; see *The offer, settled on 15 December*.
 - **Offer 02 has no page.** The nearest thing on sale is the €2,400
   document standard on `/bid-visuals/`. The scope differs: PowerPoint,
   a diagram language and capability packs are new, and the pipeline
@@ -343,7 +349,8 @@ sees the whole studio without confusion.
 - **Offer 03 is the €8,000 identity system** on `/bid-visuals/`, and the
   work on `/brand/`.
 - **The €600 `One document` rung has no stage of its own.** Offer 01 now
-  does its job, one decisive document, at €550 and €850.
+  does its job, one decisive document, at €550 and €850. **History since
+  15 December**: offer 01 *is* the €600 rung now, at 48 hours.
 
 **What it leaves open.** None of these is a fix to make on a session's
 own initiative. Each is a decision for the owner.
@@ -386,6 +393,113 @@ no failed request; the principle on three lines at 560px and up and
 four on a phone, with no word alone on a line; the three page lines on one top
 edge from 901px up; the side index reaching *The offers*. The 2px
 sideways scroll at 320 is the book's own and was there before.
+
+## The offer, settled on 15 December
+
+**The owner ran a review of `/` and `/brand/` as offers, one question at
+a time, and answered every one.** His decisions, and what was built from
+them:
+
+- **The buyer is the bid team at an industrial manufacturer, writing its
+  own tenders.** So the white-label lines are off `/`: the price card's
+  `WHITE-LABEL` box reads `YOUR BRAND` / `Matched to your colours and
+  type, with no studio marks`, the lede no longer says `pass through to a
+  client`, and the FAQ question about working white-label for agencies
+  is deleted. Agencies are handled by direct conversation. The reason:
+  only a buyer who submits under their own name can ever become an
+  identity client; a reseller's client never learns his.
+- **Prices are shown, not hidden.** His question was which is better; the
+  answer he took: €8,000 sits under the €10,000 second-signature line on
+  purpose and that only helps if it is seen, the credit only works when
+  the next price is visible, and a bid manager on a deadline does not
+  write in to ask a price.
+- **Where each price lives:**
+  - `/`: the free test and `One document`, €600 or CHF 550, however many
+    pages, in 48 hours. Nothing above it, because the expensive option
+    would confuse the cheap offer's scope. The €550 three-diagram and
+    €850 five-diagram packs and their toggle are gone. He chose the
+    wording `one document, however many pages` over `3 pages`.
+  - `/brand/`: all three. The €8,000 identity system leads; the €600 one
+    document (48 hours) and the €2,400 document standard (7 days) sit
+    under it as the card's own foot. One currency switch above all
+    three: CHF 7,325, 550 and 2,200, computed at about 0.915 and rounded
+    to the nearest 25. The standfirst under the headline went to make
+    room.
+  - `/bid-visuals/`: legacy, `noindex`, kept for anyone holding the
+    link; nothing on the site links to it. Its copy is untouched, so it
+    still says the €600 rung takes 3 days.
+  - `/video/`: no price; it sells nothing.
+- **Every price starts by email.** A `Start by email` link opens a mail
+  to `atlas@arvorealta.com`. **The subject is always English**, so his
+  inbox reads the same in every language, and names the scope and the
+  fee in the currency the reader picked: `Start: One document, €600`,
+  `Start: Document standard, €2,400`, `Start: Identity system, €8,000`.
+  **The body is one warm line, at his word, never empty**: `Hi, here is
+  the document I want rebuilt. File attached. Thanks.` and `Hi, I would
+  like to start a document standard / an identity system. Thanks.` On
+  `/` the body follows the reader's language; on `/brand/` it is English,
+  like the rest of the draft copy there.
+- **The forms ask for two things: the work email and one file**, with
+  `or send it to atlas@arvorealta.com` under the button as the other way
+  in, at his word. The address carries the subject `Free test page` or
+  `Free visual audit` and his line `Hi, here is the sample I want
+  assessed. File attached. Thanks.` (`…the document I want audited…` on
+  `/brand/`). Gone from the forms: the name, the pasted text, the brand
+  colour, the NDA box, and on `/brand/` the three tracks, the website and
+  the gap. Basin now receives `kind`, `email`, `file` and `page` (and
+  `language` from `/brand/`). The brand audit takes the website from the
+  work email's domain.
+- **Confidentiality, said once.** He had had no submissions and asked
+  whether to drop the confidentiality lines and just offer the NDA. What
+  was built: the free test asks for a page `from an old,
+  already-submitted bid`, which needs no NDA, so a bid manager can send
+  it without asking legal; the NDA is offered for paid work; and the one
+  promise kept is that no client content goes into AI tools. Gone from
+  `/`: `NDA-SAFE` / `SECURITY` in the hero strip (it reads `€600` /
+  `ONE DOCUMENT` now, the price in the hero, as the core reference puts
+  money in its hero pills), `non-confidential`, `GDPR` in the question,
+  and the 30-day deletion promise. On `/brand/` the audit asks for `one
+  document you have already sent to a client` and the line under the
+  hero ends `NDA on request`, where it read `NDA-ready`.
+- **The brand audit is free**, and the page says so: the buttons read
+  `Request a Free 48h Visual Audit`, the line under the hero starts `Free
+  written diagnostic`, the dialog's eyebrow is `Free diagnostic · 48h`.
+- **He aims past his record, knowingly.** The gallery is mostly Brazilian
+  law firms, hospitals and small businesses against a page for technical
+  and industrial markets. Nothing was changed for it. Turvatikas, his one
+  industrial project, is second in the gallery; first is an option.
+- **The unchecked claims stay unchecked, by his choice**: `8s scan`, that
+  tenders `frequently ban` AI uploads, and `15+ years`.
+- **Zero form submissions so far, with no count of visitors.** The site
+  counts no visits, and no real browser has been seen sending the Basin
+  form from this container. The test is one submission from his own
+  phone.
+
+What it costs, stated rather than buried:
+
+- **`€600, any length, 48 hours` is unbounded.** A forty-page annex costs
+  the same as a two-page one, in the same two days. That is his chosen
+  wording; a page cap is the lever if it bites.
+- **A mail link does nothing on a computer with no mail app set up.** The
+  address is printed in full in both forms and in both footers, so it
+  can be copied.
+- **On `/brand/` the `Best for` line is not shown on screens under 780px
+  tall from 980px wide**, and the fee is 60px there, so the fold with
+  three prices still fits one screen under the lock. Measured: every fold
+  1.00 from 1024 × 700 to 1920 × 1080, in three languages; with the
+  three prices and no trims it measured up to 1.25.
+- **The Norwegian and Finnish of the new lines on `/` are a session's**,
+  the standing caveat: `Ett dokument, uansett hvor mange sider det har`,
+  `Yksi asiakirja, sivumäärästä riippumatta`, and the two mail bodies.
+
+Verified on the working branch before he saw it: on `/`, every fold
+within a hundredth of a screen of before at eight sizes in three
+languages, and shorter on phones, with the
+price and the subject following the currency, the form refusing an empty
+email and a missing file and posting four fields; on `/brand/`, the
+currency moving all three fees and all three subjects, the hero's email
+carried into the dialog with focus on the file, the form posting its
+fields, no page errors anywhere.
 
 ## What is open, and what this file would still get wrong
 
@@ -540,6 +654,7 @@ alone.** Checked against every published page's own tag:
 | `brand/book-arv/` | `noindex, nofollow` | the public brand book, reached only by a link the owner sends |
 | `brand/book-eli/` | `noindex, nofollow` | a client's brand book, Eliria, reached only by a link the owner sends |
 | `brand/book/`, `eliria/` | `noindex, nofollow` | stubs forwarding to the two books' old paths, since 20 November |
+| `bid-visuals/` | `noindex, follow` | the offer page before 13 December, legacy since 15 December |
 | `reference/` | `noindex` | the first offer page, kept for the owner |
 | `branding/` | `noindex, follow` | the stub for the one-day `/branding/` path |
 | `home/` | `noindex, follow` | a stub redirecting `/home/` to `/` |
@@ -4195,7 +4310,9 @@ the draft's words fill them:
 
 **The owner's first pass, the same day.** Four changes, at his word:
 
-- **The only price on the page is €8,000**, the identity system's, which
+- **The only price on the page is €8,000** (history since 15 December:
+  `/brand/` carries all three; see *The offer, settled on 15
+  December*), the identity system's, which
   is the ladder's own figure on `/bid-visuals/`. The draft's €9,500 is
   gone, and so is the diagram pack's track with its €850, its `CHF 775`
   and its 60-day credit. **`CHF 7,325` is computed, not his**: €8,000 at
@@ -4430,6 +4547,8 @@ three. All of it is in the last block of `lab.css`, *The hero, centred*.
 - **The page promises a written audit in 48 hours**, a new free step.
 - **The form still offers three tracks**, the identity system, the
   document system and the free diagram test, with no price on any.
+  **History since 15 December**: the form is the work email and one
+  document, with no tracks.
 
 **The lock holds from 980px up only.** The draft carries about twice
 the words of `/brand/`, and a phone cannot show them one screen per fold
@@ -5169,7 +5288,8 @@ changed:
 - **The form sends.** It showed `Test brief received` without sending
   anything. It now posts to the offer page's Basin form with
   `kind=bid visuals test`: name, email, file or pasted text, brand hex,
-  the NDA box and the page. It shows the thanks only on a 200, and checks
+  the NDA box and the page (since 15 December: email, file and page
+  only). It shows the thanks only on a 200, and checks
   the 10 MB cap and the extension first. **It draws on the same 50 a
   month as the offer page.**
 - **Two Tailwind classes did nothing.** The page loads the Play CDN,
@@ -5366,7 +5486,8 @@ and `rebuild it into` over the session's suggestions.
   `170×90MM exact A4 fit` and `15 MIN pre-upload tweak pass`. Since the
   same evening each pair is his own, figure over label: `24H PROOF` /
   `FREE`, `170×90MM` / `EXACT A4 FIT`, `NDA-SAFE` / `SECURITY`, `NO AI
-  UPLOADS` / `COMPLIANCE`. The second was `EDITABLE` / `IN POWERPOINT`
+  UPLOADS` / `COMPLIANCE`. (Since 15 December the third pair is `€600` /
+  `ONE DOCUMENT`.) The second was `EDITABLE` / `IN POWERPOINT`
   until his second page brought the A4 figure back. For a few hours
   before that the session split his terms itself (`24H` / `FREE PROOF`,
   `NDA` / `SAFE`).
@@ -5628,7 +5749,8 @@ flagged below to be removed or fixed.
   storage`.** The test page posts to Basin, and Basin's own GDPR page
   does not say where it keeps submissions, so the claim could not be
   checked. The rest of his sentence stands: the mutual NDA, no client
-  content in AI tools, and the 30-day purge on request.
+  content in AI tools, and the 30-day purge on request. **History since
+  15 December**: the purge promise is off the page too.
 
 **Live at `/bid-visuals/` since the same day, at the owner's word, and the
 lab stays for further edits.** He asked for it live with the lab kept.
@@ -5845,7 +5967,8 @@ home page. The English is his as sent, in all three languages:
   after` takes two lines instead.
 - **The search description is the new hero's**: `Make your data glow
   in the dark: dense pages rebuilt as clear diagrams your writers can
-  edit, in 48 hours from €550. Test one page free in 24 hours.` It is
+  edit, in 48 hours from €550. Test one page free in 24 hours.` (since
+  15 December `for €600 a document`). It is
   148 characters, in the lab's head, which the promote script reads.
   The title did not change. `/` shares a card now; see *The social
   cards*.
@@ -5883,7 +6006,8 @@ sizes, and the compiled page matches the lab to the pixel at 1440 and
   claim of certification and asks for the certificate.
 - **A third price ladder on the domain**: €550 and €850, CHF 500 and
   CHF 775, 48 hours. It shares nothing with the euro ladder or the BRL
-  one.
+  one. **History since 15 December**: `/` sells the euro ladder's €600
+  rung instead.
 
 **Settled by the owner on the third day:**
 
@@ -6506,6 +6630,14 @@ Chrome on iOS honours neither SVG nor `media` on an icon link. Without
 script a browser gets the dark pair.
 
 ## The pricing ladder
+
+**Since 15 December the euro ladder is on `/` and `/brand/`**: `/`
+sells its €600 rung, `One document`, however many pages, in 48 hours,
+and `/brand/` all three, at 48 hours, 7 days and 4 weeks, with CHF 550,
+2,200 and 7,325. Each fee starts by email. The €550 and €850 diagram
+packs are retired. `/bid-visuals/` is legacy and still says 3 days for
+the €600 rung. See *The offer, settled on 15 December*. The paragraph
+below is history where it disagrees.
 
 **There are three ladders on this domain and this section is the euro
 one, which sells on `/bid-visuals/` since 13 December.**
