@@ -744,6 +744,37 @@ missing H.264. **Check a real browser after deploying.**
 The social cards are `assets/_og/brand.html` and `video.html`, rendered by
 `assets/_og/render.sh`.
 
+### `/video/` opens on the dew, 15 December
+
+**At the owner's word, `/video/`'s hero plays the dew loop**,
+`ground-dew-1-720.mp4` with its still as the floor, where it played the
+water. It is the clip behind `/brand/`'s fourth fold. Nothing else in
+the hero moved: the copy, the layout and the way the loop mounts are
+the same.
+
+- **A band of ink runs from the top of the hero, clear by 180px**: the
+  fix this file recorded for the dew fold on `/brand/`. The still's
+  pale sun sits under the fixed bar on a phone and on a tablet held
+  upright, where the wordmark read 1.75:1 at its brightest 2 per cent
+  and the action 1.86 to 2.12. With the band
+  they read 5.73 to 10.34 and 6.38 to 7.94 from 375 to 1440. Over the
+  water they read 7.19 to 10.24 and 6.98 to 9.92. The middle of the
+  frame has nothing over it.
+- **The label `Video work` is bone at 85 per cent**, from 60, this
+  file's step for a quiet line over a photograph. At 60 over the dew it
+  read 2.41 to 3.28 at its brightest 2 per cent. At 85 it reads 3.26 to
+  4.83, and its median 6.13 to 6.46. Over the water, at 60, it read
+  3.17 to 3.44, median 4.60 to 5.43.
+- **The headline reads 5.47 to 7.68 and the paragraph 5.32 to 5.46** at
+  their brightest 2 per cent, with no change made to either.
+- **The rail's dim rows read 2.90 to 2.93 there**, the same as over the
+  water. They are dim by design.
+- **The clip is generated**, which this file allows for an abstract
+  ground. On a video portfolio it sits under `Video work`, so a reader
+  may take it for the owner's own footage. The water loop was his.
+- **Playback cannot be checked in this container**, which has no
+  H.264, so the still was what was measured. Check a real browser.
+
 ## The promotion, and how to read everything below it
 
 **On 31 October 2026 the two sandboxes became the site.** `lab/max-home/`
@@ -6380,7 +6411,7 @@ smaller.
 |---|---|---|---|
 | `/` | `assets/og-home-2.jpg` | the dew still, `/brand/`'s fourth fold | `Competence everyone can see.` |
 | `/brand/` | `assets/og-brand-2.jpg` | the hero's water | `Competence everyone can see.` |
-| `/video/` | `assets/og-video-2.jpg` | the open's water, mirrored | `Cut for the scroll. Built to survive it.` |
+| `/video/` | `assets/og-video-3.jpg` | the hero's dew still, mirrored | `Cut for the scroll. Built to survive it.` |
 | `/bid-visuals/` | `assets/og-bid-visuals-1.jpg` | the hero's photograph | `Written once. Right every time.` |
 
 - **One stylesheet, `assets/_og/card-2.css`.** Each card's file names
@@ -6415,7 +6446,7 @@ smaller.
   |---|---|---|
   | `/` | 10.58:1 | 9.44 |
   | `/brand/` | 12.51 | 10.11 |
-  | `/video/` | 12.51 | 10.26 |
+  | `/video/` | 10.58 | 9.48 |
   | `/bid-visuals/` | 5.93 | 8.46 |
 
 - **JPEGs of 71 to 95 KB**, with `og:image:type`, width, height and alt
@@ -6423,6 +6454,9 @@ smaller.
   promote script, and its `twitter:card` is `summary_large_image` now.
 - **`/video/` and `/bid-visuals/` keep their descriptions**, which still
   describe the pages.
+- **`/video/`'s card moved to the dew with its hero, on 15 December**,
+  mirrored so it is not the home card's picture, under the same scrim
+  as the home card. `og-video-2.jpg`, the water card, is deleted.
 - **`assets/og-video.png` is deleted**; nothing else used it.
   **`assets/og.png`, `assets/_og/index.html` and `card.css` stay for
   `reference/` alone**, in the retired Cinzel and Playfair, with the old
@@ -6616,7 +6650,8 @@ assets/
   video/                the hero clip; the owner's own footage,
                         ground-{water,paper}-2-720.{mp4,jpg}; and
                         ground-dew-1-720.{mp4,jpg}, the direction fold's
-                        bed, generated and supplied by the owner
+                        bed and /video/'s hero, generated and supplied by
+                        the owner
   vedlegg-5/            the open tender's example PDF and fillable Word file
   fonts/                Geist, Geist Mono and EB Garamond upright and
                         italic, self-hosted woff2

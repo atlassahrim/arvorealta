@@ -13,11 +13,11 @@
 <meta property="og:description" content="Vertical edits for social: pacing, type, sound and colour.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://arvorealta.com/video/">
-<meta property="og:image" content="https://arvorealta.com/assets/og-video-2.jpg">
+<meta property="og:image" content="https://arvorealta.com/assets/og-video-3.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="The Arvorealta mark over dark water, and the line: Cut for the scroll. Built to survive it.">
+<meta property="og:image:alt" content="The Arvorealta mark over green grass with dew, and the line: Cut for the scroll. Built to survive it.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#07100D">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
@@ -124,7 +124,12 @@ html.rv [data-rv].in{opacity:1;transform:none}
 .open{position:relative;isolation:isolate;min-height:100svh;display:grid;align-content:center;
   padding:clamp(96px,14vh,150px) var(--pad) clamp(40px,8vh,90px);overflow:hidden}
 .open .inner{max-width:min(100%,46rem);display:grid;gap:clamp(16px,2.6vh,30px)}
-.open .lbl{color:var(--bone-dim)}
+.open .lbl{color:rgba(239,236,231,.85)}
+/* the dew still is pale at its top, where the sun sits under the fixed bar
+   on a phone: one band of ink from the top, clear by 180px, and nothing
+   over the middle of the frame */
+.open .bed::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(to bottom,rgba(7,13,11,.72),rgba(7,13,11,0) 180px)}
 .open h1{font-size:var(--t-display);line-height:1.04;max-width:14ch;text-wrap:balance}
 .open .sub{max-width:44ch;color:rgba(239,236,231,.8)}
 .open .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:4px}
@@ -253,9 +258,9 @@ html.rv [data-rv].in{opacity:1;transform:none}
 <main>
 <section class="open" id="open" data-tone="dark">
   <div class="bed" aria-hidden="true">
-    <img src="/assets/video/ground-water-2-720.jpg" alt="" width="1280" height="720" fetchpriority="high">
-    <video id="bedv" muted playsinline loop preload="metadata" poster="/assets/video/ground-water-2-720.jpg">
-      <source src="/assets/video/ground-water-2-720.mp4" type="video/mp4">
+    <img src="/assets/video/ground-dew-1-720.jpg" alt="" width="1280" height="720" fetchpriority="high">
+    <video id="bedv" muted playsinline loop preload="metadata" poster="/assets/video/ground-dew-1-720.jpg">
+      <source src="/assets/video/ground-dew-1-720.mp4" type="video/mp4">
     </video>
   </div>
   <div class="inner">
