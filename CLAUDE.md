@@ -678,6 +678,17 @@ carried three until then, and all three answer 404 now:
 promoted to `/brand/` the same evening**, so no lab is published again,
 `lab/` is gone, and `/lab/brand/` answers 404.
 
+**Two labs are published again since 15 December, at the owner's
+word**: `lab/home/` and `lab/brand/`, `noindex, nofollow`, with no
+canonical and no social tags. They are `/` and `/brand/` as the offer
+review left them on the working branch, so he can check them on his own
+devices before that change goes live. Each is the page with only its
+head swapped, written by a session's script from the branch's
+`index.html` and `brand/index.html`: change the pages, not the labs,
+and write the labs again. A form sent from either posts to Basin with
+the lab's address in `page`, on the same 50 a month. **Delete both when
+the change goes live or is dropped.**
+
 `reference/` is the near-copy, so without the label it would be a second
 `index.html` bidding against the first for the same terms.
 
