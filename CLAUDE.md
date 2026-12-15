@@ -4791,6 +4791,22 @@ copied from. `brand/book/` and `eliria/` are stubs that forward to the
 two books' old paths, hash included. Delete one only when nothing says
 the old link is still held.
 
+## Reverse engineering a video (15 December)
+
+**`_tools/video/measure.py` measures a video**: every cut and shot, the
+pacing by quarter, EBU R128 loudness, the top six colours, words and wpm
+from a caption file, and contact sheets of one frame per shot. Everything
+it writes is SEEN; the judging into `style.json` is done by reading the
+sheets. `_tools/video/README.md` has the method and the test it passed.
+
+- **YouTube refuses this container**, checked 15 December: its player
+  API answers 403 with the network unrestricted, so a link alone fails
+  here. Do not try to get round it. The owner downloads the video and
+  its captions on his own computer, with the command in the README, and
+  puts them in Drive.
+- **The video is never committed.** `style.json` and the sheets go in
+  `_references/<slug>/`.
+
 ## The favicon
 
 **Every published page carries `<link rel="icon"
