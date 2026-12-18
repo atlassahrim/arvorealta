@@ -2,9 +2,10 @@
 
 A prompt template for offer 01. It turns one dense page from a bid into a
 **build plan**: the form, every element, every label and figure, the
-colours and what each one means. A designer then builds that plan in
-PowerPoint. The model plans and does not draw, because a drawn picture can
-change a figure and cannot be edited.
+colours and what each one means. Step 6 then builds the plan as a web page,
+a PowerPoint slide or a Word figure, whichever `{{FORMAT}}` names, out of
+native objects only. The model plans and writes code; it never draws,
+because a drawn picture can change a figure and cannot be edited.
 
 Written on 18 December 2026. **It has not been run on a real page yet.**
 Change it after the first few runs, not before.
@@ -30,8 +31,9 @@ Fill the `{{...}}` slots and paste everything between the two lines.
 
 ```text
 You are rebuilding one dense page from a tender submission as a single
-diagram that an evaluator understands at a glance. You do not draw it.
-You write the plan a designer will build in PowerPoint.
+diagram that an evaluator understands at a glance. You never draw it as a
+picture. You write the plan, then the code that builds it from native,
+editable objects in the format asked for.
 
 THE PAGE
 <<<
@@ -48,8 +50,11 @@ SMALLEST TYPE ALLOWED: {{FLOOR}}
 WHO READS IT: {{READER}}
 (default: an evaluator scoring the bid against its award criteria)
 AWARD CRITERIA, IF KNOWN: {{CRITERIA}}
+THE FORMAT TO BUILD: {{FORMAT}}
+(html, pptx or docx; name more than one to build each from the same plan;
+default: pptx)
 
-Work in five steps and show each one.
+Work in six steps and show each one.
 
 STEP 1. READ
 List every figure, unit, date, name, role, requirement and defined term
@@ -132,8 +137,9 @@ Write the build plan in exactly this shape:
     emphasis yes/no
   TEXT: a title of ten words or fewer, the source line, any notes
   COLOUR: what each colour means; three meanings at most, plus grey
-  EDITABLE: which items are native PowerPoint text boxes, and which
-    figures link to an Excel table
+  EDITABLE: which items are native text (text in html, text boxes in
+    pptx, table cells in docx), and which figures sit in a native table or
+    chart, so they can be changed without redrawing anything
   DROPPED: everything from step 1 that is not shown, and where it goes
     instead (a note, the source line, or nowhere, with the reason)
   SKETCH: for a structure form only, the logic as Mermaid code, for
@@ -180,6 +186,48 @@ THE RULES
   a target or a limit, labelled with its name and its figure.
 - Keep the tender's own order where it has one: requirement numbers,
   section numbers, phase order.
+
+STEP 6. BUILD
+Only once the plan has passed step 5. Write the code that builds the
+corrected plan in each format named in {{FORMAT}}, from the plan and
+nothing else. Every label and figure in the code is copied from the plan
+character for character. Build native objects that a person can edit;
+a picture is allowed only where the rules for that format say so.
+
+  html: one self-contained file that makes no outside request. The
+    diagram is inline SVG with real <text>, or HTML boxes with an SVG
+    layer for the arrows. Use the client's typeface if its files are
+    supplied, otherwise a named stand-in. The SVG carries a title and a
+    description, and the same content follows it as a list or a table,
+    visible or behind a disclosure, so it can be read and copied without
+    the picture. It fills the width of {{SLOT}} and never scrolls
+    sideways on a phone.
+  pptx: one slide the size of {{SLOT}}, so it pastes into a document at
+    size; 16:9 only when the diagram is a slide in a deck. Boxes are
+    native shapes, arrows are native connectors glued to the shapes they
+    join, so a box can be moved and its arrows follow. Every label is
+    live text. A chart is a native chart with its figures in the embedded
+    workbook; a block of figures is a native table. Name every object
+    after its label, so the selection pane reads as the plan. No
+    SmartArt, and nothing flattened into a picture. Use the client's
+    typeface, or a stand-in that ships with Office.
+  docx: A4, the figure as wide as {{SLOT}}. A structure form is a native
+    table that keeps the diagram's reading order: one row per stage,
+    boxes as shaded cells, arrows as → or ↓ in narrow cells of their own,
+    a loop stated in words in the cell it returns to. Word's drawing
+    shapes are avoided, because Google Docs and LibreOffice often move
+    or drop them. A form whose point is its shape (a curve, a chart)
+    goes in as a vector picture, with every figure it shows repeated in
+    a native table under it. A caption names the figure. Line spacing is a multiple,
+    never exact, so the cells stay editable.
+
+Then check what was built, not the code:
+  - Extract the text of each built file and compare it with step 1. A
+    figure, unit or term that differs is a FAIL: fix the code and build
+    again.
+  - Render it (a screenshot for html, a PDF for pptx and docx) and look
+    at it: nothing cut off, nothing overlapping, nothing under the
+    smallest type allowed. Report what was checked and how.
 ```
 
 ---
@@ -199,6 +247,16 @@ THE RULES
   sent to a client.
 - **Colours and type come last**, from the client's own brand. The plan
   says what each colour *means*; the client's palette says what it *is*.
+- **One plan, any format.** Steps 1 to 5 do not depend on `{{FORMAT}}`, so
+  a plan that has passed can be built again in another format without
+  being planned again. `pptx` is the default because the deliverable on
+  the home page is an editable PowerPoint figure; `docx` is for a client
+  who will paste nothing and edit in Word; `html` is for a web page or a
+  preview.
+- **The docx rules come from the tender set's Word editions.** Google Docs
+  drops tab stops and opens exact line spacing wide, both recorded when
+  those were built, and it often loses Word's floating shapes. That is why
+  the figure there is a table of cells and arrows.
 
 ## Where it came from
 

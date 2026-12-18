@@ -6952,7 +6952,8 @@ _references/            design references, private: explee-home-1.jpg, the
 _prompts/               prompt templates, private: decision-diagram.md turns
                         one dense bid page into a diagram plan, from the FT
                         Visual Vocabulary, LIDA's steps and the dataviz
-                        rules. Not yet run on a real page
+                        rules, then builds it as HTML, PPTX or DOCX from
+                        native objects. Not yet run on a real page
 CNAME                   custom domain
 ```
 
