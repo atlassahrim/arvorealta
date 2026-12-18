@@ -6949,6 +6949,10 @@ assets/
   site.js               live clocks, scroll reveal — reference/ only
 _references/            design references, private: explee-home-1.jpg, the
                         core reference, and explee.md, read fold by fold
+_prompts/               prompt templates, private: decision-diagram.md turns
+                        one dense bid page into a diagram plan, from the FT
+                        Visual Vocabulary, LIDA's steps and the dataviz
+                        rules. Not yet run on a real page
 CNAME                   custom domain
 ```
 
