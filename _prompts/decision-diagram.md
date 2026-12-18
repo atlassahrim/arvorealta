@@ -7,8 +7,10 @@ a PowerPoint slide or a Word figure, whichever `{{FORMAT}}` names, out of
 native objects only. The model plans and writes code; it never draws,
 because a drawn picture can change a figure and cannot be edited.
 
-Written on 18 December 2026. **It has not been run on a real page yet.**
-Change it after the first few runs, not before.
+Written on 18 December 2026. **Run once**, the same day, on one page of a
+manufacturer's public application guide, in all three formats. What that
+run taught is not folded in yet. Change it after the first few runs, not
+before.
 
 ## Before you paste anything: the promise
 
