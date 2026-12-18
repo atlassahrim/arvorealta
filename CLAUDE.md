@@ -5585,6 +5585,18 @@ and `rebuild it into` over the session's suggestions.
   where it used to wrap on its own too. From 768px it is the two
   lines at 60px, as before. Measured from 320 to 767: four lines
   everywhere, never a fifth, and no sideways scroll.
+- **Since 18 December the hero has no field, at his word: one forest
+  button, 52px tall at every width, that opens the test dialog.** The
+  dialog asks for the work email itself, so the field asked for it twice
+  and only pre-filled the dialog. This crosses the core reference's
+  *one field on the page itself*: explee's field starts the product,
+  this one only opened a form, so there was nothing for it to start.
+  The `#hero-email-form > div` wrapper stays, sized to the button,
+  because the breeze converges on its two ends. `hLabel` and `hPh` are
+  deleted from the Norwegian and Finnish. Measured from 320 to 1440 in
+  three languages: the button on one line (192 to 209px wide), no
+  sideways scroll, the dialog opening, no page errors. The two bullets
+  below on the field are history.
 - **Below 640px the field and the button are two pills**, at his word
   on the same evening: the field over the button, each 52px tall with
   10px between them. Before, they were one rounded capsule with the
