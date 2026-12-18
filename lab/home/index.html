@@ -1,0 +1,2242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Lab, 18 December: the home page with the Before and After pair in
+       fold 02. Written by a script outside the repository, from
+       _lab/bid-visuals/: change the home page's source, not this file,
+       and ask for the lab to be built again. noindex, nofollow, no
+       canonical. -->
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+  <title>Lab: home, the proof fold</title>
+  <meta name="description" content="Make your data glow in the dark: dense pages rebuilt as clear diagrams your writers can edit, in 48 hours for €600 a document. Test one page free in 24 hours." />
+
+  <!-- Fonts, self-hosted: EB Garamond (headlines and prices), Montserrat
+       (body), Geist Mono (labels). The same files Google Fonts served, so the
+       page renders exactly as it did: six of the eight are byte-identical to
+       the site's own in /assets/fonts/; Google's EB Garamond italic differs
+       from the site's, so it sits beside this page in fonts/. The rules are
+       Google's own, latin and latin-ext only: nothing on the page reaches
+       another subset. The four latin files are the ones a first view uses. -->
+  <link rel="preload" href="/assets/fonts/ebgaramond-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/ebgaramond-italic-google-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/geist-mono-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <style>
+    @font-face{font-family:'EB Garamond';font-style:italic;font-weight:400;font-display:swap;src:url(/assets/fonts/ebgaramond-italic-google-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+    @font-face{font-family:'EB Garamond';font-style:italic;font-weight:400;font-display:swap;src:url(/assets/fonts/ebgaramond-italic-google-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+    @font-face{font-family:'EB Garamond';font-style:italic;font-weight:500;font-display:swap;src:url(/assets/fonts/ebgaramond-italic-google-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+    @font-face{font-family:'EB Garamond';font-style:italic;font-weight:500;font-display:swap;src:url(/assets/fonts/ebgaramond-italic-google-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+    @font-face{font-family:'EB Garamond';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/ebgaramond-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+    @font-face{font-family:'EB Garamond';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/ebgaramond-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+    @font-face{font-family:'EB Garamond';font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/ebgaramond-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+    @font-face{font-family:'EB Garamond';font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/ebgaramond-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+    @font-face{font-family:'Geist Mono';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/geist-mono-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+    @font-face{font-family:'Geist Mono';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/geist-mono-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+    @font-face{font-family:'Geist Mono';font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/geist-mono-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+    @font-face{font-family:'Geist Mono';font-style:normal;font-weight:600;font-display:swap;src:url(/assets/fonts/geist-mono-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+    @font-face{font-family:'Geist Mono';font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/geist-mono-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+    @font-face{font-family:'Geist Mono';font-style:normal;font-weight:600;font-display:swap;src:url(/assets/fonts/geist-mono-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+    @font-face{font-family:'Montserrat';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/montserrat-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+    @font-face{font-family:'Montserrat';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/montserrat-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+    @font-face{font-family:'Montserrat';font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/montserrat-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+    @font-face{font-family:'Montserrat';font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/montserrat-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+    @font-face{font-family:'Montserrat';font-style:normal;font-weight:600;font-display:swap;src:url(/assets/fonts/montserrat-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+    @font-face{font-family:'Montserrat';font-style:normal;font-weight:600;font-display:swap;src:url(/assets/fonts/montserrat-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+    @font-face{font-family:'Montserrat Sheet';font-style:normal;font-weight:100 900;font-display:swap;src:url(/assets/fonts/montserrat-latin.woff2) format('woff2')}
+  </style>
+
+
+  <style>
+    /* =====================================================================
+       ARVOREALTA ARCHITECTURAL LIGHT-MODE HUD FOUNDATION (ZERO BLACK)
+       ===================================================================== */
+    body {
+      background-color: #EFEAE1;
+      color: #102F27;
+      background-image:
+        radial-gradient(ellipse 85% 45% at 50% -5%, rgba(255, 253, 249, 0.78) 0%, rgba(239, 234, 225, 0) 70%),
+        repeating-linear-gradient(
+          to bottom,
+          transparent 0px,
+          transparent 119px,
+          rgba(16, 47, 39, 0.065) 119px,
+          rgba(16, 47, 39, 0.065) 120px
+        );
+    }
+
+    /* Translucent Paper Frosted HUD Card */
+    .hud-paper-glass {
+      background: rgba(255, 253, 249, 0.65);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(16, 47, 39, 0.12);
+      box-shadow: 0 20px 50px -18px rgba(16, 47, 39, 0.09);
+    }
+
+    /* Translucent Forest Frosted HUD Focal Panel */
+    .hud-forest-glass {
+      background: rgba(16, 47, 39, 0.92);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(189, 144, 89, 0.24);
+      box-shadow: 0 28px 64px -16px rgba(16, 47, 39, 0.28);
+    }
+
+    /* Subtle 1px Forest Seam */
+    .seam-forest {
+      border-color: rgba(16, 47, 39, 0.12);
+    }
+
+    /* Editable Native PowerPoint Layer Highlight (Lightbox Toggle) */
+    .pptx-layers-active .pptx-editable {
+      outline: 1.5px dashed #BD9059;
+      outline-offset: 2px;
+      background-color: rgba(189, 144, 89, 0.14) !important;
+      position: relative;
+    }
+
+    /* The highlight paints every editable box pale amber, so light type on a
+       dark box turns dark with it, or it vanishes. */
+    .pptx-layers-active .pptx-light-type {
+      color: #000;
+    }
+
+    .pptx-layers-active .pptx-skeleton {
+      opacity: 0.45;
+      transition: opacity 0.2s ease;
+    }
+
+    /* Drag-over highlight for file upload */
+    .drop-active {
+      border-color: #102F27 !important;
+      background-color: rgba(16, 47, 39, 0.06) !important;
+    }
+
+    /* =====================================================================
+       THE HOME PAGE'S NAVIGATION, PORTED: a transparent fixed bar (mark and
+       spaced name, then the three languages, as on /brand/, then the one
+       action as an outline pill with a dot) and the rail on the right.
+       Same sizes, tracking and steps as the offer page it came from, so
+       the pages read as one site. The page's CET clock stood where the
+       languages are until 14 December.
+       The chrome has two states and each control decides its own, sampled
+       at its own centre against the forest panels: a panel passing under
+       the bar on a phone covers the mark and the action, while on a desktop
+       it passes between them and they stay forest. One state for the whole
+       bar would have turned the name paper-on-paper there.
+       ===================================================================== */
+    :root {
+      --ease: cubic-bezier(.16, 1, .3, 1);
+      --gut: 16px;
+      /* the old header's column, max-w-6xl with px-4 / sm:px-6 */
+      --pad: max(var(--gut), calc((100% - 72rem) / 2 + 24px));
+      /* the room the rail needed at its widest, a current "Why not AI" row
+         (123px) and its 2vw from the edge, plus air; measured. That row left
+         with its section on 13 December and the room was kept, so the
+         column did not move. */
+      --railc: 168px;
+    }
+    @media (min-width: 640px) { :root { --gut: 24px; } }
+
+    .skip {
+      position: absolute; left: 12px; top: 12px; z-index: 60;
+      transform: translateY(-200%); background: #102F27; color: #EFEAE1;
+      font-family: "Geist Mono", monospace; font-size: 11px; font-weight: 600;
+      letter-spacing: .16em; text-transform: uppercase;
+      padding: 10px 14px; border-radius: 999px;
+    }
+    .skip:focus { transform: none; }
+
+    [data-chrome] { color: #102F27; transition: color .45s var(--ease); }
+    [data-chrome="dark"] { color: #EFEAE1; }
+
+    .bar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 40;
+      display: flex; align-items: center; gap: 14px;
+      padding: 18px var(--pad); background: transparent; pointer-events: none;
+    }
+    .bar > * { pointer-events: auto; }
+    .bar .wm {
+      display: inline-flex; align-items: center; gap: 10px; min-height: 24px;
+      font-family: "Geist Mono", monospace; font-size: 10.5px; font-weight: 600;
+      letter-spacing: .3em; text-transform: uppercase;
+    }
+    .bar .wm img { width: 44px; height: auto; flex: none; }
+
+    /* The three languages, the offer page's own chips: the current one
+       at full strength on a faint ground of its own colour. They take the
+       chrome's two states with the rest of the bar. */
+    .langs { display: flex; align-items: center; gap: 2px; margin-right: auto; margin-left: clamp(14px, 3vw, 40px); }
+    .langs button {
+      font-family: "Geist Mono", monospace; font-size: 10px; font-weight: 600; letter-spacing: .16em;
+      text-transform: uppercase; padding: 9px 10px; border-radius: 999px; opacity: .45; min-height: 24px;
+      background: none; color: inherit; cursor: pointer;
+      transition: opacity .3s var(--ease), background .3s var(--ease);
+    }
+    .langs button:hover { opacity: .85; }
+    .langs button[aria-pressed="true"] { opacity: 1; background: color-mix(in srgb, currentColor 12%, transparent); }
+
+    .bar .act {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      margin-left: 0; white-space: nowrap; min-height: 24px;
+      padding: 11px 20px; border: 1px solid currentColor; border-radius: 999px;
+      background: none; cursor: pointer;
+      font-family: "Geist Mono", monospace; font-size: 10.5px; font-weight: 600;
+      letter-spacing: .2em; text-transform: uppercase;
+      transition: color .45s var(--ease), background-color .25s ease, transform .12s ease;
+    }
+    .bar .act::after { content: ""; width: 5px; height: 5px; border-radius: 50%; background: currentColor; opacity: .55; }
+    .bar .act:hover { background: color-mix(in srgb, currentColor 12%, transparent); }
+    .bar .act:active { transform: scale(.975); }
+
+    .rail {
+      position: fixed; right: max(18px, 2vw); top: 50%; transform: translateY(-50%); z-index: 39;
+      display: none; gap: 14px; justify-items: end;
+    }
+    /* From 1180px up, not 980 as on /: the page stays centred (the owner's
+       word), and below 1180 a centred column wide enough to read leaves the
+       rail no room of its own. */
+    @media (min-width: 1180px) { .rail { display: grid; } }
+    /* The words are 2px under /'s 9.5 until the row is hovered, focused or
+       current (the section a click landed on), at the owner's word. */
+    .rail a {
+      display: flex; align-items: center; gap: 9px; min-height: 24px;
+      font-family: "Geist Mono", monospace; font-size: 7.5px; font-weight: 600;
+      letter-spacing: .2em; text-transform: uppercase;
+      opacity: .34; transition: opacity .45s var(--ease), font-size .3s var(--ease);
+    }
+    .rail a i { display: block; width: 16px; height: 1px; background: currentColor; transition: width .45s var(--ease); }
+    .rail a:hover { opacity: .7; }
+    .rail a:hover, .rail a:focus-visible, .rail a[aria-current="true"] { font-size: 9.5px; }
+    .rail a[aria-current="true"] { opacity: 1; }
+    .rail a[aria-current="true"] i { width: 38px; }
+
+    .bar a:focus-visible, .bar button:focus-visible, .rail a:focus-visible, .skip:focus-visible {
+      outline-style: solid; outline-width: 3px; outline-color: currentColor; outline-offset: 2px;
+    }
+    main > section[tabindex="-1"]:focus { outline: none; }
+
+    /* the franc code beside the price, half size, on the figure's baseline;
+       its no-break space keeps the two together and reads as a space */
+    #price-readout .cur { font-size: .46em; letter-spacing: .06em; }
+
+    /* EVERY FOLD IS AT LEAST ONE SCREEN, so a jump from the rail or a link
+       lands on one fold with nothing of the next showing. Its content is
+       centred in it. A fold with more than a screen of content simply runs
+       longer: there is no scroll snap, because a mandatory snap point taller
+       than the screen traps the reader. svh, the unit iOS keeps steady while
+       its bars move. The last fold shares its screen with the footer, so a
+       jump to it lands with the footer in view and nothing past it. */
+    #main > section { min-height: 100svh; display: flex; flex-direction: column; justify-content: center; }
+    #main > section > * { width: 100%; }
+    #main > #start { min-height: calc(100svh - var(--foot, 0px)); }
+    /* the hero keeps the bar's height clear above its words */
+    #top { padding-top: 96px; }
+    /* THE NORWEGIAN AND FINNISH HEADLINES size themselves the way the
+       English one does: each language has its own hand-set breaks, and its
+       widest line fills the hero's column with a few per cent to spare, at
+       most the English size. --h1k is that line in em on a phone, --h1d
+       from 768px; measured in EB Garamond. Since 14 December the headline
+       is two lines at every width, so the two are the same figure. The
+       English keeps its own classes. */
+    [data-hero-body] { container-type: inline-size; }
+    html[lang="nb"] { --h1k: 6.6; --h1d: 6.6; }
+    html[lang="fi"] { --h1k: 6.7; --h1d: 6.7; }
+    html[lang="nb"] #top h1, html[lang="fi"] #top h1 { font-size: min(3.5rem, calc(100cqw / var(--h1k))); }
+    @media (min-width: 640px) {
+      html[lang="nb"] #top h1, html[lang="fi"] #top h1 { font-size: min(3.75rem, calc(100cqw / var(--h1k))); }
+    }
+    @media (min-width: 768px) {
+      html[lang="nb"] #top h1, html[lang="fi"] #top h1 { font-size: min(3.75rem, calc(100cqw / var(--h1d))); }
+    }
+    #breeze { opacity: 0; transition: opacity 1.6s ease; }
+    #breeze.on { opacity: 1; }
+    @media (min-width: 640px) { #top { padding-top: 112px; } }
+
+    /* The rail never pushes the page off centre. Where the widest column
+       (64rem) would reach under it, the sections narrow on BOTH sides by the
+       rail's room, so the column shrinks about its own centre; once the
+       screen is wide enough (about 1360px) the padding is slack inside the
+       column's max-width and changes nothing. */
+    @media (min-width: 1180px) {
+      #main > section { padding-left: var(--railc); padding-right: var(--railc); }
+    }
+
+    /* the page's two sizes for the bar on a phone, as on / */
+    @media (max-width: 600px) {
+      .bar .wm span { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    }
+    @media (max-width: 600px) { .langs { margin-left: 10px; } }
+    @media (max-width: 560px) {
+      .bar { gap: 10px; padding: 16px var(--gut); }
+      .bar .wm img { width: 38px; }
+      .bar .act { padding: 9px 12px; font-size: 9.5px; letter-spacing: .14em; }
+      .langs { margin-left: 8px; }
+      .langs button { padding: 9px 5px; letter-spacing: .06em; font-size: 9.5px; }
+    }
+    @media (max-width: 400px) {
+      .bar .wm img { width: 36px; }
+      .bar .act { letter-spacing: .08em; }
+    }
+    @media (max-width: 359px) {
+      .bar { gap: 8px; padding: 14px var(--gut); }
+      .bar .wm img { width: 32px; }
+      .bar .act { padding: 9px 10px; letter-spacing: .04em; }
+      .bar .act::after { display: none; }
+      .langs { margin-left: 4px; gap: 0; }
+      .langs button { padding: 9px 5px; letter-spacing: .02em; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      [data-chrome], .bar .act, .rail a, .rail a i, .langs button { transition: none; }
+      .bar .act:active { transform: none; }
+    }
+  </style>
+  <!-- Tailwind 3.4.17, compiled. -->
+  <style>*, ::before, ::after { --tw-border-spacing-x: 0; --tw-border-spacing-y: 0; --tw-translate-x: 0; --tw-translate-y: 0; --tw-rotate: 0; --tw-skew-x: 0; --tw-skew-y: 0; --tw-scale-x: 1; --tw-scale-y: 1; --tw-pan-x:  ; --tw-pan-y:  ; --tw-pinch-zoom:  ; --tw-scroll-snap-strictness: proximity; --tw-gradient-from-position:  ; --tw-gradient-via-position:  ; --tw-gradient-to-position:  ; --tw-ordinal:  ; --tw-slashed-zero:  ; --tw-numeric-figure:  ; --tw-numeric-spacing:  ; --tw-numeric-fraction:  ; --tw-ring-inset:  ; --tw-ring-offset-width: 0px; --tw-ring-offset-color: #fff; --tw-ring-color: rgb(59 130 246 / 0.5); --tw-ring-offset-shadow: 0 0 #0000; --tw-ring-shadow: 0 0 #0000; --tw-shadow: 0 0 #0000; --tw-shadow-colored: 0 0 #0000; --tw-blur:  ; --tw-brightness:  ; --tw-contrast:  ; --tw-grayscale:  ; --tw-hue-rotate:  ; --tw-invert:  ; --tw-saturate:  ; --tw-sepia:  ; --tw-drop-shadow:  ; --tw-backdrop-blur:  ; --tw-backdrop-brightness:  ; --tw-backdrop-contrast:  ; --tw-backdrop-grayscale:  ; --tw-backdrop-hue-rotate:  ; --tw-backdrop-invert:  ; --tw-backdrop-opacity:  ; --tw-backdrop-saturate:  ; --tw-backdrop-sepia:  ; --tw-contain-size:  ; --tw-contain-layout:  ; --tw-contain-paint:  ; --tw-contain-style:  ; } ::backdrop { --tw-border-spacing-x: 0; --tw-border-spacing-y: 0; --tw-translate-x: 0; --tw-translate-y: 0; --tw-rotate: 0; --tw-skew-x: 0; --tw-skew-y: 0; --tw-scale-x: 1; --tw-scale-y: 1; --tw-pan-x:  ; --tw-pan-y:  ; --tw-pinch-zoom:  ; --tw-scroll-snap-strictness: proximity; --tw-gradient-from-position:  ; --tw-gradient-via-position:  ; --tw-gradient-to-position:  ; --tw-ordinal:  ; --tw-slashed-zero:  ; --tw-numeric-figure:  ; --tw-numeric-spacing:  ; --tw-numeric-fraction:  ; --tw-ring-inset:  ; --tw-ring-offset-width: 0px; --tw-ring-offset-color: #fff; --tw-ring-color: rgb(59 130 246 / 0.5); --tw-ring-offset-shadow: 0 0 #0000; --tw-ring-shadow: 0 0 #0000; --tw-shadow: 0 0 #0000; --tw-shadow-colored: 0 0 #0000; --tw-blur:  ; --tw-brightness:  ; --tw-contrast:  ; --tw-grayscale:  ; --tw-hue-rotate:  ; --tw-invert:  ; --tw-saturate:  ; --tw-sepia:  ; --tw-drop-shadow:  ; --tw-backdrop-blur:  ; --tw-backdrop-brightness:  ; --tw-backdrop-contrast:  ; --tw-backdrop-grayscale:  ; --tw-backdrop-hue-rotate:  ; --tw-backdrop-invert:  ; --tw-backdrop-opacity:  ; --tw-backdrop-saturate:  ; --tw-backdrop-sepia:  ; --tw-contain-size:  ; --tw-contain-layout:  ; --tw-contain-paint:  ; --tw-contain-style:  ; } /* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */ *, ::before, ::after { box-sizing: border-box; border-width: 0; border-style: solid; border-color: #e5e7eb; } ::before, ::after { --tw-content: ''; } html, :host { line-height: 1.5; -webkit-text-size-adjust: 100%; -moz-tab-size: 4; -o-tab-size: 4; tab-size: 4; font-family: Montserrat, system-ui, -apple-system, sans-serif; font-feature-settings: normal; font-variation-settings: normal; -webkit-tap-highlight-color: transparent; } body { margin: 0; line-height: inherit; } hr { height: 0; color: inherit; border-top-width: 1px; } abbr:where([title]) { -webkit-text-decoration: underline dotted; text-decoration: underline dotted; } h1, h2, h3, h4, h5, h6 { font-size: inherit; font-weight: inherit; } a { color: inherit; text-decoration: inherit; } b, strong { font-weight: bolder; } code, kbd, samp, pre { font-family: "Geist Mono", ui-monospace, SFMono-Regular, monospace; font-feature-settings: normal; font-variation-settings: normal; font-size: 1em; } small { font-size: 80%; } sub, sup { font-size: 75%; line-height: 0; position: relative; vertical-align: baseline; } sub { bottom: -0.25em; } sup { top: -0.5em; } table { text-indent: 0; border-color: inherit; border-collapse: collapse; } button, input, optgroup, select, textarea { font-family: inherit; font-feature-settings: inherit; font-variation-settings: inherit; font-size: 100%; font-weight: inherit; line-height: inherit; letter-spacing: inherit; color: inherit; margin: 0; padding: 0; } button, select { text-transform: none; } button, input:where([type='button']), input:where([type='reset']), input:where([type='submit']) { -webkit-appearance: button; background-color: transparent; background-image: none; } :-moz-focusring { outline: auto; } :-moz-ui-invalid { box-shadow: none; } progress { vertical-align: baseline; } ::-webkit-inner-spin-button, ::-webkit-outer-spin-button { height: auto; } [type='search'] { -webkit-appearance: textfield; outline-offset: -2px; } ::-webkit-search-decoration { -webkit-appearance: none; } ::-webkit-file-upload-button { -webkit-appearance: button; font: inherit; } summary { display: list-item; } blockquote, dl, dd, h1, h2, h3, h4, h5, h6, hr, figure, p, pre { margin: 0; } fieldset { margin: 0; padding: 0; } legend { padding: 0; } ol, ul, menu { list-style: none; margin: 0; padding: 0; } dialog { padding: 0; } textarea { resize: vertical; } input::-moz-placeholder, textarea::-moz-placeholder { opacity: 1; color: #9ca3af; } input::placeholder, textarea::placeholder { opacity: 1; color: #9ca3af; } button, [role="button"] { cursor: pointer; } :disabled { cursor: default; } img, svg, video, canvas, audio, iframe, embed, object { display: block; vertical-align: middle; } img, video { max-width: 100%; height: auto; } [hidden]:where(:not([hidden="until-found"])) { display: none; } .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border-width: 0; } .pointer-events-none { pointer-events: none; } .visible { visibility: visible; } .fixed { position: fixed; } .absolute { position: absolute; } .relative { position: relative; } .inset-0 { inset: 0px; } .left-0 { left: 0px; } .left-0\.5 { left: 0.125rem; } .left-6 { left: 1.5rem; } .left-\[10px\] { left: 10px; } .left-\[17px\] { left: 17px; } .left-\[3px\] { left: 3px; } .left-\[calc\(var\(--t48\)\*2\/3\)\] { left: calc(var(--t48) * 2 / 3); } .left-\[calc\(var\(--t48\)\*5\/6\)\] { left: calc(var(--t48) * 5 / 6); } .left-\[calc\(var\(--t48\)\/2\)\] { left: calc(var(--t48) / 2); } .left-\[calc\(var\(--t48\)\/3\)\] { left: calc(var(--t48) / 3); } .left-\[calc\(var\(--t48\)\/6\)\] { left: calc(var(--t48) / 6); } .left-\[var\(--t48\)\] { left: var(--t48); } .right-0 { right: 0px; } .right-3 { right: 0.75rem; } .right-4 { right: 1rem; } .top-0 { top: 0px; } .top-0\.5 { top: 0.125rem; } .top-3 { top: 0.75rem; } .top-4 { top: 1rem; } .top-\[20px\] { top: 20px; } .top-\[21px\] { top: 21px; } .top-\[22px\] { top: 22px; } .top-\[25px\] { top: 25px; } .top-\[26px\] { top: 26px; } .top-\[27px\] { top: 27px; } .top-\[38px\] { top: 38px; } .z-50 { z-index: 50; } .col-span-3 { grid-column: span 3 / span 3; } .col-span-4 { grid-column: span 4 / span 4; } .col-span-5 { grid-column: span 5 / span 5; } .m-0 { margin: 0px; } .mx-auto { margin-left: auto; margin-right: auto; } .mb-0 { margin-bottom: 0px; } .mb-0\.5 { margin-bottom: 0.125rem; } .mb-1 { margin-bottom: 0.25rem; } .mb-1\.5 { margin-bottom: 0.375rem; } .mb-10 { margin-bottom: 2.5rem; } .mb-14 { margin-bottom: 3.5rem; } .mb-2 { margin-bottom: 0.5rem; } .mb-2\.5 { margin-bottom: 0.625rem; } .mb-3 { margin-bottom: 0.75rem; } .mb-4 { margin-bottom: 1rem; } .mb-5 { margin-bottom: 1.25rem; } .mb-6 { margin-bottom: 1.5rem; } .mb-8 { margin-bottom: 2rem; } .mb-9 { margin-bottom: 2.25rem; } .ml-2\.5 { margin-left: 0.625rem; } .mt-1\.5 { margin-top: 0.375rem; } .mt-10 { margin-top: 2.5rem; } .mt-2 { margin-top: 0.5rem; } .mt-4 { margin-top: 1rem; } .mt-5 { margin-top: 1.25rem; } .block { display: block; } .inline-block { display: inline-block; } .flex { display: flex; } .inline-flex { display: inline-flex; } .table { display: table; } .grid { display: grid; } .hidden { display: none; } .aspect-\[210\/297\] { aspect-ratio: 210/297; } .h-0\.5 { height: 0.125rem; } .h-1 { height: 0.25rem; } .h-1\.5 { height: 0.375rem; } .h-10 { height: 2.5rem; } .h-2 { height: 0.5rem; } .h-2\.5 { height: 0.625rem; } .h-3 { height: 0.75rem; } .h-3\.5 { height: 0.875rem; } .h-4 { height: 1rem; } .h-5 { height: 1.25rem; } .h-6 { height: 1.5rem; } .h-8 { height: 2rem; } .h-\[50px\] { height: 50px; } .h-\[52px\] { height: 52px; } .h-\[7px\] { height: 7px; } .h-full { height: 100%; } .max-h-\[90vh\] { max-height: 90vh; } .max-h-\[calc\(100dvh-1\.5rem\)\] { max-height: calc(100dvh - 1.5rem); } .min-h-6 { min-height: 1.5rem; } .w-1 { width: 0.25rem; } .w-1\.5 { width: 0.375rem; } .w-10 { width: 2.5rem; } .w-2 { width: 0.5rem; } .w-3 { width: 0.75rem; } .w-4 { width: 1rem; } .w-5 { width: 1.25rem; } .w-6 { width: 1.5rem; } .w-7 { width: 1.75rem; } .w-8 { width: 2rem; } .w-\[7px\] { width: 7px; } .w-\[calc\(var\(--t48\)_-_1\.5rem\)\] { width: calc(var(--t48) - 1.5rem); } .w-full { width: 100%; } .w-px { width: 1px; } .max-w-2xl { max-width: 42rem; } .max-w-4xl { max-width: 56rem; } .max-w-5xl { max-width: 64rem; } .max-w-6xl { max-width: 72rem; } .max-w-\[794px\] { max-width: 794px; } .max-w-md { max-width: 28rem; } .flex-none { flex: none; } .shrink-0 { flex-shrink: 0; } .-translate-x-1\/2 { --tw-translate-x: -50%; transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y)); } .-translate-y-1\/2 { --tw-translate-y: -50%; transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y)); } .translate-x-1\/2 { --tw-translate-x: 50%; transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y)); } .rotate-180 { --tw-rotate: 180deg; transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y)); } .transform { transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y)); } .cursor-pointer { cursor: pointer; } .cursor-zoom-in { cursor: zoom-in; } .resize { resize: both; } .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); } .grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); } .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } .flex-col { flex-direction: column; } .flex-wrap { flex-wrap: wrap; } .items-start { align-items: flex-start; } .items-center { align-items: center; } .items-baseline { align-items: baseline; } .justify-start { justify-content: flex-start; } .justify-center { justify-content: center; } .justify-between { justify-content: space-between; } .gap-1 { gap: 0.25rem; } .gap-1\.5 { gap: 0.375rem; } .gap-2 { gap: 0.5rem; } .gap-2\.5 { gap: 0.625rem; } .gap-3 { gap: 0.75rem; } .gap-3\.5 { gap: 0.875rem; } .gap-4 { gap: 1rem; } .gap-5 { gap: 1.25rem; } .gap-x-4 { -moz-column-gap: 1rem; column-gap: 1rem; } .gap-x-8 { -moz-column-gap: 2rem; column-gap: 2rem; } .gap-y-1 { row-gap: 0.25rem; } .gap-y-2 { row-gap: 0.5rem; } .gap-y-5 { row-gap: 1.25rem; } .space-y-2 > :not([hidden]) ~ :not([hidden]) { --tw-space-y-reverse: 0; margin-top: calc(0.5rem * calc(1 - var(--tw-space-y-reverse))); margin-bottom: calc(0.5rem * var(--tw-space-y-reverse)); } .space-y-2\.5 > :not([hidden]) ~ :not([hidden]) { --tw-space-y-reverse: 0; margin-top: calc(0.625rem * calc(1 - var(--tw-space-y-reverse))); margin-bottom: calc(0.625rem * var(--tw-space-y-reverse)); } .space-y-3 > :not([hidden]) ~ :not([hidden]) { --tw-space-y-reverse: 0; margin-top: calc(0.75rem * calc(1 - var(--tw-space-y-reverse))); margin-bottom: calc(0.75rem * var(--tw-space-y-reverse)); } .space-y-3\.5 > :not([hidden]) ~ :not([hidden]) { --tw-space-y-reverse: 0; margin-top: calc(0.875rem * calc(1 - var(--tw-space-y-reverse))); margin-bottom: calc(0.875rem * var(--tw-space-y-reverse)); } .divide-y > :not([hidden]) ~ :not([hidden]) { --tw-divide-y-reverse: 0; border-top-width: calc(1px * calc(1 - var(--tw-divide-y-reverse))); border-bottom-width: calc(1px * var(--tw-divide-y-reverse)); } .divide-forest\/12 > :not([hidden]) ~ :not([hidden]) { border-color: rgb(16 47 39 / 0.12); } .divide-forest\/15 > :not([hidden]) ~ :not([hidden]) { border-color: rgb(16 47 39 / 0.15); } .overflow-hidden { overflow: hidden; } .overflow-y-auto { overflow-y: auto; } .overscroll-contain { overscroll-behavior: contain; } .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .whitespace-nowrap { white-space: nowrap; } .text-balance { text-wrap: balance; } .rounded { border-radius: 0.25rem; } .rounded-\[2px\] { border-radius: 2px; } .rounded-\[3px\] { border-radius: 3px; } .rounded-\[4px\] { border-radius: 4px; } .rounded-full { border-radius: 9999px; } .rounded-lg { border-radius: 0.5rem; } .rounded-md { border-radius: 0.375rem; } .rounded-sm { border-radius: 0.125rem; } .border { border-width: 1px; } .border-y { border-top-width: 1px; border-bottom-width: 1px; } .border-b { border-bottom-width: 1px; } .border-t { border-top-width: 1px; } .border-dashed { border-style: dashed; } .border-amber\/30 { border-color: rgb(189 144 89 / 0.3); } .border-bronze\/40 { border-color: rgb(122 85 48 / 0.4); } .border-forest\/10 { border-color: rgb(16 47 39 / 0.1); } .border-forest\/12 { border-color: rgb(16 47 39 / 0.12); } .border-forest\/15 { border-color: rgb(16 47 39 / 0.15); } .border-forest\/20 { border-color: rgb(16 47 39 / 0.2); } .border-forest\/25 { border-color: rgb(16 47 39 / 0.25); } .border-forest\/30 { border-color: rgb(16 47 39 / 0.3); } .border-forest\/70 { border-color: rgb(16 47 39 / 0.7); } .border-paper\/20 { border-color: rgb(239 234 225 / 0.2); } .bg-amber { --tw-bg-opacity: 1; background-color: rgb(189 144 89 / var(--tw-bg-opacity, 1)); } .bg-amber\/20 { background-color: rgb(189 144 89 / 0.2); } .bg-amber\/30 { background-color: rgb(189 144 89 / 0.3); } .bg-bronze { --tw-bg-opacity: 1; background-color: rgb(122 85 48 / var(--tw-bg-opacity, 1)); } .bg-bronze\/15 { background-color: rgb(122 85 48 / 0.15); } .bg-forest { --tw-bg-opacity: 1; background-color: rgb(16 47 39 / var(--tw-bg-opacity, 1)); } .bg-forest\/10 { background-color: rgb(16 47 39 / 0.1); } .bg-forest\/15 { background-color: rgb(16 47 39 / 0.15); } .bg-forest\/20 { background-color: rgb(16 47 39 / 0.2); } .bg-forest\/25 { background-color: rgb(16 47 39 / 0.25); } .bg-forest\/30 { background-color: rgb(16 47 39 / 0.3); } .bg-forest\/35 { background-color: rgb(16 47 39 / 0.35); } .bg-forest\/40 { background-color: rgb(16 47 39 / 0.4); } .bg-forest\/45 { background-color: rgb(16 47 39 / 0.45); } .bg-forestdeep { --tw-bg-opacity: 1; background-color: rgb(12 36 30 / var(--tw-bg-opacity, 1)); } .bg-neutral-200 { --tw-bg-opacity: 1; background-color: rgb(229 229 229 / var(--tw-bg-opacity, 1)); } .bg-neutral-400 { --tw-bg-opacity: 1; background-color: rgb(163 163 163 / var(--tw-bg-opacity, 1)); } .bg-neutral-900 { --tw-bg-opacity: 1; background-color: rgb(23 23 23 / var(--tw-bg-opacity, 1)); } .bg-paper { --tw-bg-opacity: 1; background-color: rgb(239 234 225 / var(--tw-bg-opacity, 1)); } .bg-paper\/10 { background-color: rgb(239 234 225 / 0.1); } .bg-paperlight { --tw-bg-opacity: 1; background-color: rgb(246 242 234 / var(--tw-bg-opacity, 1)); } .bg-paperlight\/60 { background-color: rgb(246 242 234 / 0.6); } .bg-paperlight\/90 { background-color: rgb(246 242 234 / 0.9); } .bg-white { --tw-bg-opacity: 1; background-color: rgb(255 255 255 / var(--tw-bg-opacity, 1)); } .object-cover { -o-object-fit: cover; object-fit: cover; } .p-1 { padding: 0.25rem; } .p-2 { padding: 0.5rem; } .p-2\.5 { padding: 0.625rem; } .p-3 { padding: 0.75rem; } .p-3\.5 { padding: 0.875rem; } .p-4 { padding: 1rem; } .p-6 { padding: 1.5rem; } .px-1\.5 { padding-left: 0.375rem; padding-right: 0.375rem; } .px-2 { padding-left: 0.5rem; padding-right: 0.5rem; } .px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; } .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; } .px-4 { padding-left: 1rem; padding-right: 1rem; } .px-5 { padding-left: 1.25rem; padding-right: 1.25rem; } .px-6 { padding-left: 1.5rem; padding-right: 1.5rem; } .px-8 { padding-left: 2rem; padding-right: 2rem; } .py-0\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; } .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; } .py-16 { padding-top: 4rem; padding-bottom: 4rem; } .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; } .py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; } .py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; } .py-3\.5 { padding-top: 0.875rem; padding-bottom: 0.875rem; } .py-4 { padding-top: 1rem; padding-bottom: 1rem; } .py-5 { padding-top: 1.25rem; padding-bottom: 1.25rem; } .py-6 { padding-top: 1.5rem; padding-bottom: 1.5rem; } .py-7 { padding-top: 1.75rem; padding-bottom: 1.75rem; } .pb-16 { padding-bottom: 4rem; } .pb-3 { padding-bottom: 0.75rem; } .pb-6 { padding-bottom: 1.5rem; } .pr-10 { padding-right: 2.5rem; } .pr-14 { padding-right: 3.5rem; } .pt-1 { padding-top: 0.25rem; } .pt-3 { padding-top: 0.75rem; } .pt-4 { padding-top: 1rem; } .text-left { text-align: left; } .text-center { text-align: center; } .text-right { text-align: right; } .font-mono { font-family: "Geist Mono", ui-monospace, SFMono-Regular, monospace; } .font-sans { font-family: Montserrat, system-ui, -apple-system, sans-serif; } .font-serif { font-family: "EB Garamond", Georgia, serif; } .text-2xl { font-size: 1.5rem; line-height: 2rem; } .text-3xl { font-size: 1.875rem; line-height: 2.25rem; } .text-5xl { font-size: 3rem; line-height: 1; } .text-\[10px\] { font-size: 10px; } .text-\[11px\] { font-size: 11px; } .text-\[12px\] { font-size: 12px; } .text-\[15px\] { font-size: 15px; } .text-\[8px\] { font-size: 8px; } .text-\[9px\] { font-size: 9px; } .text-\[length\:min\(3\.5rem\2c calc\(\(100vw_-_2rem\)\/6\.3\)\)\] { font-size: min(3.5rem,calc((100vw - 2rem) / 6.3)); } .text-base { font-size: 1rem; line-height: 1.5rem; } .text-sm { font-size: 0.875rem; line-height: 1.25rem; } .text-xs { font-size: 0.75rem; line-height: 1rem; } .font-medium { font-weight: 500; } .font-normal { font-weight: 400; } .font-semibold { font-weight: 600; } .uppercase { text-transform: uppercase; } .italic { font-style: italic; } .lining-nums { --tw-numeric-figure: lining-nums; font-variant-numeric: var(--tw-ordinal) var(--tw-slashed-zero) var(--tw-numeric-figure) var(--tw-numeric-spacing) var(--tw-numeric-fraction); } .leading-\[1\.08\] { line-height: 1.08; } .leading-\[1\.12\] { line-height: 1.12; } .leading-\[1\.15\] { line-height: 1.15; } .leading-\[12px\] { line-height: 12px; } .leading-none { line-height: 1; } .leading-relaxed { line-height: 1.625; } .leading-tight { line-height: 1.25; } .tracking-\[-0\.015em\] { letter-spacing: -0.015em; } .tracking-\[-0\.01em\] { letter-spacing: -0.01em; } .tracking-\[-0\.02em\] { letter-spacing: -0.02em; } .tracking-\[0\.06em\] { letter-spacing: 0.06em; } .tracking-\[0\.08em\] { letter-spacing: 0.08em; } .tracking-\[0\.12em\] { letter-spacing: 0.12em; } .tracking-\[0\.14em\] { letter-spacing: 0.14em; } .tracking-\[0\.16em\] { letter-spacing: 0.16em; } .tracking-\[0\.18em\] { letter-spacing: 0.18em; } .tracking-\[0\.1em\] { letter-spacing: 0.1em; } .tracking-wide { letter-spacing: 0.025em; } .text-amber { --tw-text-opacity: 1; color: rgb(189 144 89 / var(--tw-text-opacity, 1)); } .text-amber\/90 { color: rgb(189 144 89 / 0.9); } .text-black { --tw-text-opacity: 1; color: rgb(0 0 0 / var(--tw-text-opacity, 1)); } .text-bronze { --tw-text-opacity: 1; color: rgb(122 85 48 / var(--tw-text-opacity, 1)); } .text-forest { --tw-text-opacity: 1; color: rgb(16 47 39 / var(--tw-text-opacity, 1)); } .text-forest\/70 { color: rgb(16 47 39 / 0.7); } .text-forest\/75 { color: rgb(16 47 39 / 0.75); } .text-forest\/80 { color: rgb(16 47 39 / 0.8); } .text-forest\/85 { color: rgb(16 47 39 / 0.85); } .text-forest\/90 { color: rgb(16 47 39 / 0.9); } .text-paper { --tw-text-opacity: 1; color: rgb(239 234 225 / var(--tw-text-opacity, 1)); } .text-paper\/75 { color: rgb(239 234 225 / 0.75); } .text-paper\/80 { color: rgb(239 234 225 / 0.8); } .text-paper\/90 { color: rgb(239 234 225 / 0.9); } .text-white { --tw-text-opacity: 1; color: rgb(255 255 255 / var(--tw-text-opacity, 1)); } .underline { text-decoration-line: underline; } .decoration-amber\/40 { text-decoration-color: rgb(189 144 89 / 0.4); } .decoration-forest\/30 { text-decoration-color: rgb(16 47 39 / 0.3); } .underline-offset-4 { text-underline-offset: 4px; } .antialiased { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; } .shadow { --tw-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1); --tw-shadow-colored: 0 1px 3px 0 var(--tw-shadow-color), 0 1px 2px -1px var(--tw-shadow-color); box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow); } .shadow-foresthud { --tw-shadow: 0 28px 64px -16px rgba(16, 47, 39, 0.28); --tw-shadow-colored: 0 28px 64px -16px var(--tw-shadow-color); box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow); } .shadow-hud { --tw-shadow: 0 24px 60px -16px rgba(16, 47, 39, 0.10); --tw-shadow-colored: 0 24px 60px -16px var(--tw-shadow-color); box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow); } .shadow-sm { --tw-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05); --tw-shadow-colored: 0 1px 2px 0 var(--tw-shadow-color); box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow); } .outline { outline-style: solid; } .ring { --tw-ring-offset-shadow: var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color); --tw-ring-shadow: var(--tw-ring-inset) 0 0 0 calc(3px + var(--tw-ring-offset-width)) var(--tw-ring-color); box-shadow: var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000); } .blur { --tw-blur: blur(8px); filter: var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow); } .filter { filter: var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow); } .backdrop-blur-xs { --tw-backdrop-blur: blur(2px); -webkit-backdrop-filter: var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia); backdrop-filter: var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia); } .backdrop-filter { -webkit-backdrop-filter: var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia); backdrop-filter: var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia); } .transition { transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-backdrop-filter; transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter; transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-backdrop-filter; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); transition-duration: 150ms; } .transition-colors { transition-property: color, background-color, border-color, text-decoration-color, fill, stroke; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); transition-duration: 150ms; } .transition-transform { transition-property: transform; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); transition-duration: 150ms; } .duration-200 { transition-duration: 200ms; } .\[--t48\:min\(91\%\2c calc\(100\%_-_80px\)\)\] { --t48: min(91%,calc(100% - 80px)); } .selection\:bg-forest\/15 *::-moz-selection { background-color: rgb(16 47 39 / 0.15); } .selection\:bg-forest\/15 *::selection { background-color: rgb(16 47 39 / 0.15); } .selection\:text-forest *::-moz-selection { --tw-text-opacity: 1; color: rgb(16 47 39 / var(--tw-text-opacity, 1)); } .selection\:text-forest *::selection { --tw-text-opacity: 1; color: rgb(16 47 39 / var(--tw-text-opacity, 1)); } .selection\:bg-forest\/15::-moz-selection { background-color: rgb(16 47 39 / 0.15); } .selection\:bg-forest\/15::selection { background-color: rgb(16 47 39 / 0.15); } .selection\:text-forest::-moz-selection { --tw-text-opacity: 1; color: rgb(16 47 39 / var(--tw-text-opacity, 1)); } .selection\:text-forest::selection { --tw-text-opacity: 1; color: rgb(16 47 39 / var(--tw-text-opacity, 1)); } .placeholder\:text-bronze\/60::-moz-placeholder { color: rgb(122 85 48 / 0.6); } .placeholder\:text-bronze\/60::placeholder { color: rgb(122 85 48 / 0.6); } .hover\:border-forest\/35:hover { border-color: rgb(16 47 39 / 0.35); } .hover\:bg-forest\/10:hover { background-color: rgb(16 47 39 / 0.1); } .hover\:bg-forest\/90:hover { background-color: rgb(16 47 39 / 0.9); } .hover\:bg-forest\/\[0\.04\]:hover { background-color: rgb(16 47 39 / 0.04); } .hover\:bg-paperlight:hover { --tw-bg-opacity: 1; background-color: rgb(246 242 234 / var(--tw-bg-opacity, 1)); } .hover\:text-amber:hover { --tw-text-opacity: 1; color: rgb(189 144 89 / var(--tw-text-opacity, 1)); } .hover\:text-forest:hover { --tw-text-opacity: 1; color: rgb(16 47 39 / var(--tw-text-opacity, 1)); } .hover\:text-paper:hover { --tw-text-opacity: 1; color: rgb(239 234 225 / var(--tw-text-opacity, 1)); } .hover\:decoration-forest:hover { text-decoration-color: #102F27; } .focus\:border-forest:focus { --tw-border-opacity: 1; border-color: rgb(16 47 39 / var(--tw-border-opacity, 1)); } .focus\:outline-none:focus { outline: 2px solid transparent; outline-offset: 2px; } .focus-visible\:outline-none:focus-visible { outline: 2px solid transparent; outline-offset: 2px; } .focus-visible\:outline:focus-visible { outline-style: solid; } .focus-visible\:outline-2:focus-visible { outline-width: 2px; } .focus-visible\:outline-offset-2:focus-visible { outline-offset: 2px; } .focus-visible\:outline-forest:focus-visible { outline-color: #102F27; } .focus-visible\:ring-2:focus-visible { --tw-ring-offset-shadow: var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color); --tw-ring-shadow: var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color); box-shadow: var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000); } .focus-visible\:ring-inset:focus-visible { --tw-ring-inset: inset; } .focus-visible\:ring-forest:focus-visible { --tw-ring-opacity: 1; --tw-ring-color: rgb(16 47 39 / var(--tw-ring-opacity, 1)); } .disabled\:opacity-60:disabled { opacity: 0.6; } .group:hover .group-hover\:bg-forest\/30 { background-color: rgb(16 47 39 / 0.3); } .group[aria-checked="true"] .group-aria-checked\:translate-x-3 { --tw-translate-x: 0.75rem; transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y)); } .group[aria-checked="true"] .group-aria-checked\:bg-amber { --tw-bg-opacity: 1; background-color: rgb(189 144 89 / var(--tw-bg-opacity, 1)); } .group[aria-checked="true"] .group-aria-checked\:bg-forest { --tw-bg-opacity: 1; background-color: rgb(16 47 39 / var(--tw-bg-opacity, 1)); } @media (min-width: 640px) { .sm\:mb-10 { margin-bottom: 2.5rem; } .sm\:mb-7 { margin-bottom: 1.75rem; } .sm\:ml-3\.5 { margin-left: 0.875rem; } .sm\:block { display: block; } .sm\:h-14 { height: 3.5rem; } .sm\:max-h-\[92vh\] { max-height: 92vh; } .sm\:w-auto { width: auto; } .sm\:flex-1 { flex: 1 1 0%; } .sm\:shrink-0 { flex-shrink: 0; } .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .sm\:flex-row { flex-direction: row; } .sm\:items-end { align-items: flex-end; } .sm\:items-center { align-items: center; } .sm\:justify-end { justify-content: flex-end; } .sm\:justify-center { justify-content: center; } .sm\:gap-4 { gap: 1rem; } .sm\:gap-5 { gap: 1.25rem; } .sm\:border-t-0 { border-top-width: 0px; } .sm\:p-4 { padding: 1rem; } .sm\:p-6 { padding: 1.5rem; } .sm\:p-9 { padding: 2.25rem; } .sm\:px-10 { padding-left: 2.5rem; padding-right: 2.5rem; } .sm\:px-5 { padding-left: 1.25rem; padding-right: 1.25rem; } .sm\:px-6 { padding-left: 1.5rem; padding-right: 1.5rem; } .sm\:px-8 { padding-left: 2rem; padding-right: 2rem; } .sm\:py-0 { padding-top: 0px; padding-bottom: 0px; } .sm\:py-24 { padding-top: 6rem; padding-bottom: 6rem; } .sm\:py-4 { padding-top: 1rem; padding-bottom: 1rem; } .sm\:py-7 { padding-top: 1.75rem; padding-bottom: 1.75rem; } .sm\:py-\[18px\] { padding-top: 18px; padding-bottom: 18px; } .sm\:pb-24 { padding-bottom: 6rem; } .sm\:text-4xl { font-size: 2.25rem; line-height: 2.5rem; } .sm\:text-5xl { font-size: 3rem; line-height: 1; } .sm\:text-6xl { font-size: 3.75rem; line-height: 1; } .sm\:text-7xl { font-size: 4.5rem; line-height: 1; } .sm\:text-\[11px\] { font-size: 11px; } .sm\:text-\[15px\] { font-size: 15px; } .sm\:text-\[26px\] { font-size: 26px; } .sm\:text-base { font-size: 1rem; line-height: 1.5rem; } .sm\:text-sm { font-size: 0.875rem; line-height: 1.25rem; } } @media (min-width: 768px) { .md\:block { display: block; } .md\:inline { display: inline; } .md\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .md\:grid-cols-\[minmax\(0\2c 1fr\)_minmax\(0\2c 1\.15fr\)\] { grid-template-columns: minmax(0,1fr) minmax(0,1.15fr); } .md\:items-center { align-items: center; } .md\:px-3\.5 { padding-left: 0.875rem; padding-right: 0.875rem; } } @media (min-width: 1024px) { .lg\:mb-0 { margin-bottom: 0px; } .lg\:block { display: block; } .lg\:flex { display: flex; } .lg\:contents { display: contents; } .lg\:max-w-none { max-width: none; } .lg\:grid-cols-\[8\.5rem_minmax\(0\2c 1fr\)_minmax\(0\2c 1\.15fr\)\] { grid-template-columns: 8.5rem minmax(0,1fr) minmax(0,1.15fr); } .lg\:flex-row { flex-direction: row; } .lg\:justify-start { justify-content: flex-start; } .lg\:justify-center { justify-content: center; } .lg\:gap-8 { gap: 2rem; } .lg\:gap-y-0 { row-gap: 0px; } .lg\:divide-x > :not([hidden]) ~ :not([hidden]) { --tw-divide-x-reverse: 0; border-right-width: calc(1px * var(--tw-divide-x-reverse)); border-left-width: calc(1px * calc(1 - var(--tw-divide-x-reverse))); } .lg\:px-16 { padding-left: 4rem; padding-right: 4rem; } .lg\:px-6 { padding-left: 1.5rem; padding-right: 1.5rem; } .lg\:text-\[1\.625rem\] { font-size: 1.625rem; } .lg\:text-\[15px\] { font-size: 15px; } }</style>
+  <style>
+/* The rebuilt page, as one infographic sheet. A4 in millimetres: three
+   columns of 56.67 mm with 5 mm gutters inside 15 mm margins, every
+   module starting on a column line. One typeface, Montserrat, at five
+   sizes: 12, 20, 7.5, 6.5 and 5.5 pt. Forest type on warm paper; amber
+   for the compressor running, slate for it shut down, bronze for the
+   accent words and the 85% marks. The SVG is drawn in millimetres too. */
+.a4 {
+  --fo: #102F27; --ink2: #4B5F58; --am: #BD9059; --am3: #E8D9C2; --am5: #DAC3A1; --am8: #C9A679;
+  --sl: #4F6660; --sl3: #CDD3CF; --br: #7A5530; --hair: #C9CCC3; --bg: #F6F2EA;
+  position: absolute; left: 0; top: 0; width: 210mm; height: 297mm; overflow: hidden;
+  transform-origin: 0 0; background: var(--bg); color: var(--fo);
+  font: 400 6.5pt/3.4mm var(--sans); font-variant-numeric: lining-nums tabular-nums;
+}
+.a4-g { position: absolute; left: 0; top: 0; width: 210mm; height: 297mm; overflow: visible; }
+.a4 .b { position: absolute; margin: 0; }
+.a4 .t { font: 700 12pt/5.1mm var(--sans); letter-spacing: .08em; text-transform: uppercase; }
+.a4 .h { font: 700 7.5pt/3.4mm var(--sans); letter-spacing: .14em; text-transform: uppercase; }
+.a4 .p { color: var(--ink2); }
+.a4 .p b { font-weight: 700; color: var(--fo); }
+.a4 em { font-style: normal; font-weight: 700; color: var(--br); }
+.a4 .x { font: 600 20pt/1 var(--sans); letter-spacing: -.01em; }
+.a4 .x small { font: 700 7.5pt/1 var(--sans); letter-spacing: .14em; }
+.a4 .m { font: 600 5.5pt/3mm var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--ink2); }
+.a4 .c { text-align: center; }
+.a4 .r { text-align: right; }
+.a4 .rl { list-style: none; margin: 0; padding: 0; }
+.a4 .kl { list-style: none; margin: 0; padding: 0; }
+.a4 .kl li { display: grid; grid-template-columns: 2.6mm minmax(0, 1fr); column-gap: 2.2mm; align-items: start; }
+.a4 .kl li + li { margin-top: 2.2mm; }
+.a4 .kl i { width: 2.6mm; height: 2.6mm; margin-top: .4mm; }
+.a4 .kl i.am { background: var(--am); }
+.a4 .kl i.sl { background: var(--sl); }
+.a4 .kr { display: flex; justify-content: space-between; align-items: center; }
+.a4 .kr span { display: flex; align-items: center; column-gap: 2.2mm; white-space: nowrap; }
+.a4 .kr i { flex: none; width: 2.6mm; height: 2.6mm; }
+.a4 .kr i.am3 { background: var(--am3); }
+.a4 .kr i.am { background: var(--am); }
+.a4 .kr i.sl { background: var(--sl); }
+.a4 .kr i.tk { width: .45mm; height: 3.4mm; background: var(--br); margin-inline: 1.07mm; }
+.a4 .rl li { display: grid; grid-template-columns: 4.2mm minmax(0, 1fr); align-items: center; column-gap: 2.2mm; padding: 1mm 0; border-bottom: .18mm solid var(--hair); color: var(--ink2); line-height: 3.2mm; }
+.a4 .rl li:first-child { border-top: .18mm solid var(--hair); }
+.a4 .rl i { display: grid; place-items: center; width: 4.2mm; height: 4.2mm; border-radius: 50%; box-shadow: inset 0 0 0 .2mm var(--am); font: 700 5.5pt/1 var(--sans); font-style: normal; color: var(--br); }
+.a4-g text { font-family: var(--sans); font-variant-numeric: lining-nums tabular-nums; }
+.a4-g .hl, .a4-g .sp, .a4-g .ring { fill: none; stroke: var(--hair); stroke-width: .16; }
+.a4-g .ln { fill: none; stroke: var(--am); stroke-width: .55; stroke-linejoin: round; }
+.a4-g .dash { stroke-dasharray: .8 .8; }
+.a4-g .dot-o { fill: var(--bg); stroke: var(--am); stroke-width: .45; }
+.a4-g .dot-f { fill: var(--fo); }
+.a4-g .cv { font-size: 1.94px; font-weight: 700; fill: var(--br); text-anchor: middle; }
+.a4-g .mi { font-size: 1.94px; font-weight: 600; letter-spacing: .27px; fill: var(--ink2); }
+.a4-g .mi.b { font-weight: 700; fill: var(--fo); }
+.a4-g .mi.br { fill: var(--br); }
+.a4-g .box { fill: none; stroke: var(--hair); stroke-width: .25; }
+.a4-g .tag { fill: var(--bg); stroke: var(--fo); stroke-width: .2; }
+.a4-g .am3 { fill: var(--am3); } .a4-g .am5 { fill: var(--am5); } .a4-g .am8 { fill: var(--am8); }
+.a4-g .am { fill: var(--am); } .a4-g .sl { fill: var(--sl); } .a4-g .sl3 { fill: var(--sl3); }
+.a4-g .tk { stroke: var(--br); stroke-width: .45; }
+.a4-g .tl { stroke: var(--fo); stroke-width: .22; }
+.a4-g .ts { stroke: var(--ink2); stroke-width: .11; }
+.a4-g .rt { font-size: 1.94px; font-weight: 600; letter-spacing: .24px; fill: var(--fo); }
+.a4-g .rt.w { fill: var(--bg); }
+.a4-g .fr { font-size: 2.65px; font-weight: 700; fill: var(--fo); }
+.a4-g .fb { stroke: var(--fo); stroke-width: .25; }
+.a4-g .dn { fill: none; stroke-width: 3.2; }
+.a4-g .dn.am { fill: none; stroke: var(--am); }
+.a4-g .dn.sl { fill: none; stroke: var(--sl); }
+.a4-g .dv { font-size: 4.23px; font-weight: 700; letter-spacing: -.08px; fill: var(--fo); }
+.a4 { --sans: "Montserrat Sheet", Montserrat, Arial, sans-serif; }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-forest/15 selection:text-forest">
+
+  <a class="skip" href="#top" data-t="skip">Skip to the page</a>
+
+  <!-- =====================================================================
+       1. THE BAR AND THE RAIL: the home page's navigation (see the style)
+       ===================================================================== -->
+  <header class="bar" id="bar">
+    <a class="wm" href="/" data-chrome><img src="/assets/img/arvo-mark-1-132.webp" alt="" width="132" height="49" /><span>Arvorealta</span></a>
+    <div class="langs" id="langs" role="group" aria-label="Language" data-chrome></div>
+    <button type="button" class="act" data-open-test-modal data-chrome data-t="cta">Test 1 page free</button>
+  </header>
+
+  <nav class="rail" aria-label="Sections" data-ta="aria-label:aRail" data-chrome>
+    <a href="#top" data-rail><span data-t="r0">Tenders</span><i></i></a>
+    <a href="#samples" data-rail><span data-t="r1">Proof</span><i></i></a>
+    <a href="#workflow" data-rail><span data-t="r2">Process</span><i></i></a>
+    <a href="#pricing" data-rail><span data-t="r3">Pricing</span><i></i></a>
+    <a href="#faq" data-rail><span data-t="r4">FAQ</span><i></i></a>
+    <a href="#start" data-rail><span data-t="r5">Start</span><i></i></a>
+  </nav>
+
+  <main id="main">
+    <!-- =====================================================================
+         2. HERO SECTION (Centered, Airy, Above-the-Fold Fast Conversion)
+         ===================================================================== -->
+    <section id="top" class="relative pb-16 sm:pb-24 px-4 sm:px-6">
+      <!-- The breeze: very small dots come in from both sides and converge
+           on the form's two ends, feeding it. Drawn by the last script, from
+           1024px up. -->
+      <canvas id="breeze" class="hidden lg:block absolute inset-0 w-full h-full pointer-events-none" aria-hidden="true"></canvas>
+      <div class="relative max-w-4xl mx-auto text-center" data-hero-body>
+        <!-- Eyebrow in Geist Mono Bronze -->
+        <p class="font-mono text-[11px] tracking-[0.14em] uppercase text-bronze mb-6" data-t="hEye">
+          01 &middot; FOR PROPOSALS, REPORTS &amp; PUBLIC TENDERS
+        </p>
+
+        <!-- Hand-broken EB Garamond H1, the owner's line of 14 December. The
+             one italic is "glow"; the full stop stays upright. It is two
+             lines at every width. Below 640px its size follows the screen so
+             the widest line, "glow in the dark." (5.87em), fills the column
+             with 7 per cent to spare: 46px at 320, 56px at most. From 640px
+             it is 60px. -->
+        <h1 class="font-serif text-[length:min(3.5rem,calc((100vw_-_2rem)/6.3))] sm:text-6xl font-normal tracking-[-0.02em] text-forest leading-[1.08] mb-6" data-t="h1">
+          Make your data<br />
+          <em class="italic">glow</em> in the dark.
+        </h1>
+
+        <!-- Short Montserrat Subheadline -->
+        <p class="font-sans text-sm sm:text-base font-normal text-forest/80 max-w-2xl mx-auto leading-relaxed mb-9" data-t="hSub">
+          When a contract depends on a written document, walls of text hide your best work. Send us one rough page. We rebuild it into a clear, editable diagram in 24 hours, free.
+        </p>
+
+        <!-- Since 18 December, at the owner's word: one button and no field.
+             The button opens the test dialog, which asks for the work email
+             itself, so a field here asked for it twice. The div stays
+             because the breeze converges on its two ends. -->
+        <form id="hero-email-form" class="flex justify-center mb-4" novalidate>
+          <div class="inline-flex shadow-hud rounded-full">
+            <button
+              type="submit"
+              class="h-[52px] px-8 bg-forest hover:bg-forest/90 text-paper font-sans text-sm font-medium tracking-wide rounded-full transition-colors"
+              data-t="hBtn"
+            >
+              Send 1 test page &rarr;
+            </button>
+          </div>
+        </form>
+
+        <!-- Secondary Subtle Micro-Link -->
+        <a href="#samples" class="inline-block font-mono text-[11px] tracking-[0.08em] text-bronze hover:text-forest transition-colors mb-14" data-t="hLink">
+          Or inspect 3 before &amp; after samples &darr;
+        </a>
+
+        <!-- The owner's four terms, each a figure over its label, in the
+             subtle style the terms first had under the standfirst: Geist
+             Mono at 10px (11px from 640px), tracked capitals, regular
+             weight, no box and no sparklines. The figure is forest, the
+             label bronze. Two to a row below 1024px, four from there. -->
+        <div class="font-mono text-[10px] sm:text-[11px] tracking-[0.14em] uppercase font-normal leading-none grid grid-cols-2 lg:flex lg:justify-center gap-y-5 lg:gap-y-0 lg:divide-x divide-forest/12 max-w-2xl lg:max-w-none mx-auto">
+          <div class="px-3 lg:px-6">
+            <div class="text-forest/85 whitespace-nowrap" data-t="s1a">24H PROOF</div>
+            <div class="text-bronze mt-1.5 whitespace-nowrap" data-t="s1b">FREE</div>
+          </div>
+          <div class="px-3 lg:px-6">
+            <div class="text-forest/85 whitespace-nowrap">170&times;90MM</div>
+            <div class="text-bronze mt-1.5 whitespace-nowrap" data-t="s2b">EXACT A4 FIT</div>
+          </div>
+          <div class="px-3 lg:px-6">
+            <div class="text-forest/85 whitespace-nowrap" data-t="s3a">&euro;600</div>
+            <div class="text-bronze mt-1.5 whitespace-nowrap" data-t="s3b">ONE DOCUMENT</div>
+          </div>
+          <div class="px-3 lg:px-6">
+            <div class="text-forest/85 whitespace-nowrap" data-t="s4a">NO AI UPLOADS</div>
+            <div class="text-bronze mt-1.5 whitespace-nowrap" data-t="s4b">COMPLIANCE</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         3. PROOF STRIP: 02 · PROOF (#samples)
+         ===================================================================== -->
+    <section id="samples" class="py-16 sm:py-24 px-4 sm:px-6">
+      <div class="max-w-5xl mx-auto">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+          <div class="sm:shrink-0">
+            <p class="font-mono text-[11px] tracking-[0.14em] uppercase text-bronze mb-2" data-t="pEye">
+              02 &middot; PROOF
+            </p>
+            <h2 class="font-serif text-3xl sm:text-4xl font-normal text-balance tracking-[-0.015em] text-forest leading-[1.12]" data-t="pH2">
+              Same numbers.<br />
+              <em class="italic">Unfairly</em> easier to read.
+            </h2>
+          </div>
+          <span class="font-mono text-[10px] tracking-[0.12em] uppercase text-bronze" data-t="pHint">
+            CLICK EITHER PAGE TO READ IT FULL SIZE
+          </span>
+        </div>
+
+        <!-- THE BEFORE AND AFTER, a lab, 18 December: one published page
+             and the same page rebuilt as one sheet, side by side at every
+             width. Each page is a button that opens the viewer below, where
+             it is read at full size. The after sheet is live text and
+             drawing, scaled to its frame; the viewer borrows the same node
+             while it is open, so the page carries one copy. -->
+        <div class="grid grid-cols-2 gap-3 sm:gap-5 lg:gap-8">
+          <figure class="m-0">
+            <figcaption class="flex items-baseline justify-between gap-3 mb-2.5 font-mono text-[10px] tracking-[0.12em] uppercase">
+              <span class="text-forest" data-t="cmpB">Before</span>
+              <span class="hidden md:inline text-bronze" data-t="cmpBs">As published</span>
+            </figcaption>
+            <div class="group relative aspect-[210/297] overflow-hidden rounded-md bg-white border border-forest/12 shadow-hud hover:border-forest/35 transition-colors">
+              <img id="cmp-before" src="before-1.webp" alt="Page 11 of the application guide, as published: a page of dense text with one formula box." data-ta="alt:cmpBalt" width="1400" height="1980" decoding="async" class="absolute inset-0 w-full h-full object-cover" />
+              <button type="button" data-open-compare="before" aria-label="Read the before page full size" data-ta="aria-label:cmpBopen" class="absolute inset-0 w-full h-full cursor-zoom-in rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-forest"></button>
+            </div>
+          </figure>
+          <figure class="m-0">
+            <figcaption class="flex items-baseline justify-between gap-3 mb-2.5 font-mono text-[10px] tracking-[0.12em] uppercase">
+              <span class="text-forest" data-t="cmpA">After</span>
+              <span class="hidden md:inline text-bronze" data-t="cmpAs">One sheet, one typeface</span>
+            </figcaption>
+            <div id="cmp-home" class="group relative aspect-[210/297] overflow-hidden rounded-md bg-paperlight border border-forest/12 shadow-hud hover:border-forest/35 transition-colors">
+              <div class="a4" id="cmp-a4"><svg class="a4-g" viewBox="0 0 210 297" aria-hidden="true" focusable="false"><defs><path id="arc-a1" d="M135.833,58.91 A44.59,44.59 0 0 1 180.423,103.5"/><path id="arc-a2" d="M135.833,149.41 A45.91,45.91 0 0 0 181.743,103.5"/><path id="arc-a3" d="M89.923,103.5 A45.91,45.91 0 0 0 135.833,149.41"/><path id="arc-a4" d="M91.243,103.5 A44.59,44.59 0 0 1 135.833,58.91"/><path id="arc-b1" d="M135.833,67.41 A36.09,36.09 0 0 1 171.923,103.5"/><path id="arc-b2" d="M98.423,103.5 A37.41,37.41 0 0 0 103.435,122.205"/><path id="arc-b3" d="M99.743,103.5 A36.09,36.09 0 0 1 135.833,67.41"/><path id="arc-c1" d="M135.833,75.91 A27.59,27.59 0 0 1 159.727,89.705"/><path id="arc-c2" d="M159.727,89.705 A27.59,27.59 0 0 1 163.423,103.5"/><path id="arc-c3" d="M108.243,103.5 A27.59,27.59 0 0 1 135.833,75.91"/></defs><line class="hl" x1="15" y1="57" x2="71.667" y2="57"/><line class="hl" x1="15" y1="69.5" x2="71.667" y2="69.5"/><line class="hl" x1="15" y1="78.5" x2="71.667" y2="78.5"/><line class="hl" x1="18.5" y1="52" x2="18.5" y2="82"/><line class="hl" x1="34.5" y1="52" x2="34.5" y2="82"/><line class="hl" x1="50.5" y1="52" x2="50.5" y2="82"/><path class="ln" d="M18.5,78.5 H34.5 V69.5 H50.5 V57 H67.667"/><path class="ln dash" d="M67.667,57 H71.667"/><circle class="dot-o" cx="26.5" cy="78.5" r="3.7"/><text class="cv" x="26.5" y="79.22">3900</text><circle class="dot-o" cx="42.5" cy="69.5" r="3.7"/><text class="cv" x="42.5" y="70.22">4200</text><circle class="dot-o" cx="59.5" cy="57" r="3.7"/><text class="cv" x="59.5" y="57.72">MAX</text><text class="mi" x="18.5" y="85.6" text-anchor="middle">0</text><text class="mi" x="34.5" y="85.6" text-anchor="middle">15</text><text class="mi" x="50.5" y="85.6" text-anchor="middle">30</text><text class="mi" x="71.667" y="85.6" text-anchor="end">MINUTES</text><text class="mi" x="15" y="50.6">RPM</text><rect class="box" x="15" y="109.5" width="56.667" height="19"/><rect class="am3" x="15" y="144.9" width="39.667" height="2.2"/><rect class="sl3" x="54.667" y="144.9" width="17" height="2.2"/><line class="tk" x1="54.667" y1="143" x2="54.667" y2="149"/><circle class="dot-f" cx="33.133" cy="146" r="1.25"/><text class="mi" x="33.133" y="142.8" text-anchor="middle">EX 1 · 66%</text><circle class="dot-f" cx="58.067" cy="146" r="1.25"/><text class="mi" x="59.367" y="142.8" text-anchor="end">EX 2 · 88%</text><text class="mi" x="15" y="151.4" text-anchor="start">50%</text><text class="mi" x="54.667" y="151.4" text-anchor="middle">85%</text><text class="mi" x="71.667" y="151.4" text-anchor="end">100%</text><line class="sp" x1="135.833" y1="82.5" x2="135.833" y2="53.5"/><line class="sp" x1="146.333" y1="85.313" x2="160.833" y2="60.199"/><line class="sp" x1="154.02" y1="93" x2="179.135" y2="78.5"/><line class="sp" x1="156.833" y1="103.5" x2="185.833" y2="103.5"/><line class="sp" x1="154.02" y1="114" x2="179.135" y2="128.5"/><line class="sp" x1="146.333" y1="121.687" x2="160.833" y2="146.801"/><line class="sp" x1="135.833" y1="124.5" x2="135.833" y2="153.5"/><line class="sp" x1="125.333" y1="121.687" x2="110.833" y2="146.801"/><line class="sp" x1="117.647" y1="114" x2="92.532" y2="128.5"/><line class="sp" x1="114.833" y1="103.5" x2="85.833" y2="103.5"/><line class="sp" x1="117.647" y1="93" x2="92.532" y2="78.5"/><line class="sp" x1="125.333" y1="85.313" x2="110.833" y2="60.199"/><circle class="ring" cx="135.833" cy="103.5" r="21"/><circle class="ring" cx="135.833" cy="103.5" r="25"/><circle class="ring" cx="135.833" cy="103.5" r="31.5"/><circle class="ring" cx="135.833" cy="103.5" r="33.5"/><circle class="ring" cx="135.833" cy="103.5" r="40"/><circle class="ring" cx="135.833" cy="103.5" r="42"/><circle class="ring" cx="135.833" cy="103.5" r="48.5"/><circle class="ring" cx="135.833" cy="103.5" r="50"/><circle class="ring" cx="135.833" cy="103.5" r="52.6"/><line class="tl" x1="135.833" y1="53.5" x2="135.833" y2="50.9"/><line class="ts" x1="141.06" y1="53.774" x2="141.185" y2="52.58"/><line class="ts" x1="146.229" y1="54.593" x2="146.478" y2="53.419"/><line class="ts" x1="151.284" y1="55.947" x2="151.655" y2="54.806"/><line class="ts" x1="156.17" y1="57.823" x2="156.658" y2="56.726"/><line class="tl" x1="160.833" y1="60.199" x2="162.133" y2="57.947"/><line class="ts" x1="165.223" y1="63.049" x2="165.928" y2="62.078"/><line class="ts" x1="169.29" y1="66.343" x2="170.093" y2="65.451"/><line class="ts" x1="172.991" y1="70.043" x2="173.882" y2="69.241"/><line class="ts" x1="176.284" y1="74.111" x2="177.255" y2="73.405"/><line class="tl" x1="179.135" y1="78.5" x2="181.386" y2="77.2"/><line class="ts" x1="181.511" y1="83.163" x2="182.607" y2="82.675"/><line class="ts" x1="183.386" y1="88.049" x2="184.527" y2="87.678"/><line class="ts" x1="184.741" y1="93.104" x2="185.914" y2="92.855"/><line class="ts" x1="185.559" y1="98.274" x2="186.753" y2="98.148"/><line class="tl" x1="185.833" y1="103.5" x2="188.433" y2="103.5"/><line class="ts" x1="185.559" y1="108.726" x2="186.753" y2="108.852"/><line class="ts" x1="184.741" y1="113.896" x2="185.914" y2="114.145"/><line class="ts" x1="183.386" y1="118.951" x2="184.527" y2="119.322"/><line class="ts" x1="181.511" y1="123.837" x2="182.607" y2="124.325"/><line class="tl" x1="179.135" y1="128.5" x2="181.386" y2="129.8"/><line class="ts" x1="176.284" y1="132.889" x2="177.255" y2="133.595"/><line class="ts" x1="172.991" y1="136.957" x2="173.882" y2="137.759"/><line class="ts" x1="169.29" y1="140.657" x2="170.093" y2="141.549"/><line class="ts" x1="165.223" y1="143.951" x2="165.928" y2="144.922"/><line class="tl" x1="160.833" y1="146.801" x2="162.133" y2="149.053"/><line class="ts" x1="156.17" y1="149.177" x2="156.658" y2="150.274"/><line class="ts" x1="151.284" y1="151.053" x2="151.655" y2="152.194"/><line class="ts" x1="146.229" y1="152.407" x2="146.478" y2="153.581"/><line class="ts" x1="141.06" y1="153.226" x2="141.185" y2="154.42"/><line class="tl" x1="135.833" y1="153.5" x2="135.833" y2="156.1"/><line class="ts" x1="130.607" y1="153.226" x2="130.481" y2="154.42"/><line class="ts" x1="125.438" y1="152.407" x2="125.188" y2="153.581"/><line class="ts" x1="120.382" y1="151.053" x2="120.012" y2="152.194"/><line class="ts" x1="115.497" y1="149.177" x2="115.008" y2="150.274"/><line class="tl" x1="110.833" y1="146.801" x2="109.533" y2="149.053"/><line class="ts" x1="106.444" y1="143.951" x2="105.739" y2="144.922"/><line class="ts" x1="102.377" y1="140.657" x2="101.574" y2="141.549"/><line class="ts" x1="98.676" y1="136.957" x2="97.784" y2="137.759"/><line class="ts" x1="95.382" y1="132.889" x2="94.412" y2="133.595"/><line class="tl" x1="92.532" y1="128.5" x2="90.28" y2="129.8"/><line class="ts" x1="90.156" y1="123.837" x2="89.06" y2="124.325"/><line class="ts" x1="88.281" y1="118.951" x2="87.139" y2="119.322"/><line class="ts" x1="86.926" y1="113.896" x2="85.752" y2="114.145"/><line class="ts" x1="86.107" y1="108.726" x2="84.914" y2="108.852"/><line class="tl" x1="85.833" y1="103.5" x2="83.233" y2="103.5"/><line class="ts" x1="86.107" y1="98.274" x2="84.914" y2="98.148"/><line class="ts" x1="86.926" y1="93.104" x2="85.752" y2="92.855"/><line class="ts" x1="88.281" y1="88.049" x2="87.139" y2="87.678"/><line class="ts" x1="90.156" y1="83.163" x2="89.06" y2="82.675"/><line class="tl" x1="92.532" y1="78.5" x2="90.28" y2="77.2"/><line class="ts" x1="95.382" y1="74.111" x2="94.412" y2="73.405"/><line class="ts" x1="98.676" y1="70.043" x2="97.784" y2="69.241"/><line class="ts" x1="102.377" y1="66.343" x2="101.574" y2="65.451"/><line class="ts" x1="106.444" y1="63.049" x2="105.739" y2="62.078"/><line class="tl" x1="110.833" y1="60.199" x2="109.533" y2="57.947"/><line class="ts" x1="115.497" y1="57.823" x2="115.008" y2="56.726"/><line class="ts" x1="120.382" y1="55.947" x2="120.012" y2="54.806"/><line class="ts" x1="125.438" y1="54.593" x2="125.188" y2="53.419"/><line class="ts" x1="130.607" y1="53.774" x2="130.481" y2="52.58"/><text class="mi" x="191.433" y="104.2" text-anchor="middle">15</text><text class="mi" x="135.833" y="159.8" text-anchor="middle">30</text><text class="mi" x="80.233" y="104.2" text-anchor="middle">45</text><rect class="tag" x="127.233" y="50.2" width="17.2" height="4" /><text class="mi b" x="135.833" y="52.9" text-anchor="middle">MINUTES</text><path class="am3"  d="M135.833,55 A48.5,48.5 0 0 1 184.333,103.5 L177.833,103.5 A42,42 0 0 0 135.833,61.5 Z"/><path class="am5"  d="M184.333,103.5 A48.5,48.5 0 0 1 135.833,152 L135.833,145.5 A42,42 0 0 0 177.833,103.5 Z"/><path class="am8" opacity="1" d="M135.833,152 A48.5,48.5 0 0 1 89.707,118.487 L95.889,116.479 A42,42 0 0 0 135.833,145.5 Z"/><path class="am8" opacity="0.72" d="M89.707,118.487 A48.5,48.5 0 0 1 89.707,88.513 L95.889,90.521 A42,42 0 0 0 95.889,116.479 Z"/><path class="am8" opacity="0.46" d="M89.707,88.513 A48.5,48.5 0 0 1 103.38,67.457 L107.73,72.288 A42,42 0 0 0 95.889,90.521 Z"/><path class="am8" opacity="0.26" d="M103.38,67.457 A48.5,48.5 0 0 1 120.846,57.374 L122.855,63.556 A42,42 0 0 0 107.73,72.288 Z"/><path class="am8" opacity="0.12" d="M120.846,57.374 A48.5,48.5 0 0 1 135.833,55 L135.833,61.5 A42,42 0 0 0 122.855,63.556 Z"/><text class="rt"><textPath href="#arc-a1" startOffset="50%" text-anchor="middle">1 · 3900 RPM · 15 MIN</textPath></text><text class="rt"><textPath href="#arc-a2" startOffset="50%" text-anchor="middle">2 · 4200 RPM · 15 MIN</textPath></text><text class="rt"><textPath href="#arc-a3" startOffset="50%" text-anchor="middle">3 · MAXIMUM VALUE · UNTIL THE THERMOSTAT OPENS</textPath></text><text class="rt"><textPath href="#arc-a4" startOffset="50%" text-anchor="middle">NO TIME LIMIT</textPath></text><path class="am"  d="M135.833,63.5 A40,40 0 1 1 101.192,123.5 L106.821,120.25 A33.5,33.5 0 1 0 135.833,70 Z"/><path class="sl"  d="M101.192,123.5 A40,40 0 0 1 95.833,103.5 L102.333,103.5 A33.5,33.5 0 0 0 106.821,120.25 Z"/><text class="rt"><textPath href="#arc-b1" startOffset="50%" text-anchor="middle">TR 40 MIN</textPath></text><text class="rt w"><textPath href="#arc-b2" startOffset="50%" text-anchor="middle">TS 5</textPath></text><text class="rt"><textPath href="#arc-b3" startOffset="50%" text-anchor="middle">EXAMPLE 2 · 88%</textPath></text><path class="am"  d="M135.833,72 A31.5,31.5 0 0 1 163.113,87.75 L157.484,91 A25,25 0 0 0 135.833,78.5 Z"/><path class="sl"  d="M163.113,87.75 A31.5,31.5 0 0 1 167.333,103.5 L160.833,103.5 A25,25 0 0 0 157.484,91 Z"/><text class="rt"><textPath href="#arc-c1" startOffset="50%" text-anchor="middle">TR 10</textPath></text><text class="rt w"><textPath href="#arc-c2" startOffset="50%" text-anchor="middle">TS 5</textPath></text><text class="rt"><textPath href="#arc-c3" startOffset="50%" text-anchor="middle">EXAMPLE 1 · 66%</textPath></text><line class="tk" x1="111.044" y1="124.672" x2="104.733" y2="130.062"/><line class="tk" x1="159.267" y1="97.874" x2="167.338" y2="95.936"/><text class="mi b" x="135.833" y="95.3" text-anchor="middle">OPERATING RATE</text><text class="fr" x="135.833" y="100.9" text-anchor="middle">Tr</text><line class="fb" x1="128.833" y1="102.5" x2="142.833" y2="102.5"/><text class="fr" x="135.833" y="106.4" text-anchor="middle">Tr + Ts</text><text class="mi" x="135.833" y="110.9" text-anchor="middle">OF THE PREVIOUS CYCLE</text><text class="mi b br" x="135.833" y="115.1" text-anchor="middle">TARGET 85%</text><circle class="dn sl" cx="87.167" cy="183.5" r="9.2"/><circle class="dn am" cx="87.167" cy="183.5" r="9.2" stroke-dasharray="38.537 57.805" transform="rotate(-90 87.167 183.5)"/><line class="tk" x1="81.665" y1="179.503" x2="77.782" y2="176.682"/><text class="dv" x="87.167" y="184.95" text-anchor="middle">66%</text><circle class="dn sl" cx="148.833" cy="183.5" r="9.2"/><circle class="dn am" cx="148.833" cy="183.5" r="9.2" stroke-dasharray="51.382 57.805" transform="rotate(-90 148.833 183.5)"/><line class="tk" x1="143.332" y1="179.503" x2="139.449" y2="176.682"/><text class="dv" x="148.833" y="184.95" text-anchor="middle">88%</text><rect class="box" x="15" y="261" width="180" height="13"/></svg>
+<div class="b t" style="left:15mm;top:15mm;width:118.333mm;">Operating modes<br>Speed control in drop-in mode</div>
+<div class="b p" style="left:15mm;top:27.6mm;width:118.333mm;">The following describes the detailed operation in drop-in mode. A Pull-Down Mode starts the compressor; a first cycle runs at 3900&nbsp;RPM; from then on, each cycle’s speed is set by the Operating Rate of the cycle before, moving 300RPM at a time towards a target of 85%.</div>
+<div class="b h" style="left:138.333mm;top:15mm;width:56.667mm;">Source</div>
+<div class="b p" style="left:138.333mm;top:19.4mm;width:56.667mm;">Application Guidelines, page 11<br>Variable speed compressors, R290</div>
+<div class="b h" style="left:15mm;top:45mm;width:56.667mm;">Pull-Down Mode</div>
+<div class="b p" style="left:15mm;top:88.6mm;width:56.667mm;"><em>1</em> 3900 RPM for 15 minutes<br><em>2</em> 4200 RPM for an additional 15 minutes<br><em>3</em> Maximum value until the thermostat opens. There is no time limit (set within the controller) at maximum speed.</div>
+<div class="b h c" style="left:15mm;top:111.9mm;width:56.667mm;">First cycle · step 4</div>
+<div class="b x c" style="left:15mm;top:116.1mm;width:56.667mm;">3900<small> RPM</small></div>
+<div class="b p c" style="left:15mm;top:123.5mm;width:56.667mm;">after the Pull-Down phase</div>
+<div class="b h" style="left:15mm;top:133.5mm;width:56.667mm;">Speed in the next cycle</div>
+<div class="b p" style="left:15mm;top:153.6mm;width:56.667mm;"><em>Higher than 85%</em>: reduced by 300RPM<br><em>Lower than 85%</em>: increased by 300RPM</div>
+<div class="b h" style="left:76.667mm;top:45mm;width:40mm;">One hour,<br>minute by minute</div>
+<div class="b h" style="left:15mm;top:168mm;width:56.667mm;">Operating rate</div>
+<div class="b p" style="left:15mm;top:172.4mm;width:56.667mm;">Tr / (Tr + Ts), of the previous cycle. Each worked cycle on the dial starts at zero.</div>
+<div class="b p" style="left:15mm;top:181mm;width:56.667mm;"><ul class="kl"><li><i class="am"></i><span><b>Tr · Operating Time.</b> The duration for which the compressor runs continuously.</span></li><li><i class="sl"></i><span><b>Ts · Shutdown Time.</b> The duration for which the compressor is shut down. The minimum Shutdown Time is programmed to 5&nbsp;minutes.</span></li></ul></div>
+<div class="b h" style="left:76.667mm;top:168mm;width:56.667mm;">Example 1</div>
+<div class="b p" style="left:100.167mm;top:178.4mm;width:33.167mm;">Tr = 10 minutes<br>Ts = 5 minutes<br>10 / (10 + 5) = 0.66</div>
+<div class="b p" style="left:76.667mm;top:196.4mm;width:56.667mm;"><em>Lower than 85%</em>: the compressor speed will be <b>increased</b> in the next cycle to achieve an 85% Operating Rate.</div>
+<div class="b h" style="left:138.333mm;top:168mm;width:56.667mm;">Example 2</div>
+<div class="b p" style="left:161.833mm;top:178.4mm;width:33.167mm;">Tr = 40 minutes<br>Ts = 5 minutes<br>40 / (40 + 5) = 0.88</div>
+<div class="b p" style="left:138.333mm;top:196.4mm;width:56.667mm;"><em>Higher than 85%</em>: the compressor speed will be <b>reduced</b> in the next cycle to achieve an 85% Operating Rate.</div>
+<div class="b h" style="left:15mm;top:214mm;width:56.667mm;">Step 6 · re-entry</div>
+<div class="b x" style="left:15mm;top:218.6mm;width:56.667mm;">30<small> MIN</small></div>
+<div class="b p" style="left:15mm;top:227.2mm;width:56.667mm;">Thermostat not open within 30 minutes beyond the previous operating time (Tr): the compressor re-enters Pull-Down Mode until the thermostat opens.</div>
+<div class="b h" style="left:76.667mm;top:214mm;width:56.667mm;">When step 6 applies</div>
+<div class="b p" style="left:76.667mm;top:218.4mm;width:56.667mm;">Situations requiring higher cooling capacity:</div>
+<div class="b " style="left:76.667mm;top:223mm;width:56.667mm;"><ol class="rl"><li><i>a</i><span>Cabinet door opening</span></li><li><i>b</i><span>Introduction of a warm load</span></li><li><i>c</i><span>Increase in ambient temperature</span></li><li><i>d</i><span>Modification of thermostat settings</span></li></ol></div>
+<div class="b h" style="left:138.333mm;top:214mm;width:56.667mm;">Static defrost mode</div>
+<div class="b p" style="left:138.333mm;top:218.4mm;width:56.667mm;">There is no dedicated defrost input.</div>
+<div class="b " style="left:138.333mm;top:223mm;width:56.667mm;"><ol class="rl"><li><i>1</i><span>Interrupt the controller’s power supply to start the defrost</span></li><li><i>2</i><span>Restore the power supply to the compressor’s controller to end it</span></li><li><i>3</i><span>The compressor restarts in Pull-Down Mode</span></li></ol></div>
+<div class="b h" style="left:19mm;top:263.6mm;width:60mm;">Reading the dial</div>
+<div class="b p kr" style="left:19mm;top:268.3mm;width:172mm;"><span><i class="am3"></i>Pull-Down Mode, steps 1 to 3</span><span><i class="am"></i>Tr, the compressor runs</span><span><i class="sl"></i>Ts, the compressor is shut down</span><span><i class="tk"></i>85% of that cycle</span></div>
+<div class="b m" style="left:15mm;top:280.6mm;width:105mm;">Application Guidelines · Operating modes, speed control</div>
+<div class="b m r" style="left:125mm;top:280.6mm;width:70mm;">Page 11</div></div>
+              <button type="button" id="cmp-after-btn" data-open-compare="after" aria-label="Read the after page full size" data-ta="aria-label:cmpAopen" class="absolute inset-0 w-full h-full cursor-zoom-in rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-forest"></button>
+            </div>
+          </figure>
+        </div>
+        <p class="mt-5 mb-0 max-w-2xl font-sans text-xs text-forest/75 leading-relaxed" data-t="cmpCap">
+          Page 11 of a manufacturer's published application guide, and the same page rebuilt as one sheet. Shown as a demonstration, not as client work.
+        </p>
+        <!-- THE DATA TAB, 13 DECEMBER, in the owner's own drawing: one strip
+             of three figures, each a small mark, a figure and a word. It
+             replaces the six meters that stood here for an hour. The space
+             mark is a bar for the 40 per cent left, then dots for the 60
+             saved; the scan mark is a gaze settling, dots growing to one;
+             the editable mark is lines of text. The marks are hidden from
+             readers; the words are real text. Three across from 640px, the
+             outer two at the strip's edges; stacked below. -->
+        <div class="mt-10 border-y border-forest/12 bg-paperlight/90 px-5 sm:px-8 font-mono flex flex-col sm:flex-row sm:items-center sm:h-14">
+          <p class="sm:flex-1 flex items-center justify-start gap-2.5 py-3.5 sm:py-0 m-0">
+            <svg class="w-10 h-1.5 shrink-0" viewBox="0 0 40 6" aria-hidden="true" focusable="false"><rect x="0" y="1.5" width="16" height="3" rx="1.5" fill="#102F27" fill-opacity=".78"/><circle cx="20.5" cy="3" r=".75" fill="#102F27" fill-opacity=".38"/><circle cx="24.5" cy="3" r=".75" fill="#102F27" fill-opacity=".38"/><circle cx="28.5" cy="3" r=".75" fill="#102F27" fill-opacity=".38"/><circle cx="32.5" cy="3" r=".75" fill="#102F27" fill-opacity=".38"/><circle cx="36.5" cy="3" r=".75" fill="#102F27" fill-opacity=".38"/></svg>
+            <span class="text-[15px] text-forest/90 whitespace-nowrap" data-t="dSpaceN">&minus;60%</span>
+            <span class="text-[12px] tracking-[0.14em] uppercase text-forest/70" data-t="dSpace">Space</span>
+          </p>
+          <span class="hidden sm:block w-px h-6 bg-forest/15" aria-hidden="true"></span>
+          <p class="sm:flex-1 flex items-center justify-start sm:justify-center gap-2.5 py-3.5 sm:py-0 m-0 border-t border-forest/10 sm:border-t-0">
+            <svg class="w-10 h-3 shrink-0" viewBox="0 0 40 12" aria-hidden="true" focusable="false"><circle cx="3" cy="3.2" r=".7" fill="#102F27" fill-opacity=".3"/><circle cx="10.5" cy="4.4" r=".85" fill="#102F27" fill-opacity=".42"/><circle cx="18" cy="5.6" r="1" fill="#102F27" fill-opacity=".54"/><circle cx="25.5" cy="6.8" r="1.2" fill="#102F27" fill-opacity=".68"/><circle cx="34" cy="8.2" r="2" fill="#102F27" fill-opacity=".85"/></svg>
+            <span class="text-[15px] text-forest/90 whitespace-nowrap" data-t="dScanN">8s</span>
+            <span class="text-[12px] tracking-[0.14em] uppercase text-forest/70" data-t="dScan">Scan</span>
+          </p>
+          <span class="hidden sm:block w-px h-6 bg-forest/15" aria-hidden="true"></span>
+          <p class="sm:flex-1 flex items-center justify-start sm:justify-end gap-2.5 py-3.5 sm:py-0 m-0 border-t border-forest/10 sm:border-t-0">
+            <svg class="w-6 h-2.5 shrink-0" viewBox="0 0 24 10" aria-hidden="true" focusable="false"><line x1="0" y1="2" x2="24" y2="2" stroke="#102F27" stroke-opacity=".42" stroke-width="1"/><line x1="0" y1="5" x2="24" y2="5" stroke="#102F27" stroke-opacity=".42" stroke-width="1"/><line x1="0" y1="8" x2="24" y2="8" stroke="#102F27" stroke-opacity=".42" stroke-width="1"/></svg>
+            <span class="text-[15px] text-forest/90 whitespace-nowrap" data-t="dEditN">100%</span>
+            <span class="text-[12px] tracking-[0.14em] uppercase text-forest/70" data-t="dEdit">Editable</span>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         4. COMPACT 4-STEP PIPELINE: 03 · THE PIPELINE
+         ===================================================================== -->
+    <section id="workflow" class="py-16 sm:py-24 px-4 sm:px-6">
+      <div class="max-w-5xl mx-auto">
+        <div class="mb-10">
+          <p class="font-mono text-[11px] tracking-[0.14em] uppercase text-bronze mb-2" data-t="wEye">
+            03 &middot; THE PIPELINE
+          </p>
+          <h2 class="font-serif text-3xl sm:text-4xl font-normal text-balance tracking-[-0.015em] text-forest leading-[1.12]" data-t="wH2">
+            From raw mess to high-voltage clarity<br />
+            in <em class="italic">48 hours</em>.
+          </h2>
+        </div>
+
+        <!-- THE PIPELINE, IN THE OWNER'S LAYOUT OF 13 DECEMBER: a timeline
+             card over a table of the four steps. Every label on the timeline
+             is a phrase or a figure the page already carries. The variable t48
+             is where 48H falls on the track: 91% of it, as drawn, but never
+             closer to the end than 80px, so 48H and +15 min never touch on a
+             narrow screen. The middle label shows from 768px, where it clears
+             the first. The ticks are every 8 hours. The
+             rows repeat everything the timeline says, so it is hidden from
+             screen readers. -->
+        <div class="hud-paper-glass rounded-md px-5 sm:px-10 lg:px-16 py-5 mb-5" aria-hidden="true">
+          <div class="relative h-[50px] [--t48:min(91%,calc(100%_-_80px))] font-mono text-[10px] leading-[12px] tracking-[0.06em] uppercase">
+            <span class="absolute left-0 top-0 whitespace-nowrap text-forest" data-t="tl1">Rough notes or an old page</span>
+            <span class="hidden md:block absolute top-0 left-[calc(var(--t48)/2)] -translate-x-1/2 whitespace-nowrap text-bronze" data-t="tl2">No discovery call required</span>
+            <span class="absolute right-0 top-0 whitespace-nowrap text-forest" data-t="tl3">15-min pass</span>
+
+            <span class="absolute left-0 top-[21px] h-3 w-px bg-forest/30"></span>
+            <span class="absolute left-[3px] top-[25px] h-1 w-1 rounded-full bg-forest"></span>
+            <span class="absolute left-[10px] top-[25px] h-1 w-1 rounded-full bg-forest"></span>
+            <span class="absolute left-[17px] top-[25px] h-1 w-1 rounded-full bg-forest"></span>
+            <span class="absolute left-6 top-[26px] h-0.5 w-[calc(var(--t48)_-_1.5rem)] bg-bronze"></span>
+            <span class="absolute left-[calc(var(--t48)/6)] top-[22px] h-2.5 w-px bg-forest/25"></span>
+            <span class="absolute left-[calc(var(--t48)/3)] top-[22px] h-2.5 w-px bg-forest/25"></span>
+            <span class="absolute left-[calc(var(--t48)/2)] top-[20px] h-3.5 w-px bg-forest/40"></span>
+            <span class="absolute left-[calc(var(--t48)*2/3)] top-[22px] h-2.5 w-px bg-forest/25"></span>
+            <span class="absolute left-[calc(var(--t48)*5/6)] top-[22px] h-2.5 w-px bg-forest/25"></span>
+            <span class="absolute left-[var(--t48)] right-0 top-[27px] border-t border-dashed border-forest/70"></span>
+            <span class="absolute left-[var(--t48)] top-[27px] h-[7px] w-[7px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-bronze"></span>
+            <span class="absolute right-0 top-[27px] h-1.5 w-1.5 translate-x-1/2 -translate-y-1/2 rounded-full bg-forest"></span>
+
+            <span class="absolute left-0 top-[38px] -translate-x-1/2 text-bronze">00H</span>
+            <span class="absolute left-[calc(var(--t48)/2)] top-[38px] -translate-x-1/2 text-bronze">24H</span>
+            <span class="absolute left-[var(--t48)] top-[38px] -translate-x-1/2 text-bronze">48H</span>
+            <span class="absolute right-0 top-[38px] whitespace-nowrap text-forest">+15 min</span>
+          </div>
+        </div>
+
+        <!-- The four steps: a tag, the step's title and its sentence. Three
+             columns from 1024px; below, the tag sits over the title, and
+             below 768px all three stack. -->
+        <div class="hud-paper-glass rounded-md divide-y divide-forest/12 overflow-hidden">
+
+          <div class="grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:grid-cols-[8.5rem_minmax(0,1fr)_minmax(0,1.15fr)] gap-x-8 gap-y-2 md:items-center px-6 sm:px-8 py-6 sm:py-7">
+            <div class="lg:contents">
+              <span class="block mb-2 lg:mb-0 font-mono text-[11px] tracking-[0.14em] uppercase text-bronze">01 &middot; 00H</span>
+              <h3 class="font-serif text-2xl lg:text-[1.625rem] font-normal tracking-[-0.01em] text-forest leading-[1.15] text-balance" data-t="st1t">Drop your rough notes</h3>
+            </div>
+            <p class="font-sans text-sm lg:text-[15px] text-forest/80 leading-relaxed" data-t="st1p">
+              Send bullets, a dense Word paragraph, a messy table, or even a rough AI sketch with your brand colours. No discovery call required.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:grid-cols-[8.5rem_minmax(0,1fr)_minmax(0,1.15fr)] gap-x-8 gap-y-2 md:items-center px-6 sm:px-8 py-6 sm:py-7">
+            <div class="lg:contents">
+              <span class="block mb-2 lg:mb-0 font-mono text-[11px] tracking-[0.14em] uppercase text-bronze">02 &middot; 48H</span>
+              <h3 class="font-serif text-2xl lg:text-[1.625rem] font-normal tracking-[-0.01em] text-forest leading-[1.15] text-balance" data-t="st2t">We engineer for speed</h3>
+            </div>
+            <p class="font-sans text-sm lg:text-[15px] text-forest/80 leading-relaxed" data-t="st2p">
+              Human information designers keep every figure, requirement, and term verbatim, sized to fit your exact A4 or slide space cleanly.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:grid-cols-[8.5rem_minmax(0,1fr)_minmax(0,1.15fr)] gap-x-8 gap-y-2 md:items-center px-6 sm:px-8 py-6 sm:py-7">
+            <div class="lg:contents">
+              <span class="block mb-2 lg:mb-0 font-mono text-[11px] tracking-[0.14em] uppercase text-bronze">03 &middot; .pptx</span>
+              <h3 class="font-serif text-2xl lg:text-[1.625rem] font-normal tracking-[-0.01em] text-forest leading-[1.15] text-balance" data-t="st3t">Studio graphics + editable text</h3>
+            </div>
+            <p class="font-sans text-sm lg:text-[15px] text-forest/80 leading-relaxed" data-t="st3p">
+              Complex layouts are built in specialist design software; every heading, role, and number sits in native PowerPoint text boxes and live Excel charts.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:grid-cols-[8.5rem_minmax(0,1fr)_minmax(0,1.15fr)] gap-x-8 gap-y-2 md:items-center px-6 sm:px-8 py-6 sm:py-7">
+            <div class="lg:contents">
+              <span class="block mb-2 lg:mb-0 font-mono text-[11px] tracking-[0.14em] uppercase text-bronze">04 &middot; +15 min</span>
+              <h3 class="font-serif text-2xl lg:text-[1.625rem] font-normal tracking-[-0.01em] text-forest leading-[1.15] text-balance" data-t="st4t">Paste, tweak, and send on time</h3>
+            </div>
+            <p class="font-sans text-sm lg:text-[15px] text-forest/80 leading-relaxed" data-t="st4p">
+              Receive crisp print-ready PNG/SVGs plus editable <span class="font-mono text-xs">.pptx</span> slides. Edit any label yourself right up to deadline, or use our free 15-minute pre-submission tweak pass.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         5. SINGLE CENTERED FLAT-FEE PRICING HUD PANEL: 04 · PRICING (#pricing)
+         ===================================================================== -->
+    <section id="pricing" class="py-16 sm:py-24 px-4 sm:px-6">
+      <div class="max-w-2xl mx-auto">
+        <div class="text-center mb-10">
+          <p class="font-mono text-[11px] tracking-[0.14em] uppercase text-bronze mb-2" data-t="prEye">
+            04 &middot; PRICING
+          </p>
+          <h2 class="font-serif text-3xl sm:text-4xl font-normal text-balance tracking-[-0.015em] text-forest leading-[1.12] mb-3" data-t="prH2">
+            One&nbsp;flat&nbsp;fee. No&nbsp;monthly&nbsp;<em class="italic">leash</em>.
+          </h2>
+          <p class="font-sans text-xs sm:text-sm text-forest/80 max-w-md mx-auto leading-relaxed" data-t="prLede">
+            One document, however many pages it runs to. Fixed fee, 48-hour delivery, easy to approve.
+          </p>
+        </div>
+
+        <!-- Frosted Forest Architectural HUD Card -->
+        <div class="hud-forest-glass rounded-lg p-6 sm:p-9 text-paper">
+          <!-- The offer's name on the left, the currencies in mono on the
+               right: one price since 15 December, at the owner's word,
+               so there is no pack to choose. -->
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-8 sm:mb-10">
+            <p class="font-serif text-2xl sm:text-[26px] font-normal text-paper leading-tight" data-t="prName">One document</p>
+
+            <!-- Currency Selector -->
+            <div class="inline-flex bg-paper/10 border border-paper/20 rounded-full p-1" role="group" aria-label="Currency" data-ta="aria-label:aCurr">
+              <button type="button" id="curr-eur-btn" aria-pressed="true" class="px-3 md:px-3.5 py-2 rounded-full font-mono text-[11px] leading-tight tracking-[0.1em] uppercase bg-paper text-forest font-medium transition-colors">
+                EUR &euro;
+              </button>
+              <button type="button" id="curr-chf-btn" aria-pressed="false" class="px-3 md:px-3.5 py-2 rounded-full font-mono text-[11px] leading-tight tracking-[0.1em] uppercase text-paper/75 hover:text-paper transition-colors">
+                CHF
+              </button>
+            </div>
+          </div>
+
+          <!-- Large Price Strictly in EB Garamond Serif (NEVER Geist Mono) -->
+          <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2 pb-6 border-b border-amber/30 mb-6 sm:mb-7">
+            <div class="whitespace-nowrap">
+              <span id="price-readout" class="font-serif text-5xl sm:text-7xl font-normal text-paper leading-none">&euro;600</span>
+              <span class="font-mono text-[10px] sm:text-[11px] tracking-[0.18em] uppercase text-amber ml-2.5 sm:ml-3.5 whitespace-nowrap" data-t="flat">FLAT FEE</span>
+            </div>
+            <span class="font-mono text-[10px] sm:text-[11px] tracking-[0.16em] uppercase text-amber text-right whitespace-nowrap" data-t="spec">
+              ANY LENGTH &middot; 48H
+            </span>
+          </div>
+
+          <!-- 2x2 Scope Grid: four boxes in a deeper green than the card,
+               with no stroke, a mono label over a sentence in the sans -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4 mb-8">
+            <div class="rounded-[4px] px-4 py-4 sm:px-5 sm:py-[18px] bg-forestdeep">
+              <div class="font-mono text-[10px] sm:text-[11px] tracking-[0.16em] uppercase text-amber mb-1.5" data-t="sc1l">48 HOURS</div>
+              <div class="font-sans text-sm sm:text-[15px] text-paper/90 leading-relaxed" data-t="sc1t">Fixed turnaround + 1 rapid revision</div>
+            </div>
+            <div class="rounded-[4px] px-4 py-4 sm:px-5 sm:py-[18px] bg-forestdeep">
+              <div class="font-mono text-[10px] sm:text-[11px] tracking-[0.16em] uppercase text-amber mb-1.5" data-t="sc2l">EDITABLE .PPTX</div>
+              <div class="font-sans text-sm sm:text-[15px] text-paper/90 leading-relaxed" data-t="sc2t">Native text boxes &amp; linked Excel numbers + PNG/SVG</div>
+            </div>
+            <div class="rounded-[4px] px-4 py-4 sm:px-5 sm:py-[18px] bg-forestdeep">
+              <div class="font-mono text-[10px] sm:text-[11px] tracking-[0.16em] uppercase text-amber mb-1.5" data-t="sc3l">YOUR BRAND</div>
+              <div class="font-sans text-sm sm:text-[15px] text-paper/90 leading-relaxed" data-t="sc3t">Matched to your colours and type, with no studio marks</div>
+            </div>
+            <div class="rounded-[4px] px-4 py-4 sm:px-5 sm:py-[18px] bg-forestdeep">
+              <div class="font-mono text-[10px] sm:text-[11px] tracking-[0.16em] uppercase text-amber mb-1.5" data-t="sc4l">15-MIN PASS</div>
+              <div class="font-sans text-sm sm:text-[15px] text-paper/90 leading-relaxed" data-t="sc4t">Free same-day tweak for complex dataviz before upload</div>
+            </div>
+          </div>
+
+          <!-- The price starts by email, at the owner's word: the scope is
+               the subject and one warm line is the body, both written by
+               the script below for the reader's language and currency.
+               The free test stays one click away under it. -->
+          <a
+            href="mailto:atlas@arvorealta.com?subject=Start%3A%20One%20document%2C%20%E2%82%AC600&amp;body=Hi%2C%20here%20is%20the%20document%20I%20want%20rebuilt.%20File%20attached.%20Thanks."
+            data-mailto="start"
+            class="block w-full text-center py-3.5 sm:py-4 px-6 bg-paper hover:bg-paperlight text-forest font-sans text-sm sm:text-base font-semibold tracking-wide rounded-full transition-colors"
+            data-t="prCta"
+          >
+            Start by email &rarr;
+          </a>
+          <p class="text-center mt-4">
+            <button type="button" data-open-test-modal class="font-mono text-[10px] sm:text-[11px] tracking-[0.08em] text-amber/90 hover:text-amber underline underline-offset-4 decoration-amber/40 transition-colors" data-t="prNote">
+              Or test one old page free first
+            </button>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         6. COMPACT FAQ ACCORDION: 05 · QUESTIONS (#faq)
+         ===================================================================== -->
+    <section id="faq" class="py-16 sm:py-24 px-4 sm:px-6">
+      <div class="max-w-2xl mx-auto">
+        <div class="text-center mb-10">
+          <p class="font-mono text-[11px] tracking-[0.14em] uppercase text-bronze mb-2" data-t="fEye">
+            05 &middot; QUESTIONS
+          </p>
+          <h2 class="font-serif text-3xl sm:text-4xl font-normal text-balance tracking-[-0.015em] text-forest" data-t="fH2">
+            Everything you&rsquo;re about to <em class="italic">ask</em>.
+          </h2>
+        </div>
+
+        <div class="divide-y divide-forest/15 border-y border-forest/15">
+          <!-- Q1 -->
+          <div class="faq-item py-4">
+            <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 text-left focus:outline-none" aria-expanded="false">
+              <span class="font-sans text-sm font-medium text-forest" data-t="q1">Why pay for this when we already have AI tools?</span>
+              <svg class="faq-chevron w-4 h-4 text-bronze shrink-0 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            <div class="faq-content hidden pt-3 font-sans text-xs sm:text-sm text-forest/80 leading-relaxed" data-t="a1">
+              Confidential proposals and public contracts frequently ban uploading pricing, named staff, or client briefs into third-party AI apps. AI also summarizes away required terminology and ignores real A4 margins. We engineer exact-footprint visuals with zero keyword hallucination so your senior team stays focused on winning arguments.
+            </div>
+          </div>
+
+          <!-- Q2 -->
+          <div class="faq-item py-4">
+            <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 text-left focus:outline-none" aria-expanded="false">
+              <span class="font-sans text-sm font-medium text-forest" data-t="q2">Can our team edit text and numbers right before sending?</span>
+              <svg class="faq-chevron w-4 h-4 text-bronze shrink-0 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            <div class="faq-content hidden pt-3 font-sans text-xs sm:text-sm text-forest/80 leading-relaxed" data-t="a2">
+              Yes. Complex structures are built as a locked studio vector base, while every heading, role, label, and KPI sits in native PowerPoint text boxes and linked Excel charts. Your writers can fix a title or update a figure in seconds without calling us.
+            </div>
+          </div>
+
+          <!-- Q3 -->
+          <div class="faq-item py-4">
+            <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 text-left focus:outline-none" aria-expanded="false">
+              <span class="font-sans text-sm font-medium text-forest" data-t="q3">What kinds of documents is this best for?</span>
+              <svg class="faq-chevron w-4 h-4 text-bronze shrink-0 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            <div class="faq-content hidden pt-3 font-sans text-xs sm:text-sm text-forest/80 leading-relaxed" data-t="a3">
+              High-stakes B2B proposals, European and Swiss public tenders, executive reports, capability profiles, and board or client presentations: anywhere dense text needs to become instantly clear under tight space or time limits.
+            </div>
+          </div>
+
+          <!-- Q4 -->
+          <div class="faq-item py-4">
+            <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 text-left focus:outline-none" aria-expanded="false">
+              <span class="font-sans text-sm font-medium text-forest" data-t="q4">What if a complex chart or map can&rsquo;t be edited in PowerPoint?</span>
+              <svg class="faq-chevron w-4 h-4 text-bronze shrink-0 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            <div class="faq-content hidden pt-3 font-sans text-xs sm:text-sm text-forest/80 leading-relaxed" data-t="a4">
+              All labels and callouts still sit on native PowerPoint text overlays. And if underlying chart geometry or map data changes right before submission, every document includes a free same-day 15-minute pre-deadline tweak pass so your team is never stuck.
+            </div>
+          </div>
+
+          <!-- Q6 -->
+          <div class="faq-item py-4">
+            <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 text-left focus:outline-none" aria-expanded="false">
+              <span class="font-sans text-sm font-medium text-forest" data-t="q6">How do you handle confidentiality and NDAs?</span>
+              <svg class="faq-chevron w-4 h-4 text-bronze shrink-0 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            <div class="faq-content hidden pt-3 font-sans text-xs sm:text-sm text-forest/80 leading-relaxed" data-t="a6">
+              Send the free test page from an old, already-submitted bid, and no NDA is needed. For paid work we sign your NDA before you send live files, and we never upload client content to AI tools.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         7. CLOSING CTA BAND & MINIMAL ARCHITECTURAL FOOTER
+         ===================================================================== -->
+    <section id="start" class="py-16 sm:py-24 px-4 sm:px-6 text-center">
+      <div class="max-w-2xl mx-auto">
+        <h2 class="font-serif text-3xl sm:text-5xl font-normal text-balance tracking-[-0.02em] text-forest leading-[1.12] mb-4" data-t="cH2">
+          Watch your own work<br />
+          <em class="italic">light up</em> first.
+        </h2>
+        <p class="font-sans text-xs sm:text-sm text-forest/80 leading-relaxed mb-8" data-t="cBody">
+          Send one dense page from an old, already-submitted bid. Get a clear, editable diagram back in 24 hours, free.
+        </p>
+        <button
+          type="button"
+          data-open-test-modal
+          class="px-8 py-4 bg-forest hover:bg-forest/90 text-paper font-sans text-xs sm:text-sm font-medium tracking-wide rounded-full shadow-hud transition-colors"
+          data-t="cBtn"
+        >
+          Test 1 page free (24h) &rarr;
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimal Architectural Footer -->
+  <footer class="border-t border-forest/12 bg-paperlight/60 py-7 px-4 sm:px-6">
+    <div class="max-w-6xl mx-auto flex flex-col lg:flex-row items-center justify-between gap-4">
+      <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2.5 font-mono text-[10px] tracking-[0.14em] uppercase">
+        <span class="text-forest font-medium">ARVOREALTA</span>
+        <span class="text-bronze">&middot;</span>
+        <span class="text-bronze">ATLAS SAHRIM</span>
+      </div>
+      <!-- the site's other two pages, as the footer on / links them -->
+      <nav aria-label="Other pages" data-ta="aria-label:aOther" class="flex items-center gap-2.5 whitespace-nowrap font-mono text-[11px] text-bronze uppercase tracking-[0.1em]">
+        <a href="/brand/" class="inline-block py-1 hover:text-forest transition-colors" data-t="ftBrand">Brand and identity</a>
+        <span aria-hidden="true">/</span>
+        <a href="/video/" class="inline-block py-1 hover:text-forest transition-colors">Video</a>
+      </nav>
+      <div class="flex items-center gap-5 font-mono text-[11px] text-bronze">
+        <a href="mailto:atlas@arvorealta.com?subject=24h%20Bid%20Visual%20Test" data-mail class="hover:text-forest transition-colors">atlas@arvorealta.com</a>
+        <a href="https://www.linkedin.com/in/atlassahrim" target="_blank" rel="noopener noreferrer" class="hover:text-forest transition-colors uppercase tracking-[0.1em]">LinkedIn</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       MODAL 1: 24-HOUR FREE TEST INTAKE MODAL
+       ===================================================================== -->
+  <div id="test-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-forest/45 backdrop-blur-xs" role="dialog" aria-modal="true" aria-labelledby="test-modal-title">
+    <div class="bg-paperlight rounded-lg border border-forest/20 shadow-foresthud w-full max-w-md p-6 relative max-h-[90vh] overflow-y-auto">
+      <button type="button" data-close-modals aria-label="Close modal" data-ta="aria-label:aClose" class="absolute top-4 right-4 w-8 h-8 rounded-full hover:bg-forest/10 text-bronze hover:text-forest flex items-center justify-center transition-colors">
+        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <!-- Form View -->
+      <div id="modal-form-view">
+        <span class="inline-block px-2.5 py-0.5 rounded-full bg-forest text-amber font-mono text-[10px] tracking-[0.12em] uppercase mb-3" data-t="mBadge">
+          24-HOUR FREE TEST
+        </span>
+        <h3 id="test-modal-title" class="font-serif text-2xl font-normal text-forest mb-1" data-t="mTitle">
+          Send one rough page
+        </h3>
+        <p class="font-sans text-xs text-forest/75 mb-5" data-t="mIntro">
+          A page from an old, already-submitted bid needs no NDA. We rebuild it into a clear, editable PowerPoint diagram in 24 hours.
+        </p>
+
+        <!-- Posts to the site's Basin form from the script below -->
+        <form id="modal-test-form" novalidate class="space-y-3.5">
+          <div>
+            <label for="modal-email" class="block font-mono text-[10px] tracking-[0.12em] uppercase text-bronze mb-1" data-t="mEmail">WORK EMAIL *</label>
+            <input type="email" id="modal-email" name="email" required placeholder="claire@company.eu" data-ta="placeholder:mEmailPh"
+              class="w-full rounded-[4px] bg-paper border border-forest/20 px-3 py-2 font-sans text-base sm:text-sm text-forest placeholder:text-bronze/60 focus:border-forest focus:outline-none" />
+          </div>
+
+          <div>
+            <label class="block font-mono text-[10px] tracking-[0.12em] uppercase text-bronze mb-1" data-t="mUpload">UPLOAD 1 PAGE *</label>
+            <label id="drop-zone" for="modal-file" class="flex items-center justify-center gap-2 w-full rounded-[4px] border border-dashed border-forest/30 bg-paper hover:bg-forest/[0.04] px-3 py-5 cursor-pointer transition-colors text-xs text-forest">
+              <svg class="w-4 h-4 text-bronze shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+              </svg>
+              <span id="modal-file-label" class="truncate font-sans font-medium">Drop PDF, DOCX, PPTX, or PNG</span>
+              <input type="file" id="modal-file" name="attachment" accept=".pdf,.doc,.docx,.ppt,.pptx,.png,.jpg,.jpeg" class="sr-only" />
+            </label>
+          </div>
+
+          <div id="modal-error" class="hidden rounded-[4px] bg-bronze/15 border border-bronze/40 px-3 py-2 font-sans text-xs text-forest" role="alert"></div>
+
+          <button type="submit" id="modal-submit" class="w-full py-3 disabled:opacity-60 bg-forest hover:bg-forest/90 text-paper font-sans text-xs font-semibold tracking-wide rounded-full transition-colors" data-t="mSubmit">
+            Send my sample page &rarr;
+          </button>
+          <!-- The same page by email, for a reader who would rather send it
+               from their own mail: his address, with the subject and his
+               warm line filled in by the script below. -->
+          <p class="pt-1 text-center font-sans text-xs text-forest/75">
+            <span data-t="mOr">or send it to</span>
+            <a href="mailto:atlas@arvorealta.com?subject=Free%20test%20page&amp;body=Hi%2C%20here%20is%20the%20sample%20I%20want%20assessed.%20File%20attached.%20Thanks." data-mailto="test" class="text-forest font-medium underline underline-offset-4 decoration-forest/30 hover:decoration-forest transition-colors">atlas@arvorealta.com</a>
+          </p>
+        </form>
+      </div>
+
+      <!-- Confirmation View -->
+      <div id="modal-success-view" class="hidden py-6 text-center space-y-3">
+        <div class="w-10 h-10 rounded-full bg-forest text-amber flex items-center justify-center mx-auto">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+          </svg>
+        </div>
+        <div class="font-mono text-[10px] tracking-[0.14em] uppercase text-bronze" data-t="okChip">
+          SAMPLE RECEIVED &middot; 24H TIMER READY
+        </div>
+        <h3 class="font-serif text-2xl text-forest" data-t="okTitle">Your diagram is in the queue</h3>
+        <p class="font-sans text-xs text-forest/80 leading-relaxed" data-t="okBody">
+          We&rsquo;ll send your editable <span class="font-mono text-forest">.pptx</span> and crisp PNG/SVG rebuild to <strong id="success-email" class="text-forest font-semibold"></strong> within 24 hours.
+        </p>
+        <button type="button" data-close-modals class="mt-2 px-6 py-2.5 bg-forest text-paper font-mono text-[10px] tracking-[0.14em] uppercase rounded-full hover:bg-forest/90 transition-colors" data-t="okClose">
+          CLOSE
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       LAB: THE BEFORE AND AFTER VIEWER. One page at a time at up to its
+       printed width, with a switch between the two. Escape, the round X
+       and a click on the backdrop close it, and focus goes back to the
+       page that opened it.
+       ===================================================================== -->
+  <div id="compare-modal" class="fixed inset-0 z-50 hidden items-start sm:items-center justify-center p-3 sm:p-4 bg-forest/45 backdrop-blur-xs" role="dialog" aria-modal="true" aria-labelledby="compare-modal-title">
+    <div class="bg-paperlight rounded-lg border border-forest/20 shadow-foresthud w-full max-w-4xl relative max-h-[calc(100dvh-1.5rem)] sm:max-h-[92vh] flex flex-col">
+      <div class="flex items-center gap-2 px-4 sm:px-6 pt-4 pb-3 pr-14 border-b border-forest/12">
+        <h3 id="compare-modal-title" class="sr-only" data-t="cmpTitle">Before and after</h3>
+        <div class="flex flex-wrap gap-2" role="group" aria-label="Choose a page" data-ta="aria-label:cmpTabs">
+          <button type="button" data-compare-tab="before" aria-pressed="true" class="px-3 py-1 rounded-full font-mono text-[10px] tracking-[0.1em] uppercase transition-colors bg-forest text-paper" data-t="cmpB">Before</button>
+          <button type="button" data-compare-tab="after" aria-pressed="false" class="px-3 py-1 rounded-full font-mono text-[10px] tracking-[0.1em] uppercase transition-colors bg-paper text-bronze border border-forest/15" data-t="cmpA">After</button>
+        </div>
+      </div>
+      <button type="button" id="compare-close" aria-label="Close" data-ta="aria-label:cmpClose" class="absolute top-3 right-3 w-8 h-8 rounded-full hover:bg-forest/10 text-bronze hover:text-forest flex items-center justify-center transition-colors">
+        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+      <div id="compare-scroll" class="overflow-y-auto overscroll-contain p-3 sm:p-6">
+        <div id="compare-stage" class="relative mx-auto w-full max-w-[794px] aspect-[210/297] overflow-hidden rounded-sm bg-white border border-forest/12 shadow-hud">
+          <img id="compare-img" alt="" width="1400" height="1980" class="absolute inset-0 w-full h-full object-cover" />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL 2: BEFORE / AFTER HUD INSPECTION LIGHTBOX
+       ===================================================================== -->
+  <div id="sample-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-forest/45 backdrop-blur-xs" role="dialog" aria-modal="true" aria-labelledby="sample-modal-title">
+    <div class="bg-paperlight rounded-lg border border-forest/20 shadow-foresthud w-full max-w-4xl p-6 relative max-h-[90vh] overflow-y-auto">
+      <button type="button" data-close-modals aria-label="Close sample modal" data-ta="aria-label:aCloseS" class="absolute top-4 right-4 w-8 h-8 rounded-full hover:bg-forest/10 text-bronze hover:text-forest flex items-center justify-center transition-colors">
+        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <!-- Sample Switcher Tabs Inside Modal -->
+      <div class="flex flex-wrap items-center gap-2 mb-4 pr-10" role="tablist" aria-label="Switch sample" data-ta="aria-label:aTabs">
+        <button type="button" data-switch-sample="methodology" class="sample-tab px-3 py-1 rounded-full font-mono text-[10px] tracking-[0.1em] uppercase transition-colors" data-t="tab1">01 &middot; Delivery Flow</button>
+        <button type="button" data-switch-sample="mobilisation" class="sample-tab px-3 py-1 rounded-full font-mono text-[10px] tracking-[0.1em] uppercase transition-colors" data-t="tab2">02 &middot; 90-Day Rollout</button>
+        <button type="button" data-switch-sample="governance" class="sample-tab px-3 py-1 rounded-full font-mono text-[10px] tracking-[0.1em] uppercase transition-colors" data-t="tab3">03 &middot; Governance</button>
+      </div>
+
+      <h3 id="sample-modal-title" class="font-serif text-2xl font-normal text-forest mb-1"></h3>
+      <p id="sample-modal-subtitle" class="font-sans text-xs text-forest/75 mb-5"></p>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+        <!-- Left: BEFORE · ORIGINAL DRAFT -->
+        <div class="rounded bg-paper border border-forest/15 p-4">
+          <span class="font-mono text-[10px] tracking-[0.12em] uppercase text-bronze block mb-3" data-t="sBefore">BEFORE &middot; ORIGINAL DRAFT</span>
+          <div id="sample-before-content"></div>
+        </div>
+
+        <!-- Right: AFTER · ARVOREALTA REBUILD + Interactive Editable PPTX Layer Toggle -->
+        <div id="after-preview-box" class="rounded bg-paperlight border border-forest/25 p-4 flex flex-col justify-between">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <span class="font-mono text-[10px] tracking-[0.12em] uppercase text-forest font-medium" data-t="sAfter">AFTER &middot; ARVOREALTA REBUILD</span>
+              <!-- A switch, not a pill: the script sets aria-checked and the
+                   track and knob follow it through group-aria-checked. -->
+              <button
+                type="button"
+                id="toggle-pptx-layers"
+                role="switch"
+                aria-checked="false"
+                class="group inline-flex items-center gap-2 min-h-6 rounded-full font-mono text-[9px] tracking-[0.1em] uppercase text-forest focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest"
+              >
+                <span class="relative inline-block h-4 w-7 flex-none rounded-full bg-forest/20 group-hover:bg-forest/30 group-aria-checked:bg-forest transition-colors" aria-hidden="true">
+                  <span class="absolute left-0.5 top-0.5 h-3 w-3 rounded-full bg-paperlight shadow-sm group-aria-checked:translate-x-3 group-aria-checked:bg-amber transition-transform"></span>
+                </span>
+                <span data-t="sLayer">Editable layer</span>
+              </button>
+            </div>
+            <div id="sample-after-content"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-3 pt-4 border-t border-forest/12">
+        <span class="font-sans text-xs text-forest/75" data-t="sWant">Want to see this clarity on one of your own documents?</span>
+        <button type="button" id="sample-to-test-btn" class="w-full sm:w-auto px-5 py-2.5 bg-forest hover:bg-forest/90 text-paper font-mono text-[10px] tracking-[0.12em] uppercase rounded-full transition-colors" data-t="sBtn">
+          Test this on one of your pages (Free &middot; 24h) &rarr;
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       THREE LANGUAGES, 14 DECEMBER: English, Norwegian Bokmål and Finnish,
+       the site's three, with /brand/'s control and the same stored choice,
+       so a reader who chose on one page arrives in it on the next. The
+       English stays in the markup, so the page reads whole without
+       script: it is read off the page once, and the other two are written
+       over it. Strings the scripts write come through window.arvoT. The
+       sample drawings stay English in every language: they are exhibits
+       of a client's document. The Norwegian and Finnish are a session's,
+       not a native speaker's.
+       ===================================================================== -->
+  <script>
+    (() => {
+      const STR = {
+        en: {
+          _n: 'English', _s: 'EN', _l: 'en', aLang: 'Language', curAfter: 'no',
+          sub1: '480-word methodology block rebuilt into one scannable visual (&minus;60% space saved &middot; 0.4 page final footprint).',
+          sub2: 'Cluttered 18-row spreadsheet schedule turned into a clear phase plan with 100% editable native PowerPoint text.',
+          sub3: 'Unreadable default org chart rebuilt into a 3-tier leadership structure with named roles and response times (9pt print-safe).',
+          mDrop: 'Drop PDF, DOCX, PPTX, or PNG', mAttached: 'Attached: ', sending: 'Sending…',
+          eEmail: 'Please enter a valid work email.',
+          eNeed: 'Please upload 1 page.',
+          eType: 'Please send a PDF, Word, PowerPoint, PNG or JPG file.',
+          eSize: 'That file is over 10 MB. Please send one page.',
+          eSend: 'It did not send. Please try again, or email atlas@arvorealta.com.',
+          mailSubj: '24h Bid Visual Test',
+          bTest: 'Hi, here is the sample I want assessed. File attached. Thanks.',
+          bStart: 'Hi, here is the document I want rebuilt. File attached. Thanks.'
+        },
+
+        nb: {
+          _n: 'Norsk', _s: 'NO', _l: 'nb', aLang: 'Språk', curAfter: 'no',
+          skip: 'Hopp til siden',
+          cta: 'Test 1 side gratis',
+          aRail: 'Seksjoner',
+          r0: 'Anbud', r1: 'Bevis', r2: 'Prosess', r3: 'Priser', r4: 'Spørsmål', r5: 'Start',
+
+          hEye: '01 &middot; FOR TILBUD, RAPPORTER OG OFFENTLIGE ANBUD',
+          h1: 'Få dataene dine<br /> til å <em class="italic">lyse</em> i mørket.',
+          hSub: 'Når en kontrakt avhenger av et skriftlig dokument, skjuler tekstvegger ditt beste arbeid. Send oss én uferdig side. Vi bygger den om til et klart, redigerbart diagram på 24 timer, gratis.',
+          hBtn: 'Send 1 testside &rarr;',
+          hLink: 'Eller se 3 eksempler på før og etter &darr;',
+          s1a: '24H TEST', s1b: 'GRATIS', s2b: 'EKSAKT A4-MÅL', s3a: '€600', s3b: 'ETT DOKUMENT',
+          s4a: 'INGENTING TIL AI', s4b: 'ETTERLEVELSE',
+
+          pEye: '02 &middot; BEVIS',
+          pH2: 'Samme tall.<br /> <em class="italic">Urettferdig</em> lettere å lese.',
+          pHint: 'KLIKK PÅ EN SIDE FOR Å LESE DEN I FULL STØRRELSE',
+          cmpB: 'Før', cmpBs: 'Slik den ble publisert', cmpA: 'Etter', cmpAs: 'Ett ark, én skrift',
+          cmpCap: 'Side 11 i en produsents publiserte bruksveiledning, og den samme siden bygget om til ett ark. Vist som demonstrasjon, ikke som kundearbeid.',
+          cmpBalt: 'Side 11 i bruksveiledningen slik den ble publisert: en side med tett tekst og én formelboks.',
+          cmpBopen: 'Les før-siden i full størrelse', cmpAopen: 'Les etter-siden i full størrelse',
+          cmpTitle: 'Før og etter', cmpTabs: 'Velg side', cmpClose: 'Lukk',
+          c1t: 'Leveranseflyt',
+          c1d: 'En metodebeskrivelse på 480 ord bygget om til én oversiktlig figur.',
+          c2t: 'Innføringsplan for 90 dager',
+          c2d: 'En rotete tidsplan i regneark gjort om til en klar faseplan.',
+          c3t: 'Styrings- og eskaleringsmatrise',
+          c3d: 'Et uleselig standard organisasjonskart bygget om med navngitte roller og responstider.',
+          dSpaceN: '&minus;60&nbsp;%', dScanN: '8&nbsp;s', dEditN: '100&nbsp;%',
+          dSpace: 'Plass', dScan: 'Overblikk', dEdit: 'Redigerbart',
+
+          wEye: '03 &middot; ARBEIDSFLYTEN',
+          wH2: 'Fra rått rot til høyspent klarhet<br /> på <em class="italic">48 timer</em>.',
+          tl1: 'Notater eller en gammel side', tl2: 'Ingen innledende samtale', tl3: 'Finpuss',
+          st1t: 'Send oss notatene dine',
+          st1p: 'Send punktlister, et tett Word-avsnitt, en rotete tabell eller til og med en grov AI-skisse i profilfargene dine. Ingen innledende samtale.',
+          st2t: 'Vi designer for rask lesing',
+          st2p: 'Menneskelige informasjonsdesignere beholder hvert tall, krav og begrep ordrett, tilpasset nøyaktig den A4- eller lysbildeplassen du har.',
+          st3t: 'Studiografikk + redigerbar tekst',
+          st3p: 'Komplekse oppsett bygges i spesialisert designprogramvare; hver overskrift, hver rolle og hvert tall ligger i ekte PowerPoint-tekstbokser og levende Excel-diagrammer.',
+          st4t: 'Lim inn, juster og send i tide',
+          st4p: 'Du får skarpe, trykklare PNG- og SVG-filer pluss redigerbare <span class="font-mono text-xs">.pptx</span>-lysbilder. Rediger hvilken som helst tekst selv helt frem til fristen, eller bruk vår gratis finpuss på 15 minutter før innlevering.',
+
+          prEye: '04 &middot; PRISER',
+          prH2: 'Én fast pris. Ingen <em class="italic">månedsbinding</em>.',
+          prLede: 'Ett dokument, uansett hvor mange sider det har. Fast pris, levering på 48 timer, lett å godkjenne.',
+          prName: 'Ett dokument',
+          aCurr: 'Valuta',
+          flat: 'FAST PRIS',
+          spec: 'UANSETT LENGDE · 48H',
+          sc1l: '48 TIMER', sc1t: 'Fast leveringstid + 1 rask revisjon',
+          sc2l: 'REDIGERBAR .PPTX', sc2t: 'Ekte tekstbokser og koblede Excel-tall + PNG/SVG',
+          sc3l: 'DIN MERKEVARE', sc3t: 'Tilpasset dine farger og skrifter, uten studiomerker',
+          sc4l: '15 MIN FINPUSS', sc4t: 'Gratis justering samme dag av krevende datavisualisering før opplasting',
+          prCta: 'Start på e-post &rarr;',
+          prNote: 'Eller test én gammel side gratis først',
+
+          fEye: '05 &middot; SPØRSMÅL',
+          fH2: 'Alt du er i ferd med å <em class="italic">spørre</em> om.',
+          q1: 'Hvorfor betale for dette når vi allerede har AI-verktøy?',
+          a1: 'Fortrolige tilbud og offentlige kontrakter forbyr ofte opplasting av priser, navngitte ansatte eller kundenes oppdragsbeskrivelser i AI-apper fra tredjeparter. AI oppsummerer dessuten bort påkrevde begreper og overser reelle A4-marger. Vi lager figurer med nøyaktig fotavtrykk og uten oppdiktede nøkkelord, så seniorteamet ditt kan holde fokus på argumentene som vinner.',
+          q2: 'Kan teamet vårt redigere tekst og tall rett før innsending?',
+          a2: 'Ja. Komplekse strukturer bygges som en låst vektorbase fra studioet, mens hver overskrift, rolle, etikett og KPI ligger i ekte PowerPoint-tekstbokser og koblede Excel-diagrammer. Skribentene dine kan rette en tittel eller oppdatere et tall på sekunder uten å ringe oss.',
+          q3: 'Hvilke dokumenter passer dette best for?',
+          a3: 'B2B-tilbud der mye står på spill, europeiske og sveitsiske offentlige anbud, lederrapporter, kapasitetsbeskrivelser og presentasjoner for styret eller kunder: overalt der tett tekst må bli klar med en gang, under stramme rammer for plass eller tid.',
+          q4: 'Hva om et komplekst diagram eller kart ikke kan redigeres i PowerPoint?',
+          a4: 'Alle etiketter og forklaringer ligger fortsatt i ekte PowerPoint-tekstlag over figuren. Og hvis diagrammets geometri eller kartdataene endres rett før innsending, har hvert dokument en gratis finpuss på 15 minutter samme dag før fristen, så teamet ditt aldri står fast.',
+          q6: 'Hvordan håndterer dere konfidensialitet og NDA-er?',
+          a6: 'Send testsiden fra et gammelt, allerede innlevert anbud, så trengs ingen NDA. For betalt arbeid signerer vi din NDA før du sender ekte filer, og vi laster aldri opp kundeinnhold i AI-verktøy.',
+
+          cH2: 'Se ditt eget arbeid<br /> <em class="italic">lyse opp</em> først.',
+          cBody: 'Send én tett side fra et gammelt, allerede innlevert anbud. Få et klart, redigerbart diagram tilbake på 24 timer, gratis.',
+          cBtn: 'Test 1 side gratis (24 timer) &rarr;',
+          aOther: 'Andre sider', ftBrand: 'Merkevare og design',
+          mailSubj: 'Gratis testside, 24 timer',
+
+          aClose: 'Lukk',
+          mBadge: 'GRATIS TEST PÅ 24 TIMER',
+          mTitle: 'Send én uferdig side',
+          mIntro: 'En side fra et gammelt, allerede innlevert anbud trenger ingen NDA. Vi bygger den om til et klart, redigerbart PowerPoint-diagram på 24 timer.',
+          mEmail: 'JOBB-E-POST *', mUpload: 'LAST OPP 1 SIDE *',
+          mEmailPh: 'ingrid@firma.no',
+          mDrop: 'Slipp PDF, DOCX, PPTX eller PNG her', mAttached: 'Vedlagt: ',
+          mSubmit: 'Send testsiden min &rarr;',
+          sending: 'Sender …',
+          eEmail: 'Skriv inn en gyldig e-postadresse på jobb.',
+          eNeed: 'Last opp 1 side.',
+          eType: 'Send en PDF-, Word-, PowerPoint-, PNG- eller JPG-fil.',
+          eSize: 'Den filen er over 10 MB. Send én side.',
+          mOr: 'eller send den til',
+          dAudit: 'SJEKK', dSetup: 'OPPSETT', dLive: 'DRIFT',
+          dDay1: 'DAG 01', dDay45: 'DAG 45 KONTROLL', dDay90: 'DAG 90 I DRIFT',
+          dT1: 'NIVÅ 1 &middot; LEVERANSE', dT1r: 'SVAR 4 T',
+          dT2: 'NIVÅ 2 &middot; DIREKTØR', dT2r: 'SVAR 24 T',
+          dT3: 'NIVÅ 3 &middot; LEDELSE', dT3r: 'KVARTALSVIS',
+          bTest: 'Hei, her er siden jeg vil ha vurdert. Filen er vedlagt. Takk.',
+          bStart: 'Hei, her er dokumentet jeg vil ha bygget om. Filen er vedlagt. Takk.',
+          eSend: 'Den ble ikke sendt. Prøv igjen, eller send e-post til atlas@arvorealta.com.',
+          okChip: 'SIDE MOTTATT &middot; 24H-KLOKKEN ER KLAR',
+          okTitle: 'Diagrammet ditt står i kø',
+          okBody: 'Vi sender den redigerbare <span class="font-mono text-forest">.pptx</span>-filen og skarpe PNG- og SVG-filer til <strong id="success-email" class="text-forest font-semibold"></strong> innen 24 timer.',
+          okClose: 'LUKK',
+
+          aCloseS: 'Lukk eksempelet', aTabs: 'Bytt eksempel',
+          tab1: '01 &middot; Leveranseflyt', tab2: '02 &middot; Innføring på 90 dager', tab3: '03 &middot; Styring',
+          sub1: 'En metodebeskrivelse på 480 ord bygget om til én oversiktlig figur (&minus;60&nbsp;% plass spart &middot; 0,4 side ferdig omfang).',
+          sub2: 'En rotete tidsplan på 18 rader i regneark gjort om til en klar faseplan med 100&nbsp;% redigerbar PowerPoint-tekst.',
+          sub3: 'Et uleselig standard organisasjonskart bygget om til en ledelsesstruktur i 3 nivåer med navngitte roller og responstider (9&nbsp;pt, trygt i trykk).',
+          sBefore: 'FØR &middot; OPPRINNELIG UTKAST',
+          sAfter: 'ETTER &middot; BYGGET OM AV ARVOREALTA',
+          sLayer: 'Redigerbart lag',
+          sWant: 'Vil du se den samme klarheten på et av dine egne dokumenter?',
+          sBtn: 'Test dette på en av sidene dine (gratis &middot; 24 timer) &rarr;'
+        },
+
+        fi: {
+          _n: 'Suomi', _s: 'FI', _l: 'fi', aLang: 'Kieli', curAfter: 'yes',
+          skip: 'Siirry sivulle',
+          cta: 'Ilmainen testisivu',
+          aRail: 'Osiot',
+          r0: 'Tarjoukset', r1: 'Näyttö', r2: 'Prosessi', r3: 'Hinnat', r4: 'Kysymykset', r5: 'Aloita',
+
+          hEye: '01 &middot; TARJOUKSIIN, RAPORTTEIHIN JA JULKISIIN HANKINTOIHIN',
+          h1: 'Anna datasi<br /> <em class="italic">hehkua</em> pimeässä.',
+          hSub: 'Kun sopimus riippuu kirjallisesta asiakirjasta, tekstimuurit kätkevät parhaan työsi. Lähetä meille yksi keskeneräinen sivu. Teemme siitä selkeän, muokattavan kaavion 24 tunnissa, ilmaiseksi.',
+          hBtn: 'Lähetä 1 testisivu &rarr;',
+          hLink: 'Tai katso 3 ennen ja jälkeen -esimerkkiä &darr;',
+          s1a: '24H TESTI', s1b: 'ILMAINEN', s2b: 'TARKKA A4-MITTA', s3a: '600 €', s3b: 'YKSI ASIAKIRJA',
+          s4a: 'EI AI-LATAUKSIA', s4b: 'SÄÄNTÖJEN MUKAAN',
+
+          pEye: '02 &middot; NÄYTTÖ',
+          pH2: 'Samat luvut.<br /> <em class="italic">Epäreilusti</em> helpompi&nbsp;lukea.',
+          pHint: 'KLIKKAA SIVUA LUKEAKSESI SEN TÄYSIKOKOISENA',
+          cmpB: 'Ennen', cmpBs: 'Julkaistuna', cmpA: 'Jälkeen', cmpAs: 'Yksi arkki, yksi kirjasin',
+          cmpCap: 'Valmistajan julkaiseman sovellusohjeen sivu 11 ja sama sivu rakennettuna yhdeksi arkiksi. Esitetty demonstraationa, ei asiakastyönä.',
+          cmpBalt: 'Sovellusohjeen sivu 11 julkaistuna: tiivistä tekstiä ja yksi kaavalaatikko.',
+          cmpBopen: 'Lue ennen-sivu täysikokoisena', cmpAopen: 'Lue jälkeen-sivu täysikokoisena',
+          cmpTitle: 'Ennen ja jälkeen', cmpTabs: 'Valitse sivu', cmpClose: 'Sulje',
+          c1t: 'Palvelutoimituksen kulku',
+          c1d: '480 sanan menetelmäkuvaus muutettuna yhdeksi silmäiltäväksi kuvaksi.',
+          c2t: '90 päivän käyttöönoton aikajana',
+          c2d: 'Sekava taulukkoaikataulu muutettuna selkeäksi vaihesuunnitelmaksi.',
+          c3t: 'Ohjaus- ja eskalointimatriisi',
+          c3d: 'Lukukelvoton vakio-organisaatiokaavio rakennettuna uudelleen nimetyin roolein ja vasteajoin.',
+          dSpaceN: '&minus;60&nbsp;%', dScanN: '8&nbsp;s', dEditN: '100&nbsp;%',
+          dSpace: 'Tilaa', dScan: 'Silmäys', dEdit: 'Muokattava',
+
+          wEye: '03 &middot; TYÖNKULKU',
+          wH2: 'Raa’asta sotkusta säkenöivään selkeyteen<br /> <em class="italic">48 tunnissa</em>.',
+          tl1: 'Muistiinpanot tai vanha sivu', tl2: 'Ei alkupalaveria', tl3: 'Hionta',
+          st1t: 'Lähetä karkeat muistiinpanosi',
+          st1p: 'Lähetä ranskalaisia viivoja, tiivis Word-kappale, sotkuinen taulukko tai vaikka karkea tekoälyluonnos brändiväreissäsi. Alkupalaveria ei tarvita.',
+          st2t: 'Suunnittelemme nopeaan lukemiseen',
+          st2p: 'Työn tekevät ihmiset, informaatiomuotoilijat. He säilyttävät jokaisen luvun, vaatimuksen ja termin sanatarkasti ja mitoittavat kuvan siististi juuri sinun A4- tai diatilaasi.',
+          st3t: 'Studiografiikka + muokattava teksti',
+          st3p: 'Monimutkaiset taitot tehdään erikoistuneilla suunnitteluohjelmilla; jokainen otsikko, rooli ja luku on PowerPointin omissa tekstiruuduissa ja elävissä Excel-kaavioissa.',
+          st4t: 'Liitä, hienosäädä ja lähetä ajallaan',
+          st4p: 'Saat terävät, painovalmiit PNG- ja SVG-tiedostot sekä muokattavat <span class="font-mono text-xs">.pptx</span>-diat. Muokkaa mitä tahansa tekstiä itse aivan määräaikaan asti tai käytä maksutonta 15 minuutin hiontaamme ennen jättämistä.',
+
+          prEye: '04 &middot; HINNOITTELU',
+          prH2: 'Yksi kiinteä hinta. Ei <em class="italic">kuukausisitoumusta</em>.',
+          prLede: 'Yksi asiakirja, sivumäärästä riippumatta. Kiinteä hinta, toimitus 48 tunnissa, helppo hyväksyä.',
+          prName: 'Yksi asiakirja',
+          aCurr: 'Valuutta',
+          flat: 'KIINTEÄ HINTA',
+          spec: 'MIKÄ TAHANSA PITUUS · 48H',
+          sc1l: '48 TUNTIA', sc1t: 'Kiinteä toimitusaika + 1 nopea korjauskierros',
+          sc2l: 'MUOKATTAVA .PPTX', sc2t: 'Aidot tekstiruudut ja linkitetyt Excel-luvut + PNG/SVG',
+          sc3l: 'OMA BRÄNDISI', sc3t: 'Sovitettu omiin väreihisi ja fontteihisi, ei studion merkintöjä',
+          sc4l: '15 MIN HIONTA', sc4t: 'Maksuton saman päivän hienosäätö vaativille datavisualisoinneille ennen jättämistä',
+          prCta: 'Aloita sähköpostilla &rarr;',
+          prNote: 'Tai testaa ensin yksi vanha sivu ilmaiseksi',
+
+          fEye: '05 &middot; KYSYMYKSET',
+          fH2: 'Kaikki, mitä olet juuri <em class="italic">kysymässä</em>.',
+          q1: 'Miksi maksaa tästä, kun meillä on jo tekoälytyökaluja?',
+          a1: 'Luottamukselliset tarjoukset ja julkiset sopimukset kieltävät usein lataamasta hinnoittelua, nimettyä henkilöstöä tai asiakkaan toimeksiantoja kolmansien osapuolten tekoälysovelluksiin. Tekoäly myös tiivistää pois vaaditun terminologian eikä huomioi todellisia A4-marginaaleja. Teemme tarkkaan mitoitettuja kuvia ilman keksittyjä avainsanoja, jotta kokenut tiimisi voi keskittyä voittaviin perusteluihin.',
+          q2: 'Voiko tiimimme muokata tekstejä ja lukuja juuri ennen lähettämistä?',
+          a2: 'Kyllä. Monimutkaiset rakenteet tehdään lukittuna vektoripohjana, kun taas jokainen otsikko, rooli, nimiö ja KPI on PowerPointin omissa tekstiruuduissa ja linkitetyissä Excel-kaavioissa. Kirjoittajasi voivat korjata otsikon tai päivittää luvun sekunneissa soittamatta meille.',
+          q3: 'Millaisiin asiakirjoihin tämä sopii parhaiten?',
+          a3: 'Merkittävät B2B-tarjoukset, eurooppalaiset ja sveitsiläiset julkiset hankinnat, johdon raportit, kapasiteettikuvaukset sekä hallitus- ja asiakasesitykset: kaikkialla, missä tiiviin tekstin on muututtava heti selkeäksi tiukoissa tila- tai aikarajoissa.',
+          q4: 'Entä jos monimutkaista kaaviota tai karttaa ei voi muokata PowerPointissa?',
+          a4: 'Kaikki nimiöt ja selitteet ovat silti PowerPointin omina tekstikerroksina kuvan päällä. Ja jos kaavion geometria tai kartta-aineisto muuttuu juuri ennen jättämistä, jokaiseen asiakirjaan kuuluu maksuton saman päivän 15 minuutin hionta ennen määräaikaa, joten tiimisi ei koskaan jää jumiin.',
+          q6: 'Miten huolehditte luottamuksellisuudesta ja salassapitosopimuksista?',
+          a6: 'Lähetä testisivu vanhasta, jo jätetystä tarjouksesta, niin salassapitosopimusta ei tarvita. Maksullisessa työssä allekirjoitamme salassapitosopimuksenne ennen kuin lähetätte varsinaisia tiedostoja, emmekä koskaan lataa asiakkaan aineistoa tekoälytyökaluihin.',
+
+          cH2: 'Katso oman työsi<br /> <em class="italic">syttyvän</em> ensin.',
+          cBody: 'Lähetä yksi tiivis sivu vanhasta, jo jätetystä tarjouksesta. Saat selkeän, muokattavan kaavion takaisin 24 tunnissa, ilmaiseksi.',
+          cBtn: 'Testaa 1 sivu ilmaiseksi (24 h) &rarr;',
+          aOther: 'Muut sivut', ftBrand: 'Brändi ja muotoilu',
+          mailSubj: 'Ilmainen testisivu, 24 h',
+
+          aClose: 'Sulje',
+          mBadge: 'ILMAINEN 24 TUNNIN TESTI',
+          mTitle: 'Lähetä yksi keskeneräinen sivu',
+          mIntro: 'Sivu vanhasta, jo jätetystä tarjouksesta ei vaadi salassapitosopimusta. Teemme siitä selkeän, muokattavan PowerPoint-kaavion 24 tunnissa.',
+          mEmail: 'TYÖSÄHKÖPOSTI *', mUpload: 'LATAA 1 SIVU *',
+          mEmailPh: 'aino@yritys.fi',
+          mDrop: 'Pudota PDF, DOCX, PPTX tai PNG', mAttached: 'Liitetty: ',
+          mSubmit: 'Lähetä testisivuni &rarr;',
+          sending: 'Lähetetään…',
+          eEmail: 'Anna kelvollinen työsähköpostiosoite.',
+          eNeed: 'Lataa 1 sivu.',
+          eType: 'Lähetä PDF-, Word-, PowerPoint-, PNG- tai JPG-tiedosto.',
+          eSize: 'Tiedosto on yli 10 Mt. Lähetä yksi sivu.',
+          mOr: 'tai lähetä se osoitteeseen',
+          dAudit: 'ARVIO', dSetup: 'ASETUS', dLive: 'KÄYTTÖ',
+          dDay1: 'PÄIVÄ 01', dDay45: 'PÄIVÄ 45 PORTTI', dDay90: 'PÄIVÄ 90 KÄYTÖSSÄ',
+          dT1: 'TASO 1 &middot; TOIMITUS', dT1r: 'VASTAUS 4 H',
+          dT2: 'TASO 2 &middot; JOHTAJA', dT2r: 'VASTAUS 24 H',
+          dT3: 'TASO 3 &middot; JOHTO', dT3r: 'KVARTAALEITTAIN',
+          bTest: 'Hei, tässä sivu, jonka haluan arvioitavaksi. Tiedosto liitteenä. Kiitos.',
+          bStart: 'Hei, tässä asiakirja, jonka haluan uudistettavaksi. Tiedosto liitteenä. Kiitos.',
+          eSend: 'Lähetys ei onnistunut. Yritä uudelleen tai lähetä sähköpostia osoitteeseen atlas@arvorealta.com.',
+          okChip: 'SIVU VASTAANOTETTU &middot; 24 H AJASTIN VALMIS',
+          okTitle: 'Kaaviosi on jonossa',
+          okBody: 'Lähetämme muokattavan <span class="font-mono text-forest">.pptx</span>-tiedoston ja terävät PNG- ja SVG-tiedostot osoitteeseen <strong id="success-email" class="text-forest font-semibold"></strong> 24 tunnin kuluessa.',
+          okClose: 'SULJE',
+
+          aCloseS: 'Sulje esimerkki', aTabs: 'Vaihda esimerkkiä',
+          tab1: '01 &middot; Toimituksen kulku', tab2: '02 &middot; 90 päivän käyttöönotto', tab3: '03 &middot; Ohjaus',
+          sub1: '480 sanan menetelmäkuvaus muutettuna yhdeksi silmäiltäväksi kuvaksi (&minus;60&nbsp;% tilaa säästetty &middot; lopullinen koko 0,4 sivua).',
+          sub2: 'Sekava 18 rivin taulukkoaikataulu muutettuna selkeäksi vaihesuunnitelmaksi, jonka PowerPoint-teksti on 100&nbsp;% muokattavaa.',
+          sub3: 'Lukukelvoton vakio-organisaatiokaavio rakennettuna kolmitasoiseksi johtorakenteeksi nimetyin roolein ja vasteajoin (9&nbsp;pt, painokelpoinen).',
+          sBefore: 'ENNEN &middot; ALKUPERÄINEN LUONNOS',
+          sAfter: 'JÄLKEEN &middot; ARVOREALTAN TOTEUTUS',
+          sLayer: 'Muokattava kerros',
+          sWant: 'Haluatko nähdä saman selkeyden omassa asiakirjassasi?',
+          sBtn: 'Testaa tätä omalla sivullasi (ilmainen &middot; 24 h) &rarr;'
+        }
+      };
+      const CODES = ['en', 'nb', 'fi'];
+
+      /* The English is the page's own, read off the markup once. */
+      const EN = {};
+      const nodes = [...document.querySelectorAll('[data-t]')];
+      const anodes = [...document.querySelectorAll('[data-ta]')];
+      const pairs = el => el.dataset.ta.split(';').map(p => p.split(':'));
+      for (const el of nodes) EN[el.dataset.t] = el.innerHTML;
+      for (const el of anodes) for (const [attr, key] of pairs(el)) EN[key] = el.getAttribute(attr);
+
+      let cur = 'en';
+      const T = k => {
+        for (const v of [STR[cur][k], STR.en[k], EN[k]]) if (v != null) return v;
+        return k;
+      };
+      window.arvoT = T;
+
+      const box = document.getElementById('langs');
+      function setLang(code, remember) {
+        cur = STR[code] ? code : 'en';
+        document.documentElement.lang = STR[cur]._l;
+        for (const el of nodes) el.innerHTML = T(el.dataset.t);
+        for (const el of anodes) for (const [attr, key] of pairs(el)) el.setAttribute(attr, T(key));
+        box.setAttribute('aria-label', T('aLang'));
+        for (const b of box.children) b.setAttribute('aria-pressed', b.dataset.l === cur ? 'true' : 'false');
+        const mail = document.querySelector('[data-mail]');
+        if (mail) mail.href = 'mailto:atlas@arvorealta.com?subject=' + encodeURIComponent(T('mailSubj'));
+        if (remember) { try { localStorage.setItem('arvo-lang', cur); } catch (e) {} }
+        document.dispatchEvent(new CustomEvent('arvo:lang', { detail: cur }));
+      }
+
+      box.innerHTML = CODES.map(c =>
+        `<button type="button" data-l="${c}" lang="${STR[c]._l}" aria-pressed="false" title="${STR[c]._n}">${STR[c]._s}</button>`).join('');
+      box.addEventListener('click', e => {
+        const b = e.target.closest('button[data-l]');
+        if (b) setLang(b.dataset.l, true);
+      });
+
+      /* The browser's language first, a remembered choice over it from
+         then on: the same key as /brand/ and the offer page. */
+      let pick = 'en';
+      for (const n of (navigator.languages || [navigator.language || 'en'])) {
+        const two = String(n).slice(0, 2).toLowerCase();
+        if (two === 'nb' || two === 'no' || two === 'nn') { pick = 'nb'; break; }
+        if (two === 'fi') { pick = 'fi'; break; }
+        if (two === 'en') { pick = 'en'; break; }
+      }
+      let saved = null;
+      try { saved = localStorage.getItem('arvo-lang'); } catch (e) {}
+      setLang(STR[saved] ? saved : pick, false);
+    })();
+  </script>
+
+  <!-- =====================================================================
+       VANILLA JAVASCRIPT: Pricing, Modals, Layer Toggle, FAQ. Every string
+       the script writes comes through T(), so it follows the language.
+       ===================================================================== -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const T = window.arvoT || (k => k);
+
+      // --- 1. MODAL CONTROLS ---
+      const testModal = document.getElementById('test-modal');
+      const sampleModal = document.getElementById('sample-modal');
+      const modalFormView = document.getElementById('modal-form-view');
+      const modalSuccessView = document.getElementById('modal-success-view');
+      const modalEmailInput = document.getElementById('modal-email');
+
+      function openModal(modal) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        document.body.classList.add('overflow-hidden');
+      }
+
+      function closeAllModals() {
+        [testModal, sampleModal].forEach((m) => {
+          m.classList.add('hidden');
+          m.classList.remove('flex');
+        });
+        document.body.classList.remove('overflow-hidden');
+      }
+
+      function openTestModal(prefillEmail = '') {
+        closeAllModals();
+        modalFormView.classList.remove('hidden');
+        modalSuccessView.classList.add('hidden');
+        if (prefillEmail) modalEmailInput.value = prefillEmail;
+        openModal(testModal);
+      }
+
+      document.getElementById('hero-email-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        openTestModal();
+      });
+
+      document.querySelectorAll('[data-open-test-modal]').forEach((btn) => {
+        btn.addEventListener('click', () => openTestModal());
+      });
+
+      document.getElementById('sample-to-test-btn').addEventListener('click', () => openTestModal());
+
+      document.querySelectorAll('[data-close-modals]').forEach((btn) => {
+        btn.addEventListener('click', closeAllModals);
+      });
+
+      [testModal, sampleModal].forEach((modal) => {
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) closeAllModals();
+        });
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeAllModals();
+      });
+
+      // --- 3. SAMPLE INSPECTION LIGHTBOX + PPTX LAYER TOGGLE ---
+      const samples = {
+        methodology: {
+          title: 'c1t',
+          subtitle: 'sub1',
+          before: `
+            <div class="bg-paperlight rounded-[3px] border border-forest/15 p-3.5 text-[11px] leading-relaxed text-forest/75 space-y-2 font-serif">
+              <p class="font-medium text-forest underline">3.2 Delivery Methodology &amp; Quality Assurance</p>
+              <p>Following contract signature, our delivery lead will initiate a full baseline audit across all 14 regional sites during Weeks 1-2 to confirm asset readiness and agree measurable service targets with the client team...</p>
+              <p>During Weeks 3-6, we configure the reporting platform, complete staff onboarding, and run shadow operations. From Week 7 onward, field teams operate to a 4-hour critical response target with monthly quality scorecards reviewed at executive level...</p>
+            </div>
+          `,
+          after: `
+            <div class="grid grid-cols-2 gap-2 text-[11px]">
+              <div class="rounded-[3px] bg-paper border border-forest/15 p-2.5">
+                <span class="pptx-editable inline-block font-mono text-[9px] text-bronze mb-0.5">STAGE 01</span>
+                <strong class="pptx-editable block font-sans text-forest font-medium">14-Site Audit</strong>
+                <span class="pptx-editable inline-block text-[10px] text-forest/75">Wk 1-2 baseline targets</span>
+              </div>
+              <div class="rounded-[3px] bg-paper border border-forest/15 p-2.5">
+                <span class="pptx-editable inline-block font-mono text-[9px] text-bronze mb-0.5">STAGE 02</span>
+                <strong class="pptx-editable block font-sans text-forest font-medium">Platform &amp; Setup</strong>
+                <span class="pptx-editable inline-block text-[10px] text-forest/75">Wk 3-6 shadow launch</span>
+              </div>
+              <div class="rounded-[3px] bg-forest text-paper p-2.5">
+                <span class="pptx-editable inline-block font-mono text-[9px] text-amber mb-0.5">STAGE 03</span>
+                <strong class="pptx-editable block font-sans font-medium">4h Critical SLA</strong>
+                <span class="pptx-editable inline-block text-[10px] text-paper/80">99.2% target uptime</span>
+              </div>
+              <div class="rounded-[3px] bg-paper border border-forest/15 p-2.5">
+                <span class="pptx-editable inline-block font-mono text-[9px] text-bronze mb-0.5">STAGE 04</span>
+                <strong class="pptx-editable block font-sans text-forest font-medium">Monthly KPI Review</strong>
+                <span class="pptx-editable inline-block text-[10px] text-forest/75">Executive scorecards</span>
+              </div>
+            </div>
+          `
+        },
+        mobilisation: {
+          title: 'c2t',
+          subtitle: 'sub2',
+          before: `
+            <div class="bg-paperlight rounded-[3px] border border-forest/15 overflow-hidden text-[10px] font-mono">
+              <div class="grid grid-cols-3 bg-forest/10 border-b border-forest/15 font-medium text-forest">
+                <div class="p-2">Task_ID</div><div class="p-2">Owner</div><div class="p-2">Due</div>
+              </div>
+              <div class="grid grid-cols-3 border-b border-forest/10 p-2 text-forest/75">
+                <div class="truncate">01_Kickoff_Aud...</div><div>Ops_Lead</div><div class="text-bronze">D15</div>
+              </div>
+              <div class="grid grid-cols-3 border-b border-forest/10 p-2 text-forest/75">
+                <div class="truncate">02_Staff_Onb...</div><div>HR_Mgr</div><div class="text-bronze">D45_TBC</div>
+              </div>
+              <div class="grid grid-cols-3 p-2 text-forest/75">
+                <div class="truncate">03_Sys_Integ...</div><div>IT_Lead</div><div class="text-bronze">D80_RISK</div>
+              </div>
+            </div>
+          `,
+          after: `
+            <div class="space-y-2.5 text-[10px]">
+              <!-- The legend names the two tracks, so the bars carry no titles:
+                   amber shades for the people, forest shades for the systems. -->
+              <div class="flex flex-wrap gap-x-4 gap-y-1 font-sans text-forest">
+                <span class="inline-flex items-center gap-1.5"><span class="h-2 w-2 flex-none rounded-full bg-amber"></span><span class="pptx-editable"><span class="font-medium">Team Onboarding</span> <span class="text-forest/70">&middot; HR Lead</span></span></span>
+                <span class="inline-flex items-center gap-1.5"><span class="h-2 w-2 flex-none rounded-full bg-forest"></span><span class="pptx-editable"><span class="font-medium">Systems &amp; Launch</span> <span class="text-forest/70">&middot; IT &amp; Ops</span></span></span>
+              </div>
+              <!-- The phases are grey, light to dark, so the colour stays with the tracks. -->
+              <div class="grid grid-cols-3 gap-1 text-center font-mono text-[8px] leading-none">
+                <div class="pptx-editable bg-neutral-200 text-black rounded-[2px] py-1">DAYS 01-30</div>
+                <div class="pptx-editable bg-neutral-400 text-black rounded-[2px] py-1">DAYS 31-60</div>
+                <div class="pptx-editable pptx-light-type bg-neutral-900 text-white rounded-[2px] py-1">DAYS 61-90</div>
+              </div>
+              <div class="grid grid-cols-12 gap-1 items-center">
+                <div class="pptx-skeleton col-span-5 h-4 rounded-[2px] bg-amber/30 px-1.5 flex items-center text-[9px] text-forest">Briefings</div>
+                <div class="pptx-skeleton col-span-4 h-4 rounded-[2px] bg-amber px-1.5 flex items-center text-[9px] text-forest">Training</div>
+                <div class="pptx-editable col-span-3 text-bronze font-mono text-[9px] text-right"><span class="text-amber">&#9670;</span> D75 GATE</div>
+              </div>
+              <div class="grid grid-cols-12 gap-1 items-center">
+                <div class="pptx-skeleton col-span-3 h-4 rounded-[2px] bg-forest/15 px-1.5 flex items-center text-[9px] text-forest">Spec</div>
+                <div class="pptx-skeleton col-span-5 h-4 rounded-[2px] bg-forest/35 px-1.5 flex items-center text-[9px] text-forest">Testing</div>
+                <div class="pptx-editable col-span-4 h-4 rounded-[2px] bg-forest text-amber px-1.5 flex items-center font-mono text-[9px]">&#10003; D90 LIVE</div>
+              </div>
+            </div>
+          `
+        },
+        governance: {
+          title: 'c3t',
+          subtitle: 'sub3',
+          before: `
+            <div class="bg-paperlight rounded-[3px] border border-forest/15 p-4 flex flex-col items-center justify-center text-center space-y-2">
+              <div class="bg-forest/20 text-forest text-[9px] px-3 py-1 rounded-[2px]">Executive Sponsor / Account Lead</div>
+              <div class="flex gap-1.5">
+                <div class="bg-forest/10 text-forest/80 text-[8px] px-2 py-1 rounded-[2px]">Delivery Mgr</div>
+                <div class="bg-forest/10 text-forest/80 text-[8px] px-2 py-1 rounded-[2px]">Quality Lead</div>
+                <div class="bg-forest/10 text-forest/80 text-[8px] px-2 py-1 rounded-[2px]">Support</div>
+              </div>
+              <span class="text-[9px] text-bronze italic">No response times &middot; Unclear escalation path</span>
+            </div>
+          `,
+          after: `
+            <div class="space-y-2 text-[10px]">
+              <div class="rounded-[3px] bg-paper border border-forest/15 p-2 flex items-center justify-between">
+                <div>
+                  <strong class="pptx-editable text-forest font-medium block">Tier 1 &middot; Operational</strong>
+                  <span class="pptx-editable text-forest/75">Delivery Manager &harr; Client Lead</span>
+                </div>
+                <span class="pptx-editable px-2 py-0.5 rounded-[2px] border border-forest/20 text-forest font-mono">4H RESPONSE</span>
+              </div>
+              <div class="rounded-[3px] bg-paper border border-forest/15 p-2 flex items-center justify-between">
+                <div>
+                  <strong class="pptx-editable text-forest font-medium block">Tier 2 &middot; Tactical</strong>
+                  <span class="pptx-editable text-forest/75">Operations Director &harr; Programme Mgr</span>
+                </div>
+                <span class="pptx-editable px-2 py-0.5 rounded-[2px] border border-forest/20 text-forest font-mono">24H RESPONSE</span>
+              </div>
+              <div class="rounded-[3px] bg-forest text-paper p-2 flex items-center justify-between">
+                <div>
+                  <strong class="pptx-editable font-medium block">Tier 3 &middot; Executive</strong>
+                  <span class="pptx-editable text-paper/80">Managing Director &harr; Client Sponsor</span>
+                </div>
+                <span class="pptx-editable px-2 py-0.5 rounded-[2px] bg-amber/20 text-amber font-mono">QUARTERLY</span>
+              </div>
+            </div>
+          `
+        }
+      };
+
+      const afterPreviewBox = document.getElementById('after-preview-box');
+      const toggleLayersBtn = document.getElementById('toggle-pptx-layers');
+
+
+      /* The drawings in the reader's language, since 15 December, at the
+         owner's word: the page is translated whole. Each pair is a literal
+         piece of the English drawing, replaced where it stands, so a
+         drawing changed in English and not here simply shows the English.
+         The Norwegian and Finnish are a session's. */
+      const DRAW = {
+        nb: [
+          ['3.2 Delivery Methodology &amp; Quality Assurance', '3.2 Leveransemetodikk og kvalitetssikring'],
+          ['Following contract signature, our delivery lead will initiate a full baseline audit across all 14 regional sites during Weeks 1-2 to confirm asset readiness and agree measurable service targets with the client team...',
+           'Etter kontraktsignering starter leveranseansvarlig en full kartlegging av alle 14 regionale lokasjoner i uke 1-2, for å bekrefte at utstyret er klart og avtale målbare tjenestemål med kundens team...'],
+          ['During Weeks 3-6, we configure the reporting platform, complete staff onboarding, and run shadow operations. From Week 7 onward, field teams operate to a 4-hour critical response target with monthly quality scorecards reviewed at executive level...',
+           'I uke 3-6 konfigurerer vi rapporteringsplattformen, fullfører opplæringen av personalet og kjører skyggedrift. Fra uke 7 arbeider feltteamene mot 4 timers responstid på kritiske saker, med månedlige kvalitetsrapporter som gjennomgås på ledernivå...'],
+          ['>STAGE 0', '>TRINN 0'],
+          ['>14-Site Audit<', '>Kartlegging, 14 lokasjoner<'],
+          ['>Wk 1-2 baseline targets<', '>Uke 1-2, grunnmål<'],
+          ['>Platform &amp; Setup<', '>Plattform og oppsett<'],
+          ['>Wk 3-6 shadow launch<', '>Uke 3-6, skyggedrift<'],
+          ['>4h Critical SLA<', '>4 t kritisk SLA<'],
+          ['>99.2% target uptime<', '>Mål: 99,2&nbsp;% oppetid<'],
+          ['>Monthly KPI Review<', '>KPI hver måned<'],
+          ['>Executive scorecards<', '>Rapporter til ledelsen<'],
+          ['>Task_ID<', '>Oppgave_ID<'], ['>Owner<', '>Ansvarlig<'], ['>Due<', '>Frist<'],
+          ['>01_Kickoff_Aud...<', '>01_Oppstart_Kart...<'], ['>Ops_Lead<', '>Drift_Ldr<'],
+          ['>02_Staff_Onb...<', '>02_Opplæring_P...<'], ['>HR_Mgr<', '>HR_Leder<'], ['>D45_TBC<', '>D45_UAVKL<'],
+          ['>03_Sys_Integ...<', '>03_Sys_Integ...<'], ['>IT_Lead<', '>IT_Leder<'], ['>D80_RISK<', '>D80_RISIKO<'],
+          ['>Team Onboarding<', '>Opplæring av team<'], ['&middot; HR Lead<', '&middot; HR-leder<'],
+          ['>Systems &amp; Launch<', '>Systemer og lansering<'], ['&middot; IT &amp; Ops<', '&middot; IT og drift<'],
+          ['>DAYS ', '>DAGER '],
+          ['>Briefings<', '>Orienteringer<'], ['>Training<', '>Opplæring<'], [' D75 GATE<', ' D75 KONTROLL<'],
+          ['>Spec<', '>Spes.<'], ['>Testing<', '>Testing<'], [' D90 LIVE<', ' D90 I DRIFT<'],
+          ['>Executive Sponsor / Account Lead<', '>Ledersponsor / Kundeansvarlig<'],
+          ['>Delivery Mgr<', '>Leveranseleder<'], ['>Quality Lead<', '>Kvalitetsleder<'], ['>Support<', '>Støtte<'],
+          ['>No response times &middot; Unclear escalation path<', '>Ingen responstider &middot; Uklar eskaleringsvei<'],
+          ['>Tier 1 &middot; Operational<', '>Nivå 1 &middot; Operativt<'],
+          ['>Delivery Manager &harr; Client Lead<', '>Leveranseleder &harr; Kundens kontaktperson<'],
+          ['>4H RESPONSE<', '>SVAR 4 T<'],
+          ['>Tier 2 &middot; Tactical<', '>Nivå 2 &middot; Taktisk<'],
+          ['>Operations Director &harr; Programme Mgr<', '>Driftsdirektør &harr; Programleder<'],
+          ['>24H RESPONSE<', '>SVAR 24 T<'],
+          ['>Tier 3 &middot; Executive<', '>Nivå 3 &middot; Ledelse<'],
+          ['>Managing Director &harr; Client Sponsor<', '>Administrerende direktør &harr; Kundens sponsor<'],
+          ['>QUARTERLY<', '>KVARTALSVIS<']
+        ],
+        fi: [
+          ['3.2 Delivery Methodology &amp; Quality Assurance', '3.2 Toimitusmenetelmä ja laadunvarmistus'],
+          ['Following contract signature, our delivery lead will initiate a full baseline audit across all 14 regional sites during Weeks 1-2 to confirm asset readiness and agree measurable service targets with the client team...',
+           'Sopimuksen allekirjoituksen jälkeen toimituspäällikkömme käynnistää kaikkien 14 alueellisen toimipisteen perusauditoinnin viikoilla 1-2 varmistaakseen laitteiden valmiuden ja sopiakseen mitattavat palvelutavoitteet asiakkaan tiimin kanssa...'],
+          ['During Weeks 3-6, we configure the reporting platform, complete staff onboarding, and run shadow operations. From Week 7 onward, field teams operate to a 4-hour critical response target with monthly quality scorecards reviewed at executive level...',
+           'Viikoilla 3-6 määritämme raportointialustan, perehdytämme henkilöstön ja ajamme varjotoimintaa. Viikosta 7 alkaen kenttätiimit toimivat 4 tunnin kriittisen vasteajan tavoitteella, ja kuukausittaiset laatuarviot käydään läpi johtotasolla...'],
+          ['>STAGE 0', '>VAIHE 0'],
+          ['>14-Site Audit<', '>14 toimipisteen auditointi<'],
+          ['>Wk 1-2 baseline targets<', '>Vk 1-2 perustavoitteet<'],
+          ['>Platform &amp; Setup<', '>Alusta ja valmistelu<'],
+          ['>Wk 3-6 shadow launch<', '>Vk 3-6 varjokäynnistys<'],
+          ['>4h Critical SLA<', '>4 h kriittinen SLA<'],
+          ['>99.2% target uptime<', '>Tavoite: 99,2&nbsp;% käytettävyys<'],
+          ['>Monthly KPI Review<', '>KPI-katsaus kuukausittain<'],
+          ['>Executive scorecards<', '>Johdon tuloskortit<'],
+          ['>Task_ID<', '>Tehtävä_ID<'], ['>Owner<', '>Vastuu<'], ['>Due<', '>Määräpäivä<'],
+          ['>01_Kickoff_Aud...<', '>01_Aloitus_Aud...<'], ['>Ops_Lead<', '>Oper_pääll<'],
+          ['>02_Staff_Onb...<', '>02_Henk_Pereh...<'], ['>HR_Mgr<', '>HR_pääll<'], ['>D45_TBC<', '>D45_AVOIN<'],
+          ['>03_Sys_Integ...<', '>03_Järj_Integ...<'], ['>IT_Lead<', '>IT_pääll<'], ['>D80_RISK<', '>D80_RISKI<'],
+          ['>Team Onboarding<', '>Tiimin perehdytys<'], ['&middot; HR Lead<', '&middot; HR-päällikkö<'],
+          ['>Systems &amp; Launch<', '>Järjestelmät ja käyttöönotto<'], ['&middot; IT &amp; Ops<', '&middot; IT ja operaatiot<'],
+          ['>DAYS ', '>PÄIVÄT '],
+          ['>Briefings<', '>Infot<'], ['>Training<', '>Koulutus<'], [' D75 GATE<', ' D75 PORTTI<'],
+          ['>Spec<', '>Speksi<'], ['>Testing<', '>Testaus<'], [' D90 LIVE<', ' D90 KÄYTÖSSÄ<'],
+          ['>Executive Sponsor / Account Lead<', '>Johdon sponsori / Asiakkuusvastaava<'],
+          ['>Delivery Mgr<', '>Toimituspääll.<'], ['>Quality Lead<', '>Laatuvastaava<'], ['>Support<', '>Tuki<'],
+          ['>No response times &middot; Unclear escalation path<', '>Ei vasteaikoja &middot; Epäselvä eskalointipolku<'],
+          ['>Tier 1 &middot; Operational<', '>Taso 1 &middot; Operatiivinen<'],
+          ['>Delivery Manager &harr; Client Lead<', '>Toimituspäällikkö &harr; Asiakkaan yhteyshenkilö<'],
+          ['>4H RESPONSE<', '>VASTAUS 4 H<'],
+          ['>Tier 2 &middot; Tactical<', '>Taso 2 &middot; Taktinen<'],
+          ['>Operations Director &harr; Programme Mgr<', '>Operatiivinen johtaja &harr; Ohjelmapäällikkö<'],
+          ['>24H RESPONSE<', '>VASTAUS 24 H<'],
+          ['>Tier 3 &middot; Executive<', '>Taso 3 &middot; Johto<'],
+          ['>Managing Director &harr; Client Sponsor<', '>Toimitusjohtaja &harr; Asiakkaan sponsori<'],
+          ['>QUARTERLY<', '>KVARTAALEITTAIN<']
+        ]
+      };
+      function trD(html) {
+        const list = DRAW[document.documentElement.lang];
+        if (!list) return html;
+        for (const [a, b] of list) html = html.split(a).join(b);
+        return html;
+      }
+
+      /* The titles, the subtitles and both drawings follow the language. */
+      let currentSample = null;
+      function renderSample(key) {
+        const data = samples[key];
+        if (!data) return;
+        currentSample = key;
+        document.getElementById('sample-modal-title').innerHTML = T(data.title);
+        document.getElementById('sample-modal-subtitle').innerHTML = T(data.subtitle);
+        document.getElementById('sample-before-content').innerHTML = trD(data.before);
+        document.getElementById('sample-after-content').innerHTML = trD(data.after);
+
+        document.querySelectorAll('.sample-tab').forEach((tab) => {
+          const isActive = tab.getAttribute('data-switch-sample') === key;
+          tab.classList.toggle('bg-forest', isActive);
+          tab.classList.toggle('text-paper', isActive);
+          tab.classList.toggle('bg-paper', !isActive);
+          tab.classList.toggle('text-bronze', !isActive);
+          tab.classList.toggle('border', !isActive);
+          tab.classList.toggle('border-forest/15', !isActive);
+        });
+      }
+
+      document.querySelectorAll('[data-open-sample]').forEach((card) => {
+        card.addEventListener('click', () => {
+          renderSample(card.getAttribute('data-open-sample'));
+          openModal(sampleModal);
+        });
+      });
+
+      document.querySelectorAll('[data-switch-sample]').forEach((tab) => {
+        tab.addEventListener('click', () => {
+          renderSample(tab.getAttribute('data-switch-sample'));
+        });
+      });
+
+      toggleLayersBtn.addEventListener('click', () => {
+        const isActive = afterPreviewBox.classList.toggle('pptx-layers-active');
+        toggleLayersBtn.setAttribute('aria-checked', isActive ? 'true' : 'false');
+      });
+
+      // --- 4. PRICE, CURRENCY AND THE MAIL LINKS ---
+      // One price since 15 December, at the owner's word: one document,
+      // however many pages, €600. Francs at about 0.915 CHF to the euro,
+      // rounded to the nearest 25: CHF 550.
+      let activeCurrency = 'EUR';
+      const eurBtn = document.getElementById('curr-eur-btn');
+      const chfBtn = document.getElementById('curr-chf-btn');
+      const priceReadout = document.getElementById('price-readout');
+
+      // The hover colour goes with the unselected state, or a selected pill
+      // hovered drew its words in paper on paper. aria-pressed tells a
+      // screen reader which currency is chosen.
+      function setPillActive(btn, active) {
+        btn.classList.toggle('bg-paper', active);
+        btn.classList.toggle('text-forest', active);
+        btn.classList.toggle('font-medium', active);
+        btn.classList.toggle('text-paper/75', !active);
+        btn.classList.toggle('hover:text-paper', !active);
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      }
+
+      /* The subject is always English, so the owner's inbox reads the same
+         whatever language the reader chose; it names the scope and the
+         price in the currency the reader picked. The body is one warm line
+         in the reader's own language. */
+      const ADDR = 'atlas@arvorealta.com';
+      const mailto = (subject, body) =>
+        'mailto:' + ADDR + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+      function renderMail() {
+        const price = activeCurrency === 'EUR' ? '€600' : 'CHF 550';
+        const plain = h => { const d = document.createElement('div'); d.innerHTML = h; return d.textContent; };
+        document.querySelectorAll('[data-mailto="start"]').forEach(a => {
+          a.href = mailto('Start: One document, ' + price, plain(T('bStart')));
+        });
+        document.querySelectorAll('[data-mailto="test"]').forEach(a => {
+          a.href = mailto('Free test page', plain(T('bTest')));
+        });
+      }
+
+      function renderPricing() {
+        const isEur = activeCurrency === 'EUR';
+        setPillActive(eurBtn, isEur);
+        setPillActive(chfBtn, !isEur);
+        // The franc code is set at half size beside the figure: at full size
+        // it broke onto two lines in the card on a phone. Each language puts
+        // the sign where it reads it: Finnish after the figure.
+        const fig = isEur ? '600' : '550';
+        const after = T('curAfter') === 'yes';
+        priceReadout.innerHTML = isEur
+          ? (after ? fig + '&nbsp;€' : '€' + fig)
+          : (after ? fig + '<span class="cur">&nbsp;CHF</span>' : '<span class="cur">CHF&nbsp;</span>' + fig);
+        renderMail();
+      }
+      renderPricing();
+
+      eurBtn.addEventListener('click', () => { activeCurrency = 'EUR'; renderPricing(); });
+      chfBtn.addEventListener('click', () => { activeCurrency = 'CHF'; renderPricing(); });
+
+      // --- 5. DRAG & DROP FILE UPLOAD + FORM VALIDATION ---
+      const dropZone = document.getElementById('drop-zone');
+      const modalFile = document.getElementById('modal-file');
+      const modalFileLabel = document.getElementById('modal-file-label');
+      const modalError = document.getElementById('modal-error');
+
+      function updateFileLabel(files) {
+        modalFileLabel.textContent = files && files.length
+          ? T('mAttached') + files[0].name
+          : T('mDrop');
+      }
+
+      modalFile.addEventListener('change', () => updateFileLabel(modalFile.files));
+      updateFileLabel(modalFile.files);
+
+      ['dragenter', 'dragover'].forEach((evt) => {
+        dropZone.addEventListener(evt, (e) => {
+          e.preventDefault();
+          dropZone.classList.add('drop-active');
+        });
+      });
+
+      ['dragleave', 'drop'].forEach((evt) => {
+        dropZone.addEventListener(evt, (e) => {
+          e.preventDefault();
+          dropZone.classList.remove('drop-active');
+        });
+      });
+
+      dropZone.addEventListener('drop', (e) => {
+        if (e.dataTransfer.files && e.dataTransfer.files.length) {
+          modalFile.files = e.dataTransfer.files;
+          updateFileLabel(modalFile.files);
+        }
+      });
+
+      /* The site's Basin form, the same endpoint the offer page posts to.
+         A form action lives in the page source anyway, so it is not a
+         secret. Free tier: 50 submissions a month, 30-day retention. */
+      const INTAKE = 'https://usebasin.com/f/945efcd39804';
+      const MAX_BYTES = 10 * 1024 * 1024;
+      const OK_EXT = ['pdf', 'doc', 'docx', 'ppt', 'pptx', 'png', 'jpg', 'jpeg'];
+      const submitBtn = document.getElementById('modal-submit');
+      let busy = false;
+      let lastError = null;
+      let sentEmail = '';
+
+      /* An error is kept by its key, so a change of language rewrites it. */
+      function showError(key) {
+        lastError = key;
+        modalError.textContent = T(key);
+        modalError.classList.remove('hidden');
+      }
+
+      document.getElementById('modal-test-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (busy) return;
+        modalError.classList.add('hidden');
+        lastError = null;
+
+        /* Two fields since 15 December, at the owner's word: the work
+           email and one page. */
+        const email = modalEmailInput.value.trim();
+        const hasFile = modalFile.files && modalFile.files.length > 0;
+
+        if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showError('eEmail'); return; }
+        if (!hasFile) { showError('eNeed'); return; }
+        /* The cap and the extension are checked before any request, so
+           nobody waits for an upload the server would refuse. */
+        const f = modalFile.files[0];
+        const ext = (f.name.split('.').pop() || '').toLowerCase();
+        if (!OK_EXT.includes(ext)) { showError('eType'); return; }
+        if (f.size > MAX_BYTES) { showError('eSize'); return; }
+
+        busy = true;
+        submitBtn.disabled = true;
+        submitBtn.textContent = T('sending');
+        try {
+          const fd = new FormData();
+          fd.append('kind', 'bid visuals test');
+          fd.append('email', email);
+          fd.append('file', f);
+          fd.append('page', location.href);
+          /* Accept: application/json is not optional: without it Basin
+             answers with a 302 to its own thank-you page, fetch follows it
+             and ok reads true whatever happened. Content-Type is left unset
+             so FormData writes the multipart boundary itself. */
+          const res = await fetch(INTAKE, { method: 'POST', body: fd, headers: { Accept: 'application/json' } });
+          if (!res.ok) throw new Error('http ' + res.status);
+          sentEmail = email;
+          document.getElementById('success-email').textContent = email;
+          modalFormView.classList.add('hidden');
+          modalSuccessView.classList.remove('hidden');
+        } catch (err) {
+          showError('eSend');
+        } finally {
+          busy = false;
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = T('mSubmit');
+        }
+      });
+
+      /* A change of language rewrites what this script wrote: the price,
+         the mail links, an open sample, the file's label, a showing error,
+         and the address in the thanks, which the new string replaced. */
+      document.addEventListener('arvo:lang', () => {
+        renderPricing();
+        if (currentSample) renderSample(currentSample);
+        updateFileLabel(modalFile.files);
+        if (lastError && !modalError.classList.contains('hidden')) modalError.textContent = T(lastError);
+        document.getElementById('success-email').textContent = sentEmail;
+        if (busy) submitBtn.textContent = T('sending');
+      });
+
+      // --- 6. FAQ ACCORDION ---
+      document.querySelectorAll('.faq-trigger').forEach((trigger) => {
+        trigger.addEventListener('click', () => {
+          const item = trigger.closest('.faq-item');
+          const content = item.querySelector('.faq-content');
+          const chevron = trigger.querySelector('.faq-chevron');
+          const isOpen = trigger.getAttribute('aria-expanded') === 'true';
+
+          trigger.setAttribute('aria-expanded', isOpen ? 'false' : 'true');
+          content.classList.toggle('hidden', isOpen);
+          chevron.classList.toggle('rotate-180', !isOpen);
+        });
+      });
+    });
+  </script>
+
+  <script>
+    /* The home page's navigation, ported: each control takes its own state
+       from what sits under its centre, the rail marks the section that has
+       reached the middle of the screen (the last one at the scroll floor,
+       which a short closing band never reaches otherwise), and an in-page
+       link scrolls by script so reduced motion can make it instant and the
+       focus moves with the reader. */
+    (() => {
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const chromed = [...document.querySelectorAll('[data-chrome]')];
+      const darks = [...document.querySelectorAll('.hud-forest-glass')];
+      const rails = [...document.querySelectorAll('[data-rail]')];
+      const secs = rails.map(a => document.getElementById(a.getAttribute('href').slice(1)));
+      let ticking = false;
+
+      function frame() {
+        ticking = false;
+        const ds = darks.map(el => el.getBoundingClientRect());
+        for (const c of chromed) {
+          const r = c.getBoundingClientRect();
+          if (!r.width) continue;
+          const x = r.left + r.width / 2, y = r.top + r.height / 2;
+          const t = ds.some(d => x >= d.left && x <= d.right && y >= d.top && y <= d.bottom) ? 'dark' : 'light';
+          if (c.dataset.chrome !== t) c.dataset.chrome = t;
+        }
+        let cur = 0;
+        const mid = innerHeight / 2;
+        secs.forEach((el, i) => { if (el && el.getBoundingClientRect().top <= mid) cur = i; });
+        if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) cur = secs.length - 1;
+        rails.forEach((a, i) => a.setAttribute('aria-current', i === cur ? 'true' : 'false'));
+      }
+      function request() { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }
+      const foot = document.querySelector('body > footer');
+      const setFoot = () => document.documentElement.style.setProperty('--foot', foot.offsetHeight + 'px');
+      setFoot();
+      if (window.ResizeObserver) new ResizeObserver(setFoot).observe(foot);
+      addEventListener('scroll', request, { passive: true });
+      addEventListener('resize', request);
+      frame();
+
+      addEventListener('click', e => {
+        const a = e.target.closest && e.target.closest('a[href^="#"]');
+        if (!a) return;
+        const hash = a.getAttribute('href');
+        const el = hash.length > 1 && document.getElementById(hash.slice(1));
+        if (!el) return;
+        e.preventDefault();
+        scrollTo({ top: Math.round(el.getBoundingClientRect().top + scrollY), behavior: reduce ? 'auto' : 'smooth' });
+        history.replaceState(null, '', hash);
+        el.setAttribute('tabindex', '-1');
+        el.focus({ preventScroll: true });
+      });
+    })();
+  </script>
+  <script>
+    /* The breeze. Very small dots come in from both sides like wind and
+       feed the hero's form: from the left they converge on its left tip,
+       and from the right, on paths that mirror the left's, on its right
+       end. Each rides an unseen path with a slow ripple travelling along
+       it. Every path is worked out from where the form and the words
+       actually sit, and each is drawn closer to the form until it clears
+       every line of text, so no width puts a dot behind a word; on the
+       right the dots also fade in before the rail. From 1024px up; held
+       still under reduced motion; drawn only while the hero is on screen. */
+    (() => {
+      const cv = document.getElementById('breeze');
+      const sec = document.getElementById('top');
+      const body = sec && sec.querySelector('[data-hero-body]');
+      const cap = document.querySelector('#hero-email-form > div');
+      if (!cv || !body || !cap || !cv.getContext) return;
+      const ctx = cv.getContext('2d');
+      const rail = document.querySelector('.rail');
+      const wide = matchMedia('(min-width: 1024px)');
+      const still = matchMedia('(prefers-reduced-motion: reduce)');
+      const FOREST = '16,47,39', AMBER = '189,144,89';
+      const TAU = Math.PI * 2, N = 72;
+
+      /* Fixed seeds, so the breeze is the same on every visit. The right
+         side mirrors the left's paths, with its own dots and its own
+         ripple phase, so it is a reflection and not a copy. */
+      let seed = 11;
+      const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+      const SPREAD = [-1, -0.78, -0.58, -0.4, -0.25, -0.11, 0.04, 0.19, 0.36, 0.57, 0.82];
+      const dotsFor = () => {
+        const n = 2 + Math.floor(rnd() * 3), d = [];
+        for (let i = 0; i < n; i++) d.push({ s: (i + rnd() * 0.7) / n, amber: rnd() < 0.22 });
+        return d;
+      };
+      const LEFT = SPREAD.map(f => {
+        const l = { side: -1, f, q: 1.3 + rnd() * 0.8, amp: 5 + rnd() * 9, lam: 240 + rnd() * 240, ph: rnd() * TAU,
+          sx: -20 - rnd() * 160, alpha: 0.1 + rnd() * 0.1, speed: 50 + rnd() * 32, k: 1, T: null, dots: [] };
+        l.dots = dotsFor();
+        return l;
+      });
+      seed = 29;
+      const RIGHT = LEFT.map(l => ({ ...l, side: 1, ph: l.ph + 2.1, speed: l.speed * (0.9 + rnd() * 0.2), k: 1, T: null, dots: dotsFor() }));
+      const LINES = LEFT.concat(RIGHT);
+      const WIND = 34;
+      /* How much of the paths shows as lines. 0 since the evening of 13
+         December, at the owner's word: only the dots draw the breeze. */
+      const LINES_SHOW = 0;
+      let W = 0, H = 0, dpr = 1, G = null;
+
+      const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+      const ease = x => x * x * x * (x * (x * 6 - 15) + 10);
+      /* Cumulative length along a polyline, so a dot keeps one speed. */
+      const lut = pts => {
+        const len = [0];
+        for (let i = 1; i < pts.length; i++) len.push(len[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
+        return { pts, len, total: len[len.length - 1] };
+      };
+      const at = (T, s) => {
+        const d = s * T.total, n = T.len.length;
+        let i = 1;
+        while (i < n - 1 && T.len[i] < d) i++;
+        const f = clamp((d - T.len[i - 1]) / ((T.len[i] - T.len[i - 1]) || 1), 0, 1);
+        const a = T.pts[i - 1], b = T.pts[i];
+        return [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f];
+      };
+
+      /* A path: level at the outer edge, eased into the tip so it arrives
+         flat. Its ripple travels with the wind and dies out as the path
+         converges, so the paths always meet in one point. A right-hand
+         path is the left-hand one reflected about the form's centre. */
+      function inPts(l, k, t) {
+        const { tx, rx, ty, A } = G;
+        const off = l.f * A * k, pts = [];
+        for (let i = 0; i <= N; i++) {
+          const u = i / N, x = l.sx + (tx - l.sx) * u;
+          const e = 1 - ease(Math.pow(u, l.q));
+          const w = t === null ? 0 : l.amp * Math.sin(TAU * (x - WIND * t) / l.lam + l.ph) * Math.pow(e, 0.7);
+          pts.push([l.side < 0 ? x : tx + rx - x, clamp(ty + off * e, 12, H - 12) + w]);
+        }
+        return pts;
+      }
+
+      function measure() {
+        const s = sec.getBoundingClientRect(), c = cap.getBoundingClientRect();
+        W = s.width; H = s.height;
+        dpr = Math.min(2, window.devicePixelRatio || 1);
+        cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+        G = { tx: c.left - s.left + 8, rx: c.right - s.left - 8, ty: c.top - s.top + c.height / 2,
+              A: Math.min(H * 0.26, 210), edge: W };
+        /* The rail's room, not its box: the box widens when a row becomes
+           current, so a read at load can sit 40px too far right. */
+        if (rail && getComputedStyle(rail).display !== 'none') {
+          const room = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--railc')) || 168;
+          G.edge = Math.min(rail.getBoundingClientRect().left - s.left - 24, W - room);
+        }
+        G.edge = Math.max(G.rx + 80, G.edge);
+        /* Every line of text in the hero, but the form's own. */
+        const rects = [], rg = document.createRange();
+        const walk = document.createTreeWalker(body, NodeFilter.SHOW_TEXT);
+        for (let n; (n = walk.nextNode());) {
+          if (!n.nodeValue.trim() || cap.contains(n)) continue;
+          rg.selectNodeContents(n);
+          for (const r of rg.getClientRects()) {
+            if (r.width && r.height) rects.push([r.left - s.left, r.top - s.top, r.right - s.left, r.bottom - s.top]);
+          }
+        }
+        for (const l of LINES) {
+          const pad = l.amp + 8;
+          const clear = k => inPts(l, k, null).every(q => rects.every(r =>
+            !(q[0] > r[0] - pad && q[0] < r[2] + pad && q[1] > r[1] - pad && q[1] < r[3] + pad)));
+          if (clear(1)) { l.k = 1; continue; }
+          let lo = 0, hi = 1;
+          for (let i = 0; i < 12; i++) { const m = (lo + hi) / 2; if (clear(m)) lo = m; else hi = m; }
+          l.k = lo;
+        }
+      }
+
+      function dot(q, amber, a, r) {
+        if (a <= 0.01) return;
+        ctx.globalAlpha = a;
+        ctx.fillStyle = 'rgb(' + (amber ? AMBER : FOREST) + ')';
+        ctx.beginPath(); ctx.arc(q[0], q[1], r, 0, TAU); ctx.fill();
+      }
+      function stroke(pts) {
+        ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]);
+        for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]);
+        ctx.stroke();
+      }
+      /* How far a point is inside the visible field, from its own side:
+         from the screen's left edge, or from the rail on the right. */
+      const inward = (l, x) => l.side < 0 ? x : G.edge - x;
+
+      function draw(t) {
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, W, H);
+        const { tx, rx, edge } = G;
+        const grad = side => {
+          const g = side < 0 ? ctx.createLinearGradient(0, 0, tx, 0) : ctx.createLinearGradient(edge, 0, rx, 0);
+          const run = side < 0 ? tx : edge - rx;
+          g.addColorStop(0, 'rgba(' + FOREST + ',0)');
+          g.addColorStop(Math.min(0.6, 110 / run), 'rgba(' + FOREST + ',1)');
+          g.addColorStop(1, 'rgba(' + FOREST + ',1)');
+          return g;
+        };
+        ctx.lineWidth = 1; ctx.lineJoin = 'round';
+        for (const l of LINES) {
+          const pts = inPts(l, l.k, t);
+          l.T = lut(pts);
+          if (LINES_SHOW) { ctx.strokeStyle = grad(l.side); ctx.globalAlpha = l.alpha * LINES_SHOW; stroke(pts); }
+        }
+        for (const l of LINES) for (const d of l.dots) {
+          const q = at(l.T, d.s);
+          const a = clamp(d.s / 0.1, 0, 1) * clamp(inward(l, q[0]) / 90, 0, 1);
+          dot(q, d.amber, a * (d.amber ? 0.9 : 0.5), 1.05);
+        }
+      }
+
+      function step(dt) {
+        for (const l of LINES) {
+          const len = l.T ? l.T.total : 400;
+          for (const d of l.dots) {
+            d.s += l.speed * dt / len;
+            if (d.s >= 1) d.s -= 1;
+          }
+        }
+      }
+
+      let raf = 0, last = 0, live = true;
+      const t0 = performance.now();
+      const moving = () => wide.matches && !still.matches && live && !document.hidden;
+      function loop(now) {
+        raf = 0;
+        const dt = Math.min(0.05, last ? (now - last) / 1000 : 0);
+        last = now;
+        draw((now - t0) / 1000);
+        step(dt);
+        schedule();
+      }
+      function schedule() {
+        if (!raf && moving()) raf = requestAnimationFrame(loop);
+        if (!moving()) last = 0;
+      }
+      function setup() {
+        if (!wide.matches) { cv.classList.remove('on'); return; }
+        measure();
+        if (still.matches) {
+          for (const l of LINES) l.dots.forEach((d, i, a) => { d.s = (i + 0.5) / a.length; });
+          draw(null);
+        } else {
+          draw((performance.now() - t0) / 1000);
+        }
+        cv.classList.add('on');
+        schedule();
+      }
+
+      if (window.ResizeObserver) new ResizeObserver(setup).observe(sec);
+      else addEventListener('resize', setup);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(setup);
+      if (window.IntersectionObserver) {
+        new IntersectionObserver(es => { live = es[es.length - 1].isIntersecting; schedule(); }).observe(sec);
+      }
+      document.addEventListener('visibilitychange', schedule);
+      if (wide.addEventListener) wide.addEventListener('change', setup);
+      if (still.addEventListener) still.addEventListener('change', setup);
+      document.addEventListener('arvo:lang', setup);
+      setup();
+    })();
+  </script>
+  <script>
+    /* Lab: fold 02's Before and After. The sheet is laid out in
+       millimetres at 210 x 297 and scaled to whatever frame holds it. */
+    (function () {
+      var sheet = document.getElementById('cmp-a4');
+      var home = document.getElementById('cmp-home');
+      var homeBtn = document.getElementById('cmp-after-btn');
+      var modal = document.getElementById('compare-modal');
+      var stage = document.getElementById('compare-stage');
+      var scroller = document.getElementById('compare-scroll');
+      var img = document.getElementById('compare-img');
+      var before = document.getElementById('cmp-before');
+      var closeBtn = document.getElementById('compare-close');
+      var tabs = Array.prototype.slice.call(modal.querySelectorAll('[data-compare-tab]'));
+      var opener = null;
+
+      function fit() {
+        var w = sheet.parentNode.clientWidth;
+        if (w) sheet.style.transform = 'scale(' + (w / sheet.offsetWidth) + ')';
+      }
+      if (window.ResizeObserver) {
+        new ResizeObserver(fit).observe(home);
+        new ResizeObserver(fit).observe(stage);
+      }
+      window.addEventListener('resize', fit);
+      fit();
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+
+      function goHome() {
+        if (sheet.parentNode !== home) home.insertBefore(sheet, homeBtn);
+      }
+
+      function show(which) {
+        tabs.forEach(function (t) {
+          var on = t.getAttribute('data-compare-tab') === which;
+          t.setAttribute('aria-pressed', on ? 'true' : 'false');
+          t.classList.toggle('bg-forest', on);
+          t.classList.toggle('text-paper', on);
+          t.classList.toggle('bg-paper', !on);
+          t.classList.toggle('text-bronze', !on);
+          t.classList.toggle('border', !on);
+          t.classList.toggle('border-forest/15', !on);
+        });
+        if (which === 'after') {
+          img.hidden = true;
+          stage.appendChild(sheet);
+        } else {
+          img.src = before.currentSrc || before.src;
+          img.alt = before.alt;
+          img.hidden = false;
+          goHome();
+        }
+        fit();
+        scroller.scrollTop = 0;
+      }
+
+      function open(which, from) {
+        opener = from || null;
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        document.body.classList.add('overflow-hidden');
+        show(which);
+        var t = tabs.filter(function (x) { return x.getAttribute('data-compare-tab') === which; })[0];
+        if (t) t.focus();
+      }
+
+      function close() {
+        if (modal.classList.contains('hidden')) return;
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        document.body.classList.remove('overflow-hidden');
+        goHome();
+        fit();
+        if (opener) opener.focus();
+      }
+
+      document.querySelectorAll('[data-open-compare]').forEach(function (b) {
+        b.addEventListener('click', function () { open(b.getAttribute('data-open-compare'), b); });
+      });
+      tabs.forEach(function (t) {
+        t.addEventListener('click', function () { show(t.getAttribute('data-compare-tab')); });
+      });
+      closeBtn.addEventListener('click', close);
+      modal.addEventListener('click', function (e) { if (e.target === modal) close(); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+    })();
+  </script>
+</body>
+</html>

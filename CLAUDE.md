@@ -802,6 +802,7 @@ alone.** Checked against every published page's own tag:
 | `home/` | `noindex, follow` | a stub redirecting `/home/` to `/` |
 | `proposta-motorhome/` | `noindex` | a Portuguese offer page, its own prices |
 | `templates/` | `noindex` | belt and braces: it is also swept by `pages.yml` |
+| `lab/home/` | `noindex, nofollow` | a lab of the home page with a before and after pair in fold 02, since 18 December |
 
 **No lab is published since 14 December, at the owner's word.** The table
 carried three until then, and all three answer 404 now:
@@ -832,6 +833,35 @@ the lab's address in `page`, on the same 50 a month. **Delete both when
 the change goes live or is dropped.** **History: both are deleted**, the
 same day, when the change went live at the owner's word, so `/lab/home/`
 and `/lab/brand/` answer 404 and no lab is published.
+
+**`lab/home/` is published again since 18 December, at the owner's
+word**, with `noindex, nofollow`, no canonical and no social tags. It is
+the home page with fold 02, Proof, holding one before and after pair:
+page 11 of a compressor maker's published application guide, and the
+same page rebuilt as one infographic sheet. Either page opens full size
+in a viewer, with a switch between the two.
+
+- **The maker is named nowhere in it, at the owner's word.** On the
+  before page the logo is a blurred, pixelated version of itself, and
+  the copyright line and the document number in the foot are painted
+  out. The pixels are replaced, not covered. The sheet's foot reads
+  `Page 11` where it carried the document number, and its source block
+  drops the model and controller numbers, which a search ties to the
+  maker. **The page's own sentences can still be searched**, which is
+  the limit of anonymising a real page.
+- **A caption says what the pair is**: `Shown as a demonstration, not
+  as client work.` That line keeps the fold from reading as a client,
+  which the rule against invented proof asks for.
+- **The figures strip stays under the pair, at his word**: `−60%` is
+  what a page can save, and `100% editable` holds once the page is code.
+- **It is written by a script outside this repository**, because the
+  script's sources name the maker. The script reads
+  `_lab/bid-visuals/index.html`, so the lab falls behind the day the
+  home page moves. Delete it then, or when it wins.
+- **Its forms post to Basin** with the lab's address in `page`, on the
+  same 50 a month.
+- **Its new lines are in all three languages**; the Norwegian and
+  Finnish are a session's.
 
 `reference/` is the near-copy, so without the label it would be a second
 `index.html` bidding against the first for the same terms.
