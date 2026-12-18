@@ -385,23 +385,15 @@
           When a contract depends on a written document, walls of text hide your best work. Send us one rough page. We rebuild it into a clear, editable diagram in 24 hours, free.
         </p>
 
-        <!-- From 640px: one capsule, the field with the button inside it.
-             Below 640px, at the owner's word: two separate pills, the field
-             over the button. The field is 16px there, because iOS Safari
-             zooms the page into any field set smaller. -->
-        <form id="hero-email-form" class="max-w-xl mx-auto mb-4" novalidate>
-          <div class="flex flex-col sm:flex-row items-stretch gap-2.5 sm:gap-0 sm:bg-paperlight sm:border sm:border-forest/25 sm:rounded-full sm:p-1.5 sm:shadow-hud sm:focus-within:border-forest transition-colors">
-            <label for="hero-email-input" class="sr-only" data-t="hLabel">Work email</label>
-            <input
-              type="email"
-              id="hero-email-input"
-              placeholder="Enter your work email..."
-              data-ta="placeholder:hPh"
-              class="flex-none sm:flex-1 min-w-0 bg-paperlight border border-forest/25 rounded-full shadow-hud h-[52px] sm:h-auto px-5 py-0 text-base font-sans text-forest placeholder:text-bronze/75 focus:outline-none focus:border-forest transition-colors sm:bg-transparent sm:border-0 sm:shadow-none sm:px-4 sm:py-2.5 sm:text-sm"
-            />
+        <!-- Since 18 December, at the owner's word: one button and no field.
+             The button opens the test dialog, which asks for the work email
+             itself, so a field here asked for it twice. The div stays
+             because the breeze converges on its two ends. -->
+        <form id="hero-email-form" class="flex justify-center mb-4" novalidate>
+          <div class="inline-flex shadow-hud rounded-full">
             <button
               type="submit"
-              class="h-[52px] sm:h-auto px-6 py-0 sm:py-2.5 bg-forest hover:bg-forest/90 text-paper font-sans text-sm sm:text-xs font-medium tracking-wide rounded-full transition-colors shrink-0"
+              class="h-[52px] px-8 bg-forest hover:bg-forest/90 text-paper font-sans text-sm font-medium tracking-wide rounded-full transition-colors"
               data-t="hBtn"
             >
               Send 1 test page &rarr;
@@ -1114,7 +1106,6 @@
           hEye: '01 &middot; FOR TILBUD, RAPPORTER OG OFFENTLIGE ANBUD',
           h1: 'Få dataene dine<br /> til å <em class="italic">lyse</em> i mørket.',
           hSub: 'Når en kontrakt avhenger av et skriftlig dokument, skjuler tekstvegger ditt beste arbeid. Send oss én uferdig side. Vi bygger den om til et klart, redigerbart diagram på 24 timer, gratis.',
-          hLabel: 'Jobb-e-post', hPh: 'Jobb-e-posten din',
           hBtn: 'Send 1 testside &rarr;',
           hLink: 'Eller se 3 eksempler på før og etter &darr;',
           s1a: '24H TEST', s1b: 'GRATIS', s2b: 'EKSAKT A4-MÅL', s3a: '€600', s3b: 'ETT DOKUMENT',
@@ -1226,7 +1217,6 @@
           hEye: '01 &middot; TARJOUKSIIN, RAPORTTEIHIN JA JULKISIIN HANKINTOIHIN',
           h1: 'Anna datasi<br /> <em class="italic">hehkua</em> pimeässä.',
           hSub: 'Kun sopimus riippuu kirjallisesta asiakirjasta, tekstimuurit kätkevät parhaan työsi. Lähetä meille yksi keskeneräinen sivu. Teemme siitä selkeän, muokattavan kaavion 24 tunnissa, ilmaiseksi.',
-          hLabel: 'Työsähköposti', hPh: 'Työsähköpostisi',
           hBtn: 'Lähetä 1 testisivu &rarr;',
           hLink: 'Tai katso 3 ennen ja jälkeen -esimerkkiä &darr;',
           s1a: '24H TESTI', s1b: 'ILMAINEN', s2b: 'TARKKA A4-MITTA', s3a: '600 €', s3b: 'YKSI ASIAKIRJA',
@@ -1420,7 +1410,7 @@
 
       document.getElementById('hero-email-form').addEventListener('submit', (e) => {
         e.preventDefault();
-        openTestModal(document.getElementById('hero-email-input').value.trim());
+        openTestModal();
       });
 
       document.querySelectorAll('[data-open-test-modal]').forEach((btn) => {
