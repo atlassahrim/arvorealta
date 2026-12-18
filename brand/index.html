@@ -843,34 +843,23 @@ html.rv [data-rv].in{opacity:1;transform:none}
 .open h1{font-size:min(var(--t-display),10.5svh)}
 .open .sub{max-width:48ch}
 .open .foot{margin-top:clamp(2px,1vh,12px)}
-.hq{display:flex;align-items:center;gap:6px;width:100%;max-width:36rem;
-  padding:5px 5px 5px 22px;border:1px solid rgba(239,236,231,.34);border-radius:999px;
-  background:rgba(7,13,11,.42);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
-  transition:border-color .3s var(--ease)}
-.hq:focus-within{border-color:rgba(239,236,231,.72)}
-.hq:has(input:focus-visible){outline:2px solid var(--bone);outline-offset:3px}
-/* 16px, or iOS zooms the page into the field */
-.hq input{flex:1 1 auto;min-width:0;width:0;border:0;background:none;color:var(--bone);
-  font:inherit;font-size:16px;padding:11px 0}
-.hq input::placeholder{color:rgba(239,236,231,.62)}
-.hq input:focus-visible{outline:none}
-.hq button{flex:none;white-space:nowrap;border-radius:999px;background:var(--bone);color:var(--ink);
-  padding:14px 20px;font-family:"Geist Mono",ui-monospace,monospace;font-size:10.5px;font-weight:600;
-  letter-spacing:.16em;text-transform:uppercase;transition:background-color .25s ease,transform .12s ease}
+/* since 18 December, at the owner's word: one button and no field. The
+   button opens the audit dialog, which asks for the work email itself, so
+   a field here asked for it twice. A bone pill on the water. */
+.hq{display:flex;justify-content:center;width:100%}
+.hq button{flex:none;max-width:100%;white-space:nowrap;border-radius:999px;background:var(--bone);color:var(--ink);
+  padding:17px 30px;font-family:"Geist Mono",ui-monospace,monospace;font-size:10.5px;font-weight:600;
+  letter-spacing:.16em;text-transform:uppercase;box-shadow:0 10px 30px -14px rgba(0,0,0,.6);
+  transition:background-color .25s ease,transform .12s ease}
 .hq button:hover{background:#fff}
 .hq button:active{transform:scale(.975)}
+.hq button:focus-visible{outline:2px solid var(--bone);outline-offset:3px}
 .micro{margin:0;font-family:"Geist Mono",ui-monospace,monospace;font-size:10px;font-weight:600;
   letter-spacing:.18em;text-transform:uppercase;line-height:1.7;color:rgba(239,236,231,.68)}
 @media (max-width:600px){
-  .hq{flex-direction:column;align-items:stretch;gap:10px;padding:0;border:0;background:none;
-    -webkit-backdrop-filter:none;backdrop-filter:none}
-  .hq:has(input:focus-visible){outline:none}
-  .hq input{width:100%;padding:15px 20px;border:1px solid rgba(239,236,231,.34);border-radius:999px;
-    background:rgba(7,13,11,.42)}
-  .hq input:focus-visible{outline:2px solid var(--bone);outline-offset:3px}
   /* it may take two lines: the Norwegian and Finnish labels are wider than
      a 320px column, and a label that cannot wrap widens the whole hero */
-  .hq button{padding:16px 20px;white-space:normal;line-height:1.35}
+  .hq button{padding:16px 24px;white-space:normal;line-height:1.35}
 }
 .tele{list-style:none;margin:0;padding:clamp(12px,2vh,20px) 0 0;display:grid;
   grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--rule);width:100%}
@@ -1445,8 +1434,6 @@ section .act,.hq button{font-family:Montserrat,system-ui,-apple-system,sans-seri
       <p class="sub" data-t="sub">Beauty is never decoration. It is what appears when excellence is given disciplined form. We build identity systems above your market&rsquo;s visual standard, closing the gap between your actual calibre and first-impression trust.</p>
     </div>
     <form class="hq" id="hq" novalidate>
-      <label class="sr-only" for="hqIn" data-t="hqL">Work email</label>
-      <input id="hqIn" name="q" type="text" autocomplete="email" inputmode="email" data-tp="hqL" placeholder="Work email">
       <button type="submit" data-t="hqB">Request a Free 48h Visual Audit &rarr;</button>
     </form>
     <p class="micro" data-t="micro">Free&nbsp;written&nbsp;diagnostic in&nbsp;48&nbsp;hours&nbsp;&middot; No&nbsp;pitch&nbsp;deck&nbsp;&middot; NDA&nbsp;on&nbsp;request</p>
@@ -2215,7 +2202,6 @@ const LAB = {
   r0:"Open", r1:"Alignment", r3:"Architecture", r2:"Standard", r4:"Work", r7:"Investment", r5:"Start",
   kicker:"Brand identity systems",
   sub:"Beauty is never decoration. It is what appears when excellence is given disciplined form. We build identity systems above your market’s visual standard, closing the gap between your actual calibre and first-impression trust.",
-  hqL:"Work email",
   hqB:"Request a 48h Visual Audit &rarr;",
   micro:"Free&nbsp;written&nbsp;diagnostic in&nbsp;48&nbsp;hours&nbsp;&middot; No&nbsp;pitch&nbsp;deck&nbsp;&middot; NDA&nbsp;on&nbsp;request",
   t1f:"15+ years", t1l:"Identity systems", t1n:"Check portfolio below",
@@ -2294,7 +2280,6 @@ const LAB = {
   r0:"Åpning", r1:"Innretting", r3:"Arkitektur", r2:"Standard", r4:"Arbeid", r7:"Investering", r5:"Start",
   kicker:"Systemer for merkevareidentitet",
   sub:"Skjønnhet er aldri pynt. Den er det som viser seg når fremragende arbeid får en disiplinert form. Vi bygger identitetssystemer over markedets visuelle standard, og lukker gapet mellom det faktiske nivået ditt og tilliten du vekker ved første inntrykk.",
-  hqL:"Jobb-e-post",
   hqB:"Få en visuell gjennomgang på 48&nbsp;t &rarr;",
   micro:"Gratis&nbsp;skriftlig&nbsp;vurdering på&nbsp;48&nbsp;timer&nbsp;&middot; Ingen&nbsp;salgspresentasjon&nbsp;&middot; NDA&nbsp;ved&nbsp;forespørsel",
   t1f:"15+ år", t1l:"Identitetssystemer", t1n:"Se porteføljen nedenfor",
@@ -2373,7 +2358,6 @@ const LAB = {
   r0:"Avaus", r1:"Linjaus", r3:"Arkkitehtuuri", r2:"Taso", r4:"Työt", r7:"Investointi", r5:"Aloita",
   kicker:"Brändi-identiteetin järjestelmät",
   sub:"Kauneus ei ole koristelua. Se syntyy, kun erinomainen työ saa kurinalaisen muodon. Rakennamme identiteetin markkinanne visuaalisen tason yläpuolelle ja suljemme kuilun todellisen tasonne ja ensivaikutelman välillä.",
-  hqL:"Työsähköposti",
   hqB:"Pyydä visuaalinen arvio 48&nbsp;tunnissa &rarr;",
   micro:"Maksuton&nbsp;kirjallinen&nbsp;arvio 48&nbsp;tunnissa&nbsp;&middot; Ei&nbsp;myyntiesitystä&nbsp;&middot; NDA&nbsp;pyynnöstä",
   t1f:"15+ vuotta", t1l:"Identiteettijärjestelmät", t1n:"Katso portfolio alempana",
@@ -2958,7 +2942,7 @@ for (const b of document.querySelectorAll("[data-cta]"))
   b.addEventListener("click", e => { e.preventDefault(); openDlg(b.dataset.track); });
 $("#hq").addEventListener("submit", e => {
   e.preventDefault();
-  openDlg("identity", $("#hqIn").value.trim());
+  openDlg("identity");
 });
 $("#dlgX").addEventListener("click", closeDlg);
 $("#dlgOk").addEventListener("click", closeDlg);

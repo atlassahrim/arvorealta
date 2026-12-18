@@ -517,6 +517,17 @@ the 3 pages we have to the 3 languages.*
 page's values one for one, read off its Tailwind classes. `/video/` has
 no form, and `/bid-visuals/` is legacy and keeps its own.
 
+- **Since 18 December `/brand/`'s hero has no field either, at his
+  word, as on `/`**: one bone pill, `Request a 48h Visual Audit →`,
+  that opens the audit dialog with focus in its email field. The field
+  only carried an email into a dialog that asks for it again. `.hq`
+  is the pill's centring row now; `hqIn`, its label and `hqL` in three
+  languages are deleted. It wraps to two lines on a phone in Norwegian
+  and Finnish under about 380px, as the button did before. Measured:
+  every fold 1.00 from 1024 × 700 to 1920 × 1080 in three languages;
+  the hero shorter on every phone (1.00 at 390 × 844 from 1.08, 1.43
+  at 320 × 568 from 1.55); no sideways scroll from 320; no page
+  errors. The two bullets below on the hero field are history.
 - **History since the same evening: the hero field is back on its own
   transparent glass**, at his word, as it was before this change: ink at
   42 per cent with a blur, a bone hairline and a bone pill, splitting
