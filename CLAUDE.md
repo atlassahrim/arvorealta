@@ -939,6 +939,17 @@ in a viewer, with a switch between the two.
       end of the first `TS`, the first cycle over `TR 10` and `TS 5`,
       and stabilised from there to the end. `4 · First cycle` is about
       0.4 mm wider than its bracket on each side.
+  - **The free box carries two lines of his, the same day, and nothing
+    else**: `−55% free space for next section.` / `10× clearer and
+    faster read.`, centred, Montserrat 600 at 15 pt, in forest at 20 per
+    cent. That reads 1.47:1 on the box, faint on purpose, so the half
+    still reads as blank. The `−55%` is computed from the budget, as
+    before. **What left the box**: the large `−55%`, `126 mm free for
+    the next section`, and the paragraph that said how the figure was
+    measured. The rail in the margin still states `102 MM · 45%` and
+    `126 MM FREE · 55%`. **`10×` is his claim and nothing here
+    measures it**, the same as `8s Scan` on the strip. His `10x` is set
+    with a multiplication sign, the site's own, as in `170×90MM`.
 - **The figures strip stays under the pair, at his word**: `−60%` is
   what a page can save, and an editable figure holds once the page is
   code. **Since 19 December, at his word, it reads `−60% Space
