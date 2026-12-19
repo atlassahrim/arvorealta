@@ -7239,7 +7239,8 @@ _prompts/               prompt templates, private: decision-diagram.md turns
                         one dense bid page into a diagram plan, from the FT
                         Visual Vocabulary, LIDA's steps and the dataviz
                         rules, then builds it as HTML, PPTX or DOCX from
-                        native objects. Run once, on a public page
+                        native objects. Run once, on a public page. The
+                        process around it is the decision-diagram skill
 CNAME                   custom domain
 ```
 
@@ -8578,12 +8579,27 @@ it is the part worth having checked before the page is used in an approach.
 
 ## Skills, and which one wins
 
-`.claude/skills/` holds eight of ours, seven vendored from one upstream
+`.claude/skills/` holds nine of ours, seven vendored from one upstream
 bundle and `scroll-craft` from another. `.claude/skills/VENDORED.md` carries the source, the commit, the
 licence and what was checked before installing.
 
-Ours: `audit`, `brand-book`, `eu-tender-documents`, `midjourney`, `plan`,
-`profile`, `research`, `taste-skill`.
+Ours: `audit`, `brand-book`, `decision-diagram`, `eu-tender-documents`,
+`midjourney`, `plan`, `profile`, `research`, `taste-skill`.
+
+**`decision-diagram` is the process of 18 and 19 December, kept as a
+skill at the owner's word**: one dense page rebuilt as a diagram sheet,
+measured against the original, and shown as a before and after if asked.
+It opens on a goal dial (space, balanced, looks or clarity, with a height
+budget), because the first run's goal was space before looks and the next
+may not be. It wraps `_prompts/decision-diagram.md`, which stays the
+planning half. Its three scripts measure the original's text
+(`measure_page.py`), check the rebuilt sheet's height, overlaps, edges,
+smallest type and words (`check_sheet.js`), and take names off a page
+image by replacing pixels (`anonymise.py`). Tested on the first run's
+files: 228.0 mm of source text, 102.3 mm of sheet content inside a
+121.07 mm budget line, and a footer blanked identically to the published
+image. **It names no maker**; the scripts that do stay in a session's
+scratch, or go to `Professional/arvorealta/`.
 
 **`scroll-craft` is vendored too, since 12 December, at the owner's
 word**: Nate Herk's skill for premium scroll-driven pages, MIT, pinned in
