@@ -51,7 +51,7 @@ front of the figures. Promoting one is that decision, and the owner makes it.
 
 | URL | File |
 |---|---|
-| arvorealta.com | `index.html` — the 48-hour bid visuals offer, written from its lab, in English, Norwegian and Finnish since 14 December. The home page since 13 December, and offer 01 of three; see *The offers and the three lines* |
+| arvorealta.com | `index.html` — the 48-hour bid visuals offer, written from its lab, in English, Norwegian and Finnish since 14 December. The home page since 13 December, and offer 01 of three; see *The offers and the three lines*. Fold 02, Proof, is one before and after pair since 19 December; see *Fold 02 is a before and after pair, live since 19 December* |
 | arvorealta.com/brand/ | `brand/index.html` — brand identity: the work and offer 03, the identity system, on the owner's draft copy since 14 December; see *`/brand/` on the owner's draft* |
 | arvorealta.com/video/ | `video/index.html` — video portfolio, in English, Norwegian and Finnish since 15 December |
 | arvorealta.com/deck/`<slug>`/ | decks — 1920 × 1080, for presenting |
@@ -802,7 +802,6 @@ alone.** Checked against every published page's own tag:
 | `home/` | `noindex, follow` | a stub redirecting `/home/` to `/` |
 | `proposta-motorhome/` | `noindex` | a Portuguese offer page, its own prices |
 | `templates/` | `noindex` | belt and braces: it is also swept by `pages.yml` |
-| `lab/home/` | `noindex, nofollow` | a lab of the home page with a before and after pair in fold 02, since 18 December |
 
 **No lab is published since 14 December, at the owner's word.** The table
 carried three until then, and all three answer 404 now:
@@ -834,7 +833,54 @@ the change goes live or is dropped.** **History: both are deleted**, the
 same day, when the change went live at the owner's word, so `/lab/home/`
 and `/lab/brand/` answer 404 and no lab is published.
 
-**`lab/home/` is published again since 18 December, at the owner's
+### Fold 02 is a before and after pair, live since 19 December
+
+**The lab won and went to `/` on 19 December, at the owner's word, and
+`lab/home/` is deleted, so `/lab/home/` answers 404 and no lab is
+published.** Everything below was written while it was a lab: read
+`lab/home/` and *the lab* as fold 02 of `/`. How it went across:
+
+- **Through the home page's own source, not around it.** The lab's
+  build, outside this repository, wrote the fold, the viewer, its script
+  and its strings into `_lab/bid-visuals/index.html` once, and
+  `_tools/lab/promote_bid_visuals.py` wrote `/` from that, as it writes
+  every change. The head is the home page's own; nothing in it moved.
+- **Measured against the lab before it was deleted**: fold 02
+  screenshotted at 1440, 1180, 820, 390 and 320 in three languages is
+  identical to the pixel on `/`, fifteen of fifteen. The sheet's own
+  stylesheet now sits before the compiled Tailwind where the lab had it
+  after; every rule in it is scoped under `.a4`, so the order changes
+  nothing, and that is what the fifteen screenshots show.
+- **The before page is `assets/img/proof-before-1.webp`**, 157 KB, the
+  anonymised copy. A new picture gets a new name.
+- **Fold 02 is taller than a screen from 1024px up and shorter on
+  phones**, where the three sample cards it replaced measured 1.00 on
+  every desktop. Measured against the page before, in three languages:
+  1.12 at 1920 × 1080, 1.34 at 1440 × 900, 1.58 at 1366 × 768, 1.60 at
+  1280 × 720, 1.32 at 1180 × 820 and 1.53 at 1024 × 768; 1.00 at
+  390 × 844 (from 1.50 to 1.52) and 1.44 to 1.49 at 320 × 568 (from
+  2.26 to 2.43). `/` has no snap, so a fold may run taller. **Every
+  other fold measures what it did**, the last with its footer at 1.00
+  at all nine sizes; the rail lands within 1px; there is no sideways
+  scroll and no page error; the test form posts `kind`, `email`,
+  `file` and `page`; the viewer opens, takes focus and closes on
+  Escape.
+- **The three sample cards are gone from the page; their inspector is
+  not.** `MODAL 2: BEFORE / AFTER HUD INSPECTION LIGHTBOX`, its three
+  drawings and their strings in three languages are still in the
+  source, and nothing opens them now. They were left because removing
+  a block by hand is where these pages have broken, and nothing shows.
+- **To change the fold now, edit `_lab/bid-visuals/index.html` and
+  promote.** The sheet is plain markup and SVG in `#cmp-a4`, its CSS a
+  `<style>` just before `</head>`. The scripts that drew it name the
+  maker, so they were never committed here; they lived in one session's
+  scratch space, which does not last. **Before any of them is wanted
+  again, they belong in `Professional/arvorealta/`.**
+- **It is indexed now.** The sheet is live text, so a search engine
+  reads its sentences, which are close to the guide's own. That is the
+  limit recorded below, now on the front door.
+
+**`lab/home/` was published from 18 December, at the owner's
 word**, with `noindex, nofollow`, no canonical and no social tags. It is
 the home page with fold 02, Proof, holding one before and after pair:
 page 11 of a compressor maker's published application guide, and the
@@ -942,7 +988,8 @@ in a viewer, with a switch between the two.
   - **The free box carries two lines of his, the same day, and nothing
     else**: `−55% free space for next section.` / `10× clearer and
     faster read.`, centred, Montserrat 600 at 15 pt, in forest at 20 per
-    cent. That reads 1.47:1 on the box, faint on purpose, so the half
+    cent. **History since the same day**: see the two bullets after
+    the next one. That reads 1.47:1 on the box, faint on purpose, so the half
     still reads as blank. The `−55%` is computed from the budget, as
     before. **What left the box**: the large `−55%`, `126 mm free for
     the next section`, and the paragraph that said how the figure was
@@ -965,6 +1012,22 @@ in a viewer, with a switch between the two.
     with readers**: the same questions on either page, timed, with the
     group size stated. A reading time worked from word counts is an
     estimate, not a measurement.
+  - **The second line reads `Clearer and faster read.` since the same
+    day, at his word**, with no figure: the `10×` is gone. It is still
+    a claim no reader test has measured; the word counts above are what
+    stand behind it today.
+  - **The two lines are the Pull-Down cells' own light amber**,
+    `--am5`, `#DAC3A1`, at his word: the colour of the first phase on
+    the chart's strip. It reads 1.53:1 on the sheet's paper, about what
+    the forest at 20 per cent read, so the half still reads as blank.
+- **The caption's first sentence is his, since 19 December**: `Page 11
+  of a manufacturer's published application guide, and the same content
+  rebuilt as diagrams taking only 45% of the height its text takes.` It
+  drops `at the same width`. **`Shown as a demonstration, not as client
+  work.` stays after it**: he sent the first sentence only, and that
+  line is the one the rule against invented proof asks for. Say the word
+  and it goes. `som bare bruker 45 % av høyden teksten tar` and `vain
+  45 % tekstin viemästä korkeudesta` are a session's.
 - **The figures strip stays under the pair, at his word**: `−60%` is
   what a page can save, and an editable figure holds once the page is
   code. **Since 19 December, at his word, it reads `−60% Space
@@ -977,13 +1040,13 @@ in a viewer, with a switch between the two.
   Norwegian, 831 in Finnish, against 844 of room at 1180, the tightest
   width with the rail. Stacked and centred below 1024px, with the three
   rows one height. `Plasspotensial` and `Tilapotentiaali` are a
-  session's. The home page's own strip still reads `−60% Space` and
-  `100% Editable`.
-- **It is written by a script outside this repository**, because the
-  script's sources name the maker. The script reads
-  `_lab/bid-visuals/index.html`, so the lab falls behind the day the
-  home page moves. Delete it then, or when it wins.
-- **Its forms post to Basin** with the lab's address in `page`, on the
+  session's. **Since 19 December this is the home page's own strip**,
+  so `−60% Space` and `100% Editable` are history there too.
+- **It was written by a script outside this repository**, because the
+  script's sources name the maker. The script read
+  `_lab/bid-visuals/index.html`. **History since 19 December**: the lab
+  won and is deleted; see the top of this section.
+- **Its forms posted to Basin** with the lab's address in `page`, on the
   same 50 a month.
 - **Its new lines are in all three languages**; the Norwegian and
   Finnish are a session's.
@@ -5901,6 +5964,11 @@ did not. In the hero only the strip moved (above).
 - **Two edits to his words**: `Clear at glance` became `Clear at a
   glance`, and every em dash became a comma or a colon. The pack buttons
   hold `(3 Diagrams)` together with a no-break space.
+- **History since 19 December for the Proof fold**: the three sample
+  cards are gone, and the fold holds one before and after pair with the
+  data tab under it, reading `−60% Space potential`, `8s Scan` and `90%
+  Editable`. See *Fold 02 is a before and after pair, live since 19
+  December*. The bullets below on the cards and the tab are history.
 - **The Proof fold, shortened at his word on the evening of 13
   December.** Its headline read `What actually changes.` until 14
   December (see *Six headlines of the owner's*), one line,
@@ -7105,7 +7173,9 @@ assets/
   img/                  photography, as webp + jpg at the widths the source
                         actually holds — the name carries a version:
                         after-1-<width>.<ext>; and the primary mark,
-                        arvo-mark-1-{132,600,1200}.webp, 132 for the bar
+                        arvo-mark-1-{132,600,1200}.webp, 132 for the bar;
+                        and proof-before-1.webp, the anonymised before
+                        page in fold 02 of /, since 19 December
   land/                 the brand page's 54 landscape frames, 18 marks on
                         three grounds — <slug>-<ground>-<ver>-<width>.webp.
                         Eliria's three are built by _tools/portfolio/eliria.py
