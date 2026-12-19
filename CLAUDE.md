@@ -461,7 +461,9 @@ them:
   promise kept is that no client content goes into AI tools. Gone from
   `/`: `NDA-SAFE` / `SECURITY` in the hero strip (it reads `€600` /
   `ONE DOCUMENT` now, the price in the hero, as the core reference puts
-  money in its hero pills), `non-confidential`, `GDPR` in the question,
+  money in its hero pills; **history since 19 December**: it reads `50%`
+  / `LESS WORK`, so the hero carries no price, and the price is in the
+  pricing fold alone), `non-confidential`, `GDPR` in the question,
   and the 30-day deletion promise. On `/brand/` the audit asks for `one
   document you have already sent to a client` and the line under the
   hero ends `NDA on request`, where it read `NDA-ready`.
@@ -897,7 +899,9 @@ in a viewer, with a switch between the two.
   the limit of anonymising a real page.
 - **A caption says what the pair is**: `Shown as a demonstration, not
   as client work.` That line keeps the fold from reading as a client,
-  which the rule against invented proof asks for.
+  which the rule against invented proof asks for. **History since 19
+  December**: the line is gone, at his word; see the caption bullet
+  below.
 - **Since 19 December the after sheet delivers the `−60%`, at the
   owner's word**: he judged that a full A4 next to a full A4 did not
   show it. The same content now fits in 40 per cent of the height the
@@ -1023,11 +1027,14 @@ in a viewer, with a switch between the two.
 - **The caption's first sentence is his, since 19 December**: `Page 11
   of a manufacturer's published application guide, and the same content
   rebuilt as diagrams taking only 45% of the height its text takes.` It
-  drops `at the same width`. **`Shown as a demonstration, not as client
-  work.` stays after it**: he sent the first sentence only, and that
-  line is the one the rule against invented proof asks for. Say the word
-  and it goes. `som bare bruker 45 % av høyden teksten tar` and `vain
-  45 % tekstin viemästä korkeudesta` are a session's.
+  drops `at the same width`. `som bare bruker 45 % av høyden teksten
+  tar` and `vain 45 % tekstin viemästä korkeudesta` are a session's.
+- **The caption is that one sentence since the same day, at his word**:
+  `Shown as a demonstration, not as client work.` is gone in all three
+  languages. It was the line the rule against invented proof asked for.
+  What still keeps the fold from reading as client work is the sentence
+  left: it names the page as a manufacturer's own published guide, not
+  as a client's document.
 - **The figures strip stays under the pair, at his word**: `−60%` is
   what a page can save, and an editable figure holds once the page is
   code. **Since 19 December, at his word, it reads `−60% Space
@@ -5877,7 +5884,9 @@ and `rebuild it into` over the session's suggestions.
   same evening each pair is his own, figure over label: `24H PROOF` /
   `FREE`, `170×90MM` / `EXACT A4 FIT`, `NDA-SAFE` / `SECURITY`, `NO AI
   UPLOADS` / `COMPLIANCE`. (Since 15 December the third pair is `€600` /
-  `ONE DOCUMENT`.) The second was `EDITABLE` / `IN POWERPOINT`
+  `ONE DOCUMENT`.) **Since 19 December, at his word, the third pair is
+  `50%` / `LESS WORK` and the fourth `PRIVATE` / `NEVER FED TO AI`**;
+  see *The hero strip on 19 December* below. The second was `EDITABLE` / `IN POWERPOINT`
   until his second page brought the A4 figure back. For a few hours
   before that the session split his terms itself (`24H` / `FREE PROOF`,
   `NDA` / `SAFE`).
@@ -5929,7 +5938,8 @@ did not. In the hero only the strip moved (above).
   cards or that section is history.
   - **The no-AI promise is still on the page**, in the hero's
     `NO AI UPLOADS` term and in the FAQ, so the settled meaning below
-    still governs it.
+    still governs it. Since 19 December the hero's term reads `PRIVATE`
+    / `NEVER FED TO AI`, the same promise.
   - **`--railc` stays at 168px.** It was measured for the `Why not AI`
     row at its widest. It is kept so the column does not move, and it
     is now the bound for the breeze's right-hand dots too.
@@ -6296,7 +6306,8 @@ could go. It went.
 - **Three terms were cut to fit a 320px phone.** Norwegian reads
   `INGENTING TIL AI` for `NO AI UPLOADS`, because `INGEN AI-OPPLASTING`
   ran 21px past its cell; it keeps the settled meaning that no client
-  file goes into an AI tool. Finnish reads `TARKKA A4-MITTA` for `EXACT
+  file goes into an AI tool. **History since 19 December**: that term
+  reads `PRIVAT` / `ALDRI TIL AI` now. Finnish reads `TARKKA A4-MITTA` for `EXACT
   A4 FIT`, and its bar action reads `Ilmainen testisivu`, free test page.
 - **The pack pills wrap to two rows from 640 to about 670px in
   Norwegian and from 640 to 649px in Finnish**, where English keeps one
@@ -6390,6 +6401,33 @@ page error. Fold heights moved by about a tenth of a screen at most, on
 the smallest phones. The breeze draws under no word at six desktop
 sizes, and the compiled page matches the lab to the pixel at 1440 and
 390.
+
+**The hero strip on 19 December, at the owner's word.** Two of its
+four pairs changed; `24H PROOF` / `FREE` and `170×90MM` / `EXACT A4 FIT`
+did not.
+
+- **`€600` / `ONE DOCUMENT` reads `50%` / `LESS WORK`**: `50 %` /
+  `MINDRE ARBEID` and `50 %` / `VÄHEMMÄN TYÖTÄ`, with a no-break space
+  before the per cent sign. **The hero no longer states a price.** It
+  went there on 15 December because the core reference puts money in
+  its hero pills; the price is now in the pricing fold only.
+- **`50% less work` is his claim and nothing here measures it**, the
+  same as `8s Scan`. The nearest measured figure is fold 02's sheet:
+  164 words against the published page's 360, 54 per cent fewer, in 45
+  per cent of the height. That is less to read, not less work for the
+  bid team, which would need its own count.
+- **`NO AI UPLOADS` / `COMPLIANCE` reads `PRIVATE` / `NEVER FED TO
+  AI`**, worded by a session at his request for a privacy promise.
+  `PRIVAT` / `ALDRI TIL AI` and `YKSITYINEN` / `EI TEKOÄLYLLE` are a
+  session's too. **It makes no new promise**: it is the settled one,
+  that no client file goes into an AI tool, said as privacy rather than
+  compliance. A wider promise, such as never shared, is his to make,
+  because Basin holds every submission for 30 days.
+- **Every term stays inside its cell at 320px** in all three languages,
+  measured at ten sizes from 320 to 1920, and the hero is the same
+  height as before at every one. The labels were kept to 16 characters
+  or fewer, the most a 320px cell holds: `INGEN AI-OPPLASTING`, 19, ran
+  21px past it.
 
 **What waits for the owner before it is shown to anyone:**
 
