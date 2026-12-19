@@ -838,7 +838,7 @@ and `/lab/brand/` answer 404 and no lab is published.
 word**, with `noindex, nofollow`, no canonical and no social tags. It is
 the home page with fold 02, Proof, holding one before and after pair:
 page 11 of a compressor maker's published application guide, and the
-same page rebuilt as one infographic sheet. Either page opens full size
+same content rebuilt in 40 per cent of the space. Either page opens full size
 in a viewer, with a switch between the two.
 
 - **The maker is named nowhere in it, at the owner's word.** On the
@@ -852,6 +852,30 @@ in a viewer, with a switch between the two.
 - **A caption says what the pair is**: `Shown as a demonstration, not
   as client work.` That line keeps the fold from reading as a client,
   which the rule against invented proof asks for.
+- **Since 19 December the after sheet delivers the `−60%`, at the
+  owner's word**: he judged that a full A4 next to a full A4 did not
+  show it. The same content now fits in 40 per cent of the height the
+  published page's text takes, at the same width, and the rest of the
+  sheet is a dashed box marked `−60%`, with a rail in the margin.
+  - **The measure is the published page's own.** Its text runs from the
+    running header's top at 52.8 pt to the last line's foot at 698.3 pt,
+    227.7 mm, read with `pdftotext -bbox`. The budget is 40 per cent of
+    that, 91.1 mm, from the same 18.6 mm top. The content measures
+    87.5 mm, so the saving is 61.6 per cent. The free box ends where the
+    original's last line does, at 246.3 mm.
+  - **The saving comes from the drawing, not from smaller type.** The
+    original's body is Myriad Pro at 9 pt, x-height 4.36 pt. Running
+    text on the sheet is Montserrat at 8.5 pt, x-height 4.39 pt. Labels
+    are capitals at 6.5 pt, whose cap height is 4.55 pt.
+  - **One timeline carries most of the page**: speed over minutes, drawn
+    to scale. It shows the three Pull-Down steps, the first cycle, and
+    Examples 1 and 2 as two consecutive cycles, `+300` then `−300`.
+    Re-entry and static defrost are two loops back to Pull-Down. Under
+    it sit the formula, the 85 per cent rule with both examples, and the
+    re-entry triggers and defrost. **Drawing the two examples as
+    consecutive cycles is the sheet's choice**; the guide gives them
+    separately.
+  - The full-page infographic it replaced is in git.
 - **The figures strip stays under the pair, at his word**: `−60%` is
   what a page can save, and an editable figure holds once the page is
   code. **Since 19 December, at his word, it reads `−60% Space
