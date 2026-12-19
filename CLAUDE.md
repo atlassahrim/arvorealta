@@ -857,9 +857,15 @@ in a viewer, with a switch between the two.
   code. **Since 19 December, at his word, it reads `−60% Space
   potential`, `8s Scan` and `90% Editable`**, and it is only as wide as
   its three figures, with the pages' own hairline and 6px corner where
-  it ran the column between two rules. One row from 768px, stacked
-  below. `Plasspotensial` and `Tilapotentiaali` are a session's. The
-  home page's own strip still reads `−60% Space` and `100% Editable`.
+  it ran the column between two rules. **The three cells are one width,
+  the widest figure's, each figure centred in its cell, and the strip
+  is centred under the pair**, at his word the same day. One row from
+  1024px, where all three languages fit: 820px wide in English and
+  Norwegian, 831 in Finnish, against 844 of room at 1180, the tightest
+  width with the rail. Stacked and centred below 1024px, with the three
+  rows one height. `Plasspotensial` and `Tilapotentiaali` are a
+  session's. The home page's own strip still reads `−60% Space` and
+  `100% Editable`.
 - **It is written by a script outside this repository**, because the
   script's sources name the maker. The script reads
   `_lab/bid-visuals/index.html`, so the lab falls behind the day the
