@@ -924,6 +924,21 @@ in a viewer, with a switch between the two.
       below a readable contrast. The removed time row paid for the
       space, so the budget held: the content runs 102.0 mm against
       102.5.
+  - **The fourth pass, the same day, at his word**, in the same budget:
+    - **The ruler restarts, with a `0` where it does**: `0 15 30 // 0
+      +15 +30 +45 +60`. He asked whether a restart or a continuous count
+      is clearer. Restart: a continuous count would print a clock time
+      after the cut, and the guide gives MAX no time limit, so that time
+      is not known. The plus signs stay, so a `15` after the cut cannot
+      be read as the `15` before it.
+    - **Each phase name is centred under a bracket over its own
+      minutes**: a hairline at 60 per cent with ends that turn up toward
+      the ruler. A bracket runs from the start of a run to the end of
+      the shutdown after it, the way the guide counts a cycle for its
+      operating rate (Tr + Ts). So the three meet: Pull-Down 0 to the
+      end of the first `TS`, the first cycle over `TR 10` and `TS 5`,
+      and stabilised from there to the end. `4 · First cycle` is about
+      0.4 mm wider than its bracket on each side.
 - **The figures strip stays under the pair, at his word**: `−60%` is
   what a page can save, and an editable figure holds once the page is
   code. **Since 19 December, at his word, it reads `−60% Space
