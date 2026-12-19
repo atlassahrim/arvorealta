@@ -838,7 +838,7 @@ and `/lab/brand/` answer 404 and no lab is published.
 word**, with `noindex, nofollow`, no canonical and no social tags. It is
 the home page with fold 02, Proof, holding one before and after pair:
 page 11 of a compressor maker's published application guide, and the
-same content rebuilt in 40 per cent of the space. Either page opens full size
+same content rebuilt in 45 per cent of the space. Either page opens full size
 in a viewer, with a switch between the two.
 
 - **The maker is named nowhere in it, at the owner's word.** On the
@@ -876,6 +876,33 @@ in a viewer, with a switch between the two.
     consecutive cycles is the sheet's choice**; the guide gives them
     separately.
   - The full-page infographic it replaced is in git.
+  - **The second pass, the same day, at his word, spends a little more
+    space: the budget is 45 per cent, so the sheet says `−55%`.** He
+    asked for three things, and the 40 per cent budget had no room for
+    them:
+    - **A time axis under the strip**: a tick every 5 minutes, `0`,
+      `15` and `30` at the start, and `TIME IN MINUTES` at the arrow.
+      The cut on the open-ended maximum breaks the axis too. After the
+      cut the ticks count from the moment the thermostat opens, so every
+      one lands on a cell edge, and no number is printed there, because
+      the clock time after the cut is not known.
+    - **One key table, `In the chart` and `What it means`**, in place of
+      the loose definitions. Its seven rows are time, `TR`, `TS`,
+      Pull-Down, no time limit, `6` and static defrost. Each mark is
+      drawn at the chart's own scale, so `TS 5` is 7.07 mm wide in both.
+    - **The examples state minutes**: `10 / 15 MIN = 66%` and `40 / 45
+      MIN = 88%` on the scale, and the paragraph under it says the
+      fractions are minutes. The guide itself writes `Tr = 10 minutes`.
+    - **The figures are measured.** The content runs 101.9 mm, inside a
+      budget of 102.5. The sheet states 102 mm used and 126 mm free, so
+      the two add up to the 228. The type is unchanged.
+    - **Two words in row 6 are plainer than the guide**: `a warmer room`
+      for its `increase in ambient temperature`, and `a new thermostat
+      setting` for `modification of thermostat settings`. That kept the
+      row to two lines.
+    - **The fold's strip still reads `−60% Space potential`** next to a
+      sheet that now shows `−55%`. Whether the strip follows the sheet
+      is the owner's decision.
 - **The figures strip stays under the pair, at his word**: `−60%` is
   what a page can save, and an editable figure holds once the page is
   code. **Since 19 December, at his word, it reads `−60% Space
