@@ -950,6 +950,21 @@ in a viewer, with a switch between the two.
     `126 MM FREE · 55%`. **`10×` is his claim and nothing here
     measures it**, the same as `8s Scan` on the strip. His `10x` is set
     with a multiplication sign, the site's own, as in `170×90MM`.
+  - **The free space has no box since the same day, at his word**: the
+    dashed outline and its bronze tint are gone, so the two lines sit
+    on the sheet's own paper at the same 1.47:1. The rail in the margin
+    is what marks the space now. The lab's build checks for the sheet by
+    its `.zfx` block, where it checked for the box.
+  - **What the sheet can claim, measured, for when the `10×` line is
+    replaced.** Words, counted as runs of letters with numbers left
+    out, from the header to the last line: **360 on the published
+    page, 164 on the sheet**, chart labels included, so 46 per cent of
+    the words. Of the sheet's 164, 95 are in sentences (the key and the
+    paragraph); the rest are labels on the chart. Height is the
+    measured 102 mm against 228. **`Faster` or `clearer` needs a test
+    with readers**: the same questions on either page, timed, with the
+    group size stated. A reading time worked from word counts is an
+    estimate, not a measurement.
 - **The figures strip stays under the pair, at his word**: `−60%` is
   what a page can save, and an editable figure holds once the page is
   code. **Since 19 December, at his word, it reads `−60% Space
