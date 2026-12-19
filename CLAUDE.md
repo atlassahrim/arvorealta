@@ -903,6 +903,27 @@ in a viewer, with a switch between the two.
     - **The fold's strip still reads `−60% Space potential`** next to a
       sheet that now shows `−55%`. Whether the strip follows the sheet
       is the owner's decision.
+  - **The third pass, the same day, at his word**, inside the same 45
+    per cent budget. Where it disagrees with the pass above, this holds:
+    - **The key has six rows.** The time row is gone.
+    - **The ruler is numbered for the 60 minutes after the cut**, as
+      `+15`, `+30`, `+45` and `+60`, counted from the moment the
+      thermostat opens. The plus says the clock time there is still
+      unknown. `+15` and `+60` land on the two cell edges where a cycle
+      ends. The title at the arrow reads `MINUTES`, because `TIME IN
+      MINUTES` ran into `+60`.
+    - **Every 15-minute tick is darker**: the 5-minute ticks are forest
+      at 45 per cent, and the 15-minute ones are full forest and a
+      little longer. The count restarts at the opening, so that tick is
+      a 15-minute one too.
+    - **The chart and its explanations are held apart by space**, about
+      7 mm, where they were 3 mm apart. He asked for space, lighter
+      type or a line. Space was chosen. The eye groups by nearness
+      first. A line would have sat just above the key's own header
+      rule. Lighter type would have taken the chart's 6.5 pt labels
+      below a readable contrast. The removed time row paid for the
+      space, so the budget held: the content runs 102.0 mm against
+      102.5.
 - **The figures strip stays under the pair, at his word**: `−60%` is
   what a page can save, and an editable figure holds once the page is
   code. **Since 19 December, at his word, it reads `−60% Space
