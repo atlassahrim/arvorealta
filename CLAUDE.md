@@ -853,7 +853,13 @@ in a viewer, with a switch between the two.
   as client work.` That line keeps the fold from reading as a client,
   which the rule against invented proof asks for.
 - **The figures strip stays under the pair, at his word**: `−60%` is
-  what a page can save, and `100% editable` holds once the page is code.
+  what a page can save, and an editable figure holds once the page is
+  code. **Since 19 December, at his word, it reads `−60% Space
+  potential`, `8s Scan` and `90% Editable`**, and it is only as wide as
+  its three figures, with the pages' own hairline and 6px corner where
+  it ran the column between two rules. One row from 768px, stacked
+  below. `Plasspotensial` and `Tilapotentiaali` are a session's. The
+  home page's own strip still reads `−60% Space` and `100% Editable`.
 - **It is written by a script outside this repository**, because the
   script's sources name the maker. The script reads
   `_lab/bid-visuals/index.html`, so the lab falls behind the day the
